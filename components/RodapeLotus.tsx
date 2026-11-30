@@ -66,6 +66,7 @@ const COLUNAS: { titulo: string; links: { rotulo: string; href: string }[] }[] =
       // Search Console as mostrava como "Detectada, mas não indexada".
       { rotulo: 'Construtoras', href: '/construtoras' },
       { rotulo: 'Comprar', href: '/lotus-busca' },
+      { rotulo: 'Financiamento e bancos', href: '/lotus-simuladores' },
       { rotulo: 'Anunciar imóvel', href: '/lotus-anunciar' },
       { rotulo: 'Bairros', href: '/lotus-bairro' },
       { rotulo: 'Blog', href: '/lotus-blog' },
