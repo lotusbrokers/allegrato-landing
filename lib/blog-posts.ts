@@ -490,7 +490,7 @@ export const POSTS: Post[] = [
       'Seja para conquistar o primeiro imóvel, encontrar mais espaço para a família ou buscar uma oportunidade de investimento, conhecer as características de cada região é o primeiro passo para fazer uma escolha consciente.',
       'A Lotus Brokers acompanha o mercado imobiliário de Jundiaí e pode ajudar você a encontrar imóveis alinhados aos seus objetivos.',
       'Grandes histórias têm endereço.',
-      'Acesse nosso site, [conheça as oportunidades disponíveis](/lotus-bairro/vianelo-bonfiglioli) e descubra qual imóvel combina com o seu momento de vida.',
+      'Acesse nosso site, conheça os [imóveis à venda no Vianelo](/lotus-bairro/vianelo-bonfiglioli) e descubra qual imóvel combina com o seu momento de vida.',
     ],
   },
   /* ------------------------------------------------------------------

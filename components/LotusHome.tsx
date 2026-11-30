@@ -1,5 +1,5 @@
 'use client';
-import { getBairro } from '@/lib/bairros';
+import { getBairro, listBairros } from '@/lib/bairros';
 import { footerLegalLine, PERFIL_GOOGLE } from '@/lib/site';
 import { DEPOIMENTOS, NOTA_NO_GOOGLE, notaComVirgula } from '@/lib/depoimentos';
 import { LogoGoogle } from './NotaNoGoogle';
@@ -191,12 +191,16 @@ const possibilities = [
   'Chácaras à venda', 'Salas comerciais', 'Lojas à venda', 'Galpões à venda',
 ];
 
-const popularBairros = [
-  'Medeiros – Jundiaí', 'Eloy Chaves – Jundiaí', 'Jardim Bonfiglioli – Jundiaí', 'Vila Nambi – Jundiaí',
-  'Centro – Jundiaí', 'Anhangabaú – Jundiaí', 'Malota – Jundiaí', 'Reserva Ermida – Jundiaí',
-  'Jardim Ermida I – Jundiaí', 'Engordadouro – Jundiaí', 'Caxambu – Jundiaí', 'Ponte de São João – Jundiaí',
-  'Centro – Itupeva', 'Residencial Phytus – Itupeva', 'Fazenda Grande – Jundiaí', 'Vinhedo',
-];
+/**
+ * Lista "Guias de bairro" da home: todos os guias publicados, cada um com link
+ * para a sua página.
+ *
+ * Até 30/11/2026 eram 16 nomes escritos à mão, herdados do layout, e todos
+ * levavam a #bairros, a própria home: nenhum chegava a um guia, e metade nem
+ * tinha guia. Sai de lib/bairros.ts, como os cards de bairro: guia novo entra
+ * sozinho, e guia com `publicado: false` (noindex) fica de fora.
+ */
+const guiasDeBairro = listBairros().filter((b) => b.publicado);
 
 const popularCondos = [
   'Atmosphera Natural Living – Jundiaí', 'Residencial Phytus – Itupeva', 'Chácara Primavera – Jundiaí', 'Reserva da Serra – Jundiaí',
@@ -1293,13 +1297,12 @@ export default function LotusHome({
 
           <div data-reveal="" style={parseStyle('margin-bottom:48px;')}>
             <div style={parseStyle('display:flex;align-items:baseline;gap:14px;margin-bottom:22px;')}>
-              <h3 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:22px;color:#15241c;margin:0;")}>Bairros mais populares</h3>
+              <h3 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:22px;color:#15241c;margin:0;")}>Guias de bairro</h3>
               <span style={parseStyle('height:1px;flex:1;background:rgba(21,36,28,.12);')}></span>
             </div>
             <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 24px;')}>
-              {/* hint-placeholder-count: 16 */}
-              {popularBairros.map((x, i) => (
-                <Hoverable key={i} as="a" href="#bairros" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{x}</Hoverable>
+              {guiasDeBairro.map((b) => (
+                <Hoverable key={b.slug} as="a" href={`/lotus-bairro/${b.slug}`} target="_top" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{b.nome} – {b.cidade}</Hoverable>
               ))}
             </div>
           </div>

@@ -628,7 +628,8 @@ export default function LotusImovel({
             <div style={parseStyle('font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#cdab6e;margin-bottom:14px;')}>No bairro</div>
             <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(24px,2.6vw,32px);color:#f7f2e8;margin:0 0 22px;")}>Bem localizado em {bairro}.</h2>
             <p style={parseStyle('font-size:15.5px;color:rgba(247,242,232,.82);font-weight:300;line-height:1.65;margin:0 0 26px;max-width:480px;')}>{data.bairro ? `${data.bairro}, em ${cidade},` : cidade} reúne comércio, escolas e serviços do dia a dia por perto. O especialista da Lotus conhece a região e ajuda você a avaliar a localização deste imóvel.</p>
-            <Link href="/lotus-bairro" style={parseStyle('display:inline-flex;align-items:center;gap:8px;color:#cdab6e;font-weight:600;font-size:14.5px;border-bottom:1.5px solid #b18a4a;padding-bottom:3px;')}>Conhecer a região de {cidade} <span>→</span></Link>
+            {/* Com guia do bairro, o link vai para ele, com o nome do bairro no texto (como na página do condomínio). Sem guia, para o índice de bairros. */}
+            <Link href={guiaBairro ? `/lotus-bairro/${guiaBairro.slug}` : '/lotus-bairro'} style={parseStyle('display:inline-flex;align-items:center;gap:8px;color:#cdab6e;font-weight:600;font-size:14.5px;border-bottom:1.5px solid #b18a4a;padding-bottom:3px;')}>{guiaBairro ? `Conhecer o bairro ${guiaBairro.nome}` : `Conhecer a região de ${cidade}`} <span>→</span></Link>
           </div>
         </div>
       </section>
