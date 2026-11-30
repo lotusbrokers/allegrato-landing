@@ -39,16 +39,16 @@ function cenario(r: Record<string, Resposta>) {
 
 test('getCaptadorDoImovel: lê captador_id numa consulta própria e o nome em portal_brokers', async () => {
   cenario({
-    portal_imoveis: { status: 200, corpo: [{ captador_id: 'id-da-gabriele' }] },
+    portal_imoveis: { status: 200, corpo: [{ captador_id: 'id-da-lara' }] },
     portal_brokers: {
       status: 200,
-      corpo: [{ name: 'Gabriele  Fávaro', photo_url: null, especialidades: ['Casa', 'Alto padrão', 'Permuta'] }],
+      corpo: [{ name: 'Lara  Matos', photo_url: null, especialidades: ['Casa', 'Alto padrão', 'Permuta'] }],
     },
   });
   assert.deepEqual(await brokers.getCaptadorDoImovel('CA0063'), {
-    id: 'id-da-gabriele',
-    nome: 'Gabriele Fávaro',
-    foto: '/corretores/gabriele-favaro.jpg',
+    id: 'id-da-lara',
+    nome: 'Lara Matos',
+    foto: '/corretores/lara-matos.jpg',
     especialidades: ['Casa', 'Alto padrão', 'Permuta'],
   });
   const [imovel, broker] = pedidos;
@@ -58,19 +58,19 @@ test('getCaptadorDoImovel: lê captador_id numa consulta própria e o nome em po
   assert.equal(imovel.searchParams.get('tenant_id'), 'eq.lotus');
   assert.equal(broker.pathname, '/rest/v1/portal_brokers');
   assert.equal(broker.searchParams.get('select'), 'name,photo_url,especialidades');
-  assert.equal(broker.searchParams.get('id'), 'eq.id-da-gabriele');
+  assert.equal(broker.searchParams.get('id'), 'eq.id-da-lara');
   assert.equal(broker.searchParams.get('tenant_id'), 'eq.lotus');
 });
 
 test('getCaptadorDoImovel: a foto do banco vence a local', async () => {
   cenario({
-    portal_imoveis: { status: 200, corpo: [{ captador_id: 'id-da-gabriele' }] },
-    portal_brokers: { status: 200, corpo: [{ name: 'Gabriele Fávaro', photo_url: 'https://cdn/gabi.jpg', especialidades: null }] },
+    portal_imoveis: { status: 200, corpo: [{ captador_id: 'id-da-lara' }] },
+    portal_brokers: { status: 200, corpo: [{ name: 'Lara Matos', photo_url: 'https://cdn/lara.jpg', especialidades: null }] },
   });
   assert.deepEqual(await brokers.getCaptadorDoImovel('CA0063'), {
-    id: 'id-da-gabriele',
-    nome: 'Gabriele Fávaro',
-    foto: 'https://cdn/gabi.jpg',
+    id: 'id-da-lara',
+    nome: 'Lara Matos',
+    foto: 'https://cdn/lara.jpg',
     especialidades: null,
   });
 });
@@ -126,7 +126,7 @@ test('getCaptadorDoImovel: a falha da leitura devolve null (o site antes da migr
   assert.match(String(erros.mock.calls[0]?.arguments[1]), /captador_id does not exist/);
 
   cenario({
-    portal_imoveis: { status: 200, corpo: [{ captador_id: 'id-da-gabriele' }] },
+    portal_imoveis: { status: 200, corpo: [{ captador_id: 'id-da-lara' }] },
     portal_brokers: { status: 401, corpo: { code: '42501', message: 'permission denied for view portal_brokers' } },
   });
   assert.equal(await brokers.getCaptadorDoImovel('CA0063'), null);
@@ -137,7 +137,7 @@ test('getBrokers: pede especialidades e as entrega como vieram; os EXTRAS ficam 
     portal_brokers: {
       status: 200,
       corpo: [
-        { id: 'id-da-gabriele', name: 'Gabriele Fávaro', photo_url: null, creci: '242152-F', imoveis_ativos: 12, especialidades: ['Casa', 'Permuta'] },
+        { id: 'id-do-celso', name: 'Celso Franciscon', photo_url: null, creci: '123456-F', imoveis_ativos: 12, especialidades: ['Casa', 'Permuta'] },
         { id: 'id-da-lara', name: 'Lara Matos', photo_url: null, creci: '382.076 - F', imoveis_ativos: 6, especialidades: null },
       ],
     },
@@ -145,7 +145,7 @@ test('getBrokers: pede especialidades e as entrega como vieram; os EXTRAS ficam 
   const lista = await brokers.getBrokers();
   assert.equal(pedidos[0].searchParams.get('select'), 'id,name,photo_url,creci,imoveis_ativos,especialidades');
   const porNome = Object.fromEntries(lista.map((b) => [b.name, b.especialidades]));
-  assert.deepEqual(porNome['Gabriele Fávaro'], ['Casa', 'Permuta']);
+  assert.deepEqual(porNome['Celso Franciscon'], ['Casa', 'Permuta']);
   assert.equal(porNome['Lara Matos'], null);
   assert.equal(porNome['Mariana Mamede'], null, 'quem só está nos EXTRAS não tem especialidade');
 });
@@ -156,6 +156,20 @@ test('getBrokers: Marcos Lafratta saiu do site (09/11/2026), com o banco respond
   assert.ok(!(await brokers.getBrokers()).some((b) => /lafratta/i.test(b.name)), 'com o banco no ar');
   cenario({ portal_brokers: { status: 401, corpo: { code: '42501', message: 'permission denied for view portal_brokers' } } });
   assert.ok(!(await brokers.getBrokers()).some((b) => /lafratta/i.test(b.name)), 'com o banco fora');
+});
+
+test('Gabriele Fávaro saiu do site (30/11/2026): fora da lista e do cartão, venha do banco ou dos EXTRAS', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const daGabriele = { id: 'id-da-gabriele', name: 'Gabriele  Fávaro', photo_url: null, creci: '242152-F', imoveis_ativos: 3, especialidades: null };
+  cenario({ portal_brokers: { status: 200, corpo: [daGabriele] } });
+  assert.ok(!(await brokers.getBrokers()).some((b) => /f[aá]varo/i.test(b.name)), 'com o cadastro dela no banco');
+  cenario({ portal_brokers: { status: 401, corpo: { code: '42501', message: 'permission denied for view portal_brokers' } } });
+  assert.ok(!(await brokers.getBrokers()).some((b) => /f[aá]varo/i.test(b.name)), 'com o banco fora, só os EXTRAS');
+  cenario({
+    portal_imoveis: { status: 200, corpo: [{ captador_id: 'id-da-gabriele' }] },
+    portal_brokers: { status: 200, corpo: [{ name: 'Gabriele Fávaro', photo_url: null, especialidades: null }] },
+  });
+  assert.equal(await brokers.getCaptadorDoImovel('CA0063'), null, 'o imóvel que ela captou mostra o cartão genérico');
 });
 
 test('getBrokers: a falha da leitura cai nos EXTRAS, todos sem especialidade', async (t) => {

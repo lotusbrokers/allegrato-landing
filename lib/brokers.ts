@@ -45,7 +45,13 @@ type BrokerRow = {
 // Alex Xavier da Silva saiu do site em 22/09/2026, a pedido da Lotus. Enquanto
 // o cadastro dele existir no dashboard, é esta linha que o mantém fora; tirando
 // de lá, apague-a — a foto e a bio dele continuam em LotusCorretores.
-const OCULTOS = new Set(['reginaldo barbosa faleiros', 'samir said', 'alex xavier da silva']);
+// Gabriele Fávaro saiu do site em 30/11/2026, a pedido da Lotus. O que a
+// mantinha em /lotus-corretores era a cópia em EXTRAS, já apagada; ela fica
+// aqui também porque esteve em portal_brokers (em 07/2026) e, se o cadastro
+// dela voltar a aparecer lá, continua fora da lista, da página e do cartão de
+// captador do imóvel. Saindo do dashboard, apague esta entrada; a foto e a bio
+// continuam em lib/corretores-conteudo.
+const OCULTOS = new Set(['reginaldo barbosa faleiros', 'samir said', 'alex xavier da silva', 'gabriele fávaro']);
 
 // A EQUIPE, ENQUANTO O BANCO NÃO RESPONDE — apagar quando ele voltar.
 //
@@ -55,11 +61,7 @@ const OCULTOS = new Set(['reginaldo barbosa faleiros', 'samir said', 'alex xavie
 // ninguém.
 //
 // Os nomes e os CRECIs são cópia do que o próprio dashboard tinha, lidos horas
-// antes de a permissão cair. A exceção é Gabriele Fávaro: ela não aparece no
-// cadastro que o portal enxerga (nem entre os 16 vínculos de corretor da
-// imobiliária), e o CRECI dela foi informado pela Lotus em 24/09/2026. Se ela
-// continuar fora do dashboard, some daqui junto com esta lista — vale conferir
-// o papel e o CRECI no cadastro dela. Nada aqui é estimado: quem não tinha CRECI lá
+// antes de a permissão cair. Nada aqui é estimado: quem não tinha CRECI lá
 // continua fora, e `imoveisAtivos` fica em zero porque o número muda todo dia
 // e não dá para conferir agora — em zero, a linha simplesmente não aparece.
 //
@@ -71,12 +73,12 @@ const OCULTOS = new Set(['reginaldo barbosa faleiros', 'samir said', 'alex xavie
 //
 // Marcos Lafratta saiu da lista em 09/11/2026, a pedido da Lotus: ele já não
 // estava em portal_brokers, e era esta cópia que o mantinha em /lotus-corretores.
+// Gabriele Fávaro saiu em 30/11/2026, também a pedido da Lotus (ver OCULTOS).
 const EXTRAS: Broker[] = [
   { id: 'alexandra-niero', name: 'Alexandra Niero', photoUrl: null, creci: '272.515-F', imoveisAtivos: 0, especialidades: null },
   { id: 'fabio-goncalves', name: 'Fábio Gonçalves', photoUrl: null, creci: '319294-F', imoveisAtivos: 0, especialidades: null },
   { id: 'fernanda-souza', name: 'Fernanda Souza', photoUrl: null, creci: '219893', imoveisAtivos: 0, especialidades: null },
   { id: 'flavia-ceolin', name: 'Flavia Ceolin', photoUrl: null, creci: '324927', imoveisAtivos: 0, especialidades: null },
-  { id: 'gabriele-favaro', name: 'Gabriele Fávaro', photoUrl: null, creci: '242152-F', imoveisAtivos: 0, especialidades: null },
   { id: 'gisele-alves', name: 'Gisele Alves', photoUrl: null, creci: '328459', imoveisAtivos: 0, especialidades: null },
   { id: 'humberto-martinez', name: 'Humberto Martinez', photoUrl: null, creci: '302852', imoveisAtivos: 0, especialidades: null },
   { id: 'lara-matos', name: 'Lara Matos', photoUrl: null, creci: '382.076 - F', imoveisAtivos: 0, especialidades: null },
