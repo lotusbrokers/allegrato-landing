@@ -206,10 +206,96 @@ export function relacionados(posts: Post[], atual: Post, quantos = 3): Post[] {
 // mão, que envelheceu: títulos que não existiam mais no blog e nenhuma capa.
 export const POSTS: Post[] = [
   /* ------------------------------------------------------------------
+   * Enviado pela Lotus em 30/11/2026, com a foto do casal diante da planta.
+   * Primeiro da lista, e por isso o novo destaque da capa do blog.
+   *
+   * CONFERIDO em 30/11/2026 na Lei 8.036/1990 (FGTS), art. 20, no Planalto:
+   *  - inciso V: pagamento de parte das prestações de financiamento do SFH,
+   *    com 3 anos de trabalho sob o regime do FGTS e abatimento de até 80% da
+   *    prestação;
+   *  - inciso VI: liquidação ou amortização extraordinária do saldo devedor,
+   *    no SFH, com intervalo mínimo de 2 anos entre as movimentações;
+   *  - inciso VII: pagamento total ou parcial do preço da moradia própria (a
+   *    entrada), com 3 anos de trabalho sob o regime do FGTS.
+   * O texto fala em "requisitos" e "critérios" sem detalhar, e confere. O
+   * exemplo da entrada (R$ 60 mil + R$ 6 mil = R$ 66 mil) é ilustrativo, como
+   * o próprio texto avisa. Tudo confere.
+   *
+   * Ajustes de forma:
+   *  - "Grandes escolhas têm endereço" virou "Grandes histórias têm
+   *    endereço", o slogan da Lotus;
+   *  - o título "Introdução" saiu, como nos outros posts, e os itens das
+   *    listas perderam o ponto e vírgula;
+   *  - o blog não desenha tabela: o resumo do item 5 virou lista com os mesmos
+   *    pares (momento: estratégia);
+   *  - "Envie a palavra SIMULAR" virou link para o WhatsApp da Lotus, onde a
+   *    LIA atende, com a palavra já escrita;
+   *  - links internos: o post do ITBI, o guia da compra na planta, o guia do
+   *    financiamento (que explica o FGTS) e a busca de imóveis;
+   *  - a meta description sugerida virou `excerpt`. O título passa de 70
+   *    caracteres, e o tituloSeo resume os três caminhos do texto.
+   *
+   * Capa: a foto enviada (2000x1065), recortada em 16:10 no centro
+   * (1704x1065, os dois rostos ficam) e reduzida a 1024x640, qualidade 88. O
+   * livro sobre a mesa trazia o logo de outra marca ("VANWONEN"), apagado com
+   * o papel liso da própria capa do livro.
+   * ------------------------------------------------------------------ */
+  {
+    id: '13-salario-comprar-imovel-ou-amortizar-financiamento', cat: 'Guia', date: 'Nov 2026', publicadoEm: '2026-11-30', read: '5 min', img: '/blog/13-salario-comprar-imovel-ou-amortizar-financiamento.jpg', slot: 'blog-13-salario-comprar-imovel-ou-amortizar-financiamento', title: '13º salário: como usar o dinheiro para comprar um imóvel, reduzir o financiamento ou planejar sua próxima conquista?', tituloSeo: '13º salário: entrada, amortização ou reserva para o imóvel', excerpt: 'Descubra como usar o 13º salário de forma estratégica no mercado imobiliário: aumente sua entrada, amortize o financiamento ou reserve para os custos da compra.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'O 13º salário pode reforçar a entrada de quem ainda vai comprar, amortizar o saldo devedor de quem já tem financiamento ou formar uma reserva para o sinal e os custos da compra, como ITBI, escritura e registro. O FGTS também pode ajudar, na entrada, na amortização ou em parte das prestações, desde que o comprador e o imóvel atendam às regras do fundo. O melhor destino depende do momento de cada um, e as condições variam conforme o banco, o contrato e o perfil do comprador.',
+    body: [
+      'O fim do ano chega acompanhado de uma oportunidade financeira importante para muitas famílias: o 13º salário. Mais do que um dinheiro extra para as compras de Natal ou para as despesas de janeiro, esse valor pode representar um passo importante na realização de um objetivo: conquistar um imóvel.',
+      'Para quem pretende comprar a casa própria em 2027, já possui um financiamento imobiliário ou está planejando trocar de imóvel, utilizar o 13º com estratégia pode fazer diferença no planejamento financeiro.',
+      'Mas afinal, qual é a melhor decisão: usar o dinheiro para aumentar a entrada, amortizar o financiamento ou guardar para os custos da aquisição?',
+      'A resposta depende do seu momento de vida e dos seus objetivos. A seguir, explicamos três caminhos para transformar esse recurso em uma oportunidade imobiliária.',
+      { titulo: '1. Ainda não comprou? Utilize o 13º para reforçar a entrada' },
+      'Se você está planejando comprar seu primeiro imóvel, o 13º salário pode ajudar a aumentar o valor disponível para a entrada.',
+      'Na prática, quanto maior o valor de entrada, menor tende a ser o saldo que precisará ser financiado. Isso pode resultar em parcelas mais acessíveis e menor custo total com juros ao longo do contrato.',
+      'Veja um exemplo:',
+      'Imagine que você já tenha R$ 60 mil reservados para a entrada de um imóvel e consiga acrescentar mais R$ 6 mil do 13º salário.',
+      { itens: ['Valor inicialmente reservado: R$ 60 mil', 'Valor acrescentado do 13º: R$ 6 mil', 'Total disponível para entrada: R$ 66 mil'] },
+      'Esse reforço pode ampliar suas possibilidades de negociação e facilitar o planejamento da compra.',
+      'Os valores são ilustrativos e as condições dependem da instituição financeira, do imóvel e do perfil do comprador.',
+      { titulo: '2. Já possui financiamento? Considere amortizar o saldo devedor' },
+      'Para quem já conquistou a casa própria e possui um financiamento imobiliário ativo, outra possibilidade é utilizar o 13º para amortizar parte da dívida.',
+      'A amortização consiste em realizar um pagamento extraordinário para reduzir o saldo devedor do financiamento.',
+      'Geralmente, existem duas possibilidades:',
+      { itens: ['Reduzir o valor das parcelas: você mantém o prazo do financiamento, mas diminui o valor mensal que precisa pagar.', 'Reduzir o prazo do financiamento: você mantém uma parcela semelhante, mas antecipa a quitação da dívida.'] },
+      'Em muitos contratos, a redução do prazo proporciona uma economia maior de juros ao longo do financiamento. Entretanto, vale comparar as condições e avaliar qual alternativa faz mais sentido para seu orçamento.',
+      'Antes de decidir, consulte seu banco e verifique as regras específicas do contrato.',
+      { titulo: '3. Vai comprar na planta ou trocar de imóvel? Preserve uma reserva financeira' },
+      'Nem todo o planejamento imobiliário envolve apenas o valor da entrada.',
+      'Na aquisição de um imóvel, existem despesas adicionais que precisam entrar na conta, como:',
+      { itens: ['[ITBI (Imposto sobre Transmissão de Bens Imóveis)](/lotus-blog/itbi-escritura-e-registro)', 'Escritura, quando aplicável', 'Registro do imóvel', 'Taxas relacionadas à documentação e ao processo de aquisição'] },
+      'No caso de [imóveis na planta](/lotus-blog/comprar-imovel-na-planta-com-seguranca), também é importante considerar o sinal e os primeiros pagamentos previstos no fluxo financeiro da negociação.',
+      'Por isso, reservar parte do 13º salário pode evitar que você comprometa todo o seu dinheiro com a entrada e fique sem recursos para concluir a compra.',
+      'Um bom planejamento considera não apenas o valor necessário para adquirir o imóvel, mas também os custos envolvidos em todo o processo.',
+      { titulo: '4. E o FGTS? Ele também pode ajudar na conquista do imóvel' },
+      'Além do 13º salário, o Fundo de Garantia do Tempo de Serviço (FGTS) pode ser um importante aliado no planejamento imobiliário.',
+      'Desde que o comprador e o imóvel atendam aos requisitos estabelecidos pelas regras do fundo, o FGTS pode ser utilizado em situações como:',
+      { itens: ['Composição do valor de entrada', 'Amortização do saldo devedor', 'Liquidação de parte ou da totalidade do financiamento', 'Pagamento de parte das prestações, conforme as condições permitidas'] },
+      'A utilização depende de critérios específicos, como tempo de trabalho sob o regime do FGTS, modalidade de financiamento e características do imóvel.',
+      'Vale [consultar as condições](/lotus-blog/como-financiar-o-primeiro-imovel) antes de organizar seu planejamento.',
+      { titulo: '5. Afinal, qual é o melhor destino para o seu 13º salário?' },
+      'Não existe uma única resposta. O melhor caminho depende da etapa em que você está na sua jornada imobiliária.',
+      'Confira um resumo:',
+      { itens: ['Ainda não comprou: reforçar o valor da entrada', 'Já possui financiamento: amortizar o saldo devedor', 'Vai comprar na planta: reservar para sinal e despesas iniciais', 'Pretende trocar de imóvel: organizar uma reserva para os custos da transação'] },
+      'O mais importante é não tomar uma decisão apenas por impulso. Avalie sua renda, suas despesas, suas reservas financeiras e as condições disponíveis antes de direcionar o dinheiro.',
+      { titulo: 'Conclusão: seu próximo passo pode começar com o planejamento de hoje' },
+      'O 13º salário pode ser muito mais do que um recurso extra no fim do ano. Quando utilizado com planejamento, ele pode ajudar a aproximar você de uma conquista importante: comprar seu primeiro imóvel, reduzir uma dívida ou iniciar uma nova etapa da vida.',
+      'Se o seu objetivo é conquistar um imóvel em 2027, este é um bom momento para organizar as contas, entender suas possibilidades de crédito e conhecer as [oportunidades disponíveis no mercado](/lotus-busca).',
+      'Grandes histórias têm endereço.',
+      'Na Lotus Brokers, ajudamos você a encontrar oportunidades e entender as possibilidades para transformar seus planos em realidade.',
+      'Quer descobrir quanto pode financiar e quais imóveis estão dentro do seu planejamento?',
+      '[Envie a palavra SIMULAR pelo WhatsApp (11) 92614-3393](https://wa.me/5511926143393?text=SIMULAR) e fale com a nossa equipe. A LIA realiza uma primeira simulação e um especialista pode ajudar você a avaliar as possibilidades.',
+      'Conteúdo informativo. As condições de financiamento, amortização e utilização do FGTS variam conforme as regras vigentes, instituição financeira, contrato e perfil do comprador.',
+    ],
+  },
+  /* ------------------------------------------------------------------
    * Enviado pela Lotus em 26/11/2026, com 17 fotos: a primeira é a capa e as
-   * outras vão ao longo do texto, como pedido. Primeiro da lista, e por isso o
-   * novo destaque da capa do blog. O tituloSeo fala do assunto, e não do nome
-   * do empreendimento, para não disputar a busca "Vinhas da Invernada" com a
+   * outras vão ao longo do texto, como pedido. Foi o destaque da capa do blog
+   * até 30/11/2026. O tituloSeo fala do assunto, e não do nome do
+   * empreendimento, para não disputar a busca "Vinhas da Invernada" com a
    * landing /vinhas-da-invernada, que recebe o link do fim do texto.
    *
    * O texto segue a reportagem da NeoFeed de 23/08/2026 ("No interior de São
