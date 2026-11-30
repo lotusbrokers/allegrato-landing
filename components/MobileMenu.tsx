@@ -4,9 +4,10 @@
  * MobileMenu — botão hambúrguer + drawer de navegação para telas pequenas.
  *
  * Único ponto de navegação mobile do portal. Reusado no header interno
- * (LotusHeader) e no header da home. Só aparece em telas < 761px: nesse
- * ponto o CSS global (styles/base.css) esconde a <nav> horizontal; este
- * componente entra no lugar dela.
+ * (LotusHeader) e no header da home. Aparece em telas < 761px, ponto em que
+ * o CSS global (styles/base.css) esconde a <nav> horizontal, e no LotusHeader
+ * já abaixo de 1024px ([data-cabecalho-portal]); este componente entra no
+ * lugar dela.
  *
  * A lista de itens é a mesma fonte de verdade do LotusHeader (NAV_ITEMS),
  * importada de lá para não divergir.
@@ -33,8 +34,9 @@ const WHATSAPP_DEFAULT = '5511926143393';
 
 const S = {
   // Botão hambúrguer: display é controlado 100% pela classe .lt-burger no CSS
-  // (none no desktop, inline-flex ≤760px). NÃO definir `display` inline aqui —
-  // estilo inline venceria a media query e o botão apareceria no desktop.
+  // (none no desktop, inline-flex ≤760px e, no LotusHeader, ≤1023px). NÃO
+  // definir `display` inline aqui — estilo inline venceria a media query e o
+  // botão apareceria no desktop.
   burger: {
     alignItems: 'center',
     justifyContent: 'center',

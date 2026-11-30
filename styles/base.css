@@ -49,6 +49,20 @@
   .lt-burger{display:inline-flex !important;}
 }
 
+/* Cabeçalho das páginas internas (components/LotusHeader.tsx) abaixo de 1024px.
+   Logo, sete itens e dois botões não cabem numa linha nessa faixa. Medido em
+   30/11/2026 a 768px: a página rolava 166px para o lado (302px na busca, que
+   tem também Favoritos), com "A Lotus" em duas linhas e o WhatsApp fora da
+   tela. Os itens e o convite ao corretor saem da barra para o hambúrguer — o
+   mesmo painel do celular, que já leva todos eles — e o CTA (ou o rightSlot)
+   fica na barra. Abaixo de 761px as regras gerais acima já fazem isso, então a
+   faixa que muda é 761–1023px. O !important vence o style inline. */
+@media (max-width:1023px){
+  [data-cabecalho-portal] nav,
+  [data-cabecalho-portal] [data-cta-corretor]{display:none !important;}
+  [data-cabecalho-portal] .lt-burger{display:inline-flex !important;}
+}
+
 /* Regras responsivas de lotus-busca (split-view + toggle de mapa mobile), literais do helmet estático. */
 @media (max-width:900px){
   [data-split]{grid-template-columns:1fr !important;}

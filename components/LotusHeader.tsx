@@ -221,8 +221,11 @@ export default function LotusHeader({
 }: LotusHeaderProps) {
   const waLink = ctaHref ?? 'https://wa.me/' + String(whatsapp ?? WHATSAPP_DEFAULT);
 
+  // data-cabecalho-portal: abaixo de 1024px o styles/base.css tira da barra o
+  // <nav> e o BotaoCorretor (os dois estão no painel do MobileMenu) e mostra o
+  // hambúrguer. Item novo na barra precisa caber também nessa faixa.
   return (
-    <header style={S.header}>
+    <header data-cabecalho-portal="" style={S.header}>
       <div style={S.inner(maxWidth)}>
         <Link href="/" style={S.logo}>
           <LotusMark />
