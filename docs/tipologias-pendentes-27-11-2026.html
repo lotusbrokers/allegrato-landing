@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipologias pendentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: cabeçalho com o placar, depois três grupos (sem tipologia, sem preço, preço em parte) em cartões de lista. Cores da marca Lotus. */
+  :root {
+    --bg: #f6f2ea; --card: #ffffff; --fg: #15241c; --muted: #4f6657; --line: rgba(21, 36, 28, .13);
+    --accent: #8a6a2c; --soft: rgba(21, 36, 28, .05);
+    --crit: #a33a2a; --crit-bg: #f7e3de; --warn: #8a5a12; --warn-bg: #f5e8cc; --ok: #2f6b45; --ok-bg: #e2eee5;
+    --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --text: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101813; --card: #17221b; --fg: #ece4d4; --muted: #a6b8a7; --line: rgba(236, 228, 212, .14);
+      --accent: #d3b47c; --soft: rgba(236, 228, 212, .06);
+      --crit: #f0a194; --crit-bg: #3b221d; --warn: #efc679; --warn-bg: #3a2f18; --ok: #8fd0a4; --ok-bg: #1c3325;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101813; --card: #17221b; --fg: #ece4d4; --muted: #a6b8a7; --line: rgba(236, 228, 212, .14);
+    --accent: #d3b47c; --soft: rgba(236, 228, 212, .06);
+    --crit: #f0a194; --crit-bg: #3b221d; --warn: #efc679; --warn-bg: #3a2f18; --ok: #8fd0a4; --ok-bg: #1c3325;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--text);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 1000px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 40px; }
+  h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; letter-spacing: -.01em; }
+  h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.2; }
+  h4 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+  p { margin: 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 16.5px; max-width: 64ch; }
+  header { display: grid; gap: 14px; }
+  .placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .placar a { display: grid; gap: 2px; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .placar a:hover, .placar a:focus-visible { border-color: var(--accent); outline: none; }
+  .placar b { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .placar span { font-size: 13.5px; color: var(--muted); }
+  .placar .crit b { color: var(--crit); }
+  .placar .warn b { color: var(--warn); }
+  .placar .ok b { color: var(--ok); }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  button { font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 18px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .aviso { font-size: 13.5px; color: var(--muted); }
+  section { display: grid; gap: 14px; min-width: 0; scroll-margin-top: 16px; }
+  .cab { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .cab p { color: var(--muted); max-width: 70ch; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+  .tag-crit { background: var(--crit-bg); color: var(--crit); }
+  .tag-warn { background: var(--warn-bg); color: var(--warn); }
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .item-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .meta { font-size: 13.5px; color: var(--muted); }
+  .sem { color: var(--crit); font-weight: 600; }
+  .chip { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .chip-site { background: var(--ok-bg); color: var(--ok); }
+  .chip-fora { background: var(--soft); color: var(--muted); }
+  .plantas { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 2px; font-size: 13.5px; }
+  .plantas.faltam li::marker { color: var(--warn); }
+  .notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
+  .nota { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+  .nota ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 6px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  button.sec { background: transparent; color: var(--fg); border-color: var(--line); }
+  @media print {
+    body { background: #fff; color: #000; }
+    .acoes { display: none; }
+    .item, .nota { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">Dashboard da Lotus · lido em 27/11/2026, às 10:48; Allegrato atualizado às 11:54</span>
+    <h1>Tipologias pendentes</h1>
+    <p class="lead">Dos 58 lançamentos ativos, 24 ainda têm alguma falta nas tipologias. É delas que saem os dormitórios e o “a partir de” do card do site, e é isso que a Lia consulta quando o cliente pergunta metragem ou valor.</p>
+    <nav class="placar" aria-label="Resumo">
+      <a class="crit" href="#sem-tipologia"><b>8</b><span>sem nenhuma tipologia</span></a>
+      <a class="crit" href="#sem-preco"><b>9</b><span>com tipologia, mas sem preço</span></a>
+      <a class="warn" href="#em-parte"><b>7</b><span>com preço em só parte das plantas</span></a>
+      <a class="ok" href="#completos"><b>34</b><span>completos</span></a>
+    </nav>
+    <div class="acoes">
+      <button type="button" id="copiar">Copiar a lista</button>
+      <button type="button" id="imprimir" class="sec">Imprimir ou salvar em PDF</button>
+      <span class="aviso" id="copiar-aviso" role="status">Texto simples, para mandar à equipe.</span>
+    </div>
+  </header>
+
+  <section id="sem-tipologia" aria-labelledby="t-a">
+    <div class="cab">
+      <span class="tag tag-crit">Sem tipologia</span>
+      <h2 id="t-a">8 lançamentos sem nenhuma tipologia</h2>
+      <p>O card mostra só o Valor mínimo, quando existe. Sem ele, o lançamento aparece sem preço e a Lia não tem metragem nem valor para responder.</p>
+    </div>
+    <ul class="lista">
+      <li class="item">
+        <div class="item-topo"><h4>Best View Residence</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">FA Oliva · card: a partir de R$ 693.641</p>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Jardins do Horto</h4><span class="chip chip-fora">fora do site</span></div>
+        <p class="meta">Santa Angela · card: a partir de R$ 631.083</p>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Kaza Jundiaí</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Diretiva · card: <span class="sem">sem preço</span></p>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Serrah</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Auten · card: <span class="sem">sem preço</span></p>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Smart Ape Medeiros</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Zarin · card: <span class="sem">sem preço</span></p>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Terrace Serra do Japi</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Auten · card: <span class="sem">sem preço</span></p>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Vinhas da Invernada</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">sem construtora · card: <span class="sem">sem preço</span></p>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Viva Santa Angela</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · card: <span class="sem">sem preço</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sem-preco" aria-labelledby="t-b">
+    <div class="cab">
+      <span class="tag tag-crit">Sem preço</span>
+      <h2 id="t-b">9 com tipologia, mas nenhuma com preço</h2>
+      <p>As plantas estão cadastradas, quase todas a partir do book. Na maioria, a anotação é “sem tabela de preços em out/2026”: falta a tabela da construtora.</p>
+    </div>
+    <ul class="lista">
+      <li class="item">
+        <div class="item-topo"><h4>Altissimi</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Mac Lucer · 3 plantas cadastradas, nenhuma com preço</p>
+        <ul class="plantas"><li>2 dorms c/ suíte · 63,85 a 65,12 m² (também em versão garden)</li><li>3 dorms c/ suíte · 73,91 a 74,08 m²</li><li>3 dorms c/ suíte · 85,97 a 86,13 m²</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Auten Jundiaí</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Auten · 4 plantas cadastradas, nenhuma com preço</p>
+        <ul class="plantas"><li>3 dorms (3 suítes) · 128,51 m² · finais 3 e 4</li><li>3 dorms (3 suítes) · 131,14 m² · finais 1 e 2</li><li>4 dorms (4 suítes) · 188,62 m² · finais 1 e 2</li><li>3 dorms (3 suítes) · 264,54 m² · Penthouse</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Diferenziato</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · 3 plantas cadastradas, nenhuma com preço</p>
+        <ul class="plantas"><li>2 dorms · 54,00 m²</li><li>3 dorms · 64,00 m²</li><li>3 dorms (1 suíte) · 82,00 m²</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Forest Houses</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Manduca Empreendimentos · 2 plantas cadastradas, nenhuma com preço</p>
+        <ul class="plantas"><li>3 dorms (3 suítes) · 147,00 m² · Casa Tipo 1</li><li>3 dorms (3 suítes) · 200,00 m² · Casa Tipo 2</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Gaudi</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · 1 planta cadastrada, nenhuma com preço</p>
+        <ul class="plantas"><li>Lote residencial · 183 a 218 m²</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Mutton</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Mac Lucer · 1 planta cadastrada, nenhuma com preço</p>
+        <ul class="plantas"><li>2 dorms (1 suíte) · 57 a 67 m² · Torres Milão e Veneza</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Reserva Marajoara</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · 2 plantas cadastradas, nenhuma com preço</p>
+        <ul class="plantas"><li>Lote residencial · a partir de 600 m²</li><li>Lote comercial</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Residencial Bellacqua</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Mac Lucer · 3 plantas cadastradas, nenhuma com preço</p>
+        <ul class="plantas"><li>2 dorms (1 suíte) · 68,00 m² · finais 2, 3, 6 e 7</li><li>3 dorms (1 suíte) · 90,00 m² · finais 1 e 4</li><li>3 dorms (1 suíte) · 103,00 m² · finais 5 e 8</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Trend</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Trend Canadá · 8 plantas cadastradas, nenhuma com preço</p>
+        <ul class="plantas"><li>Studio · 26,40 m² (sem vaga)</li><li>Unidade comercial · 26,40 m² (térreo)</li><li>1 dorm · 48,15 m² · Tipo B</li><li>1 dorm ampliado · 57,75 m² · Tipo A</li><li>1 dorm ampliado · 57,90 m² · Tipo D</li><li>2 dorms · 62,90 m² · Tipo E (espaço para home office)</li><li>2 dorms · 66,10 m² · Tipo G</li><li>3 dorms · 73,65 m² · Tipo F</li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="em-parte" aria-labelledby="t-c">
+    <div class="cab">
+      <span class="tag tag-warn">Preço em parte</span>
+      <h2 id="t-c">7 com preço em só parte das plantas</h2>
+      <p>O card já mostra o menor preço que existe. As plantas abaixo estão marcadas como disponíveis e não têm valor.</p>
+    </div>
+    <ul class="lista">
+      <li class="item">
+        <div class="item-topo"><h4>Avelã</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Mac Lucer · faltam 1 de 2 plantas disponíveis · já tem preço a partir de R$ 597.004,00</p>
+        <ul class="plantas faltam"><li>3 dorms (1 suíte) · 86,70 m² · finais 3 e 4</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Doppio Jundiaí</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">REM · faltam 1 de 11 plantas disponíveis · já tem preço a partir de R$ 2.196.879,15</p>
+        <ul class="plantas faltam"><li>4 dorms (4 suítes) · 434,00 m² · Cobertura Plana II</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Gioviale</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · faltam 3 de 4 plantas disponíveis · já tem preço a partir de R$ 362.317,50</p>
+        <ul class="plantas faltam"><li>2 dorms · 53,15 m² · Torres A e C, final 04</li><li>2 dorms · 53,90 m² · Torres B e D, final 02</li><li>3 dorms (1 suíte) · 85,00 m² · Torre A, final 02</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Maxx Santa Angela</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · faltam 6 de 7 plantas disponíveis · já tem preço a partir de R$ 941.275,70</p>
+        <ul class="plantas faltam"><li>2 dorms · 51,00 m² · Torres B e C, finais 3, 4, 7 e 8</li><li>2 dorms · 54,00 m² · Torre A, finais 3, 4, 7 e 8</li><li>3 dorms (1 suíte) · 71,00 m² · Torre A, finais 1, 2, 5 e 6</li><li>2 dorms (1 suíte) · 82,00 m² · Torre C, finais 1, 2, 5 e 6</li><li>3 dorms (1 suíte) · 121,00 m² · Junção Torres B e C, 17º andar</li><li>3 dorms (1 suíte) · 127,00 m² · Junção Torre A, 17º andar</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Odeon</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">FA Oliva · faltam 1 de 2 plantas disponíveis · já tem preço a partir de R$ 1.058.669,48</p>
+        <ul class="plantas faltam"><li>3 dorms (1 suíte) · 112,30 m²</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Resort Prime</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · faltam 6 de 7 plantas disponíveis · já tem preço a partir de R$ 1.006.897,77</p>
+        <ul class="plantas faltam"><li>2 dorms · 68,00 m² · Torres C e D, finais 3, 4, 7 e 8</li><li>3 dorms · 94,00 m² · Torres A e B, finais 1, 4 e 5</li><li>3 dorms · 101,00 m² · Torres A e B, final 2</li><li>3 dorms · 109,00 m² · Torres A e B, final 3</li><li>3 dorms · 112,00 m² · Torres A e B, final 6</li><li>Loja comercial · 290 a 600 m²</li></ul>
+      </li>
+      <li class="item">
+        <div class="item-topo"><h4>Vigóre</h4><span class="chip chip-site">no site</span></div>
+        <p class="meta">Santa Angela · faltam 1 de 2 plantas disponíveis · já tem preço a partir de R$ 412.655,93</p>
+        <ul class="plantas faltam"><li>2 dorms · 54 m²</li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="completos" aria-labelledby="t-d">
+    <div class="cab">
+      <h2 id="t-d">Travados, completos e fora da contagem</h2>
+    </div>
+    <div class="notas">
+      <div class="nota">
+        <h4>Valores prontos, travados pelo bug da Dashboard</h4>
+        <p class="meta">Num lançamento que já tem tipologias, uma linha nova não salva. Estas esperam o dev:</p>
+        <ul>
+          <li>Allegrato Torre A: 63,75 m² a R$ 467.642,19 e 64,62 m² a R$ 501.575,42.</li>
+          <li>Vistta Castanho: 5 faixas de lote, de 133,96 a 393,45 m².</li>
+        </ul>
+      </div>
+      <div class="nota">
+        <h4>Completos (34)</h4>
+        <p class="meta">Allegrato, Anhangabaú Design, Authoria By Tebas, Ávora, Bosque das Sapucaias, Brisas do Japi, Essence By Tebas, Gran Ville Santo Ângelo, Hub 9 de julho, Kaza Alamedas, La Villa Barcelona, La Villa Madrid, Lago Samambaia, Maitá, Manawa, Nexus, OASIS, Portal dos Lagos, Reserva Castanheira, Reserva Di Medeiros, Residencial Terras da Alvorada, Residencial Vinnea, Singolare, Sky Videiras, Soleggiato, Vallis, Vila Itália, Villagio Engordadouro, Villagio Tunis, Vista Alta, Vistta Bela, Vistta Castanho, Vitale Fernande, Vivart Grand Alamedas.</p>
+      </div>
+      <div class="nota">
+        <h4>Fora da contagem</h4>
+        <p class="meta">Altos da Avenida (vendido), Avalon (suspenso), Epic (suspenso), Mistral Jundiaí (suspenso), Santorini (suspenso).</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Levantamento feito na Dashboard (Imóveis → Lançamentos), lendo a tela de cada lançamento, sem alterar nada. “No site” é o campo “Publicar no site” da Dashboard.</p>
+  </footer>
+</main>
+
+<script>
+  const texto = "Tipologias pendentes na Dashboard (27/11/2026, às 10:48; Allegrato atualizado às 11:54)\n\nSEM NENHUMA TIPOLOGIA (8)\n- Best View Residence (FA Oliva)\n- Jardins do Horto (Santa Angela)\n- Kaza Jundiaí (Diretiva)\n- Serrah (Auten)\n- Smart Ape Medeiros (Zarin)\n- Terrace Serra do Japi (Auten)\n- Vinhas da Invernada (sem construtora)\n- Viva Santa Angela (Santa Angela)\n\nCOM TIPOLOGIA, SEM PREÇO (9)\n- Altissimi: 63,85 m², 73,91 m², 85,97 m²\n- Auten Jundiaí: 128,51 m², 131,14 m², 188,62 m², 264,54 m²\n- Diferenziato: 54 m², 64 m², 82 m²\n- Forest Houses: 147 m², 200 m²\n- Gaudi: 183 m²\n- Mutton: 57 m²\n- Reserva Marajoara: 600 m², Lote comercial\n- Residencial Bellacqua: 68 m², 90 m², 103 m²\n- Trend: 26,4 m², 26,4 m², 48,15 m², 57,75 m², 57,9 m², 62,9 m², 66,1 m², 73,65 m²\n\nPREÇO EM SÓ PARTE DAS PLANTAS (7)\n- Avelã: falta 3 dorms (1 suíte) · 86,70 m² · finais 3 e 4\n- Doppio Jundiaí: falta 4 dorms (4 suítes) · 434,00 m² · Cobertura Plana II\n- Gioviale: falta 2 dorms · 53,15 m² · Torres A e C, final 04; 2 dorms · 53,90 m² · Torres B e D, final 02; 3 dorms (1 suíte) · 85,00 m² · Torre A, final 02\n- Maxx Santa Angela: falta 2 dorms · 51,00 m² · Torres B e C, finais 3, 4, 7 e 8; 2 dorms · 54,00 m² · Torre A, finais 3, 4, 7 e 8; 3 dorms (1 suíte) · 71,00 m² · Torre A, finais 1, 2, 5 e 6; 2 dorms (1 suíte) · 82,00 m² · Torre C, finais 1, 2, 5 e 6; 3 dorms (1 suíte) · 121,00 m² · Junção Torres B e C, 17º andar; 3 dorms (1 suíte) · 127,00 m² · Junção Torre A, 17º andar\n- Odeon: falta 3 dorms (1 suíte) · 112,30 m²\n- Resort Prime: falta 2 dorms · 68,00 m² · Torres C e D, finais 3, 4, 7 e 8; 3 dorms · 94,00 m² · Torres A e B, finais 1, 4 e 5; 3 dorms · 101,00 m² · Torres A e B, final 2; 3 dorms · 109,00 m² · Torres A e B, final 3; 3 dorms · 112,00 m² · Torres A e B, final 6; Loja comercial · 290 a 600 m²\n- Vigóre: falta 2 dorms · 54 m²";
+  const aviso = document.getElementById('copiar-aviso');
+  document.getElementById('copiar').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(texto);
+      aviso.textContent = 'Lista copiada.';
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = texto; area.setAttribute('readonly', ''); area.style.cssText = 'width:100%;min-height:200px;margin-top:8px;font:inherit';
+      aviso.textContent = 'Não deu para copiar direto: selecione o texto abaixo.';
+      aviso.after(area); area.focus(); area.select();
+    }
+  });
+  document.getElementById('imprimir').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

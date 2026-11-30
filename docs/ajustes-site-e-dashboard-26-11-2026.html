@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajustes de 26/11/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  /* Mesmo visual dos relatórios de docs/seo: cores e fontes da marca Lotus. */
+  :root {
+    --bg: #f7f2e8; --card: #ffffff; --fg: #15241c; --muted: #4d6655; --line: rgba(21,36,28,.12);
+    --accent: #8a6a2c; --soft: rgba(21,36,28,.055);
+    --ok: #2f6b45; --ok-bg: #e3efe6; --wait: #8a5a12; --wait-bg: #f6e9cf;
+    --info: #2d5068; --info-bg: #e2ecf2;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111a15; --card: #18241d; --fg: #eee6d6; --muted: #a9bba9; --line: rgba(238,230,214,.14);
+      --accent: #d2b27a; --soft: rgba(238,230,214,.07);
+      --ok: #8fd0a4; --ok-bg: #1d3426; --wait: #f0c879; --wait-bg: #3a2f17;
+      --info: #9cc3dd; --info-bg: #1b2c37;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111a15; --card: #18241d; --fg: #eee6d6; --muted: #a9bba9; --line: rgba(238,230,214,.14);
+    --accent: #d2b27a; --soft: rgba(238,230,214,.07);
+    --ok: #8fd0a4; --ok-bg: #1d3426; --wait: #f0c879; --wait-bg: #3a2f17;
+    --info: #9cc3dd; --info-bg: #1b2c37;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15.5px/1.6 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 980px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 44px; }
+  h1, h2 { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 300; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.01em; }
+  h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
+  h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+  h4 { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  p { margin: 0; max-width: 72ch; }
+  ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 74ch; }
+  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 13px; background: var(--soft); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 17px; }
+  .muted { color: var(--muted); font-size: 14.5px; }
+  header { display: grid; gap: 14px; }
+  section { display: grid; gap: 18px; min-width: 0; }
+  .cab { display: grid; gap: 6px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .cab p { color: var(--muted); }
+  .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .numeros div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+  .numeros b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .numeros span { font-size: 13.5px; color: var(--muted); }
+  .bloco { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
+  .bloco-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+  .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+  .noar { background: var(--ok-bg); color: var(--ok); }
+  .perfil { background: var(--info-bg); color: var(--info); }
+  .local { background: var(--wait-bg); color: var(--wait); }
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--soft); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  footer { color: var(--muted); font-size: 13.5px; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+  button { font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  button.principal { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  td.n { white-space: nowrap; }
+  @media print {
+    body { background: #fff; color: #000; }
+    .acoes { display: none; }
+    .bloco, .tabela { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <span class="eyebrow">Lotus Brokers · ajustes do site e da Dashboard</span>
+    <h1>Ajustes de 26/11/2026</h1>
+    <p class="lead">Tudo o que mudou hoje no site (no ar) e nas tipologias da Dashboard, com o valor de antes e o de depois. As mudanças da Dashboard foram feitas na tela de cada lançamento e conferidas relendo o que ficou gravado.</p>
+    <div class="numeros">
+      <div><b>2</b><span>publicações do site (13h08 e 16h04)</span></div>
+      <div><b>17</b><span>lançamentos alterados na Dashboard</span></div>
+      <div><b>6</b><span>páginas com o preço de novembro de volta</span></div>
+      <div><b>6</b><span>pedidos de indexação no Google</span></div>
+    </div>
+    <div class="acoes"><button type="button" id="baixar-csv" class="principal">Baixar CSV da Dashboard</button><button type="button" id="imprimir">Imprimir ou salvar em PDF</button></div>
+  </header>
+
+  <section aria-labelledby="site-t">
+    <div class="cab">
+      <h2 id="site-t">Site</h2>
+      <p>Publicado em main com testes e build passando, e conferido em produção depois.</p>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-topo"><h3>13h08 · Blog e landing do Vinhas da Invernada</h3><span class="selo noar">No ar</span></div>
+      <ul>
+        <li><b>Artigo novo</b> e destaque do blog: “Antiga fazenda de café na região da Serra do Japi vira condomínio de vinhedos privativos”, com capa e 16 fotos (<code>79f5cf1</code>). Conferido na NeoFeed, no Diário do Litoral, na Gazeta SP e na Tribuna de Jundiaí; tem link para a landing, a fonte e o aviso de imagens ilustrativas.</li>
+        <li><b>Landing do Vinhas:</b> “1.100.000 m² · área total da fazenda” virou “área do master plan” nos três lugares em que aparece. A fazenda tem 260 ha. O texto alternativo da foto da placa da Chenin Blanc também foi corrigido (<code>8a11de5</code>).</li>
+        <li><b>Blog:</b> foto em pé no meio do artigo fica com no máximo 600 px de altura (<code>d5613b8</code>).</li>
+      </ul>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-topo"><h3>16h04 · Preço de novembro de volta na Santa Angela</h3><span class="selo noar">No ar</span></div>
+      <p>Pedido: “mostre apenas os deste mês de novembro”, com o Altos da Avenida mantido como vendido (<code>7ddd7bc</code>).</p>
+      <div class="tabela"><table>
+        <thead><tr><th>Empreendimento</th><th>Landing</th><th>Card</th></tr></thead>
+        <tbody>
+          <tr><td>Allegrato</td><td>A partir de R$ 360.334,56* (Torre A, 55,12 m²)</td><td class="n">R$ 360.334</td></tr>
+          <tr><td>Resort Prime</td><td>A partir de R$ 1.006.897,77* (Torre C, 110 m², vaga à parte)</td><td class="n">R$ 1.006.898</td></tr>
+          <tr><td>Vigóre</td><td>A partir de R$ 412.655,93* (Torre A, 53 m²)</td><td class="n">R$ 412.656</td></tr>
+          <tr><td>Portal dos Lagos</td><td>A partir de R$ 584.223,41* (lote de 420 m²)</td><td class="n">R$ 584.223</td></tr>
+          <tr><td>Reserva Castanheira</td><td>Novo: A partir de R$ 463.350,81* (lote de 250 m²)</td><td class="n">R$ 463.351</td></tr>
+          <tr><td>Gioviale</td><td>(a landing não tem lugar de preço)</td><td class="n">R$ 362.318</td></tr>
+          <tr><td>Santorini</td><td>(a landing não tem lugar de preço)</td><td class="n">R$ 1.025.834</td></tr>
+          <tr><td>Altos da Avenida</td><td>A consultar (vendido)</td><td>Valor a consultar</td></tr>
+          <tr><td>Maxx Santa Angela</td><td>A consultar (a tabela divulgada é de julho)</td><td>Valor a consultar</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">*Nota em cada landing: valor referente à tabela de novembro/2026, sujeito a alteração sem aviso prévio.</p>
+    </div>
+
+    <div class="bloco">
+      <div class="bloco-topo"><h3>Google</h3><span class="selo perfil">Feito no Google</span></div>
+      <ul>
+        <li>Das 48 páginas “não indexadas” do Search Console, só 11 eram páginas reais. As outras são redirecionamentos, cópias sem www e arquivos de fonte, que não entram no índice mesmo.</li>
+        <li>11 páginas já estavam no Google na inspeção ao vivo. Indexação pedida para 6: o artigo do Vinhas da Invernada, Essence by Tebas, TE0012, AP0708 e os dois “Sextou” de novembro.</li>
+        <li>IndexNow avisado de 10 páginas: o artigo, o blog, a landing do Vinhas, as 5 landings da Santa Angela, a lista de lançamentos e a página da construtora.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="dash-t">
+    <div class="cab">
+      <h2 id="dash-t">Dashboard: tipologias</h2>
+      <p>“Antes” é o valor da manhã de 26/11, e “Depois” é como ficou no fim do dia. O Valor mínimo de cada lançamento foi acertado junto, igual ao menor preço das tipologias.</p>
+    </div>
+    <div class="tabela"><table id="tabela-dash">
+      <thead><tr><th>Lançamento</th><th>Planta</th><th>Antes</th><th>Depois</th><th>Fonte</th><th>Hora</th></tr></thead>
+      <tbody>
+        <tr><td>Bosque das Sapucaias</td><td>2 dorms · 48,55 m²</td><td class="n">R$ 396.955,94</td><td class="n">R$ 396.955,94</td><td>Black Week até o início de dezembro (tabela R$ 417.848)</td><td class="n">16h39</td></tr>
+        <tr><td>Bosque das Sapucaias</td><td>2 dorms · 50,75 m²</td><td class="n">R$ 406.199,44</td><td class="n">R$ 406.199,44</td><td>Black Week até o início de dezembro (tabela R$ 427.578)</td><td class="n">16h39</td></tr>
+        <tr><td>Bosque das Sapucaias</td><td>3 dorms · 62,50 m²</td><td class="n">R$ 498.314,09</td><td class="n">R$ 498.314,09</td><td>Black Week até o início de dezembro (tabela R$ 524.541)</td><td class="n">16h39</td></tr>
+        <tr><td>Odeon</td><td>3 dorms (1 suíte) · 95,85 m² · unid. 1-64 + vaga</td><td class="n">R$ 1.058.669,48 (1 vaga)</td><td class="n">R$ 1.058.669,48 (3 vagas)</td><td>Black Week até o início de dezembro (tabela R$ 1.114.389)</td><td class="n">16h39</td></tr>
+        <tr><td>Santorini</td><td>2 dorms c/ suíte · 83 m²</td><td class="n">R$ 1.019.707,00</td><td class="n">R$ 1.025.834,49</td><td>Tabela 1642 Santa Angela, só unidades verdes (unid. 44)</td><td class="n">15h12</td></tr>
+        <tr><td>Santorini</td><td>3 dorms c/ suíte · 111 m²</td><td>sem preço</td><td class="n">R$ 1.386.770,76</td><td>Tabela 1642 Santa Angela, só unidades verdes (unid. 55)</td><td class="n">15h12</td></tr>
+        <tr><td>Allegrato</td><td>2 dorms · 55,12 m² · Torres B/C/D</td><td>sem preço</td><td class="n">R$ 367.541,25</td><td>Site da Santa Angela (Torre B 55 m², novembro)</td><td class="n">15h39</td></tr>
+        <tr><td>Altos da Avenida</td><td>2 dorms · 58 m² · Torre C</td><td class="n">R$ 881.875,00</td><td>sem preço</td><td>Valor antigo do card, retirado</td><td class="n">15h40</td></tr>
+        <tr><td>Altos da Avenida</td><td>3 dorms (1 suíte) · 105 m² · vaga à parte</td><td>sem preço</td><td class="n">R$ 889.536,80</td><td>Site da Santa Angela (Torre B 105 m², novembro)</td><td class="n">15h40</td></tr>
+        <tr><td>Gioviale</td><td>2 dorms · 53,15 m² · Torres A e C</td><td class="n">R$ 360.153,00</td><td>sem preço</td><td>Valor antigo do card, retirado</td><td class="n">15h40</td></tr>
+        <tr><td>Gioviale</td><td>2 dorms · 53,60 m² · Torres B e D · vaga à parte</td><td>sem preço</td><td class="n">R$ 362.317,50</td><td>Site da Santa Angela (Torre D 53 m², novembro)</td><td class="n">15h40</td></tr>
+        <tr><td>Maxx Santa Angela</td><td>2 dorms · 51 m² · Torres B e C</td><td class="n">R$ 815.071,00</td><td>sem preço</td><td>Valor antigo do card, retirado</td><td class="n">15h41</td></tr>
+        <tr><td>Maxx Santa Angela</td><td>3 dorms (1 suíte) · 98 m² · Torre B</td><td>sem preço</td><td class="n">R$ 941.275,70</td><td>Site da Santa Angela (Torre B 97 m², tabela de julho)</td><td class="n">15h41</td></tr>
+        <tr><td>Portal dos Lagos</td><td>Lote residencial · 420 a 908 m² (nova)</td><td>não existia</td><td class="n">R$ 584.223,41</td><td>Site da Santa Angela (lote 420 m², novembro)</td><td class="n">15h41</td></tr>
+        <tr><td>Reserva Castanheira</td><td>Lote residencial · a partir de 250 m²</td><td class="n">R$ 460.582,00</td><td class="n">R$ 463.350,81</td><td>Site da Santa Angela (lote 250 m², novembro)</td><td class="n">15h42</td></tr>
+        <tr><td>Resort Prime</td><td>2 dorms · 68 m² · Torres C e D</td><td class="n">R$ 941.498,00</td><td>sem preço</td><td>Valor antigo do card, retirado</td><td class="n">15h42</td></tr>
+        <tr><td>Resort Prime</td><td>3 dorms · 110 m² · Torres C e D · vaga à parte</td><td>sem preço</td><td class="n">R$ 1.006.897,77</td><td>Site da Santa Angela (Torre C 110 m², novembro)</td><td class="n">15h42</td></tr>
+        <tr><td>Vigóre</td><td>2 dorms · 53 m² · Torre A (nova)</td><td>não existia</td><td class="n">R$ 412.655,93</td><td>Site da Santa Angela (Torre A 53 m², novembro)</td><td class="n">15h43</td></tr>
+        <tr><td>Vigóre</td><td>2 dorms · 54 m² (nova)</td><td>não existia</td><td>sem preço</td><td>Site da Santa Angela (aptos de 53 e 54 m²)</td><td class="n">15h43</td></tr>
+        <tr><td>Authoria</td><td>3 suítes · 137,39 m²</td><td class="n">R$ 1.931.065,00</td><td class="n">R$ 1.937.824,00</td><td>Lista Tebas novembro</td><td class="n">16h24</td></tr>
+        <tr><td>Authoria</td><td>4 suítes · Torres B e C</td><td class="n">R$ 2.978.470,00</td><td class="n">R$ 2.988.895,00</td><td>Lista Tebas novembro</td><td class="n">16h24</td></tr>
+        <tr><td>Ávora</td><td>4 dorms · 216,19 m² · Diamante</td><td class="n">R$ 2.870.476,00</td><td class="n">R$ 2.880.519,00</td><td>Lista Tebas novembro</td><td class="n">16h25</td></tr>
+        <tr><td>Ávora</td><td>4 suítes · 248,18 m² · Coral</td><td class="n">R$ 3.578.131,00</td><td class="n">R$ 3.590.652,00</td><td>Lista Tebas novembro</td><td class="n">16h25</td></tr>
+        <tr><td>Anhangabaú Design</td><td>1 suíte · 50,09 m²</td><td class="n">R$ 719.806,00</td><td>esgotada (sem preço)</td><td>Fora da lista Tebas de novembro</td><td class="n">16h25</td></tr>
+        <tr><td>Anhangabaú Design</td><td>1 suíte · 54,95 m²</td><td class="n">R$ 798.410,00</td><td class="n">R$ 801.204,00</td><td>Lista Tebas novembro</td><td class="n">16h25</td></tr>
+        <tr><td>Anhangabaú Design</td><td>1 suíte · 57,44 m²</td><td class="n">R$ 749.473,00</td><td class="n">R$ 752.096,00</td><td>Lista Tebas novembro</td><td class="n">16h25</td></tr>
+        <tr><td>Anhangabaú Design</td><td>2 suítes · 79,15 m²</td><td class="n">R$ 1.160.405,00</td><td class="n">R$ 1.164.466,00</td><td>Lista Tebas novembro</td><td class="n">16h25</td></tr>
+        <tr><td>Anhangabaú Design</td><td>2 suítes · 83,92 m²</td><td class="n">R$ 1.094.721,00</td><td class="n">R$ 1.098.554,00</td><td>Lista Tebas novembro</td><td class="n">16h25</td></tr>
+        <tr><td>Essence</td><td>3 suítes · 130,10 m²</td><td class="n">R$ 1.521.828,00</td><td class="n">R$ 1.527.155,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Essence</td><td>3 suítes · 129,22 m² · térreo com terraço</td><td class="n">R$ 1.663.334,00</td><td class="n">R$ 1.669.156,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Hub 9 de Julho</td><td>Sala comercial · 63,63 m²</td><td class="n">R$ 1.098.731,00</td><td class="n">R$ 1.102.578,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Hub 9 de Julho</td><td>Sala comercial · 65,56 m²</td><td class="n">R$ 1.169.834,00</td><td class="n">R$ 1.173.916,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Hub 9 de Julho</td><td>Sala comercial · 77,26 m²</td><td class="n">R$ 1.346.913,00</td><td class="n">R$ 1.351.628,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Hub 9 de Julho</td><td>Sala comercial · 85,53 m²</td><td class="n">R$ 1.527.849,00</td><td class="n">R$ 1.533.188,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Hub 9 de Julho</td><td>Sala comercial · 88,58 m²</td><td class="n">R$ 1.539.478,00</td><td class="n">R$ 1.544.871,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Hub 9 de Julho</td><td>Sala comercial · 96,88 m²</td><td class="n">R$ 1.680.683,00</td><td class="n">R$ 1.686.562,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Hub 9 de Julho</td><td>Sala comercial · 282,22 m²</td><td class="n">R$ 5.438.657,00</td><td class="n">R$ 5.457.685,00</td><td>Lista Tebas novembro</td><td class="n">16h26</td></tr>
+        <tr><td>Reserva Di Medeiros</td><td>46,14 m² (esgotada)</td><td class="n">R$ 434,99</td><td>sem preço</td><td>Erro de digitação; a tabela de 26/10 não tem unidade</td><td class="n">16h38</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="duas">
+      <div class="bloco">
+        <h3>Valor mínimo (o “a partir de” do card)</h3>
+        <ul>
+          <li>Santorini: R$ 1.019.707 → R$ 1.025.834</li>
+          <li>Altos da Avenida: R$ 881.875 → R$ 889.537</li>
+          <li>Gioviale: R$ 360.153 → R$ 362.318</li>
+          <li>Maxx: R$ 815.071 → R$ 941.276</li>
+          <li>Portal dos Lagos: R$ 582.766 → R$ 584.223</li>
+          <li>Reserva Castanheira: R$ 460.582 → R$ 463.351</li>
+          <li>Resort Prime: R$ 941.498 → R$ 1.006.898</li>
+          <li>Vigóre: R$ 397.896 → R$ 412.656</li>
+          <li>Authoria: R$ 1.931.065 → R$ 1.937.824</li>
+          <li>Ávora: R$ 2.870.476 → R$ 2.880.519</li>
+          <li>Anhangabaú Design: R$ 719.806 → R$ 752.096</li>
+          <li>Essence: R$ 1.521.828 → R$ 1.527.155</li>
+          <li>Hub 9 de Julho: R$ 1.098.731 → R$ 1.102.578</li>
+          <li>Sem mudança no fim do dia: Allegrato (R$ 360.334), Bosque (R$ 396.956), Odeon (R$ 1.058.670) e Reserva Di Medeiros (R$ 389.990).</li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h3>Observações</h3>
+        <ul>
+          <li>Bosque e Odeon passaram à tabela às 15h11 e voltaram à Black Week às 16h39, quando você avisou que a campanha vai até o início de dezembro.</li>
+          <li>“Vaga vendida à parte” entrou no nome das plantas do Altos, do Gioviale e do Resort Prime.</li>
+          <li>Ficaram como estavam: Hub residencial (a lista enviada é a de outubro, igual à Dashboard) e Viva Santa Angela (a página dele no site da Santa Angela mostra o Allegrato).</li>
+          <li>Belong, Vila Triunfo e Monte Bianco não foram cadastrados, porque já foram entregues.</li>
+          <li>Efeitos do Salvar da Dashboard: suítes e vagas vazias viram 0; a observação de cada planta (ainda “Tabela out/2026” na Tebas) não aparece na tela.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pend-t">
+    <div class="cab"><h2 id="pend-t">Pendências</h2></div>
+    <div class="duas">
+      <div class="bloco">
+        <h3>Site</h3>
+        <ul>
+          <li>Jardins do Horto: o card mostra R$ 631.083, da tabela de setembro, pela exceção de 27/10.</li>
+          <li>Vila Triunfo: o card diz “Em obras”, e o empreendimento já foi entregue.</li>
+          <li>Portal dos Lagos: a página fica 38 px mais larga que a tela no computador (sendo corrigido numa sessão separada).</li>
+          <li>Conferir em alguns dias se os 6 pedidos de indexação entraram.</li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h3>Dashboard</h3>
+        <ul>
+          <li>Data exata do fim da Black Friday e da Black Week, para pôr no nome das plantas e estender o regulamento da Lia (hoje vencido e aguardando indexação).</li>
+          <li>Allegrato Torres B/C/D: tabela para 56,11, 57,22 e 58,96 m².</li>
+          <li>Tebas: listas de novembro do Hub Residencial e do Residencial Terras da Alvorada.</li>
+          <li>Bug da tipologia nova: as plantas de 63,75 e 64,62 m² do Allegrato, as 5 faixas do Vistta Castanho e os gardens do Santorini esperam o dev.</li>
+          <li>21 lançamentos com preço da tabela de outubro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Feito em 26/11/2026. Commits do site: <code>8a11de5</code>, <code>d5613b8</code>, <code>79f5cf1</code> e <code>7ddd7bc</code>, com as datas do sitemap em <code>4fd426d</code> e <code>b87ef4f</code>. Fontes da Dashboard: tabela da Black Week da F A Oliva, tabela 1642 do Santorini, site da Santa Angela e listas de preços de novembro da Tebas. Relatório completo do dia em <code>docs/relatorio-do-dia-26-11-2026.html</code>.</p>
+  </footer>
+
+</main>
+<script>
+  // CSV da tabela da Dashboard, com ";" e BOM para o Excel em português abrir certo.
+  document.getElementById('baixar-csv').addEventListener('click', () => {
+    const celula = (t) => { const s = t.replace(/\s+/g, ' ').trim(); return /[";]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const linhas = [...document.querySelectorAll('#tabela-dash tr')].map((tr) => [...tr.children].map((c) => celula(c.textContent)).join(';'));
+    const url = URL.createObjectURL(new Blob(['﻿' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'ajustes-dashboard-26-11-2026.csv' });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
+  document.getElementById('imprimir').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
