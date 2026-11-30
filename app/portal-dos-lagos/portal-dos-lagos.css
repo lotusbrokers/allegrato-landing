@@ -778,7 +778,10 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.08;letter
 /* ============================================================
    HERO
    ============================================================ */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+/* overflow:hidden corta o que o scale(1.06) do fundo passa da tela (3% de cada
+   lado). Sem ele a pagina rolava de lado (38 px a 1280) e, no celular, o Chrome
+   alargava a viewport: menu, barra de baixo e WhatsApp saiam 11 px da tela. */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden}
 .hero__bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.06);transition:background-image .4s}
 .hero__bg::after{content:"";position:absolute;inset:0;
   background:
@@ -786,7 +789,14 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.08;letter
     linear-gradient(180deg,rgba(8,22,26,.5) 0%,rgba(8,22,26,.12) 30%,rgba(7,18,21,.5) 72%,rgba(6,15,18,.96) 100%);
 }
 .hero__inner{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) clamp(40px,6.5vh,74px);position:relative}
-.hero__lockup{margin-bottom:clamp(12px,2.6vh,26px)}
+/* Respiro do cabecalho fixo (#nav, 89 px) + 7 px acima do texto do hero. O texto
+   segue no pe do hero; quando nao cabe (tela baixa, celular), o hero cresce e o
+   lockup comeca abaixo do cabecalho em vez de passar por baixo dele. Fica no
+   lockup, 1o item do .hero__inner e classe so desta landing, e nao num padding
+   do .hero: este CSS nao tem classe raiz e segue carregado depois da navegacao
+   pelo site (Voltar > lancamentos > outra landing), e o .hero de oito outras
+   landings nao define padding. Abaixo de 1100 px o cabecalho cresce: RESPONSIVE. */
+.hero__lockup{margin-top:96px;margin-bottom:clamp(12px,2.6vh,26px)}
 .hero h1{font-size:clamp(33px,5.2vw,68px);font-weight:400;line-height:1.07;letter-spacing:-.015em;text-shadow:0 2px 30px rgba(0,0,0,.3)}
 .hero h1 .script{display:block;font-size:clamp(40px,6.3vw,84px);line-height:1;color:var(--gold-2);margin-bottom:3px;text-shadow:0 2px 16px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
 .hero__sub{font-size:clamp(15px,1.8vw,20px);max-width:54ch;margin:18px 0 0;color:rgba(255,255,255,.92)}
@@ -1042,6 +1052,12 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.08;letter
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+/* Abaixo de 1100 px o AtalhosLanding poe as pilulas Inicio/Voltar numa linha
+   propria do cabecalho, que vai a 131 px (117 px ate 760, onde o botao "Falar
+   com consultor" sai). O respiro acima do lockup acompanha: altura + 7 px. */
+@media (max-width:1099px){
+  .hero__lockup{margin-top:138px}
+}
 @media (max-width:1024px){
   .nav__links{display:none}
   .nav__burger{display:block}
@@ -1052,6 +1068,12 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.08;letter
   .diff-grid{grid-template-columns:repeat(2,1fr)}
   .dist-grid{grid-template-columns:repeat(2,1fr)}
   .footer__top{grid-template-columns:1fr 1fr}
+}
+/* Abaixo de ~810 px a nota do valor (.hero__price .n) chega ao centro do hero e
+   o "Explore" ficava em cima dela (6 px a 375, 39 px a 320, 11 px numa janela de
+   768); 860 cobre a barra de rolagem. Sai, como no Forest Houses e no Terrace. */
+@media (max-width:860px){
+  .hero__scroll{display:none}
 }
 @media (max-width:760px){
   body{font-size:16px}
@@ -1068,6 +1090,7 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.08;letter
   .fab{bottom:84px}
   .field--row{grid-template-columns:1fr}
   .hero{min-height:92svh}
+  .hero__lockup{margin-top:124px}
   .nav__cta .btn{display:none}
 }
 @media (max-width:420px){
