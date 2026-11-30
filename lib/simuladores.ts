@@ -8,15 +8,28 @@
  * envelhece e vira expectativa quebrada). Aqui é só o caminho até o
  * simulador OFICIAL de cada banco, mais o que ter em mãos para simular.
  *
- * ENDEREÇOS conferidos à mão em 13/11/2026, no navegador, em cada site:
- *  - Caixa: o simulador que a página de habitação da própria Caixa linka
- *    ("Faça uma simulação");
- *  - Banco do Brasil, Itaú e Santander: a página de crédito imobiliário do
- *    banco, onde fica o botão "Simule" (o simulador em si mora em subdomínio
- *    de aplicativo, que muda mais);
- *  - Bradesco: a página "Simulador de Crédito Imobiliário".
+ * ENDEREÇOS trocados em 30/11/2026, a pedido da Lotus (página "Financiamento
+ * e bancos", com o logo de cada banco), e conferidos no navegador:
+ *  - Caixa: o simulador habitacional. O servidor responde 404 na rota /home,
+ *    mas o aplicativo abre normalmente;
+ *  - Banco do Brasil e Santander: o próprio simulador, em subdomínio de
+ *    aplicativo, que muda mais que a página do produto. No Santander, o
+ *    endereço enviado (#/simulacao/dados-simulacao) era o do Crédito com
+ *    Garantia de Imóvel; ficou o do financiamento (#/dados-pessoais, o botão
+ *    "Simule e contrate" do portal), com o ok do dono;
+ *  - Itaú: a página do crédito imobiliário, com o botão "Simular";
+ *  - Bradesco: a página "Simulador de Crédito Imobiliário". A âncora
+ *    #box1-comprar veio no endereço enviado e não existia na página em 30/11:
+ *    a página só abre no topo.
  * Banco muda endereço sem avisar: reconferir quando o radar apontar link
- * quebrado, e trocar `conferidoEm`.
+ * quebrado, e trocar SIMULADORES_CONFERIDOS_EM.
+ *
+ * LOGOS em public/bancos: SVG do Wikimedia Commons (domínio público como
+ * obra; são marcas registradas, usadas só para identificar o simulador de
+ * cada banco). Itaú com a marca de 2023 e Caixa com a de 2026, tirada do kit
+ * de marcas da própria Caixa. Os de Itaú e Santander vieram sem viewBox, que
+ * foi acrescentado com o tamanho deles: sem viewBox o <img> corta o desenho
+ * em vez de escalar.
  *
  * Módulo puro: a página (servidor) e o teste importam daqui.
  */
@@ -27,35 +40,42 @@ export type Simulador = {
   url: string;
   /** Uma linha sobre o que o visitante encontra lá. */
   nota: string;
+  /** Logo (SVG em public/) e a proporção largura/altura do viewBox dele. */
+  logo: { src: string; proporcao: number };
 };
 
-export const SIMULADORES_CONFERIDOS_EM = '2026-11-13';
+export const SIMULADORES_CONFERIDOS_EM = '2026-11-30';
 
 export const SIMULADORES: readonly Simulador[] = [
   {
     banco: 'Caixa',
     url: 'https://simuladorhabitacao.caixa.gov.br/home',
     nota: 'Simulador habitacional da Caixa, com o Minha Casa, Minha Vida.',
+    logo: { src: '/bancos/caixa.svg', proporcao: 4.13 },
   },
   {
     banco: 'Banco do Brasil',
-    url: 'https://www.bb.com.br/site/pra-voce/financiamentos/financiamento-imobiliario/',
-    nota: 'Página do financiamento imobiliário do BB, com o botão de simulação.',
+    url: 'https://cim-simulador-imovelproprio.apps.bb.com.br/simulacao-imobiliario/sobre-imovel',
+    nota: 'Simulador de financiamento imobiliário do BB, que começa pelo CPF.',
+    logo: { src: '/bancos/banco-do-brasil.svg', proporcao: 7.14 },
   },
   {
     banco: 'Itaú',
     url: 'https://www.itau.com.br/emprestimos-financiamentos/credito-imobiliario',
     nota: 'Página do crédito imobiliário do Itaú, com o simulador.',
+    logo: { src: '/bancos/itau.svg', proporcao: 1 },
   },
   {
     banco: 'Bradesco',
-    url: 'https://banco.bradesco/html/classic/produtos-servicos/emprestimo-e-financiamento/encontre-seu-credito/simuladores-imoveis.shtm',
+    url: 'https://banco.bradesco/html/classic/produtos-servicos/emprestimo-e-financiamento/encontre-seu-credito/simuladores-imoveis.shtm#box1-comprar',
     nota: 'Simulador de crédito imobiliário do Bradesco.',
+    logo: { src: '/bancos/bradesco.svg', proporcao: 5.32 },
   },
   {
     banco: 'Santander',
-    url: 'https://www.santander.com.br/emprestimos/credito/imobiliario/',
-    nota: 'Página do crédito imobiliário do Santander, com o botão de simulação.',
+    url: 'https://www.negociosimobiliarios.santander.com.br/negociosimobiliarios/#/dados-pessoais',
+    nota: 'Simulador de financiamento imobiliário do Santander, que começa pelos dados pessoais.',
+    logo: { src: '/bancos/santander.svg', proporcao: 4.44 },
   },
 ];
 

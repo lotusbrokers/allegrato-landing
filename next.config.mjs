@@ -25,6 +25,9 @@ const nextConfig = {
       ...redirecionamentosDoJapi(),
       // Posts que disputavam a mesma busca e foram fundidos em outro.
       ...redirecionamentosDosPostsFundidos(),
+      // Nome "Financiamento e bancos" pedido pela Lotus em 30/11/2026 para o hub
+      // de simuladores, que continua em /lotus-simuladores (já linkado no site).
+      { source: '/lotus-financiamento-e-bancos', destination: '/lotus-simuladores', permanent: true },
     ];
   },
   // X-Robots-Tag vale para toda resposta, inclusive as landings estáticas de

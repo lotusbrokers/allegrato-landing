@@ -9,6 +9,12 @@ const URL_DA_PAGINA = 'https://www.lotusbrokers.com.br/lotus-simuladores';
 
 // Hub de simuladores dos bancos (radar competitivo, 13/11/2026). Dados e
 // endereços em lib/simuladores.ts.
+//
+// Desde 30/11/2026, a pedido da Lotus, a página se chama "Financiamento e
+// bancos" e mostra o logo de cada banco. O endereço continua este, que a
+// home, o imóvel e o blog já linkam; /lotus-financiamento-e-bancos redireciona
+// para cá (next.config.mjs). O <title> segue com "Simuladores de
+// financiamento imobiliário", a busca que a página disputa.
 export const metadata: Metadata = {
   title: 'Simuladores de financiamento imobiliário dos bancos | Lotus Brokers',
   description:
@@ -40,13 +46,23 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.lotusbrokers.com.br/' },
-    { '@type': 'ListItem', position: 2, name: 'Simuladores de financiamento', item: URL_DA_PAGINA },
+    { '@type': 'ListItem', position: 2, name: 'Financiamento e bancos', item: URL_DA_PAGINA },
   ],
 };
 
 const WHATSAPP = `https://wa.me/${SITE.telefone.replace(/\D/g, '')}?text=${encodeURIComponent('Olá! Quero ajuda para simular e comparar o financiamento do meu imóvel.')}`;
 
 const conferidoEm = new Date(`${SIMULADORES_CONFERIDOS_EM}T12:00:00-03:00`).toLocaleDateString('pt-BR');
+
+// Os logos têm proporções muito diferentes (o do Itaú é quadrado; o do BB, sete
+// vezes mais largo que alto). Com a mesma altura, o quadrado some e o comprido
+// domina; com mais ou menos a mesma ÁREA, os cinco pesam parecido. A altura sai
+// da raiz da área sobre a proporção, entre 24 e 56 px, e todos ficam centrados
+// numa faixa de 56 px, para o texto dos cartões começar na mesma linha.
+const AREA_DO_LOGO = 6000;
+const FAIXA_DO_LOGO = 56;
+const alturaDoLogo = (proporcao: number) =>
+  Math.round(Math.min(FAIXA_DO_LOGO, Math.max(24, Math.sqrt(AREA_DO_LOGO / proporcao))));
 
 const S = {
   eyebrow: { fontSize: 13, fontWeight: 600, letterSpacing: '.18em', textTransform: 'uppercase', color: '#b18a4a', margin: '0 0 16px' },
@@ -64,9 +80,9 @@ export default function SimuladoresPage() {
       <main style={{ background: '#f7f2e8' }}>
         <section style={{ padding: '72px 32px 40px' }}>
           <div style={{ maxWidth: 1080, margin: '0 auto' }}>
-            <p style={S.eyebrow}>Financiamento</p>
+            <p style={S.eyebrow}>Simuladores de financiamento imobiliário</p>
             <h1 style={{ fontFamily: "'Fraunces',serif", fontWeight: 300, fontSize: 'clamp(32px,4.6vw,54px)', color: '#15241c', lineHeight: 1.05, letterSpacing: '-.02em', margin: '0 0 18px' }}>
-              Simuladores de financiamento imobiliário
+              Financiamento e bancos
             </h1>
             <p style={{ ...S.texto, fontSize: 17.5, maxWidth: 720 }}>
               Antes de escolher o imóvel, simule nos bancos: cada um tem taxa, prazo e regra próprios. Aqui estão os
@@ -77,10 +93,25 @@ export default function SimuladoresPage() {
         </section>
 
         <section style={{ padding: '8px 32px 64px' }}>
-          <div style={{ maxWidth: 1080, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(250px,1fr))', gap: 18 }}>
+          {/* Cartões de 300 a 340 px, centralizados: os cinco bancos ficam 3 + 2 no
+              computador e 2 + 2 + 1 no tablet. Na grade de 4 colunas o quinto
+              logo ficava sozinho na segunda linha, e o botão quebrava a seta. */}
+          <div style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18 }}>
             {SIMULADORES.map((s) => (
-              <div key={s.banco} style={{ background: '#fff', borderRadius: 18, padding: '26px 24px', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 16px 40px -34px rgba(21,36,28,.3)' }}>
-                <h2 style={{ fontFamily: "'Fraunces',serif", fontWeight: 400, fontSize: 24, color: '#15241c', margin: 0 }}>{s.banco}</h2>
+              <div key={s.banco} style={{ flex: '1 1 300px', maxWidth: 340, background: '#fff', borderRadius: 18, padding: '26px 24px', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 16px 40px -34px rgba(21,36,28,.3)' }}>
+                {/* O logo é o título do cartão: o alt dá o nome do banco ao h2 e ao link. */}
+                <h2 style={{ margin: 0, height: FAIXA_DO_LOGO, display: 'flex', alignItems: 'center' }}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', maxWidth: '100%' }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- SVG: o otimizador do Next não ajuda. */}
+                    <img
+                      src={s.logo.src}
+                      alt={s.banco}
+                      width={Math.round(alturaDoLogo(s.logo.proporcao) * s.logo.proporcao)}
+                      height={alturaDoLogo(s.logo.proporcao)}
+                      style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+                    />
+                  </a>
+                </h2>
                 <p style={{ ...S.texto, fontSize: 14.5, flex: 1 }}>{s.nota}</p>
                 <a
                   href={s.url}
@@ -88,7 +119,7 @@ export default function SimuladoresPage() {
                   rel="noopener noreferrer"
                   style={{ alignSelf: 'flex-start', background: '#1d3a2c', color: '#f7f2e8', fontWeight: 600, fontSize: 14.5, padding: '11px 20px', borderRadius: 40, textDecoration: 'none' }}
                 >
-                  Simular no site do banco ↗
+                  Simular no site do banco&nbsp;↗
                 </a>
               </div>
             ))}
