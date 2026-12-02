@@ -21,6 +21,9 @@
  * que torna respostas longas (documentos, checklists) utilizáveis.
  */
 
+// A resposta "Em quais cidades a Lotus atua?" (id 2) usa a mesma lista do areaServed.
+import { CIDADES_ATENDIDAS, listaEmTexto } from './site';
+
 export type Cat = { id: string; label: string };
 
 /**
@@ -172,8 +175,9 @@ export const FAQ: FaqItem[] = [
     id: 2,
     cat: 'Lotus',
     q: 'Em quais cidades a Lotus atua?',
-    // Só Jundiaí e Itupeva desde 16/11/2026 (decisão D026, a mesma do /lotus-sobre).
-    a: 'A Lotus atua em Jundiaí e Itupeva, que são o nosso chão.',
+    // As 16 cidades de lib/site (decisão da Lotus de 02/12/2026), as mesmas do
+    // areaServed e da home. De 16/11 a 02/12 a resposta tinha só Jundiaí e Itupeva.
+    a: `A Lotus atua em Jundiaí e Itupeva, que são o nosso chão, e atende também ${listaEmTexto(CIDADES_ATENDIDAS.slice(2))}.`,
   },
   {
     id: 3,

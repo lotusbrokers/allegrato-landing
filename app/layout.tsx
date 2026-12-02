@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { IMAGEM_COMPARTILHAMENTO, PERFIL_GOOGLE, REDES_SOCIAIS, SITE } from '@/lib/site';
+import { CIDADES_ATENDIDAS, IMAGEM_COMPARTILHAMENTO, PERFIL_GOOGLE, REDES_SOCIAIS, SITE } from '@/lib/site';
 import { DOMINIO_OFICIAL, siteIndexavel } from '@/lib/indexacao.mjs';
 import './globals.css';
 import CookieConsent from '@/components/CookieConsent';
@@ -87,11 +87,9 @@ const jsonLd = {
   taxID: SITE.cnpj.replace(/\D/g, ''),
   description:
     'Imobiliária moderna de Jundiaí e Itupeva, voltada para um atendimento de excelência, com equipe de corretores segmentada por especialidade e por bairro.',
-  // As cidades da decisão D026, as mesmas dos títulos do site. Vinhedo,
-  // Valinhos e Indaiatuba saíram em 13/11/2026 (auditoria do site, item
-  // "Cidades iguais à D026"). O texto de /lotus-sobre continua dizendo que a
-  // Lotus "também atende" a região: área de atuação não é lista de exclusão.
-  areaServed: ['Jundiaí', 'Itupeva'],
+  // As 16 cidades que a Lotus atende, as mesmas da lista da home (lib/site,
+  // decisão de 02/12/2026). De 13/11 a 02/12 eram só Jundiaí e Itupeva (D026).
+  areaServed: [...CIDADES_ATENDIDAS],
   address: {
     '@type': 'PostalAddress',
     streetAddress: `${SITE.logradouro}, ${SITE.bairro}`,

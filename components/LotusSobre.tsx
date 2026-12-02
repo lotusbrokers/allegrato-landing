@@ -536,8 +536,9 @@ export default function LotusSobre({
           <div style={parseStyle('display:flex;flex-wrap:wrap;gap:10px;justify-content:center;')}>
             <Hoverable as="a" href="/lotus-bairro" target="_top" baseStyle={parseStyle('background:rgba(247,242,232,.1);border:1px solid rgba(247,242,232,.22);color:#f7f2e8;font-size:14px;padding:9px 18px;border-radius:30px;transition:all .2s;')} hoverStyle={parseStyle('background:rgba(247,242,232,.18);border-color:#cdab6e')}>Jundiaí</Hoverable>
             <Hoverable as="a" href="/lotus-bairro" target="_top" baseStyle={parseStyle('background:rgba(247,242,232,.1);border:1px solid rgba(247,242,232,.22);color:#f7f2e8;font-size:14px;padding:9px 18px;border-radius:30px;transition:all .2s;')} hoverStyle={parseStyle('background:rgba(247,242,232,.18);border-color:#cdab6e')}>Itupeva</Hoverable>
-            {/* Só Jundiaí e Itupeva desde 16/11/2026 (decisão D026): Vinhedo, Valinhos
-                e Indaiatuba saíram do texto e dos atalhos, como já tinham saído do dado estruturado. */}
+            {/* Jundiaí e Itupeva, a base da Lotus (desde 16/11/2026 o texto e os atalhos
+                falam só delas). As 16 cidades atendidas ficam em lib/site (CIDADES_ATENDIDAS):
+                lista da home, areaServed e FAQ, desde 02/12/2026. */}
           </div>
         </div>
       </section>

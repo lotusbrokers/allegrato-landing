@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import LotusAnunciar from '@/components/LotusAnunciar';
 import { FAQ_ANUNCIAR } from '@/lib/anunciar-faq';
+import { CIDADES_ATENDIDAS } from '@/lib/site';
 
 // Metadata portada de lotus-anunciar/index.html (<helmet>) — paridade de SEO com o estático.
 // TODO go-live: revisar canonical/og:url para o domínio final e publicar sitemap/robots.
@@ -31,8 +32,8 @@ const serviceJsonLd = {
   '@type': 'Service',
   name: 'Avaliação e venda de imóveis, Lotus Brokers',
   serviceType: 'Intermediação imobiliária e avaliação',
-  // Mesmas cidades do RealEstateAgent de app/layout.tsx (decisão D026).
-  areaServed: ['Jundiaí', 'Itupeva'],
+  // Mesmas cidades do RealEstateAgent de app/layout.tsx (lib/site, 02/12/2026).
+  areaServed: [...CIDADES_ATENDIDAS],
   provider: { '@type': 'RealEstateAgent', name: 'Lotus Brokers' },
 };
 

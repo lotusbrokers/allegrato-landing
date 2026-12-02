@@ -66,6 +66,26 @@ export const REDES_SOCIAIS = [
 /** Imagem de compartilhamento padrão, para página sem foto própria. */
 export const IMAGEM_COMPARTILHAMENTO = 'https://www.lotusbrokers.com.br/home-hero-jundiai.jpg';
 
+/**
+ * As cidades que a Lotus atende, numa fonte só: a lista "Cidades atendidas" da
+ * home, o areaServed dos dados estruturados (app/layout, /lotus-anunciar e as
+ * landings em HTML) e a resposta "Em quais cidades a Lotus atua?" do FAQ.
+ *
+ * Decisão da Lotus em 02/12/2026 ("deixe as 16 cidades e coloque no google
+ * também as 16"). De 13/11 a 02/12 o areaServed teve só Jundiaí e Itupeva
+ * (decisão D026), enquanto a home já listava as 16. Jundiaí e Itupeva vêm
+ * primeiro: são a base da Lotus, e o FAQ e o /lotus-sobre as tratam assim.
+ */
+export const CIDADES_ATENDIDAS = [
+  'Jundiaí', 'Itupeva', 'Itatiba', 'Cajamar', 'Atibaia', 'Cabreúva', 'Camanducaia', 'Campinas',
+  'Campo Limpo Paulista', 'Jarinu', 'Louveira', 'Osasco', 'São Paulo', 'Valinhos', 'Vinhedo', 'Várzea Paulista',
+] as const;
+
+/** "A, B e C": uma lista de nomes em português corrido. */
+export function listaEmTexto(itens: readonly string[]): string {
+  return itens.length <= 1 ? itens.join('') : `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`;
+}
+
 /** true enquanto o valor ainda é placeholder. Heurística: um número legal real
  *  não tem uma sequência de 4+ zeros seguidos; os placeholders atuais têm
  *  ("00000-J", "00.000.000/0001-00"). */
