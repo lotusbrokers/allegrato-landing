@@ -8,6 +8,8 @@ import { GUIAS_DA_HOME, POSTS, resumoDoPost } from '@/lib/blog-posts';
 import { publicados } from '@/lib/blog-agenda';
 import { imovelDoGuia } from '@/lib/bairros-taxonomia';
 import { FAQ_HOME } from '@/lib/home-faq';
+import { TIPOS_DA_HOME, cidadesComDestino, condominiosComImoveis, tiposComDestino } from '@/lib/home-listas';
+import { CIDADES_ATENDIDAS } from '@/lib/site';
 
 // ISR: revalida a cada 1h. O Portal é praticamente read-only; revalidação
 // on-demand (trigger do dash → /api/revalidate) entra numa fase futura.
@@ -215,6 +217,17 @@ export default async function LotusHomePage() {
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
     .slice(0, 12);
 
+  // As listas do fim da home, com destino real (lib/home-listas): os tipos de
+  // imóvel com a página ou a busca de cada um, os condomínios com imóvel à venda
+  // que a vitrine acima não mostra, e as cidades com a página ou a busca.
+  const listaDeTipos = tiposComDestino(TIPOS_DA_HOME, imoveis);
+  const listaDeCondominios = condominiosComImoveis(
+    condominiosTodos.filter(isCondominioApresentavel),
+    imoveis,
+    new Set(condominios.map((c) => c.id)),
+  );
+  const listaDeCidades = cidadesComDestino(CIDADES_ATENDIDAS, imoveis);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }} />
@@ -231,6 +244,9 @@ export default async function LotusHomePage() {
         oportunidades={oportunidades}
         vitrineFixa={vitrineFixa}
         condominios={condominios}
+        listaDeTipos={listaDeTipos}
+        listaDeCondominios={listaDeCondominios}
+        listaDeCidades={listaDeCidades}
       />
     </>
   );

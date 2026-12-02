@@ -119,6 +119,8 @@ export type ImovelBusca = {
   destaque: 0 | 1 | 2;
   /** Imóvel com exclusividade Lotus. É o filtro da vitrine da home. */
   exclusivo: boolean;
+  /** Id do condomínio no cadastro, ou null. A home conta os imóveis à venda por condomínio (lib/home-listas). */
+  condominioId: string | null;
 };
 
 export { resumoDescricao };
@@ -177,6 +179,7 @@ function toBusca(row: ImovelRow, index: number): ImovelBusca {
     recent: index, // ordem de retorno do banco = proxy de "mais recentes"
     destaque: row.super_destaque ? 2 : row.destaque ? 1 : 0,
     exclusivo: row.exclusivo === true,
+    condominioId: row.condominio_id ?? null,
   };
 }
 

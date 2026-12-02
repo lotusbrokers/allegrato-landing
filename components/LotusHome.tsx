@@ -31,6 +31,7 @@ import type { PostResumo } from '@/lib/blog-posts';
 import ConsentimentoLgpd from './ConsentimentoLgpd';
 import CarrosselCards from './CarrosselCards';
 import type { CondominioCard } from '@/lib/condominios';
+import type { LinkDaHome } from '@/lib/home-listas';
 import type { ImovelBusca } from '@/lib/imoveis';
 import { FAQ_HOME } from '@/lib/home-faq';
 import { SQUADS } from '@/lib/squads';
@@ -184,12 +185,6 @@ const banners = [
   { slot: 'lotus-banner-3', eyebrow: 'Quer vender?', title: 'Uma estratégia de venda à altura do seu imóvel', text: 'Receba uma análise completa de precificação e posicionamento, conduzida por especialistas que conhecem profundamente a região.', cta: 'Anunciar agora', href: 'https://www.lotusbrokers.com.br/lotus-anunciar', img: '/home-hero-jundiai.jpg', alt: 'Vista aérea de Jundiaí ao amanhecer' },
 ];
 
-// Sem os "para alugar" desde 27/10/2026: a Lotus não trabalha com locação.
-const possibilities = [
-  'Apartamentos à venda', 'Apartamentos novos', 'Coberturas à venda', 'Casas à venda',
-  'Casas em condomínio', 'Sobrados à venda', 'Terrenos à venda', 'Áreas à venda',
-  'Chácaras à venda', 'Salas comerciais', 'Lojas à venda', 'Galpões à venda',
-];
 
 /**
  * Lista "Guias de bairro" da home: todos os guias publicados, cada um com link
@@ -201,18 +196,6 @@ const possibilities = [
  * sozinho, e guia com `publicado: false` (noindex) fica de fora.
  */
 const guiasDeBairro = listBairros().filter((b) => b.publicado);
-
-const popularCondos = [
-  'Atmosphera Natural Living – Jundiaí', 'Residencial Phytus – Itupeva', 'Chácara Primavera – Jundiaí', 'Reserva da Serra – Jundiaí',
-  'Reserva Ermida – Jundiaí', 'Villagio Azzure – Itupeva', 'Residencial Pecan – Itupeva', 'Terras da Alvorada – Jundiaí',
-  'Gran Ville São Venâncio – Itupeva', 'Terra Caxambu – Jundiaí', 'Morada da Serra – Jundiaí', 'Spazio Jabuticabeiras – Jundiaí',
-  'Brisas Jundiaí – Jundiaí', 'Chronos Residencial – Jundiaí', 'Brisas da Mata – Jundiaí', 'Gran Park – Itupeva',
-];
-
-const popularCidades = [
-  'Jundiaí', 'Itupeva', 'Itatiba', 'Cajamar', 'Atibaia', 'Cabreúva', 'Camanducaia', 'Campinas',
-  'Campo Limpo Paulista', 'Jarinu', 'Louveira', 'Osasco', 'São Paulo', 'Valinhos', 'Vinhedo', 'Várzea Paulista',
-];
 
 // developmentsFallback + DevelopmentCard vivem em lib/developments.ts (módulo
 // compartilhável, sem 'use client') para poderem ser importados pelo Server
@@ -315,6 +298,9 @@ export default function LotusHome({
   oportunidades,
   vitrineFixa,
   condominios,
+  listaDeTipos = [],
+  listaDeCondominios = [],
+  listaDeCidades = [],
 }: {
   whatsapp?: string;
   liaEnabled?: boolean;
@@ -338,6 +324,11 @@ export default function LotusHome({
   vitrineFixa?: DevelopmentCard[];
   // Condomínios do dashboard para a vitrine horizontal. Vazio → seção some.
   condominios?: CondominioCard[];
+  // Listas do fim da página, já com destino (ver lib/home-listas). Vazia → a lista some.
+  // Os tipos saem sem "para alugar" desde 27/10/2026: a Lotus não trabalha com locação.
+  listaDeTipos?: LinkDaHome[];
+  listaDeCondominios?: LinkDaHome[];
+  listaDeCidades?: LinkDaHome[];
 } = {}) {
   // Fonte efetiva: Supabase se veio conteúdo apresentável; senão o array curado.
   const devs: DevelopmentCard[] =
@@ -1282,18 +1273,24 @@ export default function LotusHome({
             <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.6vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0;color:#15241c;")}>Encontre por tipo, bairro, condomínio ou cidade.</h2>
           </div>
 
+          {listaDeTipos.length > 0 && (
           <div data-reveal="" style={parseStyle('margin-bottom:48px;')}>
             <div style={parseStyle('display:flex;align-items:baseline;gap:14px;margin-bottom:22px;')}>
               <h3 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:22px;color:#15241c;margin:0;")}>Possibilidades de imóveis</h3>
               <span style={parseStyle('height:1px;flex:1;background:rgba(21,36,28,.12);')}></span>
             </div>
             <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 24px;')}>
-              {/* hint-placeholder-count: 12 */}
-              {possibilities.map((x, i) => (
-                <Hoverable key={i} as="a" href="#comprar" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{x}</Hoverable>
-              ))}
+              {/* Tipo sem imóvel à venda sai como texto: link para busca vazia é pior do que nenhum. */}
+              {listaDeTipos.map((t) =>
+                t.href ? (
+                  <Hoverable key={t.nome} as="a" href={t.href} target="_top" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{t.nome}</Hoverable>
+                ) : (
+                  <span key={t.nome} style={parseStyle('font-size:14.5px;color:#3f6249;')}>{t.nome}</span>
+                ),
+              )}
             </div>
           </div>
+          )}
 
           <div data-reveal="" style={parseStyle('margin-bottom:48px;')}>
             <div style={parseStyle('display:flex;align-items:baseline;gap:14px;margin-bottom:22px;')}>
@@ -1307,31 +1304,38 @@ export default function LotusHome({
             </div>
           </div>
 
+          {listaDeCondominios.length > 0 && (
           <div data-reveal="" style={parseStyle('margin-bottom:48px;')}>
             <div style={parseStyle('display:flex;align-items:baseline;gap:14px;margin-bottom:22px;')}>
-              <h3 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:22px;color:#15241c;margin:0;")}>Condomínios mais populares</h3>
+              <h3 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:22px;color:#15241c;margin:0;")}>Condomínios com imóveis à venda</h3>
               <span style={parseStyle('height:1px;flex:1;background:rgba(21,36,28,.12);')}></span>
             </div>
             <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px 24px;')}>
-              {/* hint-placeholder-count: 16 */}
-              {popularCondos.map((x, i) => (
-                <Hoverable key={i} as="a" href="#lancamentos" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{x}</Hoverable>
+              {listaDeCondominios.map((c) => (
+                <Hoverable key={c.href ?? c.nome} as="a" href={c.href ?? '/lotus-condominio'} target="_top" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{c.detalhe ? `${c.nome} – ${c.detalhe}` : c.nome}</Hoverable>
               ))}
             </div>
           </div>
+          )}
 
+          {listaDeCidades.length > 0 && (
           <div data-reveal="">
             <div style={parseStyle('display:flex;align-items:baseline;gap:14px;margin-bottom:22px;')}>
               <h3 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:22px;color:#15241c;margin:0;")}>Cidades atendidas</h3>
               <span style={parseStyle('height:1px;flex:1;background:rgba(21,36,28,.12);')}></span>
             </div>
             <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 24px;')}>
-              {/* hint-placeholder-count: 16 */}
-              {popularCidades.map((x, i) => (
-                <Hoverable key={i} as="a" href="#comprar" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{x}</Hoverable>
-              ))}
+              {/* Cidade sem página e sem imóvel à venda sai como texto: link para busca vazia é pior do que nenhum. */}
+              {listaDeCidades.map((c) =>
+                c.href ? (
+                  <Hoverable key={c.nome} as="a" href={c.href} target="_top" baseStyle={parseStyle('font-size:14.5px;color:#3f6249;transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>{c.nome}</Hoverable>
+                ) : (
+                  <span key={c.nome} style={parseStyle('font-size:14.5px;color:#3f6249;')}>{c.nome}</span>
+                ),
+              )}
             </div>
           </div>
+          )}
         </div>
       </section>
 
