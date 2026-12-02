@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { permanentRedirect, redirect } from 'next/navigation';
 import LotusCorretores from '@/components/LotusCorretores';
 import { getCodigosDoCaptador, getCorretoresDoSite, type Broker } from '@/lib/brokers';
 import { conteudoRealDe } from '@/lib/corretores-conteudo';
-import { creciEmTexto, descricaoDoPerfil, hrefDoCorretor, tituloDoPerfil } from '@/lib/corretores-perfil';
+import { creciEmTexto, descricaoDoPerfil, hrefDoCorretor, slugAtualDoCorretor, tituloDoPerfil } from '@/lib/corretores-perfil';
 import { especialistaEm } from '@/lib/especialidades';
 import { getImoveisBusca } from '@/lib/imoveis';
 import { DOMINIO_OFICIAL } from '@/lib/indexacao.mjs';
@@ -77,7 +77,13 @@ export default async function CorretorPage({ params }: Params) {
   const { slug } = await params;
   const { todos, slugs } = await getCorretoresDoSite();
   const corretor = todos.find((c) => slugs[c.id] === slug);
-  if (!corretor) redirect('/lotus-corretores');
+  if (!corretor) {
+    // Nome corrigido na Dash: o endereço antigo leva de vez (308) ao novo, se a
+    // pessoa continua no site. Quem saiu vai para a listagem (307), como antes.
+    const atual = slugAtualDoCorretor(slug);
+    if (atual && Object.values(slugs).includes(atual)) permanentRedirect(hrefDoCorretor(atual));
+    redirect('/lotus-corretores');
+  }
 
   // Os imóveis publicados que a pessoa captou. Banco fora do ar só tira a
   // seção; a página continua de pé.

@@ -57,6 +57,21 @@ export function hrefDoCorretor(slug: string): string {
   return `/lotus-corretores/${slug}`;
 }
 
+/**
+ * Endereços de quem teve o nome corrigido na Dash (o slug sai do nome): o
+ * antigo leva de vez (308) ao novo, porque pode estar no Google. Sem isto ele
+ * caía na regra de quem saiu do site, que manda à listagem (307).
+ * "Adaulto Feitosa" virou "Adauto Feitosa" no fim de 11/2026.
+ */
+const SLUGS_ANTIGOS: Readonly<Record<string, string>> = {
+  'adaulto-feitosa': 'adauto-feitosa',
+};
+
+/** O slug atual de um endereço antigo de corretor, ou null se não for um. */
+export function slugAtualDoCorretor(slugAntigo: string): string | null {
+  return SLUGS_ANTIGOS[slugAntigo] ?? null;
+}
+
 /** "CRECI 123.456-F", como o cartão da listagem mostra; null sem número. */
 export function creciEmTexto(creci: string | null): string | null {
   const c = (creci ?? '').trim();

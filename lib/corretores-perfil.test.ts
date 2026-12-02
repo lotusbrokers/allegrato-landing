@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { creciEmTexto, descricaoDoPerfil, estaNoSite, hrefDoCorretor, slugDoNome, slugsDosCorretores, tituloDoPerfil } from './corretores-perfil.ts';
+import { creciEmTexto, descricaoDoPerfil, estaNoSite, hrefDoCorretor, slugAtualDoCorretor, slugDoNome, slugsDosCorretores, tituloDoPerfil } from './corretores-perfil.ts';
+
+test('endereço antigo de quem teve o nome corrigido leva ao novo', () => {
+  assert.equal(slugAtualDoCorretor('adaulto-feitosa'), 'adauto-feitosa');
+  assert.equal(slugAtualDoCorretor('adauto-feitosa'), null, 'o endereço atual não é antigo');
+  assert.equal(slugAtualDoCorretor('gabriele-favaro'), null, 'quem saiu do site não tem endereço novo');
+});
 
 test('o slug sai do nome sem acento, sem espaço duplo e sem caractere solto', () => {
   // O cadastro tem espaço duplo em vários nomes ("Mariana  Mamede").
