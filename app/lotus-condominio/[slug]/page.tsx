@@ -280,12 +280,21 @@ export default async function LotusCondominioPage({ params }: Params) {
 
   // Lançamentos da MESMA região, só com página própria e foto — card que não
   // leva a lugar nenhum não ajuda quem está comparando.
-  const lancamentos = lancamentosTodos
+  //
+  // Dentro de cada peso, em roda a partir da posição deste condomínio, como os
+  // semelhantes acima e a vitrine das construtoras. Até 02/12/2026 o empate ia
+  // para o começo do alfabeto: Allegrato e Altos da Avenida recebiam link de
+  // quase todos os condomínios (79 e 64 links de entrada), e 15 das 38 páginas
+  // de lançamento (Vigóre, Vivarte, Vistta Castanho…) ficavam com 2 ou 3.
+  const daRegiao = lancamentosTodos
     .filter(isListItemApresentavel)
     .filter((l) => l.href)
     .map((l) => ({ l, peso: proximidade(l.neighborhood + ' ' + l.city, cond.bairro, cond.cidade) }))
     .filter((x) => x.peso > 0)
-    .sort((a, b) => b.peso - a.peso || a.l.name.localeCompare(b.l.name, 'pt-BR'))
+    .sort((a, b) => a.l.name.localeCompare(b.l.name, 'pt-BR'));
+  const posicaoDeste = depoisDeste >= 0 ? depoisDeste : porNome.length;
+  const lancamentos = girar(daRegiao, daRegiao.length > 0 ? (posicaoDeste * 4) % daRegiao.length : 0)
+    .sort((a, b) => b.peso - a.peso)
     .map((x) => x.l)
     .slice(0, 4);
   const jsonLd = buildJsonLd(cond, slugCondominio(cond.nome));
