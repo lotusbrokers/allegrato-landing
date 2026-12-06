@@ -9,6 +9,7 @@
  * isPlaceholder continua no código: se algum dia um valor voltar a ser
  * genérico, a linha legal se omite sozinha em vez de publicar número falso.
  */
+import type { Metadata } from 'next';
 
 export const SITE = {
   nome: 'Lotus Brokers',
@@ -65,6 +66,27 @@ export const REDES_SOCIAIS = [
 
 /** Imagem de compartilhamento padrão, para página sem foto própria. */
 export const IMAGEM_COMPARTILHAMENTO = 'https://www.lotusbrokers.com.br/home-hero-jundiai.jpg';
+
+/**
+ * Favicon: aba do navegador, favoritos, atalho na tela inicial do celular e
+ * resultado da Pesquisa Google. O app/layout.tsx declara no <head> de toda
+ * página; os arquivos ficam em public/ e saem do símbolo do logo oficial por
+ * scripts/gerar-favicons.mjs.
+ *
+ * Endereços fixos e sem hash de propósito: o Google lê o favicon declarado na
+ * home e pede URL estável. Por isso não há app/favicon.ico nem app/icon.png,
+ * a convenção do Next, que acrescentaria uma segunda declaração com hash. O
+ * favicon.ico vai só como "shortcut icon", que navegadores e Google tratam como
+ * icon, para o mesmo arquivo não ser declarado duas vezes.
+ */
+export const ICONES_DO_SITE = {
+  icon: [
+    { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+  ],
+  shortcut: '/favicon.ico',
+  apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+} satisfies Metadata['icons'];
 
 /**
  * As cidades que a Lotus atende, numa fonte só: a lista "Cidades atendidas" da

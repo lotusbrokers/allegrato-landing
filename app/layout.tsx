@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CIDADES_ATENDIDAS, IMAGEM_COMPARTILHAMENTO, PERFIL_GOOGLE, REDES_SOCIAIS, SITE } from '@/lib/site';
+import { CIDADES_ATENDIDAS, ICONES_DO_SITE, IMAGEM_COMPARTILHAMENTO, PERFIL_GOOGLE, REDES_SOCIAIS, SITE } from '@/lib/site';
 import { DOMINIO_OFICIAL, siteIndexavel } from '@/lib/indexacao.mjs';
 import './globals.css';
 import CookieConsent from '@/components/CookieConsent';
@@ -61,6 +61,7 @@ export const metadata: Metadata = {
     images: [IMAGEM_COMPARTILHAMENTO],
   },
   twitter: { card: 'summary_large_image' },
+  icons: ICONES_DO_SITE,
 };
 
 // JSON-LD RealEstateAgent (portado do estático).
