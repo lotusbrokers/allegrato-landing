@@ -300,8 +300,13 @@ const ocultos = new Set(OCULTOS_ATE_TROCAR_CAPA.map(chaveNome));
 // com a landing no ar. A capa aqui é a fachada, tirada da própria landing.
 // Publicada qualquer foto no dashboard, apagar esta linha: o banco volta a
 // mandar sozinho.
+//
+// 07/12/2026: a foto principal do Jardins do Horto no dashboard está desfocada.
+// O card segue com a imagem que já usava, as duas torres. Trocada a foto
+// principal lá, apagar a linha.
 const CAPAS_CURADAS: Record<string, string> = {
   Trend: '/edificio-trend/capa.jpg',
+  'Jardins do Horto': '/jardins-do-horto/a004.jpg',
 };
 
 const capasCuradas = new Map(Object.entries(CAPAS_CURADAS).map(([n, p]) => [chaveNome(n), p]));

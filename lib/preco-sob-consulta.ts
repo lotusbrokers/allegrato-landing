@@ -7,9 +7,9 @@
  * venceu e a nova só veio para o Reserva Castanheira. Os demais empreendimentos
  * dela passam a "valor a consultar" nas landings e nos cards.
  *
- * O Jardins do Horto saiu da lista em 27/10/2026, também a pedido da Lotus: o
- * card volta a mostrar o valor da tabela de setembro (R$ 631.083,74), mesmo
- * com ela vencida. A landing dele nunca mostrou preço.
+ * O Jardins do Horto saiu da lista em 27/10/2026, também a pedido da Lotus.
+ * Desde 07/12/2026 o card mostra o valor da Dashboard. A landing dele nunca
+ * mostrou preço.
  *
  * Em 26/11/2026 a Lotus pediu "mostre apenas os deste mês de novembro". Saíram
  * da lista os que têm o valor da tabela de novembro/2026 na Dashboard:
