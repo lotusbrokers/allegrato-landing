@@ -46,7 +46,14 @@ const jobPostingLd = {
     '<ul><li>Comissão até 60%, com tabela transparente.</li><li>Formação completa e mentoria 1:1 até a primeira venda.</li>' +
     '<li>Marketing, CRM, fotos e material prontos.</li><li>Um bairro e uma carteira para chamar de seus.</li><li>Plano de carreira, do início ao especialista sênior.</li></ul>' +
     '<p>Para atuar é preciso CRECI; a Lotus orienta quem ainda vai tirar o seu. Candidatura pelo formulário da página, com resposta pelo WhatsApp.</p>',
-  hiringOrganization: { '@type': 'Organization', name: SITE.nome, sameAs: 'https://www.lotusbrokers.com.br', logo: 'https://www.lotusbrokers.com.br/logo-lotus-dourado.png' },
+  hiringOrganization: {
+    '@type': 'Organization',
+    name: SITE.nome,
+    sameAs: 'https://www.lotusbrokers.com.br',
+    // O Google pede proporção (largura ÷ altura) entre 0,75 e 2,5 no logo da vaga;
+    // o logo do cabeçalho, 800x300, tem 2,67. Vai o símbolo quadrado do favicon.
+    logo: 'https://www.lotusbrokers.com.br/favicon-192x192.png',
+  },
   directApply: true,
   jobLocation: {
     '@type': 'Place',
@@ -60,7 +67,14 @@ const jobPostingLd = {
     },
   },
   employmentType: 'CONTRACTOR',
-  datePosted: '2026-01-01',
+  // Quando a vaga com este texto foi ao ar (12/11/2026). Até 07/12/2026 dizia
+  // 01/01/2026, data que não era a de publicação e fazia a vaga parecer velha.
+  // Se a Lotus abrir uma seleção nova, ponha aqui a data em que ela abriu.
+  datePosted: '2026-11-12',
+  // Sem validThrough: a Lotus não informou prazo, e o Google pede para deixar de
+  // fora quando a vaga não tem data para acabar. Com prazo, acrescente
+  // validThrough: 'AAAA-MM-DD' e, encerrada a seleção, tire esta marcação da
+  // página (vaga vencida com JobPosting ativo é violação da política do Google).
 };
 
 // Mesmas perguntas da página (lib/recrutamento.ts).
