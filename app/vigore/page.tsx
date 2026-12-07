@@ -69,13 +69,12 @@ const jsonLd = {
     { '@type': 'LocationFeatureSpecification', name: 'Espaço pet', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Playground', value: true },
   ],
-  // Sem preço de 05/10 a 26/11/2026 (tabela de setembro vencida). Voltou com a
-  // tabela de novembro, a pedido da Lotus: o valor que a Santa Angela divulga.
+  // O mesmo valor que a página mostra (components/Vigore.tsx).
   makesOffer: {
     '@type': 'Offer',
     priceCurrency: 'BRL',
-    price: '412655.93',
-    description: 'Apartamento Torre A, 53 m². Tabela novembro/2026.',
+    price: '401488.64',
+    description: 'Apartamento Torre B, 53 m², sem vaga. Tabela dezembro/2026.',
     seller: { '@type': 'Organization', name: 'Construtora Santa Angela' },
     // Quem oferece e atende é a Lotus; a construtora segue como vendedora do imóvel.
     offeredBy: {

@@ -208,21 +208,19 @@ export default function Allegrato() {
           <p className="hero-sub">
             O apartamento mais completo do Medeiros para você sair do aluguel pagando pouco, lazer com tudo pronto e a segurança de um empreendimento realizado pela <a href="/construtoras/santa-angela" target="_top" style={{ color: 'inherit', textDecoration: 'underline' }}>Santa Angela Construtora</a>.
           </p>
-          {/* "Valor a consultar" de 05/10 a 26/11/2026 (tabela de setembro
-              vencida). Voltou com a tabela de novembro, a pedido da Lotus: o
-              mesmo "a partir de" da Dashboard (tabela 1634, Torre A, só as
-              unidades disponíveis). */}
+          {/* O mesmo "a partir de" da Dashboard: Torre A, só as unidades
+              disponíveis (tabela 1667, de dezembro/2026). */}
           <div className="price-pill">
             <span>
               A partir de
             </span>
             <b>
-              R$ 360.334,56*
+              R$ 361.415,57*
             </b>
             <span className="dot">
             </span>
             <span>
-              *Torre A, 55,12 m². Valor referente à tabela de novembro/2026
+              *Torre A, 55,12 m². Valor referente à tabela de dezembro/2026
             </span>
           </div>
           <div className="hero-cta">
