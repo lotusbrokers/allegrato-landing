@@ -101,14 +101,17 @@ export function slugParaLanding(landingSlug: string | null | undefined, nome: st
 /**
  * Nomes do dash que não geram o slug da landing correspondente.
  *
- * O vínculo normal sai do nome, e funciona para quase todos. Estes cinco
+ * O vínculo normal sai do nome, e funciona para quase todos. Estes seis
  * não batem por diferença de grafia, e o custo é alto: sem landing, o filtro
  * `temPaginaPropria` descarta o registro do banco, a entrada curada de
  * lib/developments.ts ocupa o lugar dele — e como ela traz a construtora
  * genérica, o empreendimento some da página da construtora de verdade.
  *
- *   "Vivart Grand Alamedas"  → falta o "e"; a landing é /vivarte.
- *                              Custa o único lançamento da Diretiva.
+ *   "Vivarte Grand Alamedas" → a landing é /vivarte.
+ *                              Custa o único lançamento da Diretiva. O dash
+ *                              escrevia "Vivart"; quando o nome foi corrigido lá,
+ *                              a chave daqui ficou para trás e o card passou a
+ *                              "Valor a consultar" até 07/12/2026.
  *   "Authoria By Tebas"      → a landing é /authoria.
  *                              Custa um lançamento da Tebas.
  *   "Villagio Engordadouro"  → o material da Applausi escreve "Villaggio", com
@@ -117,15 +120,20 @@ export function slugParaLanding(landingSlug: string | null | undefined, nome: st
  *                              é assim que a landing se apresenta.
  *   "Trend"                  → o empreendimento se chama "Edifício Trend"; a
  *                              landing é /edificio-trend.
+ *   "Terria"                 → a landing é /terria-by-rodrigo-faro. O cadastro
+ *                              não tem foto, então o card continua sendo o de
+ *                              lib/developments.ts; o que muda é o lead da
+ *                              página, que chega ao CRM ligado ao lançamento.
  *
  * A correção definitiva é no dash, e existe campo próprio para ela: preencher
  * `landing_slug` (migration 0004) resolve sem tocar em código, e o valor
  * explícito tem precedência sobre este mapa. Corrigido lá, apagar a linha daqui.
  */
 const LANDING_POR_NOME: Record<string, string> = {
-  'vivart-grand-alamedas': 'vivarte',
+  'vivarte-grand-alamedas': 'vivarte',
   'authoria-by-tebas': 'authoria',
   'villagio-engordadouro': 'villaggio-engordadouro',
   serrah: 'auten-serrah',
   trend: 'edificio-trend',
+  terria: 'terria-by-rodrigo-faro',
 };

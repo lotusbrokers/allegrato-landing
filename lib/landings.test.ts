@@ -184,17 +184,18 @@ console.log(
 // Sem esta correção o registro do banco é descartado por não ter landing, a
 // entrada curada ocupa o lugar dele com a construtora genérica, e o
 // empreendimento some da página da construtora de verdade.
-assert.equal(slugParaLanding(null, 'Vivart Grand Alamedas'), 'vivarte');
+assert.equal(slugParaLanding(null, 'Vivarte Grand Alamedas'), 'vivarte');
 assert.equal(slugParaLanding(null, 'Authoria By Tebas'), 'authoria');
 assert.equal(slugParaLanding(null, 'Villagio Engordadouro'), 'villaggio-engordadouro');
+assert.equal(slugParaLanding(null, 'Terria'), 'terria-by-rodrigo-faro');
 // A trava que faltava: o mapa só cumpre a função se o destino existir de fato.
 // Um alvo com erro de digitação deixa o empreendimento fora da vitrine do mesmo
 // jeito que a falta do mapa — e em silêncio, que é o pior dos dois.
-for (const nome of ['Vivart Grand Alamedas', 'Authoria By Tebas', 'Villagio Engordadouro']) {
+for (const nome of ['Vivarte Grand Alamedas', 'Authoria By Tebas', 'Villagio Engordadouro', 'Terria']) {
   const slug = slugParaLanding(null, nome);
   assert.ok(hrefForSlug(slug), `"${nome}" aponta para /${slug}, que não é uma landing existente`);
 }
 // O landing_slug explícito continua tendo precedência sobre o mapa.
-assert.equal(slugParaLanding('outra-landing', 'Vivart Grand Alamedas'), 'outra-landing');
+assert.equal(slugParaLanding('outra-landing', 'Vivarte Grand Alamedas'), 'outra-landing');
 // Nome sem correção segue derivando normalmente.
 assert.equal(slugParaLanding(null, 'Allegrato'), 'allegrato');
