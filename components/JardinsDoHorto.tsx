@@ -137,7 +137,8 @@ const stats = [
   { n: '16', suffix: '', l: 'Pavimentos tipo' },
   { n: '4', suffix: '', l: 'Elevadores / torre' },
   { n: '495', suffix: '', l: 'Vagas' },
-  { n: '39', suffix: '', l: 'Meses p/ entrega' },
+  // O ano fica fora da contagem animada: no meio dela apareceria outro prazo.
+  { n: '2027', suffix: '', semContagem: true, l: 'Entrega prevista, 2º\u00a0semestre' },
 ];
 
 const nearby = ['Maxi Shopping Jundiaí', 'Parques da Cidade', 'Mundo das Crianças', 'Jardim Botânico', 'Sesc Jundiaí', 'Centro de Jundiaí'];
@@ -151,7 +152,7 @@ const faqs = [
   { q: 'Quais são as metragens e plantas disponíveis?', a: 'São apartamentos de 72,19m² (2 dormitórios) e 95,32m² (3 dormitórios), em plantas que privilegiam conforto e funcionalidade.' },
   { q: 'Quantas torres e unidades terá o empreendimento?', a: 'São 2 torres, totalizando 268 unidades, com térreo + 16 pavimentos tipo e 4 elevadores por torre.' },
   { q: 'Como funcionam as vagas de garagem?', a: 'O empreendimento conta com 495 vagas vinculadas, distribuídas entre o Edifício Garagem e a implantação.' },
-  { q: 'Qual a previsão de entrega?', a: 'A previsão de entrega é de 39 meses. A incorporação está registrada no 1º Oficial de Registro de Imóveis da Comarca de Jundiaí/SP.' },
+  { q: 'Qual a previsão de entrega?', a: 'A entrega está prevista para o 2º semestre de 2027. A incorporação está registrada no 1º Oficial de Registro de Imóveis da Comarca de Jundiaí/SP.' },
   { q: 'Quem realiza e quem atende?', a: 'O Jardins do Horto é realizado pela Santa Angela Construtora. A página, a divulgação e o atendimento são da Imobiliária Lotus Brokers, autorizada a comercializar o empreendimento.' },
 ];
 
@@ -509,13 +510,13 @@ export default function JardinsDoHorto({
           <div style={parseStyle('display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.1); border-radius:18px; overflow:hidden;')}>
             {stats.map((s, i) => (
               <div key={i} data-reveal="" style={parseStyle('opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; background:#1C1A17; padding:38px 22px; text-align:center;')}>
-                <div style={parseStyle("font-family:'Cormorant Garamond',serif; color:#fff; font-size:clamp(40px,5vw,60px); line-height:1; font-weight:600;")}><span data-count={s.n} data-suffix={s.suffix}>{s.n}{s.suffix}</span></div>
+                <div style={parseStyle("font-family:'Cormorant Garamond',serif; color:#fff; font-size:clamp(40px,5vw,60px); line-height:1; font-weight:600;")}><span data-count={s.semContagem ? undefined : s.n} data-suffix={s.suffix}>{s.n}{s.suffix}</span></div>
                 <div style={parseStyle('color:rgba(244,238,228,.6); font-size:13.5px; margin-top:12px; letter-spacing:.04em;')}>{s.l}</div>
               </div>
             ))}
           </div>
           <p data-reveal="" style={parseStyle('opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; text-align:center; color:rgba(244,238,228,.45); font-size:13px; margin:28px auto 0; max-width:760px; line-height:1.6;')}>
-            Térreo + 16 pavimentos · Apartamentos de 95,32m² e 72,19m² · 495 vagas vinculadas distribuídas entre Edifício Garagem e implantação · Previsão de entrega: 39 meses.
+            Térreo + 16 pavimentos · Apartamentos de 95,32m² e 72,19m² · 495 vagas vinculadas distribuídas entre Edifício Garagem e implantação · Previsão de entrega: 2º semestre de 2027.
           </p>
         </div>
       </section>
