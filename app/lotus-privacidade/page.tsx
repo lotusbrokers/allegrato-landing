@@ -121,6 +121,17 @@ export default function LotusPrivacidadePage() {
           guarda o nome e as respostas e mostra só para quem enviou a lista. Você apaga os seus
           quando quiser, na própria lista, em &ldquo;Apagar minhas respostas&rdquo;.
         </p>
+        <p>
+          <strong>Página pessoal do cliente.</strong> Quem é atendido por um corretor da Lotus pode
+          receber uma página só sua, com os imóveis escolhidos e, depois, a proposta e as etapas da
+          compra. Ela fica fora das buscas e abre pelo link que o corretor envia. Só registramos
+          quais imóveis você vê, e por quanto tempo, se você aceitar na própria página. Quem você
+          convida para decidir junto diz o nome e vota nos imóveis, sem ver simulações, proposta ou
+          arquivos. Para abrir os arquivos da compra (proposta, minuta, contrato e matrícula), você
+          faz um cadastro com WhatsApp, e-mail, data de nascimento e senha, o mesmo dos favoritos, e
+          digita o telefone, que conferimos com o da sua negociação. Você tira a página do ar quando
+          quiser, em &ldquo;Remover minha página&rdquo;.
+        </p>
         <h2>4. Por que coletamos (finalidades)</h2>
         <p>
           Usamos seus dados para atender você, conduzir e executar negociações imobiliárias,
@@ -201,8 +212,8 @@ export default function LotusPrivacidadePage() {
           <a href="/meus-dados">/meus-dados</a>.
         </p>
         <p>
-          <strong>Histórico de versões:</strong> v1.2 · 8 de dezembro de 2026 · opiniões nas listas
-          compartilhadas; v1.1 · 8 de dezembro de 2026 · cadastro dos favoritos; v1.0 · 27 de julho de 2026 · versão inicial.
+          <strong>Histórico de versões:</strong> v1.3 · 8 de dezembro de 2026 · página pessoal do
+          cliente; v1.2 · 8 de dezembro de 2026 · opiniões nas listas compartilhadas; v1.1 · 8 de dezembro de 2026 · cadastro dos favoritos; v1.0 · 27 de julho de 2026 · versão inicial.
         </p>
         <p style={{ marginTop: '40px' }}>
           <a href="/">← Voltar para a Lotus Brokers</a>

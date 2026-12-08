@@ -131,7 +131,7 @@ export default function LotusCookiesPage() {
               Na Lotus, o uso é enxuto. Um cookie essencial guarda a sua escolha sobre cookies, para não
               perguntarmos de novo a cada visita: esse é gravado sempre, porque sem ele não há como
               respeitar a sua decisão. Outros dois, também essenciais, são dos favoritos: um mantém você
-              conectado à sua lista e só existe se você criar um cadastro; o outro reconhece as suas
+              conectado ao seu cadastro e só existe se você criar um; o outro reconhece as suas
               respostas e só existe se você opinar numa lista que recebeu. Os demais são de medição,
               entram apenas se você aceitar os não-essenciais, e servem para entendermos quais páginas
               ajudam e quais atrapalham.
