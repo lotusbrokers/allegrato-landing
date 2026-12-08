@@ -206,8 +206,160 @@ export function relacionados(posts: Post[], atual: Post, quantos = 3): Post[] {
 // mão, que envelheceu: títulos que não existiam mais no blog e nenhuma capa.
 export const POSTS: Post[] = [
   /* ------------------------------------------------------------------
-   * Enviado pela Lotus em 30/11/2026, com a foto do casal diante da planta.
+   * Enviado pela Lotus em 07/12/2026, com a foto da casa com piscina.
    * Primeiro da lista, e por isso o novo destaque da capa do blog.
+   *
+   * O texto é de tendências: não traz número, lei nem dado de mercado para
+   * conferir. A ressalva sobre valorização ("uma tendência arquitetônica,
+   * isoladamente, não garante valorização imobiliária") já veio nele.
+   *
+   * Ajustes de forma:
+   *  - "Grandes escolhas têm endereço" virou "Grandes histórias têm
+   *    endereço", o slogan da Lotus;
+   *  - o título "Introdução" saiu, como nos outros posts, e os itens das
+   *    listas perderam o ponto e vírgula;
+   *  - as linhas "Termo: explicação" viraram itens de lista;
+   *  - links internos: lançamentos, condomínios, a busca de imóveis, o guia de
+   *    documentação e o post do mercado em 2027;
+   *  - o meta title sugerido virou tituloSeo, e a meta description, `excerpt`.
+   *    As linhas de palavras-chave eram orientação de SEO e não entram.
+   *
+   * Capa: a foto enviada, inteira, sem ampliar (596x335). Já vem em 16:9, a
+   * proporção do topo do artigo; o card do blog (16:10) corta só as pontas.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'tendencias-de-arquitetura-para-2027', cat: 'Mercado', date: 'Dez 2026', publicadoEm: '2026-12-08', read: '12 min', img: '/blog/tendencias-de-arquitetura-para-2027.jpg', slot: 'blog-tendencias-de-arquitetura-para-2027', title: 'Tendências de arquitetura para 2027: o futuro das casas, dos espaços e da maneira de morar', tituloSeo: 'Tendências de Arquitetura para 2027: o que esperar?', excerpt: 'Descubra as principais tendências de arquitetura para 2027: sustentabilidade, natureza, tecnologia, materiais naturais e novos conceitos de moradia.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'Para 2027, as apostas são casas mais ligadas à natureza, construções que gastam menos água e energia, ambientes com mais de uma função, materiais naturais, automação discreta e espaços de bem-estar. Quem vai comprar pode observar a planta, a luz, a ventilação e as áreas comuns, sem esquecer que tendência sozinha não garante valorização: localização, qualidade da construção, conservação, documentação e mercado continuam sendo fundamentais.',
+    body: [
+      'A arquitetura está em constante transformação. Mais do que acompanhar mudanças estéticas, ela reflete novos comportamentos, necessidades e expectativas sobre a maneira como as pessoas desejam viver.',
+      'Com a chegada de 2027, o mercado arquitetônico aponta para uma mudança importante: os projetos deixam de priorizar apenas a aparência e passam a valorizar ainda mais o conforto, a funcionalidade, a sustentabilidade e a conexão entre os ambientes e seus moradores.',
+      'Casas com integração à natureza, espaços multifuncionais, materiais naturais, tecnologia inteligente e soluções que aproveitam melhor os recursos naturais estão entre as principais tendências que devem ganhar força.',
+      'Essa transformação também acompanha uma mudança no comportamento de quem procura um imóvel. Cada vez mais, a escolha de uma casa ou apartamento envolve não apenas metragem e localização, mas também a experiência de morar, a praticidade da rotina e a qualidade dos espaços.',
+      'Mas, afinal, quais são as principais tendências de arquitetura para 2027? E como essas novidades podem influenciar os imóveis que veremos nos próximos anos?',
+      'Neste artigo, a Lotus Brokers apresenta as principais apostas para o futuro da arquitetura residencial e do design de interiores.',
+      { titulo: '1. Arquitetura biofílica: a natureza como parte da casa' },
+      'Uma das tendências mais fortes para 2027 é a arquitetura biofílica, conceito que busca aproximar as pessoas da natureza por meio dos espaços construídos.',
+      'A proposta vai muito além de incluir algumas plantas na decoração. Trata-se de desenvolver projetos que valorizem a iluminação natural, a ventilação, a vegetação e a integração entre ambientes internos e externos.',
+      'Entre as soluções que devem aparecer com mais frequência estão:',
+      { itens: ['Jardins internos e verticais', 'Grandes aberturas e janelas', 'Varandas integradas às salas', 'Paredes verdes', 'Jardins de inverno', 'Pátios com vegetação', 'Ambientes com vista para áreas verdes'] },
+      'Além do apelo visual, essa integração pode contribuir para o conforto térmico, a iluminação e a sensação de bem-estar.',
+      'Em residências, a arquitetura biofílica também pode transformar espaços pequenos em ambientes mais agradáveis, desde que exista um planejamento adequado de iluminação, ventilação e escolha das espécies vegetais.',
+      'A tendência reforça uma ideia importante: morar bem também significa ter uma relação mais próxima com o ambiente ao redor.',
+      { titulo: '2. Sustentabilidade e arquitetura inteligente' },
+      'A sustentabilidade deixa de ser apenas um diferencial e passa a ocupar uma posição cada vez mais importante no desenvolvimento de projetos arquitetônicos.',
+      'Para 2027, a expectativa é de uma valorização ainda maior de construções que utilizem recursos naturais de maneira eficiente e reduzam desperdícios durante a obra e ao longo da utilização do imóvel.',
+      'Entre as soluções que merecem destaque estão:',
+      { itens: ['Captação de água da chuva: sistemas que permitem armazenar e reutilizar água para atividades que não exigem água potável, como irrigação de jardins.', 'Energia solar: utilização de painéis fotovoltaicos para gerar energia elétrica e reduzir a dependência da rede convencional.', 'Iluminação natural: projetos que aproveitam melhor a entrada de luz durante o dia, reduzindo a necessidade de iluminação artificial.', 'Ventilação cruzada: posicionamento estratégico de aberturas para favorecer a circulação natural do ar.', 'Materiais de menor impacto ambiental: utilização de madeira de origem responsável, materiais reciclados, recicláveis e soluções construtivas com menor pegada de carbono.'] },
+      'Outra mudança importante está na maneira de pensar o ciclo de vida de uma construção. Durabilidade, manutenção, possibilidade de reaproveitamento e eficiência dos materiais passam a fazer parte das decisões arquitetônicas.',
+      'Afinal, uma construção sustentável não depende apenas de tecnologias modernas, mas também de escolhas inteligentes desde o início do projeto.',
+      { titulo: '3. Ambientes multifuncionais: espaços que acompanham a rotina' },
+      'A maneira como utilizamos nossas casas mudou significativamente nos últimos anos.',
+      'O trabalho remoto, os estudos em casa, as atividades físicas e a necessidade de ambientes de convivência fizeram com que os projetos residenciais precisassem se adaptar a diferentes funções.',
+      'Em 2027, a tendência é continuar valorizando ambientes multifuncionais, capazes de atender a mais de uma necessidade sem comprometer a organização e o conforto.',
+      'Alguns exemplos são:',
+      { itens: ['Escritórios que também funcionam como quartos de hóspedes', 'Salas integradas à cozinha', 'Varandas transformadas em espaços de convivência', 'Bancadas que funcionam como área de trabalho e refeições', 'Móveis planejados com compartimentos inteligentes', 'Ambientes que podem ser reorganizados conforme a necessidade'] },
+      'Essa proposta é especialmente interessante para apartamentos, nos quais o aproveitamento inteligente da metragem pode fazer uma grande diferença.',
+      'O objetivo não é necessariamente construir espaços maiores, mas aproveitar melhor cada metro quadrado.',
+      { titulo: '4. Materiais naturais: madeira, pedras e texturas em destaque' },
+      'A busca por ambientes mais acolhedores também influencia diretamente a escolha dos materiais.',
+      'Para 2027, madeira, pedras naturais, cerâmicas artesanais e revestimentos com texturas devem continuar ganhando espaço em projetos residenciais.',
+      'A combinação desses elementos permite criar ambientes sofisticados sem depender de acabamentos excessivamente brilhantes ou composições muito elaboradas.',
+      'Entre as principais aplicações estão:',
+      { itens: ['Madeira: utilizada em painéis, pisos, móveis, portas e detalhes arquitetônicos, contribui para uma atmosfera mais acolhedora.', 'Pedras naturais: mármore, quartzito e outras pedras aparecem em bancadas, paredes, lavabos e elementos de destaque.', 'Cimento queimado e texturas minerais: ajudam a criar ambientes contemporâneos, com aparência mais natural e atemporal.', 'Cerâmicas artesanais: acrescentam personalidade e valorizam o trabalho manual.', 'Tecidos naturais: linho, algodão e outras fibras aparecem em cortinas, estofados e elementos decorativos.'] },
+      'A proposta é valorizar materiais que tenham identidade, durabilidade e características próprias.',
+      'Mais do que seguir uma estética específica, a arquitetura de 2027 tende a explorar a combinação de diferentes texturas para criar ambientes visualmente interessantes e agradáveis de utilizar.',
+      { titulo: '5. Tecnologia invisível e casas inteligentes' },
+      'A tecnologia continuará transformando a arquitetura residencial, mas uma das principais mudanças está na maneira como ela será incorporada aos projetos.',
+      'Em vez de ambientes repletos de equipamentos aparentes, a tendência é integrar soluções inteligentes de maneira mais discreta.',
+      'As chamadas casas inteligentes utilizam sistemas conectados para facilitar atividades cotidianas e melhorar o controle de diferentes recursos.',
+      'Entre as tecnologias que devem ganhar ainda mais espaço estão:',
+      { itens: ['Automação de iluminação', 'Controle inteligente de climatização', 'Fechaduras digitais', 'Cortinas automatizadas', 'Monitoramento por câmeras', 'Controle de acesso', 'Sistemas inteligentes de economia de energia', 'Sensores de presença e iluminação'] },
+      'Imagine chegar em casa e encontrar a iluminação ajustada, a temperatura agradável e os sistemas funcionando de acordo com suas preferências.',
+      'Essa é a proposta da automação residencial: utilizar a tecnologia para tornar a experiência de morar mais prática, confortável e eficiente.',
+      'Para o mercado imobiliário, esses recursos também podem representar diferenciais na apresentação e na comercialização de determinados imóveis.',
+      { titulo: '6. Arquitetura minimalista com personalidade' },
+      'O minimalismo continua presente, mas ganha uma abordagem mais acolhedora e personalizada.',
+      'A ideia de que menos é mais permanece, porém os ambientes deixam de ser necessariamente frios, monocromáticos ou excessivamente neutros.',
+      'A tendência é trabalhar com poucos elementos, mas escolhidos de maneira mais cuidadosa.',
+      'Em 2027, essa proposta pode aparecer por meio de:',
+      { itens: ['Móveis com linhas simples', 'Paletas de cores naturais', 'Iluminação indireta', 'Marcenaria integrada', 'Ambientes visualmente organizados', 'Obras de arte e objetos com significado', 'Mistura de materiais e texturas'] },
+      'O objetivo é criar espaços funcionais e visualmente equilibrados, sem abrir mão da identidade dos moradores.',
+      'A personalização ganha importância justamente porque cada vez mais pessoas procuram casas que representem sua história, suas preferências e seu estilo de vida.',
+      { titulo: '7. Fachadas contemporâneas: formas orgânicas e identidade arquitetônica' },
+      'As fachadas também acompanham as transformações da arquitetura.',
+      'Para 2027, projetos contemporâneos devem continuar explorando combinações de volumes, linhas geométricas, materiais naturais e elementos que valorizem a iluminação.',
+      'Outra referência importante é o uso de formas orgânicas, com curvas e transições mais suaves entre os elementos arquitetônicos.',
+      'Entre os recursos que podem aparecer com frequência estão:',
+      { itens: ['Fachadas com volumes assimétricos', 'Grandes esquadrias de vidro', 'Brises para controle solar', 'Revestimentos em madeira ou materiais que reproduzem sua aparência', 'Pedras naturais', 'Jardins integrados à fachada', 'Iluminação arquitetônica', 'Varandas com integração visual ao exterior'] },
+      'Também merece atenção a releitura contemporânea de estilos históricos, como o Art Déco, que resgata geometrias, simetria e detalhes marcantes em composições atuais.',
+      'Mais do que seguir um padrão visual, a fachada passa a expressar a identidade do projeto e sua relação com o entorno.',
+      { titulo: '8. Espaços de bem-estar: a casa como lugar de equilíbrio' },
+      'Outra tendência importante é a valorização da casa como um espaço de descanso, equilíbrio e qualidade de vida.',
+      'A arquitetura passa a considerar não apenas a distribuição dos cômodos, mas também a experiência que cada ambiente proporciona.',
+      'Isso pode ser observado na criação de espaços específicos para relaxamento, atividades físicas e convivência.',
+      'Alguns exemplos incluem:',
+      { itens: ['Espaços de meditação', 'Academias residenciais', 'Banheiros com características de spa', 'Varandas gourmet', 'Jardins privativos', 'Espaços de leitura', 'Ambientes com iluminação ajustável', 'Áreas de convivência integradas'] },
+      'Nos [empreendimentos residenciais](/lotus-lancamentos), essa valorização também aparece nas áreas comuns.',
+      'Academias mais completas, espaços de coworking, piscinas, áreas verdes e ambientes de convivência fazem parte de uma proposta que busca oferecer mais possibilidades aos moradores dentro do próprio condomínio.',
+      'O conceito de morar bem passa a envolver também aquilo que o empreendimento oferece além da unidade privativa.',
+      { titulo: '9. Cores naturais e ambientes mais acolhedores' },
+      'A escolha das cores influencia diretamente a percepção dos ambientes.',
+      'Para 2027, a valorização de tonalidades inspiradas na natureza aparece como uma das direções importantes para a arquitetura e o design de interiores.',
+      'Entre as cores que merecem atenção estão:',
+      { itens: ['Verde-oliva e verde-musgo', 'Tons terrosos', 'Bege e areia', 'Marrom', 'Terracota', 'Tons de argila', 'Off-white', 'Cinza quente'] },
+      'Essas tonalidades podem ser utilizadas em paredes, móveis, revestimentos e elementos decorativos.',
+      'O verde, por exemplo, pode aparecer em cozinhas, salas e dormitórios, enquanto os tons terrosos ajudam a criar ambientes mais aconchegantes.',
+      'Outra possibilidade é utilizar cores mais intensas em pontos específicos, como painéis, portas, mobiliário e objetos decorativos.',
+      'A proposta é criar ambientes com personalidade, evitando que todos os espaços tenham a mesma aparência.',
+      { titulo: '10. Arquitetura adaptável e preparada para o futuro' },
+      'Uma das tendências mais interessantes para os próximos anos é desenvolver projetos que consigam acompanhar as mudanças da vida dos moradores.',
+      'Uma casa precisa funcionar em diferentes momentos: quando uma família começa, quando os filhos crescem, quando alguém passa a trabalhar em casa ou quando surgem novas necessidades de acessibilidade.',
+      'Por isso, a arquitetura adaptável ganha relevância.',
+      'Entre as soluções estão:',
+      { itens: ['Ambientes com possibilidade de reorganização', 'Circulações mais amplas', 'Banheiros com soluções de acessibilidade', 'Espaços que podem receber diferentes funções', 'Infraestrutura preparada para futuras instalações', 'Materiais de fácil manutenção', 'Projetos que permitem reformas e adaptações'] },
+      'Essa visão também está relacionada à longevidade dos imóveis.',
+      'Uma residência bem planejada pode continuar atendendo seus moradores por muitos anos, mesmo quando a dinâmica familiar muda.',
+      { titulo: 'Como as tendências de arquitetura para 2027 podem influenciar o mercado imobiliário?' },
+      'As mudanças na arquitetura também acompanham transformações no comportamento de quem procura comprar ou investir em imóveis.',
+      'Hoje, a escolha de uma propriedade envolve diferentes critérios. Além de localização, metragem e preço, os compradores podem considerar a funcionalidade dos ambientes, a infraestrutura do condomínio, a eficiência energética e os recursos tecnológicos disponíveis.',
+      'Nesse cenário, algumas características arquitetônicas podem contribuir para tornar um imóvel mais atrativo:',
+      { itens: ['Plantas inteligentes: imóveis que aproveitam bem os espaços podem atender melhor às necessidades dos moradores.', 'Integração de ambientes: salas, cozinhas e varandas conectadas podem favorecer a convivência.', 'Iluminação e ventilação naturais: soluções que contribuem para o conforto e a eficiência da residência.', 'Áreas de lazer completas: empreendimentos com espaços de convivência e bem-estar oferecem mais possibilidades de uso.', 'Tecnologia e automação: recursos que agregam praticidade à rotina.', 'Sustentabilidade: soluções eficientes podem contribuir para reduzir determinados custos de utilização e manutenção.'] },
+      'É importante destacar que uma tendência arquitetônica, isoladamente, não garante valorização imobiliária. A localização, a qualidade construtiva, a conservação, a [documentação](/lotus-blog/guia-documentacao-compra-imovel) e as [condições de mercado](/lotus-blog/mercado-imobiliario-2027-selic) continuam sendo fatores fundamentais.',
+      'Por isso, ao avaliar um imóvel, é interessante observar não apenas sua aparência, mas também as soluções que foram incorporadas ao projeto.',
+      { titulo: 'Vale a pena acompanhar as tendências antes de comprar um imóvel?' },
+      'Conhecer as tendências de arquitetura pode ajudar na escolha de um imóvel mais alinhado às suas expectativas de longo prazo.',
+      'Isso não significa que seja necessário procurar uma propriedade que reúna todas as novidades do mercado.',
+      'O mais importante é identificar quais características realmente fazem diferença na sua rotina.',
+      'Uma família que trabalha em casa pode priorizar um escritório bem planejado. Quem valoriza momentos ao ar livre pode procurar uma varanda, um quintal ou um [condomínio](/lotus-condominio) com áreas verdes. Já quem busca praticidade pode considerar automação, integração de ambientes e soluções de armazenamento.',
+      'Outro ponto importante é pensar na possibilidade de personalização.',
+      'Um imóvel com boa distribuição interna pode permitir adaptações futuras, mesmo que não apresente todas as tendências arquitetônicas de 2027.',
+      'A melhor escolha é aquela que combina funcionalidade, localização, conforto e planejamento financeiro.',
+      { titulo: 'Conclusão: o futuro da arquitetura está em morar melhor' },
+      'As tendências de arquitetura para 2027 mostram que o futuro das construções vai muito além de fachadas modernas e ambientes sofisticados.',
+      'A valorização da natureza, a sustentabilidade, a tecnologia, a personalização e a flexibilidade apontam para uma arquitetura cada vez mais conectada às necessidades reais das pessoas.',
+      'A casa deixa de ser apenas um endereço e passa a representar uma extensão do estilo de vida de quem mora nela.',
+      'Para o mercado imobiliário, acompanhar essas transformações é fundamental para compreender o que os compradores procuram e quais características podem tornar um imóvel mais interessante.',
+      'Afinal, escolher um imóvel também significa escolher como você deseja viver nos próximos anos.',
+      'Está procurando um imóvel que combine com seu estilo de vida e seus planos para o futuro?',
+      'A Lotus Brokers ajuda você a encontrar oportunidades em Jundiaí e região, considerando suas necessidades, preferências e objetivos.',
+      '[Conheça nossas opções](/lotus-busca) e descubra o endereço ideal para sua próxima conquista.',
+      'Lotus Brokers. Grandes histórias têm endereço.',
+      { titulo: 'Perguntas frequentes sobre tendências de arquitetura para 2027' },
+      { titulo: 'Quais são as principais tendências de arquitetura para 2027?', nivel: 3 },
+      'Entre as principais tendências estão a arquitetura biofílica, a sustentabilidade, os ambientes multifuncionais, os materiais naturais, a automação residencial, o minimalismo personalizado e os projetos voltados ao bem-estar.',
+      { titulo: 'Quais materiais estarão em alta na arquitetura em 2027?', nivel: 3 },
+      'Madeira, pedras naturais, cerâmicas artesanais, revestimentos texturizados, materiais reciclados e soluções construtivas de menor impacto ambiental devem ganhar destaque.',
+      { titulo: 'Como será a casa do futuro em 2027?', nivel: 3 },
+      'A tendência é de residências mais inteligentes, funcionais e adaptáveis, com integração à natureza, automação, iluminação natural e ambientes que acompanham as mudanças na rotina dos moradores.',
+      { titulo: 'A arquitetura sustentável pode valorizar um imóvel?', nivel: 3 },
+      'Soluções sustentáveis podem aumentar o interesse de determinados compradores e contribuir para a eficiência e o conforto do imóvel. Entretanto, a valorização depende também de fatores como localização, qualidade construtiva e condições do mercado.',
+      { titulo: 'Quais tendências de arquitetura são indicadas para apartamentos?', nivel: 3 },
+      'Em apartamentos, merecem destaque os ambientes multifuncionais, móveis planejados, integração entre sala e cozinha, iluminação natural, varandas funcionais e soluções inteligentes de armazenamento.',
+    ],
+  },
+  /* ------------------------------------------------------------------
+   * Enviado pela Lotus em 30/11/2026, com a foto do casal diante da planta.
+   * Foi o destaque da capa do blog até 08/12/2026.
    *
    * CONFERIDO em 30/11/2026 na Lei 8.036/1990 (FGTS), art. 20, no Planalto:
    *  - inciso V: pagamento de parte das prestações de financiamento do SFH,
