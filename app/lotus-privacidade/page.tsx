@@ -109,10 +109,17 @@ export default function LotusPrivacidadePage() {
           lista, confirmar que você tem 18 anos ou mais, confirmar que é você na troca de senha e
           falar com você sobre imóveis, começando pelo que você salvou ao se cadastrar. A senha
           fica guardada de um jeito que nem a Lotus consegue ler. A sua lista não é pública: outra
-          pessoa só a vê se você compartilhar o link, que leva apenas os códigos dos imóveis. Em{' '}
-          <a href="/lotus-favoritos">Meus favoritos</a> você pode apagar a conta quando quiser, e a
-          senha e a lista são eliminadas na hora. Para eliminar também os seus dados de contato,
-          use <a href="/meus-dados">/meus-dados</a>.
+          pessoa só a vê se você compartilhar o link, que leva os códigos dos imóveis e um convite
+          para opinar, sem o seu nome. Em <a href="/lotus-favoritos">Meus favoritos</a> você pode
+          apagar a conta quando quiser, e a senha, a lista e as opiniões sobre ela são eliminadas
+          na hora. Para eliminar também os seus dados de contato, use{' '}
+          <a href="/meus-dados">/meus-dados</a>.
+        </p>
+        <p>
+          <strong>Opiniões nas listas compartilhadas.</strong> Quem recebe a lista de outra pessoa
+          pode dizer o próprio nome e dar a sua opinião: se gostou, notas e comentários. O site
+          guarda o nome e as respostas e mostra só para quem enviou a lista. Você apaga os seus
+          quando quiser, na própria lista, em &ldquo;Apagar minhas respostas&rdquo;.
         </p>
         <h2>4. Por que coletamos (finalidades)</h2>
         <p>
@@ -194,8 +201,8 @@ export default function LotusPrivacidadePage() {
           <a href="/meus-dados">/meus-dados</a>.
         </p>
         <p>
-          <strong>Histórico de versões:</strong> v1.1 · 8 de dezembro de 2026 · cadastro dos favoritos;
-          v1.0 · 27 de julho de 2026 · versão inicial.
+          <strong>Histórico de versões:</strong> v1.2 · 8 de dezembro de 2026 · opiniões nas listas
+          compartilhadas; v1.1 · 8 de dezembro de 2026 · cadastro dos favoritos; v1.0 · 27 de julho de 2026 · versão inicial.
         </p>
         <p style={{ marginTop: '40px' }}>
           <a href="/">← Voltar para a Lotus Brokers</a>

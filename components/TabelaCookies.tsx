@@ -14,10 +14,10 @@ import { reabrirPreferencias } from '@/lib/consent';
  * sobre tratamento de dados.
  *
  * `condicional` marca o que só passa a existir quando a variável de ambiente
- * correspondente está configurada E a pessoa aceitou os não-essenciais ou, no
- * cookie dos favoritos, criou o cadastro. A coluna de retenção dos de 3ª parte
- * vem da documentação do próprio fornecedor, que é a única fonte que temos: o
- * portal não os grava, só carrega o script.
+ * correspondente está configurada E a pessoa aceitou os não-essenciais ou, nos
+ * cookies dos favoritos, criou o cadastro ou opinou numa lista. A coluna de
+ * retenção dos de 3ª parte vem da documentação do próprio fornecedor, que é a
+ * única fonte que temos: o portal não os grava, só carrega o script.
  *
  * No celular a tabela vira lista expansível: cinco colunas em 360px espremem
  * "Finalidade" a ponto de quebrar palavra por linha.
@@ -47,6 +47,14 @@ const COOKIES: Cookie[] = [
     retencao: '180 dias',
     parte: '1ª',
     condicional: 'Só existe se você criar um cadastro para salvar favoritos.',
+  },
+  {
+    nome: 'lotus_favoritos_convidado',
+    categoria: 'Essencial',
+    finalidade: 'Reconhece as suas respostas nas listas de imóveis que você recebeu, para você poder mudar ou apagar.',
+    retencao: '180 dias',
+    parte: '1ª',
+    condicional: 'Só existe se você disser o seu nome para opinar numa lista.',
   },
   {
     nome: '_ga, _ga_*',

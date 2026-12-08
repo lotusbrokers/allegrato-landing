@@ -116,7 +116,7 @@ export default function LotusCookiesPage() {
 
           <div className="lc-conteudo">
             <h1>Política de Cookies</h1>
-            <p className="upd">Versão 3 · Última atualização: 8 de dezembro de 2026</p>
+            <p className="upd">Versão 4 · Última atualização: 8 de dezembro de 2026</p>
 
             <h2 id="c1">1. O que são cookies</h2>
             <p>
@@ -130,10 +130,11 @@ export default function LotusCookiesPage() {
             <p>
               Na Lotus, o uso é enxuto. Um cookie essencial guarda a sua escolha sobre cookies, para não
               perguntarmos de novo a cada visita: esse é gravado sempre, porque sem ele não há como
-              respeitar a sua decisão. Outro, também essencial, mantém você conectado à sua lista de
-              favoritos e só existe se você criar um cadastro para ela. Os demais são de medição, entram
-              apenas se você aceitar os não-essenciais, e servem para entendermos quais páginas ajudam e
-              quais atrapalham.
+              respeitar a sua decisão. Outros dois, também essenciais, são dos favoritos: um mantém você
+              conectado à sua lista e só existe se você criar um cadastro; o outro reconhece as suas
+              respostas e só existe se você opinar numa lista que recebeu. Os demais são de medição,
+              entram apenas se você aceitar os não-essenciais, e servem para entendermos quais páginas
+              ajudam e quais atrapalham.
             </p>
             <p>
               <strong>A Lotus não usa cookies de publicidade.</strong> Não há pixel de Meta (Facebook ou
