@@ -71,7 +71,7 @@ export default function LotusPrivacidadePage() {
       </header>
       <main>
         <h1>Política de Privacidade</h1>
-        <p className="upd">Última atualização: 27 de julho de 2026</p>
+        <p className="upd">Última atualização: 8 de dezembro de 2026</p>
         <div className="note">
           📋 Conteúdo-base padrão para imobiliária com LGPD.{' '}
           <strong>Recomenda-se revisão jurídica</strong> antes da divulgação pública (go-live),
@@ -102,6 +102,17 @@ export default function LotusPrivacidadePage() {
           preferências de busca e histórico de interações, dados de navegação e cookies (ver
           Política de Cookies). Em negociações em andamento, podemos coletar documentos como CPF e
           RG; em propostas, dados financeiros, sempre restritos ao necessário para aquela etapa.
+        </p>
+        <p>
+          <strong>Cadastro dos favoritos.</strong> Para salvar imóveis no site, pedimos nome,
+          WhatsApp, e-mail, data de nascimento e uma senha. Esses dados servem para guardar a sua
+          lista, confirmar que você tem 18 anos ou mais, confirmar que é você na troca de senha e
+          falar com você sobre imóveis, começando pelo que você salvou ao se cadastrar. A senha
+          fica guardada de um jeito que nem a Lotus consegue ler. A sua lista não é pública: outra
+          pessoa só a vê se você compartilhar o link, que leva apenas os códigos dos imóveis. Em{' '}
+          <a href="/lotus-favoritos">Meus favoritos</a> você pode apagar a conta quando quiser, e a
+          senha e a lista são eliminadas na hora. Para eliminar também os seus dados de contato,
+          use <a href="/meus-dados">/meus-dados</a>.
         </p>
         <h2>4. Por que coletamos (finalidades)</h2>
         <p>
@@ -183,7 +194,8 @@ export default function LotusPrivacidadePage() {
           <a href="/meus-dados">/meus-dados</a>.
         </p>
         <p>
-          <strong>Histórico de versões:</strong> v1.0 · 27 de julho de 2026 · versão inicial.
+          <strong>Histórico de versões:</strong> v1.1 · 8 de dezembro de 2026 · cadastro dos favoritos;
+          v1.0 · 27 de julho de 2026 · versão inicial.
         </p>
         <p style={{ marginTop: '40px' }}>
           <a href="/">← Voltar para a Lotus Brokers</a>
