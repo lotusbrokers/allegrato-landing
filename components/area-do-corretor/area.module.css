@@ -990,6 +990,44 @@
   color: var(--suave);
 }
 
+/* ---------------- Páginas de clientes ---------------- */
+
+/* Cada imóvel da seleção, com o texto e a simulação dele. */
+.imovelDaSelecao {
+  padding: 18px;
+  border-radius: var(--raio);
+  border: 1px solid var(--areia);
+  background: var(--branco);
+}
+
+/* Os campos da simulação, lado a lado, quantos couberem. */
+.camposCurtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+
+.camposCurtos legend {
+  margin-bottom: 10px;
+}
+
+.camposCurtos .entradaTexto {
+  width: 100%;
+  min-width: 0;
+  padding: 0 10px;
+}
+
+.textoLongo {
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
 /* ---------------- Telas maiores ---------------- */
 
 @media (min-width: 640px) {

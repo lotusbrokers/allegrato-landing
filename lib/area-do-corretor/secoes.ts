@@ -46,6 +46,15 @@ export const SECOES: Secao[] = [
     palavras: 'construtoras incorporadoras parceiras',
   },
   {
+    // Site do Cliente (16/11/2026): a página pessoal de cada lead.
+    chave: 'clientes',
+    titulo: 'Páginas de clientes',
+    resumo: 'A seleção de imóveis de cada lead',
+    href: `${ROTA_BASE}/clientes`,
+    icone: 'casa',
+    palavras: 'clientes leads pagina do cliente selecao proposta site do cliente',
+  },
+  {
     chave: 'favoritos',
     titulo: 'Meus favoritos',
     resumo: 'O que você salvou',
