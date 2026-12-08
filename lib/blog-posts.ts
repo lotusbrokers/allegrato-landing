@@ -206,8 +206,133 @@ export function relacionados(posts: Post[], atual: Post, quantos = 3): Post[] {
 // mão, que envelheceu: títulos que não existiam mais no blog e nenhuma capa.
 export const POSTS: Post[] = [
   /* ------------------------------------------------------------------
-   * Enviado pela Lotus em 07/12/2026, com a foto da casa com piscina.
+   * Enviado pela Lotus em 08/12/2026, com a foto do marcador vermelho.
    * Primeiro da lista, e por isso o novo destaque da capa do blog.
+   *
+   * NÚMEROS, conferidos em 08/12/2026 na transcrição do vídeo citado ("A conta
+   * que me fez começar a comprar imóveis", Investidor Sardinha, 06/10/2026):
+   *  - valorização das seis cidades e inflação de 55%, de jan/2018 a ago/2026;
+   *  - 20 anos: inflação 3 vezes, preço do imóvel 5,1, CDI 6,9 e imóvel com
+   *    aluguel 15,7. O vídeo não diz "reinvestido" em voz alta, mas a conta só
+   *    fecha assim: sem reinvestir, daria perto de 8 vezes;
+   *  - aluguel médio de 6,3% ao ano ("aquele famoso 0,5" por mês);
+   *  - patrimônio acima de R$ 1 milhão, de preferência R$ 2 a 3 milhões, e 10% a
+   *    15% da carteira.
+   * A população de SC, MT e GO já tinha sido conferida no Censo do IBGE (post
+   * investir-em-imoveis-vale-a-pena).
+   *
+   * DOIS POSTS SOBRE O MESMO VÍDEO. O de 09/10 usa os mesmos números e já
+   * responde "investir em imóveis vale a pena?". Para não disputarem a mesma
+   * busca, este fica com a comparação com o CDI no tituloSeo e no endereço, e
+   * um linka o outro.
+   *
+   * Ajustes de forma:
+   *  - "Grandes escolhas tem endereço" virou "Grandes histórias têm endereço",
+   *    o slogan da Lotus;
+   *  - o segundo título ("Entenda o que está por trás da valorização
+   *    imobiliária") saiu, por repetir o primeiro, e os itens das listas
+   *    perderam o ponto e vírgula;
+   *  - as linhas "Termo: explicação" viraram itens de lista;
+   *  - a meta description enviada passava de 160 caracteres: saíram
+   *    "imobiliária" e "de um investimento";
+   *  - links: o vídeo e os posts e páginas que o texto já menciona.
+   *
+   * Capa: a foto veio em pé (816x1456). Recorte em 816x510 com o marcador
+   * inteiro. A cidade da foto não é Jundiaí.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'investir-em-imovel-ou-cdi-a-conta-com-aluguel', cat: 'Mercado', date: 'Dez 2026', publicadoEm: '2026-12-08', read: '8 min', img: '/blog/investir-em-imovel-ou-cdi-a-conta-com-aluguel.jpg', slot: 'blog-investir-em-imovel-ou-cdi-a-conta-com-aluguel', title: 'Investir em imóveis ainda vale a pena? A conta que revela o potencial do mercado imobiliário', tituloSeo: 'Investir em imóvel ou CDI? A conta de 20 anos com o aluguel', excerpt: 'Investir em imóveis ainda é vantajoso? Entenda como valorização, renda com aluguel, migração populacional e localização influenciam a rentabilidade.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'Depende da cidade, do bairro e do imóvel. Na conta de cerca de 20 anos apresentada por Raul Sena, o preço do imóvel teria multiplicado o capital 5,1 vezes, contra 6,9 do CDI e 3 da inflação. Com os aluguéis reinvestidos, o resultado chega a 15,7 vezes. É uma simulação histórica, não uma garantia, e impostos, manutenção e períodos sem inquilino precisam entrar na conta. Antes de comprar, vale analisar crescimento populacional, histórico de preços, procura por aluguel, infraestrutura e custos.',
+    body: [
+      'Durante muito tempo, o mercado imobiliário foi considerado uma das formas mais tradicionais de construir patrimônio. Mas, com o avanço dos investimentos financeiros e a popularização de comparações entre imóveis, CDI e inflação, uma dúvida passou a ganhar espaço: será que comprar imóveis ainda é um bom negócio?',
+      'A resposta depende de uma série de fatores. E um dos principais erros ao analisar esse mercado é considerar que todos os imóveis se valorizam da mesma maneira.',
+      'A valorização imobiliária não acontece de forma uniforme. Ela está diretamente relacionada à localização, ao desenvolvimento econômico da região, ao crescimento populacional, à infraestrutura e à demanda por moradia.',
+      'Por isso, mais importante do que perguntar se imóveis valorizam, é entender [onde, por que e em quais condições](/lotus-blog/investir-em-imoveis-vale-a-pena) essa valorização acontece.',
+      { titulo: '1. A média nacional não conta toda a história do mercado imobiliário' },
+      'Quando se fala em valorização de imóveis, é comum encontrar análises baseadas em médias nacionais. Entretanto, esses números podem esconder oportunidades importantes.',
+      'Enquanto algumas cidades apresentam valorização abaixo da inflação, outras conseguem registrar crescimentos expressivos no preço do metro quadrado.',
+      'Em uma análise apresentada por Raul Sena no vídeo [A conta que me fez começar a comprar imóveis](https://www.youtube.com/watch?v=pBQR-zn4Zhk), dados referentes ao período entre janeiro de 2018 e agosto de 2026 mostram essa diferença.',
+      'Considerando uma inflação acumulada de aproximadamente 55% no período, algumas cidades apresentaram valorizações bastante superiores:',
+      { itens: ['Itapema (SC): 166%', 'Vila Velha (ES): 162%', 'Vitória (ES): 144%', 'Itajaí (SC): 136%', 'São José (SC): 135%', 'Balneário Camboriú (SC): 122%'] },
+      'Os números demonstram como determinadas regiões podem apresentar um desempenho muito diferente da média nacional.',
+      'Isso também reforça um ponto importante: não basta escolher um imóvel pelo preço ou pela aparência. É necessário compreender o comportamento do mercado naquela localização.',
+      'Um bairro em expansão, uma avenida que recebe novos investimentos ou uma região que passa por melhorias de infraestrutura podem apresentar perspectivas diferentes de valorização em comparação a áreas já consolidadas.',
+      { titulo: '2. O crescimento populacional pode impulsionar a valorização dos imóveis' },
+      'Um dos fatores que mais influenciam o mercado imobiliário é o movimento das pessoas.',
+      'Quando uma cidade começa a atrair novos moradores, profissionais e empresas, a demanda por moradia tende a crescer. Consequentemente, regiões com boa infraestrutura e oferta limitada de imóveis podem experimentar maior pressão sobre os preços.',
+      'O movimento migratório interno brasileiro ajuda a explicar parte dessas transformações.',
+      'Estados como Santa Catarina, Mato Grosso e Goiás apresentaram crescimento populacional expressivo entre 2010 e 2022, segundo os dados demográficos do IBGE.',
+      'Entre os fatores que influenciam a escolha de uma nova cidade estão:',
+      { itens: ['Busca por mais qualidade de vida', 'Segurança e tranquilidade', 'Oportunidades profissionais', 'Custo de vida', 'Infraestrutura urbana', 'Acesso a serviços, comércio e educação'] },
+      'Esse cenário também merece atenção em cidades do interior paulista, como Jundiaí.',
+      'Com localização estratégica entre São Paulo e Campinas, infraestrutura urbana, acesso a importantes rodovias e oferta diversificada de serviços, Jundiaí reúne características que merecem ser consideradas por quem avalia [oportunidades de moradia e investimento](/lotus-blog/jundiai-boa-cidade-para-investidores).',
+      'A análise de uma cidade, portanto, precisa ir além dos preços atuais. É importante observar quem está chegando, quais atividades econômicas estão crescendo e como a infraestrutura acompanha essa expansão.',
+      { titulo: '3. Valorização imobiliária não é a única fonte de rentabilidade' },
+      'Outro ponto importante na análise de um investimento imobiliário é entender que o retorno não depende exclusivamente da valorização do imóvel.',
+      'Um imóvel pode gerar resultados por meio de duas frentes:',
+      { itens: ['Valorização patrimonial: acontece quando o imóvel aumenta de valor ao longo do tempo.', 'Renda com aluguel: representa uma receita recorrente que pode complementar o retorno do investimento.'] },
+      'No vídeo, Raul Sena apresenta uma comparação histórica de aproximadamente 20 anos, considerando diferentes formas de investimento.',
+      'Segundo os números apresentados, um imóvel valorizado apenas pela evolução do preço teria multiplicado o capital inicial em aproximadamente 5,1 vezes. No mesmo período, o CDI teria alcançado cerca de 6,9 vezes, enquanto a inflação teria representado aproximadamente 3 vezes.',
+      'Entretanto, ao considerar também a renda dos aluguéis reinvestida, o resultado apresentado para o investimento imobiliário chega a 15,7 vezes o capital inicial.',
+      'Essa comparação evidencia como a renda imobiliária pode alterar significativamente o resultado de longo prazo.',
+      'É importante destacar que se trata de uma simulação histórica, não de uma rentabilidade garantida. Custos de aquisição, impostos, manutenção, vacância, inadimplência e despesas de administração precisam entrar na conta.',
+      { titulo: '4. O aluguel pode funcionar como uma fonte de renda e proteção patrimonial' },
+      'Além da valorização, o aluguel é um dos principais atrativos do investimento imobiliário.',
+      'A possibilidade de receber uma renda mensal com a locação de um imóvel permite ao proprietário construir uma fonte adicional de receita e, dependendo da estratégia, reinvestir os valores recebidos.',
+      'A rentabilidade do aluguel varia conforme a localização, o padrão do imóvel, a procura na região e o valor de aquisição.',
+      'Na análise apresentada por Raul, a média de rendimento mensal considerada gira em torno de 0,5% do valor do imóvel, equivalente a aproximadamente 6,3% ao ano em termos nominais, considerando a composição indicada na análise.',
+      'Entretanto, é fundamental diferenciar rendimento bruto e líquido.',
+      'Um imóvel alugado pode apresentar despesas com condomínio em períodos de vacância, IPTU, manutenção, administração e eventuais reformas. Por isso, o retorno real depende de uma análise completa.',
+      'O investidor também precisa considerar os reajustes contratuais e as condições do mercado de locação, sem presumir que um índice específico será aplicado automaticamente ou que o aluguel acompanhará a inflação integralmente.',
+      { titulo: '5. Como identificar uma boa oportunidade imobiliária?' },
+      'Comprar um imóvel para investir exige planejamento. Mais do que encontrar uma propriedade bonita ou com preço aparentemente atrativo, é necessário analisar o potencial econômico da região.',
+      'Antes de tomar uma decisão, alguns critérios merecem atenção:',
+      { titulo: 'Crescimento populacional', nivel: 3 },
+      'A cidade está recebendo novos moradores? Existe movimentação de empresas e geração de empregos? Esses fatores podem influenciar a demanda por imóveis.',
+      { titulo: 'Histórico de valorização', nivel: 3 },
+      'Como os preços dos imóveis evoluíram nos últimos anos? A valorização superou a inflação ou ficou abaixo dela?',
+      { titulo: 'Potencial de locação', nivel: 3 },
+      'Existe procura por imóveis para aluguel naquela região? Qual é o perfil de quem procura moradia no local?',
+      { titulo: 'Infraestrutura e desenvolvimento urbano', nivel: 3 },
+      'A região possui acesso facilitado, comércio, escolas, serviços e mobilidade? Existem melhorias previstas ou novos empreendimentos que podem transformar o entorno?',
+      { titulo: 'Custos e conservação', nivel: 3 },
+      'Qual será o custo de manutenção? O condomínio é compatível com o padrão do imóvel? Existe necessidade de reformas ou modernizações?',
+      'Esses pontos ajudam a construir uma análise mais realista e evitam decisões baseadas apenas em expectativas de valorização.',
+      { titulo: '6. Imóveis na planta, construtoras e conservação: cuidados que fazem diferença' },
+      'Nem toda oportunidade imobiliária representa o mesmo nível de risco.',
+      'Na [compra de imóveis na planta](/lotus-blog/comprar-imovel-na-planta-com-seguranca), por exemplo, é importante avaliar a saúde financeira da construtora, seu histórico de entregas, a documentação do empreendimento e as condições contratuais.',
+      '[Ciclos de juros elevados](/lotus-blog/mercado-imobiliario-2027-selic) podem aumentar a pressão financeira sobre empresas do setor, tornando ainda mais importante pesquisar a incorporadora antes de fechar negócio.',
+      'Outro aspecto é a idade do imóvel.',
+      'Empreendimentos mais antigos podem exigir reformas, atualizações de instalações e investimentos em áreas comuns. Além disso, condomínios com estruturas mais complexas podem apresentar despesas crescentes de manutenção.',
+      'Isso não significa que imóveis antigos sejam necessariamente maus investimentos. Em muitos casos, a localização e o potencial de modernização podem representar oportunidades interessantes. O importante é avaliar o custo total de aquisição e conservação.',
+      { titulo: '7. Imóvel é para todo investidor?' },
+      'Uma observação importante da análise de Raul Sena é que o investimento direto em imóveis pode não ser adequado para todos os perfis patrimoniais.',
+      'O apresentador sugere que a compra de imóveis como investimento seja considerada principalmente por pessoas que já possuem patrimônio mais elevado, mencionando valores acima de R$ 1 milhão e, idealmente, entre R$ 2 milhões e R$ 3 milhões, com uma alocação aproximada de 10% a 15% da carteira.',
+      'Essa é uma estratégia pessoal apresentada no vídeo, e não uma regra universal.',
+      'A compra de um imóvel envolve custos de entrada, documentação, impostos, manutenção e períodos sem locação. Para quem concentra uma parcela muito grande do patrimônio em um único bem, esses custos podem comprometer a liquidez financeira.',
+      'Por isso, a decisão precisa considerar o perfil do investidor, seus objetivos, sua reserva financeira e a diversificação da carteira.',
+      { titulo: '8. Jundiaí: por que observar o mercado imobiliário regional?' },
+      'Para quem acompanha o mercado imobiliário do interior paulista, Jundiaí é uma cidade que merece atenção.',
+      'Sua posição geográfica entre grandes centros econômicos, a conexão com importantes rodovias e a diversidade de [bairros](/lotus-blog/melhores-bairros-para-morar-em-jundiai) e [empreendimentos](/lotus-lancamentos) criam diferentes possibilidades para quem busca morar ou investir.',
+      'Mas, assim como acontece em qualquer cidade, a análise precisa ser regionalizada.',
+      'Bairros consolidados, regiões em expansão, loteamentos planejados e empreendimentos próximos a áreas de desenvolvimento urbano podem apresentar características e públicos completamente diferentes.',
+      'Por isso, conhecer o mercado local faz diferença na hora de identificar oportunidades.',
+      'Mais do que acompanhar tendências nacionais, é importante entender a realidade de cada bairro, comparar valores praticados, observar a infraestrutura e avaliar o perfil de demanda.',
+      'É nesse contexto que a orientação de profissionais que acompanham diariamente o mercado imobiliário pode contribuir para uma decisão mais consciente.',
+      { titulo: 'Conclusão: a melhor oportunidade está na qualidade da análise' },
+      'Investir em imóveis continua sendo uma alternativa relevante para quem busca construir patrimônio, diversificar investimentos e, em determinadas estratégias, gerar renda recorrente.',
+      'Entretanto, o sucesso dessa escolha não depende apenas de comprar um imóvel e esperar sua valorização.',
+      'É necessário compreender o comportamento da região, analisar os indicadores econômicos, avaliar o potencial de locação e considerar todos os custos envolvidos.',
+      'A principal lição é que o mercado imobiliário não deve ser analisado apenas pela média nacional. As oportunidades estão nas particularidades de cada cidade, bairro e empreendimento.',
+      'Em um mercado tão influenciado por localização, infraestrutura e desenvolvimento urbano, informação e planejamento são parte fundamental de uma boa escolha.',
+      'Na hora de comprar um imóvel, enxergar além do presente pode fazer toda a diferença no futuro do seu patrimônio.',
+      'Na Lotus, acompanhamos as oportunidades do mercado imobiliário de Jundiaí e região para ajudar você a encontrar [imóveis alinhados aos seus objetivos](/lotus-busca).',
+      'Lotus Brokers. Grandes histórias têm endereço.',
+    ],
+  },
+  /* ------------------------------------------------------------------
+   * Enviado pela Lotus em 07/12/2026, com a foto da casa com piscina.
+   * Foi o destaque da capa do blog até a tarde de 08/12/2026.
    *
    * O texto é de tendências: não traz número, lei nem dado de mercado para
    * conferir. A ressalva sobre valorização ("uma tendência arquitetônica,
@@ -1959,6 +2084,8 @@ export const POSTS: Post[] = [
    * vezes em 20 anos" não foram achados numa fonte pública em 09/10/2026:
    * ficam como a Lotus enviou, com as ressalvas do próprio texto ("teria
    * registrado", "segundo os números apresentados no material analisado").
+   * Em 08/12/2026 a fonte apareceu: é o vídeo de Raul Sena citado no post
+   * investir-em-imovel-ou-cdi-a-conta-com-aluguel, e os números conferem.
    *
    * Ajustes de forma, os mesmos dos lotes anteriores: as duas listas de
    * cidades e de perguntas viraram itens. Não veio meta description:
@@ -2023,7 +2150,7 @@ export const POSTS: Post[] = [
       'Outro erro comum é analisar apenas quanto o imóvel valorizou.',
       'Um imóvel destinado a investimento pode gerar retorno por duas frentes:',
       'valorização patrimonial + renda de aluguel.',
-      'Segundo os números apresentados no material analisado, considerando um horizonte de 20 anos, o imóvel médio brasileiro teria multiplicado seu preço em aproximadamente 5,1 vezes.',
+      'Segundo [os números apresentados no material analisado](/lotus-blog/investir-em-imovel-ou-cdi-a-conta-com-aluguel), considerando um horizonte de 20 anos, o imóvel médio brasileiro teria multiplicado seu preço em aproximadamente 5,1 vezes.',
       'Quando o cálculo incorpora também a renda proveniente de aluguel, o resultado apresentado chega a aproximadamente 15,7 vezes.',
       'Naturalmente, essa conta não significa que todo proprietário obterá esse desempenho.',
       'Um investimento imobiliário envolve custos e riscos que precisam entrar na análise: vacância, condomínio, impostos, manutenção, reformas, administração e liquidez são alguns deles.',
