@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { FORMATO_DO_SLUG, ehPaginaDeCliente, slugDoCliente, slugsCandidatos } from './cliente-slug.ts';
 import { aberturasNoDia, deveAvisarCorretor, diaEmSaoPaulo, mensagemDoAviso } from './cliente-aberturas.ts';
@@ -34,6 +35,17 @@ test('só a página do cliente fica sem medição de terceiros, nenhuma outra ro
   for (const rota of ['/', '/lotus-imovel/AP0693', '/lotus-busca/casas-em-itupeva', '/oasis/midia', '/lotus-bairro/eloy-chaves',
     '/lotus-corretores/lara-matos', '/area-do-corretor/clientes', '/erick.ferrigatti', '/lotus-blog/sextou-em-jundiai-o-que-fazer-fim-de-semana-novembro-2026']) {
     assert.equal(ehPaginaDeCliente(rota), false, rota);
+  }
+});
+
+test('nenhuma pasta de app/ passa por página de cliente, nem com um endereço comprido embaixo', () => {
+  const app = new URL('../app/', import.meta.url);
+  const pastas = (onde: URL) => readdirSync(onde, { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
+  for (const pasta of pastas(app).filter((nome) => nome !== '[cliente]')) {
+    for (const filha of pastas(new URL(`${pasta}/`, app))) {
+      const rota = `/${pasta}/${filha.startsWith('[') ? 'manduca-empreendimentos' : filha}`;
+      assert.equal(ehPaginaDeCliente(rota), false, rota);
+    }
   }
 });
 
