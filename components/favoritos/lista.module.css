@@ -468,7 +468,7 @@
   }
 
   .acoes > a:not(.atalho),
-  .suaLista a {
+  .suaLista button {
     width: 100%;
   }
 }

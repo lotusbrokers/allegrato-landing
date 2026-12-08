@@ -17,6 +17,7 @@ import {
   MAXIMO_DE_FAVORITOS,
   MAXIMO_DO_COMENTARIO,
   mediaDasNotas,
+  opiniaoPorEscrito,
   resumoDaOpiniao,
 } from './favoritos/regras.ts';
 
@@ -52,6 +53,14 @@ test('média só dos tópicos com nota, e o veredito em poucas letras', () => {
   assert.equal(resumoDaOpiniao({ gostou: true, notas: { valor: 4 } }), '👍 4,0');
   assert.equal(resumoDaOpiniao({ gostou: false }), '👎');
   assert.equal(resumoDaOpiniao({ comentario: 'Longe' }), '');
+});
+
+test('a opinião na mensagem do WhatsApp vai em palavras', () => {
+  assert.equal(opiniaoPorEscrito({ gostou: true, notas: { valor: 4 }, comentario: 'Boa varanda' }), 'Gostei · Nota 4,0 de 5\nBoa varanda');
+  assert.equal(opiniaoPorEscrito({ gostou: false }), 'Não gostei');
+  assert.equal(opiniaoPorEscrito({ notas: { planta: 5 } }), 'Nota 5,0 de 5');
+  assert.equal(opiniaoPorEscrito({ comentario: 'Longe' }), 'Longe');
+  assert.equal(opiniaoPorEscrito(), '');
 });
 
 test('nome do convidado: só letras, porque aparece na tela de outra pessoa', () => {

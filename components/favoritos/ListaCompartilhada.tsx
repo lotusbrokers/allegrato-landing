@@ -11,7 +11,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import CartaoImovel from '@/components/CartaoImovel';
-import { ERRO_DO_NOME, lerNome, MAXIMO_DO_NOME, resumoDaOpiniao, type ListaDoConvidado } from '@/lib/favoritos/regras';
+import { ERRO_DO_NOME, lerNome, MAXIMO_DO_NOME, opiniaoPorEscrito, type ListaDoConvidado } from '@/lib/favoritos/regras';
 import type { ImovelBusca } from '@/lib/imoveis';
 import Comparador from './Comparador';
 import botoes from './favoritos.module.css';
@@ -19,7 +19,7 @@ import s from './lista.module.css';
 import { Comentario, MAXIMO_DE_NOTAS_ABERTAS, Notas, Voto } from './Opiniao';
 import type { Favoritos } from './useFavoritos';
 import { useOpinioes } from './useOpinioes';
-import { falarComALotus, mandarParaAlguem } from './whatsapp';
+import { mandarParaAlguem } from './whatsapp';
 
 export default function ListaCompartilhada({
   imoveis,
@@ -40,10 +40,11 @@ export default function ListaCompartilhada({
   const semConvite = lista === null;
   const podeOpinar = semConvite || !!lista?.nome;
 
-  // "AP0683 (Centro): 👍 4,2 · Gostei da varanda", um imóvel por linha.
+  // Um bloco por imóvel: "AP0683 · Centro" em negrito e, embaixo, o que a pessoa achou.
   const respostas = imoveis.flatMap(({ codigo, neighborhood }) => {
-    const resposta = [resumoDaOpiniao(minhas[codigo]), minhas[codigo]?.comentario].filter(Boolean).join(' · ');
-    return resposta ? `${codigo} (${neighborhood}): ${resposta}` : [];
+    const titulo = [codigo, neighborhood].filter(Boolean).join(' · ');
+    const resposta = opiniaoPorEscrito(minhas[codigo]);
+    return resposta ? `*${titulo}*\n${resposta}` : [];
   });
 
   return (
@@ -113,7 +114,7 @@ export default function ListaCompartilhada({
         {respostas.length > 0 && (
           <a
             className={botoes.botao}
-            href={mandarParaAlguem(['O que eu achei dos imóveis da lista:', ...respostas].join('\n'))}
+            href={mandarParaAlguem(['O que eu achei dos imóveis da lista:', ...respostas].join('\n\n'))}
             target="_blank"
             rel="noopener"
           >
@@ -136,15 +137,10 @@ export default function ListaCompartilhada({
 
       <div className={s.suaLista}>
         <h2>Quer uma lista só sua?</h2>
-        <p>Conte o que você procura, e um especialista da Lotus separa os imóveis para você.</p>
-        <a
-          className={botoes.botaoVazado}
-          href={falarComALotus('Olá! Recebi uma lista de imóveis da Lotus e quero uma feita para mim.')}
-          target="_blank"
-          rel="noopener"
-        >
-          Montar a minha lista
-        </a>
+        <p>Guarde os imóveis de que gostar, dê as suas notas e mande para quem decide com você.</p>
+        <button type="button" className={botoes.botaoVazado} onClick={favoritos.abrirMinhaLista}>
+          {favoritos.conectado ? 'Abrir a minha lista' : 'Criar a minha lista'}
+        </button>
       </div>
     </>
   );

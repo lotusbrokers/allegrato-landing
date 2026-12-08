@@ -34,6 +34,8 @@ export type PedidoDeCadastro = {
   /** Imóvel que a pessoa tocou, para já entrar na lista. */
   codigo?: string;
   descricao?: string;
+  /** Depois de entrar, a pessoa vai para a lista dela. */
+  abrirLista?: boolean;
 };
 
 const MODOS = {
@@ -156,7 +158,8 @@ export default function JanelaDeCadastro({
       <button type="button" className={s.fechar} aria-label="Fechar" onClick={() => janela.current?.close()}>
         ×
       </button>
-      <h2 id="titulo-dos-favoritos">{MODOS[modo].titulo}</h2>
+      {/* Sem um imóvel no pedido, a pessoa não tocou num coração: veio criar a lista. */}
+      <h2 id="titulo-dos-favoritos">{modo === 'cadastro' && !pedido.codigo ? 'Crie a sua lista' : MODOS[modo].titulo}</h2>
       <p>{MODOS[modo].texto}</p>
 
       <form onSubmit={enviar}>

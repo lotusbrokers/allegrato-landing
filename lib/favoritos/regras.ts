@@ -153,3 +153,11 @@ export function resumoDaOpiniao(opiniao: Opiniao = {}): string {
   const voto = opiniao.gostou === undefined ? '' : opiniao.gostou ? '👍' : '👎';
   return [voto, media === null ? '' : escreverMedia(media)].filter(Boolean).join(' ');
 }
+
+/** O mesmo veredito e o comentário, para uma mensagem. Em palavras: o WhatsApp pode trocar emoji que chega por link por "�". */
+export function opiniaoPorEscrito(opiniao: Opiniao = {}): string {
+  const media = mediaDasNotas(opiniao);
+  const voto = opiniao.gostou === undefined ? '' : opiniao.gostou ? 'Gostei' : 'Não gostei';
+  const veredito = [voto, media === null ? '' : `Nota ${escreverMedia(media)} de 5`].filter(Boolean).join(' · ');
+  return [veredito, opiniao.comentario].filter(Boolean).join('\n');
+}

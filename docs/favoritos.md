@@ -20,6 +20,7 @@ São as opções da seleção do protótipo do Site do Cliente, pedidas para a l
 
 - **O convite só serve para responder.** Quem tem o link não vê o nome do dono, as notas dele nem as respostas dos outros.
 - **Links enviados antes desta opção, ou por quem não tem conta, não têm convite.** Basta fazer o cadastro e compartilhar de novo.
+- **"Criar a minha lista"**, no fim da lista recebida, abre o cadastro. Depois dele, a pessoa vai para a própria lista.
 - **Ficaram de fora do protótipo** o mini mapa (a Dashboard não manda a localização exata do imóvel; o bairro, na
   comparação, abre o mapa da página dele) e "cabe no meu bolso" (depende da simulação que o corretor faz na Dashboard).
 

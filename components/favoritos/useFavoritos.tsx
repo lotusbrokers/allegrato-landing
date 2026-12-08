@@ -15,6 +15,7 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { reabrirPreferencias } from '@/lib/consent';
 import { comMudanca, comOrdem } from '@/lib/favoritos/regras';
@@ -42,6 +43,7 @@ export function useFavoritos() {
   const [aviso, setAviso] = useState<ReactNode>(null);
   const mexeu = useRef(false);
   const pedir = usePedidos();
+  const router = useRouter();
 
   const mostrar = (lista: string[]) => {
     guardarFavoritos(lista);
@@ -149,6 +151,13 @@ export function useFavoritos() {
     setConectado(true);
     setPedido(null);
     if (pedido?.codigo) avisarQueSalvou();
+    if (pedido?.abrirLista) router.push('/lotus-favoritos');
+  };
+
+  /** A lista da própria pessoa. Quem não tem conta faz o cadastro primeiro e começa uma do zero. */
+  const abrirMinhaLista = () => {
+    if (COM_CADASTRO && !conectado) setPedido({ modo: 'cadastro', abrirLista: true });
+    else router.push('/lotus-favoritos');
   };
 
   /** Sai da conta neste navegador ("sessao") ou apaga a conta ("cadastro"). */
@@ -167,6 +176,7 @@ export function useFavoritos() {
     avisar: setAviso,
     aoFalhar,
     pedirCadastro: (modo: PedidoDeCadastro['modo']) => setPedido({ modo }),
+    abrirMinhaLista,
     sair: () => encerrar('sessao'),
     apagarConta: () => encerrar('cadastro'),
     /** Aviso e janela de cadastro. A página põe em qualquer lugar: os dois flutuam. */
