@@ -579,7 +579,7 @@ export default function LotusBusca({
                     <div style={parseStyle("font-family:'Fraunces',serif;font-size:19px;color:#1d3a2c;")}>{selected.price}</div>
                     <div style={parseStyle('font-size:12.5px;font-weight:600;color:#15241c;margin-top:5px;')}>{selected.type} · {selected.neighborhood}</div>
                     <div style={parseStyle('font-size:12.5px;color:#3f6249;margin-top:3px;')}>{medidasDoImovel(selected)}</div>
-                    <a href="#" style={parseStyle('display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#b18a4a;font-weight:600;font-size:13px;')}>Ver imóvel <span>→</span></a>
+                    <Link href={'/lotus-imovel/' + selected.codigo} style={parseStyle('display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#b18a4a;font-weight:600;font-size:13px;')}>Ver imóvel <span>→</span></Link>
                   </div>
                 </div>
               )}
