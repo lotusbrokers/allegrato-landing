@@ -17,10 +17,11 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { reabrirPreferencias } from '@/lib/consent';
-import { comMudanca } from '@/lib/favoritos/regras';
+import { comMudanca, comOrdem } from '@/lib/favoritos/regras';
 import { esquecerConta, guardarFavoritos, lembrarConta, lerFavoritos, podeGuardar, temConta } from '@/lib/preferencias';
 import type { PedidoDeCadastro } from './JanelaDeCadastro';
 import s from './favoritos.module.css';
+import { usePedidos } from './usePedidos';
 
 // Só quem toca no coração sem ter conta baixa a janela.
 const JanelaDeCadastro = dynamic(() => import('./JanelaDeCadastro'), { ssr: false });
@@ -31,6 +32,8 @@ export const COM_CADASTRO = process.env.FAVORITOS_COM_CADASTRO === '1';
 const AVISO_NA_TELA_MS = 6000;
 const FALHOU = 'Não deu certo agora. Tente de novo.';
 
+export type Favoritos = ReturnType<typeof useFavoritos>;
+
 export function useFavoritos() {
   // null até o navegador ler a lista: no HTML do servidor ela não existe.
   const [codigos, setCodigos] = useState<string[] | null>(null);
@@ -38,6 +41,7 @@ export function useFavoritos() {
   const [pedido, setPedido] = useState<PedidoDeCadastro | null>(null);
   const [aviso, setAviso] = useState<ReactNode>(null);
   const mexeu = useRef(false);
+  const pedir = usePedidos();
 
   const mostrar = (lista: string[]) => {
     guardarFavoritos(lista);
@@ -72,6 +76,17 @@ export function useFavoritos() {
     return () => clearTimeout(relogio);
   }, [aviso]);
 
+  /** O servidor não aceitou. Com a sessão vencida, a pessoa entra de novo, e o `codigo` vai para a lista. */
+  const aoFalhar = async (resposta: Response | null, codigo?: string) => {
+    if (resposta?.status === 401) {
+      desconectar();
+      setPedido({ modo: 'entrar', codigo });
+      return;
+    }
+    const corpo = await resposta?.json().catch(() => null);
+    setAviso(corpo?.erro ?? FALHOU);
+  };
+
   const mudar = async (mudanca: string[], favorito: boolean) => {
     mexeu.current = true;
     setAviso(null);
@@ -81,19 +96,22 @@ export function useFavoritos() {
       if (!podeGuardar()) reabrirPreferencias();
       return;
     }
-    const resposta = await fetch('/api/favoritos', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ codigos: mudanca, favorito }),
-    }).catch(() => null);
+    const resposta = await pedir('POST', '/api/favoritos', { codigos: mudanca, favorito });
     if (resposta?.ok) return;
-    if (resposta?.status === 401) {
-      desconectar();
-      setPedido({ modo: 'entrar', codigo: favorito ? mudanca[0] : undefined });
-    } else {
-      mostrar(comMudanca(lerFavoritos(), mudanca, !favorito));
-      setAviso(FALHOU);
-    }
+    mostrar(comMudanca(lerFavoritos(), mudanca, !favorito));
+    void aoFalhar(resposta, favorito ? mudanca[0] : undefined);
+  };
+
+  /** `daTela` começa pelo primeiro da página, que é o último da lista guardada. */
+  const ordenar = async (daTela: string[]) => {
+    const antes = lerFavoritos();
+    mexeu.current = true;
+    mostrar(comOrdem(antes, [...daTela].reverse()));
+    if (!conectado) return;
+    const resposta = await pedir('PUT', '/api/favoritos', { codigos: lerFavoritos() });
+    if (resposta?.ok) return;
+    mostrar(comOrdem(lerFavoritos(), antes));
+    void aoFalhar(resposta);
   };
 
   const tirar = (lista: string[]) => {
@@ -135,12 +153,9 @@ export function useFavoritos() {
 
   /** Sai da conta neste navegador ("sessao") ou apaga a conta ("cadastro"). */
   const encerrar = async (rota: 'sessao' | 'cadastro') => {
-    const resposta = await fetch(`/api/favoritos/${rota}`, { method: 'DELETE' }).catch(() => null);
-    if (resposta?.ok) return desconectar();
-    if (resposta?.status !== 401) return setAviso(FALHOU);
-    // Sessão vencida: nada foi apagado. A pessoa entra e pede de novo.
-    desconectar();
-    setPedido({ modo: 'entrar' });
+    const resposta = await pedir('DELETE', `/api/favoritos/${rota}`);
+    if (resposta?.ok) desconectar();
+    else void aoFalhar(resposta);
   };
 
   return {
@@ -148,8 +163,10 @@ export function useFavoritos() {
     conectado,
     alternar,
     tirar,
+    ordenar,
     avisar: setAviso,
-    entrar: () => setPedido({ modo: 'entrar' }),
+    aoFalhar,
+    pedirCadastro: (modo: PedidoDeCadastro['modo']) => setPedido({ modo }),
     sair: () => encerrar('sessao'),
     apagarConta: () => encerrar('cadastro'),
     /** Aviso e janela de cadastro. A página põe em qualquer lugar: os dois flutuam. */

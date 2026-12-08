@@ -10,6 +10,7 @@ import {
   tentativasDemais,
 } from '@/lib/favoritos/api';
 import { contasDoSite } from '@/lib/favoritos/contas';
+import { listasDoSite } from '@/lib/favoritos/listas';
 import { erroDaSenha, erroDoEmail, erroDoNascimento, erroDoTelefone, lerCodigos } from '@/lib/favoritos/regras';
 
 // Cadastro dos favoritos. O nome não chega aqui: vai só no lead, do navegador
@@ -51,11 +52,13 @@ export async function POST(req: NextRequest) {
     : recusar('Esses dados não conferem com nenhum cadastro.', 404);
 }
 
-/** Apaga a conta de quem está conectado: senha e lista. */
+/** Apaga a conta de quem está conectado: senha, lista, notas e as respostas de quem a pessoa convidou. */
 export async function DELETE(req: NextRequest) {
   const contas = contasDoSite();
   const conta = await contaDaSessao(req);
   if (!contas || !conta) return semSessao();
+  // As respostas primeiro: se falhar no meio, a conta continua aí para tentar de novo.
+  await listasDoSite()?.apagar(conta.id);
   await contas.apagar(conta.id);
   return encerrarSessao();
 }

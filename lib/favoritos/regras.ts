@@ -48,7 +48,7 @@ export function comBarras(texto: string): string {
 /** Códigos de imóvel (AP0683) de uma fonte qualquer: sem repetir, só no formato do cadastro. */
 export function lerCodigos(valor: unknown): string[] {
   if (!Array.isArray(valor)) return [];
-  const codigos = valor.filter((c): c is string => typeof c === 'string' && /^[\w-]{1,24}$/.test(c));
+  const codigos = valor.filter((c): c is string => typeof c === 'string' && /^[A-Za-z0-9][\w-]{0,23}$/.test(c));
   return [...new Set(codigos)].slice(0, MAXIMO_DE_FAVORITOS);
 }
 
@@ -57,11 +57,99 @@ export function comMudanca(lista: string[], codigos: string[], favorito: boolean
   return favorito ? lerCodigos([...lista, ...codigos]) : lista.filter((c) => !codigos.includes(c));
 }
 
+/** A lista na ordem dada. O que não veio na ordem nova (favoritado em outro aparelho) fica no fim. */
+export function comOrdem(lista: string[], ordem: string[]): string[] {
+  const conhecidos = ordem.filter((c) => lista.includes(c));
+  return [...conhecidos, ...lista.filter((c) => !conhecidos.includes(c))];
+}
+
 /**
- * Link da lista que a pessoa decide compartilhar. Leva só os códigos dos
- * imóveis: quem abre não fica sabendo de quem é a lista, e favorito salvo depois
- * não entra num link já enviado.
+ * Link da lista que a pessoa decide compartilhar. Leva os códigos dos imóveis:
+ * quem abre não fica sabendo de quem é a lista, e favorito salvo depois não
+ * entra num link já enviado. Com o `convite`, que só quem tem conta tem, as
+ * respostas de quem abrir aparecem para o dono da lista.
  */
-export function linkDaLista(codigos: string[]): string {
-  return `${DOMINIO_OFICIAL}/lotus-favoritos?lista=${codigos.join(',')}`;
+export function linkDaLista(codigos: string[], convite?: string): string {
+  return `${DOMINIO_OFICIAL}/lotus-favoritos?lista=${codigos.join(',')}${convite ? `&convite=${convite}` : ''}`;
+}
+
+/** O convite que veio de fora, ou '' se não tiver o formato: ele vira nome de arquivo e endereço de API. */
+export function lerConvite(valor: unknown): string {
+  return typeof valor === 'string' && /^[0-9a-f]{24}$/.test(valor) ? valor : '';
+}
+
+/* -------------------------------- opiniões ------------------------------ */
+
+/** Os tópicos das notas, na ordem da tela. São os do protótipo do Site do Cliente. */
+export const TOPICOS = [
+  ['valor', 'Valor'],
+  ['localizacao', 'Localização'],
+  ['planta', 'Planta'],
+  ['condominio', 'Condomínio / bairro'],
+  ['oportunidade', 'Oportunidade'],
+] as const;
+
+export const ESCALA = [0, 1, 2, 3, 4, 5];
+
+export type Topico = (typeof TOPICOS)[number][0];
+
+/** O que uma pessoa achou de um imóvel. O dono da lista só dá notas: para ele, gostar é o coração. */
+export type Opiniao = { gostou?: boolean; notas?: Partial<Record<Topico, number>>; comentario?: string };
+
+/** Um toque de quem opina: só o que mudou. null apaga, como em { notas: { valor: null } }. */
+export type Resposta = { gostou?: boolean | null; notas?: Partial<Record<Topico, number | null>>; comentario?: string };
+
+/** As opiniões de uma pessoa, pelo código do imóvel. */
+export type Opinioes = Record<string, Opiniao>;
+
+/** Alguém que abriu o link da lista e disse o nome. */
+export type Convidado = { id: string; nome: string; opinioes: Opinioes };
+
+/** A lista como o dono recebe. */
+export type ListaDoDono = { convite: string; minhas: Opinioes; convidados: Convidado[] };
+
+/** A lista como o convidado recebe: só o que ele mesmo respondeu. `nome` é '' antes de ele se apresentar. */
+export type ListaDoConvidado = { nome: string; minhas: Opinioes };
+
+export const MAXIMO_DO_NOME = 40;
+export const MAXIMO_DO_COMENTARIO = 300;
+
+export const ERRO_DO_NOME = 'Escreva só o seu nome, com letras.';
+
+/** O nome sem espaços sobrando, ou '' se não for só letras: ele aparece na tela de outra pessoa. */
+export function lerNome(valor: unknown): string {
+  const nome = typeof valor === 'string' ? valor.trim().replace(/\s+/g, ' ') : '';
+  return nome.length <= MAXIMO_DO_NOME && /^\p{L}[\p{L}\p{M}' -]*$/u.test(nome) ? nome : '';
+}
+
+/**
+ * A opinião depois de uma `Resposta`, que pode vir de fora: só entra nota da
+ * escala e comentário curto. Sem nada respondido, volta {}.
+ */
+export function comResposta(opiniao: Opiniao | undefined, resposta: unknown): Opiniao {
+  const { gostou, comentario } = { ...opiniao, ...Object(resposta) };
+  const notas = { ...opiniao?.notas, ...Object(Object(resposta).notas) };
+  const dadas = TOPICOS.map(([topico]) => [topico, notas[topico]]).filter(([, nota]) => ESCALA.includes(nota));
+  const texto = typeof comentario === 'string' ? comentario.trim().slice(0, MAXIMO_DO_COMENTARIO) : '';
+  return {
+    ...(typeof gostou === 'boolean' && { gostou }),
+    ...(dadas.length > 0 && { notas: Object.fromEntries(dadas) }),
+    ...(texto && { comentario: texto }),
+  };
+}
+
+/** Média das notas dadas, com uma casa, ou null se não há nenhuma. */
+export function mediaDasNotas(opiniao: Opiniao = {}): number | null {
+  const dadas = Object.values(opiniao.notas ?? {});
+  return dadas.length ? Math.round((dadas.reduce((soma, nota) => soma + nota, 0) / dadas.length) * 10) / 10 : null;
+}
+
+/** "4,2". */
+export const escreverMedia = (media: number) => media.toFixed(1).replace('.', ',');
+
+/** O veredito de alguém em poucas letras: "👍 4,2". '' para quem não disse se gostou nem deu nota. */
+export function resumoDaOpiniao(opiniao: Opiniao = {}): string {
+  const media = mediaDasNotas(opiniao);
+  const voto = opiniao.gostou === undefined ? '' : opiniao.gostou ? '👍' : '👎';
+  return [voto, media === null ? '' : escreverMedia(media)].filter(Boolean).join(' ');
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LotusFavoritos from '@/components/favoritos/LotusFavoritos';
-import { lerCodigos } from '@/lib/favoritos/regras';
+import { lerCodigos, lerConvite } from '@/lib/favoritos/regras';
 import { getImoveisBusca } from '@/lib/imoveis';
 import { IMAGEM_COMPARTILHAMENTO } from '@/lib/site';
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.lotusbrokers.com.br/lotus-favoritos',
     title: 'Uma lista de imóveis para você',
-    description: 'Veja os imóveis desta lista no site da Lotus Brokers.',
+    description: 'Veja os imóveis desta lista e diga o que achou.',
     images: [IMAGEM_COMPARTILHAMENTO],
   },
   twitter: { card: 'summary_large_image' },
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 
 // Montada a cada visita (o ?lista= já exige): com o cache de uma hora da busca,
 // um imóvel recém-publicado e já favoritado apareceria aqui como "saiu do site".
-export default async function LotusFavoritosPage({ searchParams }: { searchParams: Promise<{ lista?: string | string[] }> }) {
-  const { lista } = await searchParams;
+export default async function LotusFavoritosPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { lista, convite } = await searchParams;
   const compartilhados = lerCodigos(typeof lista === 'string' ? lista.split(',') : []);
-  return <LotusFavoritos imoveis={await getImoveisBusca()} compartilhados={compartilhados} />;
+  return <LotusFavoritos imoveis={await getImoveisBusca()} compartilhados={compartilhados} convite={lerConvite(convite)} />;
 }

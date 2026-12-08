@@ -6,6 +6,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { criarLimite } from './favoritos/api.ts';
+import { criarCofre } from './favoritos/cofre.ts';
 import { criarContas, SESSAO_EM_SEGUNDOS, type DadosDoCadastro } from './favoritos/contas.ts';
 import { pastaDasContas } from './favoritos/pasta.mjs';
 import { comBarras, comMudanca, erroDaSenha, erroDoEmail, erroDoNascimento, erroDoTelefone, lerCodigos, linkDaLista, MAXIMO_DE_FAVORITOS } from './favoritos/regras.ts';
@@ -75,7 +76,7 @@ const MARIA: DadosDoCadastro = {
 };
 
 test('cadastro, entrada em outro aparelho e mudança na lista', async () => {
-  const contas = criarContas(await novaPasta());
+  const contas = criarContas(criarCofre(await novaPasta()));
   const nova = await contas.cadastrar(MARIA);
   assert.deepEqual([nova?.nova, nova?.favoritos], [true, ['AP0683']]);
 
@@ -91,7 +92,7 @@ test('cadastro, entrada em outro aparelho e mudança na lista', async () => {
 });
 
 test('mudanças ao mesmo tempo não se apagam', async () => {
-  const contas = criarContas(await novaPasta());
+  const contas = criarContas(criarCofre(await novaPasta()));
   const { id } = (await contas.daSessao((await contas.cadastrar(MARIA))!.sessao))!;
   await Promise.all(['AP1', 'AP2', 'AP3', 'AP4'].map((codigo) => contas.mudarFavoritos(id, [codigo], true)));
   assert.deepEqual(await contas.mudarFavoritos(id, ['AP0683'], false), ['AP1', 'AP2', 'AP3', 'AP4']);
@@ -99,12 +100,12 @@ test('mudanças ao mesmo tempo não se apagam', async () => {
 
 test('sem consentimento não cria conta', async () => {
   const pasta = await novaPasta();
-  assert.equal(await criarContas(pasta).cadastrar({ ...MARIA, consentimento: false }), null);
-  assert.deepEqual(await readdir(join(pasta, 'contas')), []);
+  assert.equal(await criarContas(criarCofre(pasta)).cadastrar({ ...MARIA, consentimento: false }), null);
+  assert.deepEqual(await readdir(pasta), ['segredo']);
 });
 
 test('e-mail que já tem conta: outra senha só com o mesmo WhatsApp e nascimento', async () => {
-  const contas = criarContas(await novaPasta());
+  const contas = criarContas(criarCofre(await novaPasta()));
   const antiga = (await contas.cadastrar(MARIA))!;
   const senha = 'outra-senha';
   assert.equal(await contas.cadastrar({ ...MARIA, senha, nascimento: '06/09/1985' }), null);
@@ -120,7 +121,7 @@ test('e-mail que já tem conta: outra senha só com o mesmo WhatsApp e nasciment
 });
 
 test('a sessão vence, não aceita cookie mexido e acaba com a conta', async () => {
-  const contas = criarContas(await novaPasta());
+  const contas = criarContas(criarCofre(await novaPasta()));
   const agora = new Date('2026-12-08T12:00:00Z');
   const { sessao } = (await contas.cadastrar(MARIA, agora))!;
   const depois = (segundos: number) => new Date(agora.getTime() + segundos * 1000);
@@ -132,7 +133,7 @@ test('a sessão vence, não aceita cookie mexido e acaba com a conta', async () 
     assert.equal(await contas.daSessao(falsa, agora), null, falsa);
   }
   // Outro processo, com a mesma pasta, aceita a mesma sessão: é o que segura o deploy.
-  assert.ok(await criarContas(pastas.at(-1)!).daSessao(sessao, agora));
+  assert.ok(await criarContas(criarCofre(pastas.at(-1)!)).daSessao(sessao, agora));
 
   await contas.apagar(id);
   assert.equal(await contas.daSessao(sessao, agora), null);
@@ -140,7 +141,7 @@ test('a sessão vence, não aceita cookie mexido e acaba com a conta', async () 
 
 test('o arquivo da conta não traz nome, e-mail, telefone, nascimento nem senha', async () => {
   const pasta = await novaPasta();
-  await criarContas(pasta).cadastrar(MARIA);
+  await criarContas(criarCofre(pasta)).cadastrar(MARIA);
   const [arquivo, ...outros] = await readdir(join(pasta, 'contas'));
   assert.deepEqual(outros, []);
   const texto = arquivo + (await readFile(join(pasta, 'contas', arquivo), 'utf8'));
@@ -149,7 +150,7 @@ test('o arquivo da conta não traz nome, e-mail, telefone, nascimento nem senha'
 
 test('conta ilegível faz a operação falhar e não é gravada por cima', async () => {
   const pasta = await novaPasta();
-  const contas = criarContas(pasta);
+  const contas = criarContas(criarCofre(pasta));
   await contas.cadastrar(MARIA);
   const [arquivo] = await readdir(join(pasta, 'contas'));
   await writeFile(join(pasta, 'contas', arquivo), '{"versao":2}');

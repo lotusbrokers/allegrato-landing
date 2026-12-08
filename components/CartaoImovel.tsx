@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { imagemOtimizada } from '@/lib/imagem-otimizada';
 import type { ImovelBusca } from '@/lib/imoveis';
 import s from './CartaoImovel.module.css';
@@ -24,6 +25,7 @@ export default function CartaoImovel({
   favorito,
   aoFavoritar,
   prioridade = false,
+  children,
 }: {
   imovel: ImovelBusca;
   favorito: boolean;
@@ -31,6 +33,8 @@ export default function CartaoImovel({
   aoFavoritar: (codigo: string, descricao: string) => void;
   /** Foto visível sem rolar: sai do lazy e pede prioridade, para não atrasar o LCP. */
   prioridade?: boolean;
+  /** O que vai embaixo dos dados, fora do link do imóvel. */
+  children?: ReactNode;
 }) {
   const { codigo, type, neighborhood, city, price } = imovel;
   return (
@@ -69,6 +73,7 @@ export default function CartaoImovel({
           <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
         </svg>
       </button>
+      {children}
     </article>
   );
 }

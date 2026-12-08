@@ -1,14 +1,15 @@
 /**
- * O que as rotas de /api/favoritos têm em comum: respostas, cookie da sessão,
- * leitura do corpo e limite de tentativas.
+ * O que as rotas de /api/favoritos têm em comum: respostas, cookies, leitura do
+ * corpo e limite de tentativas.
  *
- * Toda falha sai como { erro: 'mensagem para a pessoa' }, que a janela de
- * cadastro mostra como veio.
+ * Toda falha sai como { erro: 'mensagem para a pessoa' }, que a tela mostra como
+ * veio.
  */
 import { NextResponse, type NextRequest } from 'next/server';
 import { contasDoSite, SESSAO_EM_SEGUNDOS, type Entrada } from './contas';
 
-const COOKIE = 'lotus_favoritos_sessao';
+const COOKIE_DA_SESSAO = 'lotus_favoritos_sessao';
+const COOKIE_DO_CONVIDADO = 'lotus_favoritos_convidado';
 
 // Cadastro com 100 favoritos tem menos de 2 KB.
 const MAXIMO_DO_CORPO = 16 * 1024;
@@ -20,6 +21,7 @@ export function responder(corpo: object, status = 200): NextResponse {
 export const recusar = (erro: string, status: number) => responder({ erro }, status);
 export const semCadastro = () => recusar('O cadastro está fora do ar. Tente de novo mais tarde.', 503);
 export const semSessao = () => recusar('Entre de novo para ver seus favoritos.', 401);
+export const pedidoInvalido = () => recusar('Pedido inválido.', 400);
 
 /**
  * Corpo JSON, ou null se vier de outro tipo, grande demais ou ilegível. Exigir
@@ -36,7 +38,7 @@ export async function lerCorpo(req: NextRequest): Promise<Record<string, unknown
 
 /* ---------------------------------- sessão ------------------------------ */
 
-// O script da página não lê este cookie, e ele só viaja para /api/favoritos.
+// O script da página não lê estes cookies, e eles só viajam para /api/favoritos.
 const OPCOES_DO_COOKIE = {
   httpOnly: true,
   sameSite: 'lax',
@@ -45,18 +47,27 @@ const OPCOES_DO_COOKIE = {
 } as const;
 
 export function contaDaSessao(req: NextRequest) {
-  return contasDoSite()?.daSessao(req.cookies.get(COOKIE)?.value) ?? null;
+  return contasDoSite()?.daSessao(req.cookies.get(COOKIE_DA_SESSAO)?.value) ?? null;
 }
 
 export function responderEntrada(entrada: Entrada): NextResponse {
   const resposta = responder({ codigos: entrada.favoritos, nova: entrada.nova });
-  resposta.cookies.set(COOKIE, entrada.sessao, { ...OPCOES_DO_COOKIE, maxAge: SESSAO_EM_SEGUNDOS });
+  resposta.cookies.set(COOKIE_DA_SESSAO, entrada.sessao, { ...OPCOES_DO_COOKIE, maxAge: SESSAO_EM_SEGUNDOS });
   return resposta;
 }
 
 export function encerrarSessao(): NextResponse {
   const resposta = responder({ ok: true });
-  resposta.cookies.set(COOKIE, '', { ...OPCOES_DO_COOKIE, maxAge: 0 });
+  resposta.cookies.set(COOKIE_DA_SESSAO, '', { ...OPCOES_DO_COOKIE, maxAge: 0 });
+  return resposta;
+}
+
+/** A chave de quem opina nas listas que recebeu; '' antes de a pessoa dizer o nome numa delas. */
+export const chaveDoConvidado = (req: NextRequest) => req.cookies.get(COOKIE_DO_CONVIDADO)?.value ?? '';
+
+export function responderConvidado(chave: string): NextResponse {
+  const resposta = responder({ ok: true });
+  resposta.cookies.set(COOKIE_DO_CONVIDADO, chave, { ...OPCOES_DO_COOKIE, maxAge: SESSAO_EM_SEGUNDOS });
   return resposta;
 }
 
@@ -79,11 +90,20 @@ export function criarLimite(maximo: number, janelaMs: number) {
 // apertado: é o que impede testar senhas e datas de nascimento uma a uma.
 const limitePorIp = criarLimite(30, 10 * 60_000);
 const limitePorEmail = criarLimite(10, 60 * 60_000);
+// Cada toque numa nota é uma resposta: uma lista de 10 imóveis passa de 50.
+const limiteDeRespostas = criarLimite(400, 10 * 60_000);
+
+// O último IP é o que o proxy do servidor anexou; os outros o cliente pode forjar.
+const ipDe = (req: NextRequest) => req.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ?? '';
+
+const esperarUmPouco = () => recusar('Muitas tentativas seguidas. Espere um pouco e tente de novo.', 429);
 
 /** A recusa para quem tentou demais, ou null. Vale para cadastro e entrada. */
 export function tentativasDemais(req: NextRequest, email: string): NextResponse | null {
-  // O último IP é o que o proxy do servidor anexou; os outros o cliente pode forjar.
-  const ip = req.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ?? '';
-  const estourou = limitePorIp(ip) || limitePorEmail(email.trim().toLowerCase().slice(0, 200));
-  return estourou ? recusar('Muitas tentativas seguidas. Espere um pouco e tente de novo.', 429) : null;
+  return limitePorIp(ipDe(req)) || limitePorEmail(email.trim().toLowerCase().slice(0, 200)) ? esperarUmPouco() : null;
+}
+
+/** O mesmo, para quem opina numa lista compartilhada, que não tem conta. */
+export function respostasDemais(req: NextRequest): NextResponse | null {
+  return limiteDeRespostas(ipDe(req)) ? esperarUmPouco() : null;
 }

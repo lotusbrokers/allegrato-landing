@@ -16,17 +16,12 @@
  * pasta. Sem o `segredo` ninguém entra mais na própria conta: ele vai junto em
  * qualquer cópia da pasta.
  *
- * Gravação em fila, uma de cada vez no processo, e por troca atômica de arquivo.
- * Arquivo ilegível faz a operação falhar; nada é gravado por cima dele.
- *
- * Só para código de servidor: usa node:fs.
+ * Só para código de servidor: grava pelo cofre (lib/favoritos/cofre.ts).
  */
-import { createHmac, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { toE164 } from '../lead';
-import { pastaDasContas } from './pasta.mjs';
-import { comMudanca } from './regras';
+import { cofreDoSite, type Cofre } from './cofre';
+import { comMudanca, comOrdem } from './regras';
 
 /** Até quando a pessoa continua conectada: 180 dias, como a escolha de cookies. */
 export const SESSAO_EM_SEGUNDOS = 15_552_000;
@@ -66,6 +61,8 @@ export type Contas = {
   /** Dono do cookie; null se ele venceu, a senha mudou ou a conta foi apagada. */
   daSessao(sessao: string | undefined, agora?: Date): Promise<{ id: string; favoritos: string[] } | null>;
   mudarFavoritos(id: string, codigos: string[], favorito: boolean): Promise<string[]>;
+  /** Põe os favoritos na ordem dada. */
+  ordenarFavoritos(id: string, codigos: string[]): Promise<string[]>;
   apagar(id: string): Promise<void>;
 };
 
@@ -87,63 +84,9 @@ async function confere(valor: string, guardado: string): Promise<boolean> {
   return timingSafeEqual(await derivar(valor, sal), chave);
 }
 
-const naoExiste = (e: unknown) => (e as NodeJS.ErrnoException).code === 'ENOENT';
-
-export function criarContas(diretorio: string): Contas {
-  const pasta = join(diretorio, 'contas');
-  let fila: Promise<unknown> = Promise.resolve();
-  let segredo: Promise<string> | null = null;
-
-  /** Criado no primeiro uso e nunca trocado. */
-  async function lerSegredo(): Promise<string> {
-    const arquivo = join(diretorio, 'segredo');
-    await mkdir(pasta, { recursive: true });
-    await writeFile(arquivo, randomBytes(32).toString('hex'), { flag: 'wx', mode: 0o600 }).catch((e) => {
-      if (e.code !== 'EEXIST') throw e;
-    });
-    const lido = await readFile(arquivo, 'utf8');
-    if (lido.length !== 64) throw new Error(`[favoritos] ${arquivo} ilegível.`);
-    return lido;
-  }
-
-  async function assinar(texto: string): Promise<string> {
-    segredo ??= lerSegredo();
-    try {
-      return createHmac('sha256', await segredo).update(texto).digest('hex');
-    } catch (e) {
-      segredo = null; // a próxima requisição tenta ler de novo
-      throw e;
-    }
-  }
-
+export function criarContas({ assinar, ler, gravar, apagar, emFila }: Cofre): Contas {
   const idDoEmail = (email: string) => assinar(`email:${email.trim().toLowerCase()}`);
-  const arquivoDa = (id: string) => join(pasta, `${id}.json`);
-
-  async function ler(id: string): Promise<Conta | null> {
-    let texto: string;
-    try {
-      texto = await readFile(arquivoDa(id), 'utf8');
-    } catch (e) {
-      if (naoExiste(e)) return null;
-      throw e;
-    }
-    const conta = JSON.parse(texto) as Conta;
-    if (conta.versao !== 1) throw new Error(`[favoritos] conta ${id} com versão desconhecida.`);
-    return conta;
-  }
-
-  async function gravar(id: string, conta: Conta): Promise<void> {
-    const temporario = `${arquivoDa(id)}.${randomUUID()}.tmp`;
-    await writeFile(temporario, JSON.stringify(conta), { mode: 0o600 });
-    await rename(temporario, arquivoDa(id));
-  }
-
-  function emFila<T>(tarefa: () => Promise<T>): Promise<T> {
-    const vez = fila.then(tarefa);
-    // A fila segue mesmo se esta tarefa falhar; o erro vai para quem chamou.
-    fila = vez.catch(() => undefined);
-    return vez;
-  }
+  const arquivoDa = (id: string) => `contas/${id}.json`;
 
   // O hash da senha entra na assinatura: trocar a senha encerra as sessões abertas.
   const assinaturaDaSessao = (id: string, vence: string, conta: Conta) => assinar(`sessao:${id}.${vence}.${conta.senha}`);
@@ -159,21 +102,21 @@ export function criarContas(diretorio: string): Contas {
     const [senha, confirmacao] = await Promise.all([embaralhar(dados.senha), embaralhar(quemE)]);
 
     return emFila(async () => {
-      const atual = await ler(id);
+      const atual = await ler<Conta>(arquivoDa(id));
       const podeSeguir = atual ? await confere(quemE, atual.confirmacao) : dados.consentimento;
       if (!podeSeguir) return null;
 
       const data = agora.toISOString();
       const base: Omit<Conta, 'senha'> = atual ?? { versao: 1, confirmacao, favoritos: [], criadaEm: data, consentimentoEm: data };
       const conta: Conta = { ...base, senha, favoritos: comMudanca(base.favoritos, dados.codigos, true) };
-      await gravar(id, conta);
+      await gravar(arquivoDa(id), conta);
       return abrirSessao(id, conta, agora, !atual);
     });
   }
 
   async function entrar(email: string, senha: string, codigos: string[], agora = new Date()): Promise<Entrada | null> {
     const id = await idDoEmail(email);
-    const conta = await ler(id);
+    const conta = await ler<Conta>(arquivoDa(id));
     if (!conta || !(await confere(senha, conta.senha))) return null;
     // Favorito salvo neste navegador antes de entrar passa para a conta.
     const favoritos = codigos.length ? await mudarFavoritos(id, codigos, true) : conta.favoritos;
@@ -184,33 +127,36 @@ export function criarContas(diretorio: string): Contas {
     // O formato é conferido antes de o id virar nome de arquivo.
     const [, id, vence, assinatura] = /^([0-9a-f]{64})\.(\d{1,12})\.([0-9a-f]{64})$/.exec(sessao ?? '') ?? [];
     if (!id || Number(vence) * 1000 < agora.getTime()) return null;
-    const conta = await ler(id);
+    const conta = await ler<Conta>(arquivoDa(id));
     if (!conta) return null;
     const esperada = await assinaturaDaSessao(id, vence, conta);
     return timingSafeEqual(Buffer.from(assinatura), Buffer.from(esperada)) ? { id, favoritos: conta.favoritos } : null;
   }
 
-  function mudarFavoritos(id: string, codigos: string[], favorito: boolean): Promise<string[]> {
-    return emFila(async () => {
-      const conta = await ler(id);
+  const trocarLista = (id: string, mudanca: (favoritos: string[]) => string[]) =>
+    emFila(async () => {
+      const conta = await ler<Conta>(arquivoDa(id));
       if (!conta) throw new Error('[favoritos] a conta foi apagada.');
-      const favoritos = comMudanca(conta.favoritos, codigos, favorito);
-      await gravar(id, { ...conta, favoritos });
+      const favoritos = mudanca(conta.favoritos);
+      await gravar(arquivoDa(id), { ...conta, favoritos });
       return favoritos;
     });
-  }
 
-  const apagar = (id: string) => emFila(() => rm(arquivoDa(id), { force: true }));
+  const mudarFavoritos: Contas['mudarFavoritos'] = (id, codigos, favorito) =>
+    trocarLista(id, (favoritos) => comMudanca(favoritos, codigos, favorito));
 
-  return { cadastrar, entrar, daSessao, mudarFavoritos, apagar };
+  return {
+    cadastrar,
+    entrar,
+    daSessao,
+    mudarFavoritos,
+    ordenarFavoritos: (id, codigos) => trocarLista(id, (favoritos) => comOrdem(favoritos, codigos)),
+    apagar: (id) => emFila(() => apagar(arquivoDa(id))),
+  };
 }
 
-let doServidor: Contas | null = null;
-
-/** As contas do site, com uma fila só para todas as requisições; null com o cadastro desligado. */
+/** As contas do site; null com o cadastro desligado. */
 export function contasDoSite(): Contas | null {
-  const diretorio = pastaDasContas();
-  if (!diretorio) return null;
-  doServidor ??= criarContas(diretorio);
-  return doServidor;
+  const cofre = cofreDoSite();
+  return cofre && criarContas(cofre);
 }
