@@ -100,7 +100,12 @@ const esperarUmPouco = () => recusar('Muitas tentativas seguidas. Espere um pouc
 
 /** A recusa para quem tentou demais, ou null. Vale para cadastro e entrada. */
 export function tentativasDemais(req: NextRequest, email: string): NextResponse | null {
-  return limitePorIp(ipDe(req)) || limitePorEmail(email.trim().toLowerCase().slice(0, 200)) ? esperarUmPouco() : null;
+  return pedidosDemais(req) ?? (limitePorEmail(email.trim().toLowerCase().slice(0, 200)) ? esperarUmPouco() : null);
+}
+
+/** O mesmo, só por IP, para quem abre um arquivo da compra: errar o telefone já trava na Dashboard. */
+export function pedidosDemais(req: NextRequest): NextResponse | null {
+  return limitePorIp(ipDe(req)) ? esperarUmPouco() : null;
 }
 
 /** O mesmo, para quem opina numa lista compartilhada, que não tem conta. */

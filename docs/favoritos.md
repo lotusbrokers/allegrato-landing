@@ -24,6 +24,21 @@ São as opções da seleção do protótipo do Site do Cliente, pedidas para a l
 - **Ficaram de fora do protótipo** o mini mapa (a Dashboard não manda a localização exata do imóvel; o bairro, na
   comparação, abre o mapa da página dele) e "cabe no meu bolso" (depende da simulação que o corretor faz na Dashboard).
 
+## O mesmo cadastro na página do cliente
+
+Na página do cliente (`/<slug>/<token>`), a conta dos favoritos abre os arquivos da compra: proposta, minuta, contrato e
+matrícula. Combinado com o dev da Dashboard em 08/12/2026:
+
+1. **O cliente faz o cadastro**, ou entra no que já tem. Ali o formulário não pede o nome nem cria lead, porque ele já está
+   na Dashboard.
+2. **Ele digita o telefone.** O servidor do site manda `{ token, arquivo, telefone }` para `POST /api/v1/site-do-cliente/arquivo`,
+   na Dashboard, que devolve um link de poucos minutos. O telefone vai com 8 a 30 caracteres, com ou sem máscara.
+3. **Telefone errado e página travada dão a mesma resposta** (404 `arquivo_indisponivel`). Depois de 5 erros seguidos, a
+   Dashboard trava os arquivos daquela página por 15 minutos.
+
+Pede duas variáveis no serviço do site: `DASH_API_URL` (só o endereço da Dashboard, sem `/api`) e `DASH_API_KEY` (a chave
+do site). Sem elas, a tela diz que não deu para abrir, e o motivo fica no log do serviço.
+
 ## Ligar o cadastro (Easypanel)
 
 1. **Criar um volume persistente** no serviço do site, montado em `/data`. É o mesmo do UTM Manager: se já existe, pule.
@@ -65,7 +80,8 @@ Se aparecer `ENOENT`, não há conta com esse e-mail. O contato na Dashboard é 
 
 ## Limites
 
-- **Tentativas de entrar ou cadastrar:** 30 por IP a cada 10 minutos e 10 por e-mail a cada hora. Zeram no deploy.
+- **Tentativas de entrar ou cadastrar:** 30 por IP a cada 10 minutos e 10 por e-mail a cada hora. Zeram no deploy. Abrir um
+  arquivo da compra conta nas 30.
 - **Respostas de convidados:** 400 por IP a cada 10 minutos, 20 convidados por lista e comentário de até 300 letras.
 - **Conectado por 180 dias.** Trocar a senha desconecta os outros aparelhos.
 - **100 favoritos por lista.**
@@ -83,5 +99,6 @@ Se aparecer `ENOENT`, não há conta com esse e-mail. O contato na Dashboard é 
 | Cookie, limite de tentativas e respostas | `lib/favoritos/api.ts` |
 | Rotas | `app/api/favoritos/**` |
 | Cópia da lista no navegador | `lib/preferencias.ts` |
+| Arquivos da compra | `app/[cliente]/[token]/arquivo/[tipo]/page.tsx`, `components/AbrirArquivo.tsx`, `app/api/favoritos/arquivo-do-cliente/route.ts`, `lib/cliente-banco.ts` |
 | Telas | `components/favoritos/**`, `components/CartaoImovel.tsx`, `app/lotus-favoritos/page.tsx` |
-| Testes | `lib/favoritos.test.ts`, `lib/favoritos-listas.test.ts`, `lib/preferencias.test.ts` |
+| Testes | `lib/favoritos.test.ts`, `lib/favoritos-listas.test.ts`, `lib/preferencias.test.ts`, `lib/site-do-cliente-fase3.test.ts` |
