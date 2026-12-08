@@ -48,6 +48,8 @@ export const PERFIL_GOOGLE = {
    * não na Brokers Jundiaí, que é outra empresa (briefing de 28/10/2026).
    */
   avaliacoes: 'https://search.google.com/local/reviews?placeid=ChIJzwx0oBwlz5QRJY8XAE4y9fA',
+  /** A janela de escrever uma avaliação, no mesmo perfil. */
+  avaliar: 'https://search.google.com/local/writereview?placeid=ChIJzwx0oBwlz5QRJY8XAE4y9fA',
   latitude: -23.1879705,
   longitude: -46.9651952,
   horario: [

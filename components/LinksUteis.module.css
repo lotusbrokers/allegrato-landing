@@ -1,0 +1,318 @@
+/* /links-uteis. Medidas e cores do arquivo "Lotus Links.html". */
+
+/* O fundo do site é creme e apareceria ao puxar a página além da borda, no celular. */
+:global(body):has(.pagina) {
+  background: #15241c;
+}
+
+.pagina {
+  min-height: 100vh;
+  background: #15241c;
+  color: #f7f2e8;
+}
+
+.pagina a:focus-visible {
+  outline: 2px solid #cdab6e;
+  outline-offset: 3px;
+}
+
+.topo {
+  position: relative;
+  overflow: hidden;
+}
+
+/*
+ * A foto é uma faixa, com o horizonte logo abaixo do logo em qualquer largura.
+ * O verde fecha atrás do texto e no pé da foto, nunca em cima dos prédios
+ * (pedido da Lotus em 07/12/2026).
+ */
+.foto,
+.veu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(410px, 34vw, 540px);
+}
+
+.foto {
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.veu {
+  background:
+    radial-gradient(ellipse 560px 270px at 50% 450px, #15241c 45%, rgba(21, 36, 28, 0) 100%),
+    linear-gradient(180deg, rgba(21, 36, 28, 0.12) 0%, rgba(21, 36, 28, 0.12) 48%, #15241c 98%);
+}
+
+.abertura {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 22px 26px;
+  text-align: center;
+}
+
+.logo {
+  width: 220px;
+  max-width: 66%;
+  height: auto;
+  margin-bottom: 172px;
+  filter: drop-shadow(0 0 1px rgba(21, 36, 28, 0.9)) drop-shadow(0 6px 22px rgba(21, 36, 28, 0.45));
+}
+
+.sobretitulo {
+  margin: 0 0 14px;
+  color: #cdab6e;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.abertura h1 {
+  margin: 0 0 14px;
+  font-family: 'Fraunces', serif;
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.abertura em {
+  color: #cdab6e;
+  white-space: nowrap;
+}
+
+.chamada {
+  max-width: 360px;
+  margin: 0 0 24px;
+  color: rgba(247, 242, 232, 0.82);
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.redondas {
+  display: flex;
+  gap: 10px;
+}
+
+.redondas a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(247, 242, 232, 0.3);
+  border-radius: 50%;
+  background: rgba(21, 36, 28, 0.35);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s;
+}
+
+.redondas a:hover {
+  border-color: #cdab6e;
+  background: #cdab6e;
+  color: #15241c;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 22px 40px;
+}
+
+.links h2 {
+  margin: 14px 0 0;
+  color: #cdab6e;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.principal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  border-radius: 40px;
+  background: #b18a4a;
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.6);
+  color: #15241c;
+  font-size: 15.5px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.principal:hover {
+  background: #cdab6e;
+  transform: translateY(-2px);
+}
+
+.principal strong {
+  flex: 1;
+}
+
+.principal span {
+  font-size: 17px;
+}
+
+/* O fundo translúcido dos links secundários. */
+.vidro {
+  border: 1px solid rgba(247, 242, 232, 0.16);
+  background: rgba(247, 242, 232, 0.07);
+  transition: all 0.2s;
+}
+
+.vidro:hover {
+  border-color: #cdab6e;
+  background: rgba(247, 242, 232, 0.12);
+}
+
+.vidro svg {
+  flex-shrink: 0;
+  width: 22px;
+  color: #cdab6e;
+}
+
+.quadros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quadros a {
+  padding: 15px 6px;
+  border-radius: 18px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.quadros strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(12.5px, 3.75vw, 17px);
+  font-weight: 400;
+}
+
+.quadros span {
+  display: block;
+  color: rgba(247, 242, 232, 0.62);
+  font-size: clamp(10px, 2.95vw, 11.5px);
+  line-height: 1.35;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  border-radius: 40px;
+  white-space: nowrap;
+}
+
+.linha strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.linha .nota {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(247, 242, 232, 0.55);
+  font-size: 12.5px;
+  text-align: right;
+  text-overflow: ellipsis;
+}
+
+.linha span:last-child,
+.legenda > span:last-child {
+  color: #cdab6e;
+}
+
+.site {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  transition: transform 0.25s;
+}
+
+.site:hover {
+  transform: translateY(-3px);
+}
+
+.site img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.legenda {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: linear-gradient(180deg, rgba(21, 36, 28, 0) 30%, rgba(21, 36, 28, 0.9) 100%);
+  font-size: 18px;
+}
+
+.legenda > span:first-child {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.legenda small {
+  display: block;
+  margin-bottom: 5px;
+  color: #cdab6e;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.siga {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.siga a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 10px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.legal {
+  margin: 8px 0 0;
+  color: rgba(247, 242, 232, 0.55);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
