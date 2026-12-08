@@ -170,12 +170,13 @@ export default function PortalDosLagos() {
           interest: 'Portal dos Lagos',
           message: inter,
         });
+        // Sem emoji: o wa.me troca por "�" antes de a mensagem chegar.
         const msg =
           '*Novo contato, Portal dos Lagos*\n\n' +
-          '👤 Nome: ' + nome + '\n' +
-          '📱 Telefone: ' + tel + '\n' +
-          (email ? '✉️ E-mail: ' + email + '\n' : '') +
-          '⭐ Interesse: ' + inter + '\n\n' +
+          'Nome: ' + nome + '\n' +
+          'Telefone: ' + tel + '\n' +
+          (email ? 'E-mail: ' + email + '\n' : '') +
+          'Interesse: ' + inter + '\n\n' +
           'Enviado pelo site do Portal dos Lagos.';
         const url = waURL(msg);
         const link = $('#okLink');
