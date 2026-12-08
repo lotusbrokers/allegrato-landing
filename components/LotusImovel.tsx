@@ -5,6 +5,7 @@ import { imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
 import { demonstrativoDe, temAreaDeTerreno } from '@/lib/tipologia';
 import CtaSimulacao from './CtaSimulacao';
 import MapaEmbed from './MapaEmbed';
+import { useFavoritos } from './favoritos/useFavoritos';
 import { guiaDoBairro } from '@/lib/bairros';
 import { paginaDaCidade } from '@/lib/recortes-busca';
 
@@ -371,8 +372,7 @@ export default function LotusImovel({
 
   const faqData = buildFaq(data);
 
-  // state = { saved, formDone, fotoAberta, valor, openFaq }
-  const [saved, setSaved] = useState(false);
+  // state = { formDone, fotoAberta, valor, openFaq }
   const [formDone, setFormDone] = useState(false);
   // Foto da galeria aberta em tela cheia (null = fechada).
   const [fotoAberta, setFotoAberta] = useState<number | null>(null);
@@ -416,9 +416,11 @@ export default function LotusImovel({
     toggle: () => setOpenFaq((prev) => (prev === idx ? -1 : idx)),
   }));
 
+  // "Salvar" do cabeçalho: a mesma lista do coração da busca.
+  const favoritos = useFavoritos();
+  const salvo = favoritos.codigos?.includes(data.codigo_imovel) ?? false;
+
   // Handlers derivados (mesmos do render context do estático).
-  const toggleSave = () => setSaved((s) => !s);
-  const saveLabel = saved ? 'Salvo' : 'Salvar';
   const submitForm = (e: React.FormEvent) => {
     if (e && e.preventDefault) e.preventDefault();
     sendLead(
@@ -451,9 +453,9 @@ export default function LotusImovel({
         ctaHref={waLink}
         rightSlot={
           <div style={parseStyle('display:flex;align-items:center;gap:14px;')}>
-            <button onClick={toggleSave} style={parseStyle('display:inline-flex;align-items:center;gap:7px;background:none;border:none;color:rgba(247,242,232,.85);font-size:14px;font-weight:500;cursor:pointer;')}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill={saved ? '#cdab6e' : 'none'} stroke="currentColor" strokeWidth="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-              {saveLabel}
+            <button type="button" aria-pressed={salvo} onClick={() => favoritos.alternar(data.codigo_imovel, `${data.codigo_imovel} · ${titulo}`)} style={parseStyle('display:inline-flex;align-items:center;gap:7px;padding:13px 6px;margin:-12px 0;background:none;border:none;color:rgba(247,242,232,.85);font-size:14px;font-weight:500;cursor:pointer;')}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill={salvo ? '#cdab6e' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+              {salvo ? 'Salvo' : 'Salvar'}
             </button>
             <Hoverable as="a" href={waLink} target="_blank" rel="noopener" baseStyle={parseStyle('display:inline-flex;align-items:center;gap:7px;background:#b18a4a;color:#15241c;font-weight:600;font-size:14px;padding:9px 17px;border-radius:40px;transition:background .2s;')} hoverStyle={parseStyle('background:#cdab6e')}>Falar com um especialista</Hoverable>
           </div>
@@ -791,6 +793,8 @@ export default function LotusImovel({
           onFechar={() => setFotoAberta(null)}
         />
       )}
+
+      {favoritos.elementos}
     </div>
   );
 }

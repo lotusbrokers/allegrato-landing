@@ -1,3 +1,4 @@
+import { pastaDasContas } from './lib/favoritos/pasta.mjs';
 import { siteIndexavel } from './lib/indexacao.mjs';
 import { redirecionamentosDoJapi } from './lib/redirecionamento-japi.mjs';
 import { redirecionamentosDosPostsFundidos } from './lib/posts-fundidos.mjs';
@@ -9,6 +10,8 @@ const indexavel = siteIndexavel();
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Diz ao navegador se os favoritos têm cadastro (docs/favoritos.md).
+  env: { FAVORITOS_COM_CADASTRO: pastaDasContas() ? '1' : '' },
   // Domínio sem www responde 200 com o mesmo conteúdo (o proxy entrega os dois
   // hosts a este servidor). Canonical já apontava para o www, mas o certo é o
   // redirect: um endereço só, sem depender de o robô honrar o canonical.

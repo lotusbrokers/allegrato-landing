@@ -1,0 +1,119 @@
+/* Cartão de imóvel da busca e dos favoritos (components/CartaoImovel.tsx). */
+
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 36px -28px rgba(21, 36, 28, 0.36);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 54px -30px rgba(21, 36, 28, 0.46);
+}
+
+.elo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Contorno por dentro: o cartão corta o que passa da borda. */
+.elo:focus-visible {
+  outline: 3px solid #a07a3c;
+  outline-offset: -3px;
+}
+
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #1d3a2c, #3f6249);
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: #b18a4a;
+  color: #15241c;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dados {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 18px 20px;
+}
+
+.preco {
+  color: #1d3a2c;
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.lugar {
+  margin-top: 7px;
+  color: #15241c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lugar span {
+  color: #8aa593;
+  font-weight: 400;
+}
+
+.medidas {
+  margin-top: 4px;
+  color: #3f6249;
+  font-size: 13px;
+}
+
+.resumo {
+  margin-top: 10px;
+  color: #8aa593;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* O círculo tem 34px; a área de toque, 44px. */
+.coracao {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 242, 232, 0.92) 16.5px, transparent 17px);
+  cursor: pointer;
+}
+
+.coracao:focus-visible {
+  outline: 3px solid #a07a3c;
+  outline-offset: -3px;
+}

@@ -129,7 +129,7 @@ assert.equal(consentimentoValido('true', '2026-09-30T12:00:00.000Z'), false, 's�
 assert.equal(consentimentoValido(true, 'não-é-data'), false, 'precisa de instante legível');
 assert.equal(consentimentoValido(true, undefined), false, 'precisa do instante');
 
-/* ---------- leadDoPortal (formulários de imóvel, condomínio, lançamentos e corretores) ---------- */
+/* ---------- leadDoPortal (formulários das páginas do portal) ---------- */
 const agora = new Date('2026-10-18T15:00:00.000Z');
 const CONSENTIMENTO = 'Consentimento LGPD: sim, em 2026-10-18T15:00:00.000Z.';
 
@@ -185,8 +185,28 @@ assert.equal(
   `Corretor escolhido: Mariana Mamede · Quero vender · código do corretor: k7m2qx · ${CONSENTIMENTO}`,
 );
 
-// os quatro passam na regra de consentimento da rota e no formato de source dela
-for (const p of [imovel, condominio, lancamentos, corretores]) {
+// "Salvar esta busca": só o WhatsApp, com os filtros no interesse
+const busca = buildLeadPayload(
+  leadDoPortal('busca', { phone: '11999998888', interest: 'Busca salva: Imóveis à venda · Casa · até R$ 1 mi' }, null, agora),
+);
+assert.equal(busca.data.id, 'portal:landing_lotus-busca:5511999998888');
+assert.equal(busca.data.interest, 'Busca salva: Imóveis à venda · Casa · até R$ 1 mi');
+assert.equal(busca.data.message, CONSENTIMENTO);
+
+// favoritos: a data de nascimento vai no message, porque o contrato não tem campo para ela
+const favoritos = buildLeadPayload(
+  leadDoPortal(
+    'favoritos',
+    { name: 'Eva', phone: '11999998888', email: 'eva@exemplo.com', interest: 'AP0683 · Apartamento em Centro', detalhes: ['Data de nascimento: 05/09/1985'] },
+    null,
+    agora,
+  ),
+);
+assert.equal(favoritos.data.source, 'landing_lotus-favoritos');
+assert.equal(favoritos.data.message, `Data de nascimento: 05/09/1985 · ${CONSENTIMENTO}`);
+
+// todos passam na regra de consentimento da rota e no formato de source dela
+for (const p of [imovel, condominio, lancamentos, corretores, busca, favoritos]) {
   assert.match(p.data.source, /^landing_[a-z0-9-]{1,48}$/);
 }
 const declarado = leadDoPortal('imovel', { name: 'Ana', phone: '1', interest: 'x' }, null, agora);

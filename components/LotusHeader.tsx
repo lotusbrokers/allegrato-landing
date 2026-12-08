@@ -66,6 +66,7 @@ export const NAV_ITEMS: { key: Exclude<LotusNavKey, null>; label: string; href: 
  */
 export const NAV_ITENS_LATERAIS: { key: string; label: string; href: string }[] = [
   { key: 'condominios', label: 'Condomínios', href: '/lotus-condominio' },
+  { key: 'favoritos', label: 'Meus favoritos', href: '/lotus-favoritos' },
   // Entrada dos corretores (login da Dashboard). As landings levam o mesmo link no RodapeLotus.
   { key: 'area-do-corretor', label: 'Área do Corretor', href: '/area-do-corretor' },
 ];

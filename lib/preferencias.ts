@@ -1,55 +1,34 @@
-import { readConsent } from './consent';
+import { CONSENT_EVENT, readConsent } from './consent';
+import { lerCodigos } from './favoritos/regras';
 
 /**
- * Favoritos e buscas salvas do visitante, no navegador dele.
+ * Os favoritos que este navegador conhece, no localStorage.
  *
- * O botão "Salvar esta busca" existia e não guardava nada; os favoritos viviam
- * em useState e sumiam ao recarregar a página. Aqui eles passam a persistir.
+ * Com o cadastro ligado (ver docs/favoritos.md), a lista que vale é a da conta,
+ * no servidor; a daqui é uma cópia, para o coração já aparecer preenchido. Sem
+ * cadastro, a lista é esta.
  *
- * ONDE: localStorage, no próprio navegador. Nada vai para servidor, então não
- * há dado pessoal trafegando nem base a proteger. É a opção mais privada que
- * atende ao pedido.
- *
- * CONSENTIMENTO: guardar preferência que a pessoa pediu explicitamente é
- * armazenamento FUNCIONAL, não marketing — a LGPD não exige consentimento para
- * executar o que o titular solicitou. Mesmo assim exigimos que ela já tenha
- * respondido o banner (aceitando tudo OU só o essencial), porque enquanto não
- * respondeu não sabemos se ela quer que o site guarde qualquer coisa. Recusar
- * os não-essenciais NÃO desliga favoritos: seria punir quem recusou analytics
- * tirando uma funcionalidade que ela pediu.
+ * CONSENTIMENTO: guardar o que a pessoa pediu é armazenamento FUNCIONAL, não
+ * marketing, e recusar os cookies não-essenciais não desliga os favoritos. Mesmo
+ * assim, enquanto ela não respondeu o banner, a lista fica só na memória da
+ * página e é gravada quando ela responde, aceitando ou recusando. Quem fez o
+ * cadastro já autorizou guardar a lista e não espera o banner.
  *
  * O acesso é sempre em try/catch: navegação privada e "bloquear dados de site"
  * fazem o localStorage lançar em vez de devolver vazio.
  */
 
 const CHAVE_FAVORITOS = 'lotus_favoritos_v1';
-const CHAVE_BUSCAS = 'lotus_buscas_v1';
-const MAX_BUSCAS = 10;
+const CHAVE_CONTA = 'lotus_favoritos_conta';
 
-export type BuscaSalva = {
-  /** Query string da busca, ex "tipo=Apartamento&cidade=Jundiaí". */
-  query: string;
-  /** Rótulo legível, montado pelos chips ativos. */
-  rotulo: string;
-  /** ISO. String para serializar sem conversão. */
-  em: string;
-};
+/** O que ainda não pôde ser gravado; null quando o localStorage está em dia. */
+let naMemoria: string[] | null = null;
 
-/** A pessoa já respondeu o banner? Só depois disso o site guarda algo. */
-export function podeGuardar(): boolean {
+function ler(chave: string): unknown {
   try {
-    return readConsent() !== null;
+    return JSON.parse(window.localStorage.getItem(chave) ?? 'null');
   } catch {
-    return false;
-  }
-}
-
-function ler<T>(chave: string, vazio: T): T {
-  try {
-    const cru = window.localStorage.getItem(chave);
-    return cru ? (JSON.parse(cru) as T) : vazio;
-  } catch {
-    return vazio;
+    return null;
   }
 }
 
@@ -63,44 +42,42 @@ function gravar(chave: string, valor: unknown): boolean {
   }
 }
 
-/* ---------------------------------- favoritos --------------------------- */
+/** A pessoa já respondeu o banner ou fez o cadastro? Só depois disso o site guarda algo. */
+export function podeGuardar(): boolean {
+  return readConsent() !== null || temConta();
+}
 
 export function lerFavoritos(): string[] {
-  if (!podeGuardar()) return [];
-  return ler<string[]>(CHAVE_FAVORITOS, []);
+  return naMemoria ?? lerCodigos(ler(CHAVE_FAVORITOS));
 }
 
-/** Alterna e devolve a lista resultante. Sem consentimento, não grava. */
-export function alternarFavorito(codigo: string): string[] {
-  const atuais = lerFavoritos();
-  const novos = atuais.includes(codigo)
-    ? atuais.filter((c) => c !== codigo)
-    : [...atuais, codigo];
-  if (podeGuardar()) gravar(CHAVE_FAVORITOS, novos);
-  return novos;
-}
-
-/* -------------------------------- buscas salvas ------------------------- */
-
-export function lerBuscas(): BuscaSalva[] {
-  if (!podeGuardar()) return [];
-  return ler<BuscaSalva[]>(CHAVE_BUSCAS, []);
+export function guardarFavoritos(codigos: string[]): void {
+  if (podeGuardar() && gravar(CHAVE_FAVORITOS, codigos)) {
+    naMemoria = null;
+    return;
+  }
+  if (!naMemoria) window.addEventListener(CONSENT_EVENT, () => guardarFavoritos(lerFavoritos()), { once: true });
+  naMemoria = codigos;
 }
 
 /**
- * Salva uma busca. A mesma query salva de novo sobe para o topo em vez de
- * duplicar, e a lista é limitada: guardar busca antiga sem limite só enche o
- * storage de coisa que ninguém vai reabrir.
+ * Este navegador está conectado a uma conta dos favoritos? É só um lembrete,
+ * para não perguntar ao servidor a cada visita de quem nunca se cadastrou: quem
+ * decide é o cookie da sessão, que o script da página não lê.
  */
-export function salvarBusca(query: string, rotulo: string, agora: string): BuscaSalva[] {
-  const atuais = lerBuscas().filter((b) => b.query !== query);
-  const novas = [{ query, rotulo, em: agora }, ...atuais].slice(0, MAX_BUSCAS);
-  if (podeGuardar()) gravar(CHAVE_BUSCAS, novas);
-  return novas;
+export function temConta(): boolean {
+  return ler(CHAVE_CONTA) === true;
 }
 
-export function removerBusca(query: string): BuscaSalva[] {
-  const novas = lerBuscas().filter((b) => b.query !== query);
-  if (podeGuardar()) gravar(CHAVE_BUSCAS, novas);
-  return novas;
+/** Entrou ou se cadastrou: `codigos` é a lista da conta. */
+export function lembrarConta(codigos: string[]): void {
+  gravar(CHAVE_CONTA, true);
+  guardarFavoritos(codigos);
+}
+
+/** Saiu: a lista da conta não continua à vista de quem usar este navegador. */
+export function esquecerConta(): void {
+  // Nesta ordem: é ter conta que autoriza gravar a lista vazia sem o banner.
+  guardarFavoritos([]);
+  gravar(CHAVE_CONTA, false);
 }

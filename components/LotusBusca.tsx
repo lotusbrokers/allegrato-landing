@@ -1,6 +1,5 @@
 'use client';
-import { footerLegalLine } from '@/lib/site';
-import { imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
+import { imagemOtimizada } from '@/lib/imagem-otimizada';
 
 /**
  * LotusBusca — porte 1:1 de lotus-busca (mecanismo dc-runtime) para React.
@@ -26,11 +25,15 @@ import React, {
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import CartaoImovel, { medidasDoImovel } from './CartaoImovel';
 import LotusHeader from './LotusHeader';
 import ConsentimentoLgpd from './ConsentimentoLgpd';
+import RodapeEnxuto from './RodapeEnxuto';
+import { useFavoritos } from './favoritos/useFavoritos';
+import { codigoDestaAba } from '@/lib/corretor-do-link';
+import { erroDoTelefone } from '@/lib/favoritos/regras';
 import { interpretarBusca, passaNaBusca, rotuloDeValor, type FiltroDaBusca } from '@/lib/interpretar-busca';
-import { CONSENT_EVENT, reabrirPreferencias } from '@/lib/consent';
-import { alternarFavorito, lerBuscas, lerFavoritos, podeGuardar, salvarBusca, type BuscaSalva } from '@/lib/preferencias';
+import { leadDoPortal, sendLead } from '@/lib/lead';
 import type { ImovelBusca } from '@/lib/imoveis';
 
 // Chat do Atendimento Rápido — chunk só carrega quando o usuário abre o widget.
@@ -154,10 +157,6 @@ function ImageSlot({
 
 const WHATSAPP_DEFAULT = '5511926143393';
 
-// Imóveis reais do banco (aprovados). O shape vem de lib/imoveis (ImovelBusca);
-// aliás `Property` mantido para não renomear todos os usos internos.
-type Property = ImovelBusca;
-
 type Chip = FiltroDaBusca & { id: string };
 
 /* Estilos de segmento comprar/alugar (strings literais do fonte). */
@@ -202,14 +201,12 @@ export default function LotusBusca({
   // state (espelha o `state` do dc-runtime)
   const [chips, setChips] = useState<Chip[]>([]);
   const [sortKey, setSortKey] = useState('rel');
-  const [favs, setFavs] = useState<Record<string, boolean>>({});
-  const [buscas, setBuscas] = useState<BuscaSalva[]>([]);
-  const [consentiu, setConsentiu] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [liaOpen, setLiaOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
   const [savedDone, setSavedDone] = useState(false);
   const [mapMobile, setMapMobile] = useState(false);
+  const favoritos = useFavoritos();
 
   // refs
   const rootRef = useRef<HTMLDivElement>(null);
@@ -329,37 +326,7 @@ export default function LotusBusca({
   else if (sortKey === 'priceDesc') list.sort((a, b) => b.priceNum - a.priceNum);
   else if (sortKey === 'recent') list.sort((a, b) => b.recent - a.recent);
 
-  const mkSpecs = (r: Property) =>
-    (r.beds ? r.beds + (r.beds > 1 ? ' dorms' : ' dorm') + ' · ' : '') +
-    r.area +
-    ' m²' +
-    (r.vagas ? ' · ' + r.vagas + (r.vagas > 1 ? ' vagas' : ' vaga') : '');
-
-  const resultsView = list.map((r) => ({
-    ...r,
-    href: '/lotus-imovel/' + r.codigo,
-    specs: mkSpecs(r),
-    fav: !!favs[r.id],
-    notFav: !favs[r.id],
-    onEnter: () => highlight(r.id, true),
-    onLeave: () => highlight(r.id, false),
-    toggleFav: (e: React.MouseEvent) => {
-      // Card virou <a>: impede que favoritar dispare a navegação.
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      // Grava no navegador: antes o favorito sumia ao recarregar.
-      const novos = alternarFavorito(r.id);
-      setFavs(Object.fromEntries(novos.map((c) => [c, true])));
-      if (!podeGuardar()) reabrirPreferencias();
-    },
-    selectPin: () => setSelectedId(r.id),
-  }));
-
-  const selRaw = imoveis.find((r) => r.id === selectedId);
-  const selected = selRaw ? { ...selRaw, specs: mkSpecs(selRaw) } : null;
-  const favCount = Object.values(favs).filter(Boolean).length;
+  const selected = imoveis.find((r) => r.id === selectedId);
 
   const vCity = (() => {
     const c = chips.find((x) => x.kind === 'loc');
@@ -402,64 +369,18 @@ export default function LotusBusca({
   const closeSelected = () => setSelectedId(null);
 
   const toggleSaved = () => {
-    // Sem resposta ao banner ainda, pede a escolha antes de guardar.
-    if (!podeGuardar()) {
-      reabrirPreferencias();
-      return;
-    }
     setSavedOpen((s) => !s);
     setSavedDone(false);
   };
-  /* Favoritos e buscas salvas: persistem no navegador (lib/preferencias.ts).
-   *
-   * Antes o botão "Salvar esta busca" só abria um painel e os favoritos viviam
-   * em useState, sumindo ao recarregar. Agora ambos são lidos na montagem e
-   * gravados a cada mudança.
-   *
-   * Guardar só começa depois que a pessoa respondeu o banner de cookies. Se ela
-   * ainda não respondeu, clicar em salvar reabre o banner em vez de gravar às
-   * escondidas ou falhar em silêncio. Recusar os não-essenciais NÃO desliga a
-   * funcionalidade: favorito é armazenamento funcional, pedido pelo titular. */
-  useEffect(() => {
-    const favoritos = lerFavoritos();
-    if (favoritos.length) setFavs(Object.fromEntries(favoritos.map((c) => [c, true])));
-    setBuscas(lerBuscas());
-    setConsentiu(podeGuardar());
-    const aoConsentir = () => {
-      setConsentiu(podeGuardar());
-      setFavs(Object.fromEntries(lerFavoritos().map((c) => [c, true])));
-      setBuscas(lerBuscas());
-    };
-    window.addEventListener(CONSENT_EVENT, aoConsentir);
-    return () => window.removeEventListener(CONSENT_EVENT, aoConsentir);
-  }, []);
-
-  /** Rótulo legível da busca atual, a partir dos filtros ativos. */
-  const rotuloDaBusca = () => {
-    const partes = chips.map((c) => c.label);
-    partes.unshift('Comprar');
-    return partes.join(' · ');
-  };
-
-  /** Query da busca atual, para reabrir depois no mesmo estado. */
-  const queryDaBusca = () => {
-    const p = new URLSearchParams();
-    for (const c of chips) {
-      if (c.kind === 'type') p.set('tipo', String(c.val));
-      else if (c.kind === 'loc') p.set('bairro', String(c.val));
-      else if (c.kind === 'priceMin') p.set('min', String(c.val));
-      else if (c.kind === 'priceMax') p.set('max', String(c.val));
-      else if (c.kind === 'beds') p.set('dorms', String(c.val));
-      else if (c.kind === 'texto') p.set('q', c.val);
-    }
-    return p.toString();
-  };
 
   const savedForm = !savedDone;
-  const submitSaved = (e: React.FormEvent) => {
-    if (e && e.preventDefault) e.preventDefault();
-    // A data vem de fora da lib para ela permanecer pura e testavel.
-    setBuscas(salvarBusca(queryDaBusca(), rotuloDaBusca(), new Date().toISOString()));
+  // O pedido vai para a Dashboard como lead, com os filtros, para o corretor ou
+  // a Lia avisar. Até 08/12/2026 o WhatsApp digitado aqui era descartado.
+  const submitSaved = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const criterios = [titulo ?? 'Imóveis à venda', ...chips.map((c) => c.label)].join(' · ');
+    const phone = String(new FormData(e.currentTarget).get('whatsapp'));
+    sendLead(leadDoPortal('busca', { phone, interest: 'Busca salva: ' + criterios }, codigoDestaAba()));
     setSavedDone(true);
   };
 
@@ -481,10 +402,10 @@ export default function LotusBusca({
         maxWidth={1480}
         rightSlot={
           <div style={parseStyle('display:flex;align-items:center;gap:14px;')}>
-            <button onClick={toggleSaved} style={parseStyle('display:inline-flex;align-items:center;gap:7px;background:none;border:none;color:rgba(247,242,232,.85);font-size:14px;font-weight:500;cursor:pointer;')}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-              Favoritos <span style={parseStyle('background:#b18a4a;color:#15241c;font-size:11px;font-weight:700;border-radius:20px;padding:1px 7px;')}>{favCount}</span>
-            </button>
+            <Link href="/lotus-favoritos" style={parseStyle('display:inline-flex;align-items:center;gap:7px;padding:13px 0;margin:-13px 0;color:rgba(247,242,232,.85);font-size:14px;font-weight:500;')}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+              Favoritos <span style={parseStyle('background:#b18a4a;color:#15241c;font-size:11px;font-weight:700;border-radius:20px;padding:1px 7px;')}>{favoritos.codigos?.length ?? 0}</span>
+            </Link>
             <Hoverable as="a" href={waLink} target="_blank" rel="noopener" baseStyle={parseStyle('display:inline-flex;align-items:center;gap:7px;background:#b18a4a;color:#15241c;font-weight:600;font-size:14px;padding:9px 17px;border-radius:40px;transition:background .2s;')} hoverStyle={parseStyle('background:#cdab6e')}>Falar com um especialista</Hoverable>
           </div>
         }
@@ -587,40 +508,14 @@ export default function LotusBusca({
 
           {hasResults && (
             <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;')}>
-              {resultsView.map((r, i) => (
-                <Hoverable
+              {list.map((r, i) => (
+                <CartaoImovel
                   key={r.id}
-                  as="a"
-                  href={r.href}
-                  target="_top"
-                  aria-label={'Ver ' + r.type + ' em ' + r.neighborhood + ', ' + r.city + ', ' + r.price}
-                  id={'card-' + r.id}
-                  onMouseEnter={r.onEnter}
-                  onMouseLeave={r.onLeave}
-                  baseStyle={parseStyle('position:relative;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 36px -28px rgba(21,36,28,.36);transition:transform .25s ease, box-shadow .25s ease;cursor:pointer;')}
-                  hoverStyle={parseStyle('transform:translateY(-3px);box-shadow:0 26px 54px -30px rgba(21,36,28,.46)')}
-                >
-                  <div style={parseStyle('position:relative;aspect-ratio:4/3;background:#1d3a2c;')}>
-                    <ImageSlot id={r.slot} src={r.img} prioridade={i === 0} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={r.type + ' · ' + r.neighborhood} />
-                    {r.badge && (
-                      <span style={parseStyle('position:absolute;top:12px;left:12px;background:#b18a4a;color:#15241c;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:30px;')}>{r.badge}</span>
-                    )}
-                    <button type="button" onClick={r.toggleFav} aria-label="Favoritar" style={parseStyle('position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(247,242,232,.92);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;')}>
-                      {r.fav && (
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="#b18a4a" stroke="#b18a4a" strokeWidth="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-                      )}
-                      {r.notFav && (
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3f6249" strokeWidth="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-                      )}
-                    </button>
-                  </div>
-                  <div style={parseStyle('padding:16px 18px 20px;display:flex;flex-direction:column;flex:1;')}>
-                    <div style={parseStyle("font-family:'Fraunces',serif;font-size:21px;color:#1d3a2c;font-weight:400;line-height:1;")}>{r.price}</div>
-                    <div style={parseStyle('font-size:13px;font-weight:600;color:#15241c;margin-top:7px;')}>{r.type} · {r.neighborhood} <span style={parseStyle('color:#8aa593;font-weight:400;')}>· {r.city}</span></div>
-                    <div style={parseStyle('font-size:13px;color:#3f6249;margin-top:4px;')}>{r.specs}</div>
-                    <div style={parseStyle('font-size:12.5px;color:#8aa593;margin-top:10px;line-height:1.45;')}>{r.resumo}</div>
-                  </div>
-                </Hoverable>
+                  imovel={r}
+                  prioridade={i === 0}
+                  favorito={favoritos.codigos?.includes(r.codigo) ?? false}
+                  aoFavoritar={favoritos.alternar}
+                />
               ))}
             </div>
           )}
@@ -669,8 +564,8 @@ export default function LotusBusca({
               <button style={parseStyle('position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1d3a2c;color:#f7f2e8;border:none;border-radius:40px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -12px rgba(21,36,28,.6);')}>Buscar nesta área</button>
 
               {/* price pins */}
-              {resultsView.map((r) => (
-                <button key={r.id} id={'pin-' + r.id} onMouseEnter={r.onEnter} onMouseLeave={r.onLeave} onClick={r.selectPin} style={parseStyle('position:absolute;left:' + r.x + ';top:' + r.y + ';transform:translate(-50%,-100%);background:#1d3a2c;color:#f7f2e8;border:2px solid #f7f2e8;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(21,36,28,.7);transition:transform .18s ease, background .18s ease;z-index:1;')}>{r.pinLabel}</button>
+              {list.map((r) => (
+                <button key={r.id} id={'pin-' + r.id} onMouseEnter={() => highlight(r.id, true)} onMouseLeave={() => highlight(r.id, false)} onClick={() => setSelectedId(r.id)} style={parseStyle('position:absolute;left:' + r.x + ';top:' + r.y + ';transform:translate(-50%,-100%);background:#1d3a2c;color:#f7f2e8;border:2px solid #f7f2e8;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(21,36,28,.7);transition:transform .18s ease, background .18s ease;z-index:1;')}>{r.pinLabel}</button>
               ))}
 
               {/* mini-card */}
@@ -683,7 +578,7 @@ export default function LotusBusca({
                   <div style={parseStyle('padding:14px 16px 16px;')}>
                     <div style={parseStyle("font-family:'Fraunces',serif;font-size:19px;color:#1d3a2c;")}>{selected.price}</div>
                     <div style={parseStyle('font-size:12.5px;font-weight:600;color:#15241c;margin-top:5px;')}>{selected.type} · {selected.neighborhood}</div>
-                    <div style={parseStyle('font-size:12.5px;color:#3f6249;margin-top:3px;')}>{selected.specs}</div>
+                    <div style={parseStyle('font-size:12.5px;color:#3f6249;margin-top:3px;')}>{medidasDoImovel(selected)}</div>
                     <a href="#" style={parseStyle('display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#b18a4a;font-weight:600;font-size:13px;')}>Ver imóvel <span>→</span></a>
                   </div>
                 </div>
@@ -695,32 +590,23 @@ export default function LotusBusca({
 
       {complemento}
 
-      {/* ===== FOOTER (slim) ===== */}
-      <footer data-rodape-portal="" style={parseStyle('background:#15241c;padding:40px 32px;margin-top:24px;')}>
-        <div style={parseStyle('max-width:1480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;')}>
-          <div style={parseStyle('display:flex;align-items:center;gap:11px;')}>
-            <img {...logoLotus()} alt="Lotus Brokers" width={800} height={300} loading="lazy" style={{ height: 34, width: 'auto', display: 'block' }} />
-            <span style={parseStyle("font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:rgba(247,242,232,.8);")}>Grandes histórias têm endereço.</span>
-          </div>
-          <div style={parseStyle('font-size:12.5px;color:rgba(247,242,232,.5);')}>{footerLegalLine()}</div>
-        </div>
-      </footer>
+      <RodapeEnxuto />
 
       {/* ===== SAVED SEARCH TOAST ===== */}
       {savedOpen && (
-        <div style={parseStyle('position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:80;background:#1d3a2c;color:#f7f2e8;border-radius:16px;box-shadow:0 24px 60px -22px rgba(21,36,28,.6);padding:20px 24px;width:340px;max-width:calc(100vw - 40px);')}>
+        <div style={parseStyle('position:fixed;left:50%;bottom:calc(28px + var(--lt-banner-h, 0px));transform:translateX(-50%);z-index:80;background:#1d3a2c;color:#f7f2e8;border-radius:16px;box-shadow:0 24px 60px -22px rgba(21,36,28,.6);padding:20px 24px;width:340px;max-width:calc(100vw - 40px);')}>
           <div style={parseStyle('display:flex;align-items:flex-start;justify-content:space-between;gap:12px;')}>
             <div style={parseStyle('font-size:15px;font-weight:600;')}>Salvar esta busca</div>
-            <button onClick={toggleSaved} style={parseStyle('background:none;border:none;color:rgba(247,242,232,.7);font-size:18px;cursor:pointer;line-height:1;')}>×</button>
+            <button onClick={toggleSaved} aria-label="Fechar" style={parseStyle('background:none;border:none;color:rgba(247,242,232,.7);font-size:18px;cursor:pointer;line-height:1;')}>×</button>
           </div>
           <p style={parseStyle('font-size:13px;color:rgba(247,242,232,.7);font-weight:300;margin:8px 0 14px;')}>Deixe seu WhatsApp e a gente te avisa quando entrar um imóvel no seu critério.</p>
           {savedDone && (
-            <div style={parseStyle('background:rgba(205,171,110,.16);border:1px solid rgba(205,171,110,.4);border-radius:10px;padding:12px;font-size:13.5px;color:#cdab6e;text-align:center;')}>Pronto! Busca salva 🌿 Você será avisado primeiro.</div>
+            <div style={parseStyle('background:rgba(205,171,110,.16);border:1px solid rgba(205,171,110,.4);border-radius:10px;padding:12px;font-size:13.5px;color:#cdab6e;text-align:center;')}>Pronto! Anotamos sua busca 🌿 A gente avisa pelo WhatsApp.</div>
           )}
           {savedForm && (
             <form onSubmit={submitSaved} style={parseStyle('display:flex;flex-direction:column;gap:10px;')}>
               <div style={parseStyle('display:flex;gap:8px;')}>
-              <input type="text" required placeholder="(11) 99999-9999" style={parseStyle('flex:1;border:1px solid rgba(247,242,232,.25);background:rgba(247,242,232,.06);outline:none;color:#f7f2e8;font-size:14px;padding:11px 13px;border-radius:10px;')} />
+              <input name="whatsapp" type="tel" required maxLength={20} autoComplete="tel" aria-label="Seu WhatsApp com DDD" placeholder="(11) 99999-9999" onInput={(e) => e.currentTarget.setCustomValidity(erroDoTelefone(e.currentTarget.value))} style={parseStyle('flex:1;min-width:0;border:1px solid rgba(247,242,232,.25);background:rgba(247,242,232,.06);outline:none;color:#f7f2e8;font-size:14px;padding:11px 13px;border-radius:10px;')} />
               <button type="submit" style={parseStyle('background:#b18a4a;color:#15241c;font-weight:600;font-size:14px;padding:11px 16px;border:none;border-radius:10px;cursor:pointer;')}>Salvar</button>
               </div>
               <ConsentimentoLgpd tom="escuro" />
@@ -728,6 +614,8 @@ export default function LotusBusca({
           )}
         </div>
       )}
+
+      {favoritos.elementos}
 
       {/* ===== CONCIERGE + WHATSAPP ===== */}
       <div style={parseStyle('position:fixed;right:22px;bottom:22px;z-index:75;display:flex;flex-direction:column;align-items:flex-end;gap:12px;')}>

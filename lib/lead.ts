@@ -118,18 +118,19 @@ export function buildLeadPayload(lead: Lead): {
 }
 
 /**
- * Lead dos formulários das páginas do portal: imóvel, condomínio, lançamentos
- * e corretores. Até 18/10/2026 os quatro só mostravam "Recebido!" e não
+ * Lead dos formulários das páginas do portal: imóvel, condomínio, lançamentos,
+ * corretores e, desde 08/12/2026, "Salvar esta busca" e o cadastro dos
+ * favoritos. Até 18/10/2026 os quatro primeiros só mostravam "Recebido!" e não
  * mandavam nada; quem preenchia sumia.
  *
  * `source` é "landing_lotus-<página>": passa no SOURCE_RE da rota e não é
  * landing de lançamento (rota lotus-*), então o lead não ganha marca de
  * lançamento. O código do corretor que mandou o link vai no `message`, com o
  * mesmo marcador do WhatsApp, e o consentimento vai declarado porque o checkbox
- * dos quatro é obrigatório.
+ * de todos é obrigatório.
  */
 export function leadDoPortal(
-  pagina: 'imovel' | 'condominio' | 'lancamentos' | 'corretores',
+  pagina: 'imovel' | 'condominio' | 'lancamentos' | 'corretores' | 'busca' | 'favoritos',
   campos: Pick<Lead, 'name' | 'phone' | 'email' | 'interest'> & { detalhes?: string[] },
   codigoDoCorretor: string | null,
   agora = new Date(),

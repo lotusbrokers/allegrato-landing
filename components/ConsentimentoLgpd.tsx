@@ -24,13 +24,18 @@ import Link from 'next/link';
  *
  * `tom` acompanha o fundo do formulário: os de fundo escuro precisam de texto
  * claro, e o contraste foi conferido nos dois.
+ *
+ * `autorizacao` troca o fim da frase quando o formulário precisa dizer para quê
+ * usa os dados, como o cadastro dos favoritos.
  */
 export default function ConsentimentoLgpd({
   tom = 'claro',
   className,
+  autorizacao = 'e autorizo o tratamento dos meus dados para os fins informados.',
 }: {
   tom?: 'claro' | 'escuro';
   className?: string;
+  autorizacao?: string;
 }) {
   const escuro = tom === 'escuro';
   const cor = escuro ? 'rgba(247,242,232,.72)' : '#3f6249';
@@ -72,7 +77,7 @@ export default function ConsentimentoLgpd({
         >
           Política de Privacidade
         </Link>{' '}
-        e autorizo o tratamento dos meus dados para os fins informados.
+        {autorizacao}
       </span>
     </label>
   );
