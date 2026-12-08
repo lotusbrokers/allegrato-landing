@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { usePathname } from 'next/navigation';
 import { CLASSE_COM_CONSENTIMENTO, CONSENT_REABRIR, readConsent, writeConsent, type ConsentValue } from '@/lib/consent';
+import { ehPaginaDeCliente } from '@/lib/cliente-slug';
 
 // Banner de consentimento portado do <script> inline do estático lotus-cookies/index.html.
 // Exibe só quando não há cookie "lotus_consent"; a gravação + Consent Mode v2
@@ -57,6 +59,9 @@ export default function CookieConsent() {
   // true no servidor e na hidratação: o banner sai no HTML (ver o topo).
   const [visible, setVisible] = useState(true);
   const caixaRef = useRef<HTMLDivElement>(null);
+  // A página do cliente não tem medição de terceiros (ver Analytics), e o
+  // consentimento dela é o próprio, do registro de visitas.
+  const naPaginaDoCliente = ehPaginaDeCliente(usePathname() ?? '');
 
   useEffect(() => {
     setVisible(readConsent() === null);
@@ -114,7 +119,7 @@ export default function CookieConsent() {
     setVisible(false);
   }
 
-  if (!visible) return null;
+  if (!visible || naPaginaDoCliente) return null;
 
   return (
     // data-nosnippet: o texto do aviso vai no HTML de toda página e não deve

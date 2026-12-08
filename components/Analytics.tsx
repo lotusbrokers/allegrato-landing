@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { CONSENT_EVENT, readConsent, type ConsentValue } from '@/lib/consent';
 import { DOMINIO_OFICIAL } from '@/lib/indexacao.mjs';
+import { ehPaginaDeCliente } from '@/lib/cliente-slug';
 
 // Medição do site (Parte 1 do briefing 8h): GTM + GA4 + Clarity. O GA4 vai
 // direto pelo gtag.js desde 02/10/2026 (ver GA4_ID); antes ia pelo GTM.
@@ -143,6 +144,11 @@ fbq('init','${META_PIXEL_ID}');fbq('track','PageView');`}
 }
 
 export default function Analytics() {
+  const pathname = usePathname();
+  // Página pessoal do cliente (/<slug>/<token>): nenhuma medição de terceiros.
+  // O endereço tem o token de acesso, e o GA4 (até nos pings sem cookie), o
+  // Pixel e o Clarity o levariam para fora do site. Ver lib/cliente-slug.
+  if (pathname && ehPaginaDeCliente(pathname)) return null;
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: consentInit }} />

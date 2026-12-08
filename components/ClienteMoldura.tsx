@@ -145,8 +145,8 @@ export function ListaDePassos({ passos, titulo }: { passos: Passo[]; titulo: str
 }
 
 /**
- * Os arquivos do negócio. O link abre a rota que pede à Dash um endereço de vida
- * curta; sem arquivo, só a nota de espera, nunca um link quebrado.
+ * Os arquivos do negócio. O link leva ao cadastro e ao telefone, que vêm antes
+ * do arquivo; sem arquivo, só a nota de espera, nunca um link quebrado.
  */
 export function ListaDeArquivos({ arquivos }: { arquivos: ArquivoNaPagina[] }) {
   const linha: CSSProperties = { ...caixa, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', textDecoration: 'none', color: 'inherit' };

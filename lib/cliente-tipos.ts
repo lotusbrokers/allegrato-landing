@@ -68,7 +68,7 @@ export type EtapaDoJuridico = 'proposta_aceita' | 'contrato' | 'a_receber' | 're
 export type ResponsavelPelaEtapa = 'imobiliaria' | 'construtora' | 'cliente' | 'banco' | 'cartorio';
 
 /** Arquivos que a Lotus anexa ao negócio na Dash. O cliente só abre. */
-export type ArquivoDoNegocio = 'proposta' | 'proposta-assinada' | 'contrato' | 'matricula';
+export type ArquivoDoNegocio = 'proposta' | 'proposta-assinada' | 'minuta' | 'contrato' | 'matricula';
 
 /** Um documento que o Jurídico pede ao cliente, como na aba Documentos da Dash. */
 export type DocumentoDoCliente = { nome: string; recebido: boolean };
@@ -93,7 +93,7 @@ export type NegocioDoCliente = {
   /** YYYY-MM-DD previsto para a subetapa atual. */
   previsto: string | null;
   /**
-   * Os arquivos que já existem no negócio. O endereço não vem aqui: a rota
+   * Os arquivos que já existem no negócio. O endereço não vem aqui: a página
    * /<slug>/<token>/arquivo/<tipo> pede à Dash um link de vida curta na hora.
    */
   arquivos: ArquivoDoNegocio[];

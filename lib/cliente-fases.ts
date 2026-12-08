@@ -76,19 +76,49 @@ export function acompanhamentoLiberado(n: NegocioDoCliente | null): boolean {
 }
 
 /**
- * O arquivo pode ser aberto por este papel agora? Só o cliente, só arquivo que
- * existe no negócio, e só o da fase já liberada: a proposta com a página de
- * proposta; a assinada, o contrato e a matrícula com o acompanhamento.
+ * Os arquivos da página da proposta. A minuta é o contrato para o cliente ler
+ * antes de assinar: na Dash, ela sobe antes de "Assinadas".
  */
-export function arquivoLiberado(papel: Papel, n: NegocioDoCliente | null, arquivo: ArquivoDoNegocio): boolean {
-  if (papel !== 'cliente' || !propostaExiste(n) || !n.arquivos.includes(arquivo)) return false;
-  return arquivo === 'proposta' ? true : acompanhamentoLiberado(n);
+export const arquivoDaProposta = (arquivo: string) => arquivo === 'proposta' || arquivo === 'minuta';
+
+/**
+ * O arquivo pode ser aberto por este papel agora? Só o cliente, só arquivo que
+ * existe no negócio, e só o da fase já liberada: os da proposta com a página de
+ * proposta; os outros com o acompanhamento. `arquivo` pode vir do endereço.
+ */
+export function arquivoLiberado(papel: Papel, n: NegocioDoCliente | null, arquivo: string): arquivo is ArquivoDoNegocio {
+  if (papel !== 'cliente' || !propostaExiste(n) || !n.arquivos.some((a) => a === arquivo)) return false;
+  return arquivoDaProposta(arquivo) || acompanhamentoLiberado(n);
 }
 
-export const ARQUIVOS: ReadonlySet<string> = new Set<ArquivoDoNegocio>(['proposta', 'proposta-assinada', 'contrato', 'matricula']);
+/** O nome do arquivo para o cliente. */
+export function tituloDoArquivo(n: NegocioDoCliente, arquivo: ArquivoDoNegocio): string {
+  switch (arquivo) {
+    case 'proposta':
+      return 'Proposta';
+    case 'proposta-assinada':
+      return 'Proposta assinada';
+    case 'minuta':
+      return 'Minuta do contrato';
+    case 'contrato':
+      return n.tipo === 'pronto' ? 'Contrato de compra e venda' : 'Contrato com a construtora';
+    case 'matricula':
+      return 'Matrícula do imóvel';
+  }
+}
 
-/** Endereço da rota que pede o link à Dash: /<slug>/<token>/arquivo/<tipo>. */
+/** Página que abre o arquivo, depois do cadastro e do telefone: /<slug>/<token>/arquivo/<tipo>. */
 export const hrefDoArquivo = (base: string, arquivo: ArquivoDoNegocio) => `${base}/arquivo/${arquivo}`;
+
+/**
+ * O telefone que a pessoa digita para abrir um arquivo, ou '' se não serve. A
+ * Dash aceita de 8 a 30 caracteres, com ou sem máscara. Com menos de 8 números
+ * não é telefone, e mandar gastaria uma das 5 tentativas.
+ */
+export function lerTelefone(valor: unknown): string {
+  const telefone = typeof valor === 'string' ? valor.trim() : '';
+  return telefone.length <= 30 && telefone.replace(/\D/g, '').length >= 8 ? telefone : '';
+}
 
 // --- Proposta -----------------------------------------------------------------
 
@@ -186,8 +216,10 @@ function posicaoAtual(n: NegocioDoCliente, moldes: Molde[]): { indice: number; f
   switch (n.etapa) {
     case 'contrato': {
       if (n.tipo === 'lancamento') return { indice: indiceDe('contrato'), feito: false };
-      const sub = n.subetapa ? SUBETAPAS_DO_PRONTO.findIndex((s) => semAcento(s.nome) === semAcento(n.subetapa ?? '')) : -1;
-      return { indice: 1 + Math.max(0, sub), feito: false };
+      const subetapa = indiceDe(chaveDaSubetapa(n.subetapa ?? ''));
+      // Na compra financiada, a Dash divide a análise em outras subetapas (crédito,
+      // avaliação, conformidade...). Para o cliente, todas são "Em análise".
+      return { indice: subetapa >= 0 ? subetapa : indiceDe(chaveDaSubetapa('Em análise')), feito: false };
     }
     case 'a_receber':
     case 'recebido':
@@ -230,8 +262,9 @@ function nomeDoImovel(n: NegocioDoCliente): string {
 }
 
 /** Só o cliente chega aqui. Sem o arquivo, ou com a fase dele ainda fechada, fica o texto de espera. */
-function arquivoNaPagina(base: string, n: NegocioDoCliente, arquivo: ArquivoDoNegocio, titulo: string, espera: string, nota: string | null = null): ArquivoNaPagina {
-  return arquivoLiberado('cliente', n, arquivo) ? { arquivo, titulo, href: hrefDoArquivo(base, arquivo), nota } : { arquivo, titulo, href: null, nota: espera };
+function arquivoNaPagina(base: string, n: NegocioDoCliente, arquivo: ArquivoDoNegocio, espera: string, nota: string | null = null): ArquivoNaPagina {
+  const aberto = arquivoLiberado('cliente', n, arquivo);
+  return { arquivo, titulo: tituloDoArquivo(n, arquivo), href: aberto ? hrefDoArquivo(base, arquivo) : null, nota: aberto ? nota : espera };
 }
 
 const comData = (texto: string, data: string | undefined) => (data ? `${texto} ${dataBr(data)}` : null);
@@ -240,12 +273,18 @@ const QUANDO_ANEXAR = 'Aparece aqui quando a Lotus anexar.';
 
 function propostaAssinada(base: string, n: NegocioDoCliente): ArquivoNaPagina {
   const espera = acompanhamentoLiberado(n) ? QUANDO_ANEXAR : 'Aparece aqui assim que todos assinarem.';
-  return arquivoNaPagina(base, n, 'proposta-assinada', 'Proposta assinada', espera, comData('Assinada por todos em', n.datas_do_estado.assinadas));
+  return arquivoNaPagina(base, n, 'proposta-assinada', espera, comData('Assinada por todos em', n.datas_do_estado.assinadas));
 }
 
 /** `base` é /<slug>/<token>. */
 export function paginaDaProposta(papel: Papel, n: NegocioDoCliente | null, base: string): PaginaDaProposta {
   if (papel !== 'cliente' || !propostaExiste(n)) return { tipo: 'nao_existe' };
+  const arquivos = [
+    arquivoNaPagina(base, n, 'proposta', 'Seu corretor vai anexar a proposta aqui.', comData('Enviada em', n.datas_do_estado.proposta)),
+    propostaAssinada(base, n),
+  ];
+  // Nem toda compra tem minuta: ela só aparece quando a Lotus anexa.
+  if (n.arquivos.includes('minuta')) arquivos.push(arquivoNaPagina(base, n, 'minuta', QUANDO_ANEXAR));
   return {
     tipo: 'proposta',
     imovel: nomeDoImovel(n),
@@ -253,10 +292,7 @@ export function paginaDaProposta(papel: Papel, n: NegocioDoCliente | null, base:
     entrada: n.entrada,
     financiamento: n.com_financiamento ? n.financiamento : null,
     passos: passosDaProposta(n),
-    arquivos: [
-      arquivoNaPagina(base, n, 'proposta', 'Proposta', 'Seu corretor vai anexar a proposta aqui.', comData('Enviada em', n.datas_do_estado.proposta)),
-      propostaAssinada(base, n),
-    ],
+    arquivos,
     documentos: documentosNaPagina(n),
     acompanhamentoLiberado: acompanhamentoLiberado(n),
   };
@@ -267,12 +303,9 @@ export function paginaDoAcompanhamento(papel: Papel, n: NegocioDoCliente | null,
   if (papel !== 'cliente' || !propostaExiste(n)) return { tipo: 'nao_existe' };
   if (!acompanhamentoLiberado(n)) return { tipo: 'aguardando' };
   const pronto = n.tipo === 'pronto';
-  const arquivos = [
-    propostaAssinada(base, n),
-    arquivoNaPagina(base, n, 'contrato', pronto ? 'Contrato de compra e venda' : 'Contrato com a construtora', QUANDO_ANEXAR),
-  ];
-  // A matrícula registrada só existe no fim do registro do imóvel pronto: aparece quando chega.
-  if (pronto && n.arquivos.includes('matricula')) arquivos.push(arquivoNaPagina(base, n, 'matricula', 'Matrícula registrada', QUANDO_ANEXAR));
+  const arquivos = [propostaAssinada(base, n), arquivoNaPagina(base, n, 'contrato', QUANDO_ANEXAR)];
+  // A matrícula é só do imóvel pronto, e só aparece quando a Lotus anexa.
+  if (pronto && n.arquivos.includes('matricula')) arquivos.push(arquivoNaPagina(base, n, 'matricula', QUANDO_ANEXAR));
   return {
     tipo: 'acompanhamento',
     imovel: nomeDoImovel(n),
