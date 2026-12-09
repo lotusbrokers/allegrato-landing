@@ -5,8 +5,10 @@ import {
   acompanhamentoLiberado,
   arquivoLiberado,
   comQuemEstaAEtapa,
+  contratoAssinado,
   lerTelefone,
   paginaDaProposta,
+  paginaDeVoltaDoArquivo,
   paginaDoAcompanhamento,
   passosDaProposta,
   passosDoAcompanhamento,
@@ -41,8 +43,13 @@ function negocio(n: Partial<NegocioDoCliente> = {}): NegocioDoCliente {
   };
 }
 
+/** Proposta aceita: "Contrato" na Dash, com o contrato sendo feito. */
+const aceita = (n: Partial<NegocioDoCliente> = {}) =>
+  negocio({ estado: 'contrato', datas_do_estado: { contrato: '2026-11-16' }, etapa: 'contrato', subetapa: 'Feitura', responsavel: 'imobiliaria', previsto: '2026-12-02', ...n });
+
+/** Contrato assinado por todos: "Assinadas" na Dash, com o banco analisando o financiamento. */
 const assinada = (n: Partial<NegocioDoCliente> = {}) =>
-  negocio({ estado: 'assinadas', datas_do_estado: { assinadas: '2026-11-18' }, etapa: 'contrato', subetapa: 'Feitura', responsavel: 'imobiliaria', previsto: '2026-12-02', ...n });
+  aceita({ estado: 'assinadas', datas_do_estado: { contrato: '2026-11-16', assinadas: '2026-11-28' }, subetapa: 'Em análise', responsavel: 'banco', ...n });
 
 // --- Quando cada página existe ----------------------------------------------
 
@@ -60,43 +67,63 @@ test('proposta arquivada na Dash some do mesmo jeito', () => {
   assert.equal(arquivoLiberado('cliente', n, 'proposta'), false);
 });
 
-test('proposta registrada e não assinada: a proposta abre; o acompanhamento só avisa, sem dado nenhum', () => {
-  const n = negocio({ arquivos: ['proposta', 'contrato'] });
-  const proposta = paginaDaProposta('cliente', n, BASE);
-  assert.equal(proposta.tipo, 'proposta');
-  assert.equal(proposta.tipo === 'proposta' && proposta.acompanhamentoLiberado, false);
-  const acompanhamento = paginaDoAcompanhamento('cliente', n, BASE);
-  // Nada do negócio na resposta: só o tipo.
-  assert.equal(JSON.stringify(acompanhamento), '{"tipo":"aguardando"}');
-  // O contrato existe na Dash, mas o acompanhamento ainda não foi liberado.
-  assert.equal(arquivoLiberado('cliente', n, 'contrato'), false);
-  assert.equal(arquivoLiberado('cliente', n, 'proposta'), true);
+test('proposta em negociação: a proposta abre; o acompanhamento só avisa, sem dado nenhum', () => {
+  for (const estado of ['negociacao', 'proposta', 'respondidas'] as const) {
+    const n = negocio({ estado, arquivos: ['proposta', 'proposta-assinada'] });
+    const proposta = paginaDaProposta('cliente', n, BASE);
+    assert.equal(proposta.tipo, 'proposta', estado);
+    assert.equal(proposta.tipo === 'proposta' && proposta.acompanhamentoLiberado, false, estado);
+    // Nada do negócio na resposta: só o tipo.
+    assert.equal(JSON.stringify(paginaDoAcompanhamento('cliente', n, BASE)), '{"tipo":"aguardando"}', estado);
+    // Um contrato assinado anexado antes da hora não abre.
+    assert.equal(arquivoLiberado('cliente', n, 'proposta-assinada'), false, estado);
+    assert.equal(arquivoLiberado('cliente', n, 'proposta'), true, estado);
+  }
 });
 
-test('proposta assinada: o acompanhamento abre em "Proposta aceita" concluída, e a proposta leva até ele', () => {
-  const n = assinada({ arquivos: ['proposta-assinada'] });
+test('proposta aceita ("Contrato" na Dash): o acompanhamento abre, com "Proposta aceita" concluída no dia da aceitação', () => {
+  const n = aceita({ arquivos: ['proposta', 'contrato', 'proposta-assinada', 'matricula'] });
   assert.equal(acompanhamentoLiberado(n), true);
+  assert.equal(contratoAssinado(n), false);
   const proposta = paginaDaProposta('cliente', n, BASE);
-  assert.equal(proposta.tipo === 'proposta' && proposta.acompanhamentoLiberado, true);
+  assert.ok(proposta.tipo === 'proposta');
+  assert.equal(proposta.acompanhamentoLiberado, true);
+  assert.equal(proposta.contratoAssinado, false);
   const acompanhamento = paginaDoAcompanhamento('cliente', n, BASE);
-  assert.equal(acompanhamento.tipo, 'acompanhamento');
-  if (acompanhamento.tipo !== 'acompanhamento') return;
+  assert.ok(acompanhamento.tipo === 'acompanhamento');
   assert.equal(acompanhamento.passos[0].titulo, 'Proposta aceita');
   assert.equal(acompanhamento.passos[0].situacao, 'feito');
-  assert.equal(acompanhamento.passos[0].data, '2026-11-18');
+  assert.equal(acompanhamento.passos[0].data, '2026-11-16');
+  // A minuta abre; o contrato assinado e a matrícula, anexados antes da hora, não.
+  assert.equal(arquivoLiberado('cliente', n, 'contrato'), true);
+  assert.equal(arquivoLiberado('cliente', n, 'proposta-assinada'), false);
+  assert.equal(arquivoLiberado('cliente', n, 'matricula'), false);
+});
+
+test('contrato assinado: abrem o contrato assinado e a matrícula, e a proposta continua levando ao acompanhamento', () => {
+  const n = assinada({ arquivos: ['proposta-assinada', 'matricula'] });
+  assert.equal(acompanhamentoLiberado(n), true);
+  assert.equal(contratoAssinado(n), true);
+  const proposta = paginaDaProposta('cliente', n, BASE);
+  assert.ok(proposta.tipo === 'proposta');
+  assert.equal(proposta.acompanhamentoLiberado, true);
+  assert.equal(proposta.contratoAssinado, true);
+  assert.equal(paginaDoAcompanhamento('cliente', n, BASE).tipo, 'acompanhamento');
   assert.equal(arquivoLiberado('cliente', n, 'proposta-assinada'), true);
+  assert.equal(arquivoLiberado('cliente', n, 'matricula'), true);
 });
 
 test('convidado e link de convite: nenhuma das duas páginas, nenhum valor, etapa ou arquivo', () => {
-  const n = assinada({ arquivos: ['proposta', 'proposta-assinada', 'minuta', 'contrato', 'matricula'] });
-  for (const papel of ['convidado', 'convite'] as const) {
-    const proposta = paginaDaProposta(papel, n, BASE);
-    const acompanhamento = paginaDoAcompanhamento(papel, n, BASE);
-    assert.deepEqual(proposta, { tipo: 'nao_existe' }, papel);
-    assert.deepEqual(acompanhamento, { tipo: 'nao_existe' }, papel);
-    const tudo = JSON.stringify([proposta, acompanhamento]);
-    for (const dado of ['1900000', '400000', 'Banco de exemplo', 'Feitura', 'AP0693', '/arquivo/']) assert.ok(!tudo.includes(dado), `${papel}: ${dado}`);
-    for (const arquivo of n.arquivos) assert.equal(arquivoLiberado(papel, n, arquivo), false);
+  for (const n of [aceita({ arquivos: ['proposta', 'contrato'] }), assinada({ arquivos: ['proposta', 'contrato', 'proposta-assinada', 'matricula'] })]) {
+    for (const papel of ['convidado', 'convite'] as const) {
+      const proposta = paginaDaProposta(papel, n, BASE);
+      const acompanhamento = paginaDoAcompanhamento(papel, n, BASE);
+      assert.deepEqual(proposta, { tipo: 'nao_existe' }, papel);
+      assert.deepEqual(acompanhamento, { tipo: 'nao_existe' }, papel);
+      const tudo = JSON.stringify([proposta, acompanhamento]);
+      for (const dado of ['1900000', '400000', 'Banco de exemplo', 'Feitura', 'AP0693', '/arquivo/']) assert.ok(!tudo.includes(dado), `${papel}: ${dado}`);
+      for (const arquivo of n.arquivos) assert.equal(arquivoLiberado(papel, n, arquivo), false);
+    }
   }
 });
 
@@ -107,9 +134,9 @@ test('arquivo ausente mostra o texto de espera, nunca um link quebrado', () => {
   assert.ok(sem.tipo === 'proposta');
   assert.deepEqual(sem.arquivos, [
     { arquivo: 'proposta', titulo: 'Proposta', href: null, nota: 'Seu corretor vai anexar a proposta aqui.' },
-    { arquivo: 'proposta-assinada', titulo: 'Proposta assinada', href: null, nota: 'Aparece aqui assim que todos assinarem.' },
+    { arquivo: 'proposta-assinada', titulo: 'Contrato assinado', href: null, nota: 'Aparece aqui assim que todos assinarem.' },
   ]);
-  // A assinada já anexada, mas com a proposta ainda aberta no Jurídico, continua em espera: a rota do arquivo daria 404.
+  // O contrato assinado já anexado, com a proposta ainda em negociação, continua em espera: a rota do arquivo daria 404.
   const com = paginaDaProposta('cliente', negocio({ arquivos: ['proposta', 'proposta-assinada'] }), BASE);
   assert.ok(com.tipo === 'proposta');
   assert.deepEqual(com.arquivos.map((a) => a.href), [`${BASE}/arquivo/proposta`, null]);
@@ -117,30 +144,53 @@ test('arquivo ausente mostra o texto de espera, nunca um link quebrado', () => {
   const assinadaComArquivo = paginaDaProposta('cliente', assinada({ arquivos: ['proposta-assinada'] }), BASE);
   assert.ok(assinadaComArquivo.tipo === 'proposta');
   assert.equal(assinadaComArquivo.arquivos[1].href, `${BASE}/arquivo/proposta-assinada`);
-  assert.equal(assinadaComArquivo.arquivos[1].nota, 'Assinada por todos em 18/11/2026');
+  assert.equal(assinadaComArquivo.arquivos[1].nota, 'Assinado por todos em 28/11/2026');
 
-  const acompanhamento = paginaDoAcompanhamento('cliente', assinada({ arquivos: ['contrato'] }), BASE);
-  assert.ok(acompanhamento.tipo === 'acompanhamento');
-  const porArquivo = Object.fromEntries(acompanhamento.arquivos.map((a) => [a.arquivo, a]));
-  assert.equal(porArquivo['proposta-assinada'].href, null);
-  assert.equal(porArquivo['proposta-assinada'].nota, 'Aparece aqui quando a Lotus anexar.');
-  assert.equal(porArquivo.contrato.href, `${BASE}/arquivo/contrato`);
-  assert.equal(porArquivo.contrato.titulo, 'Contrato de compra e venda');
-  // A matrícula só aparece quando existe.
-  assert.equal(porArquivo.matricula, undefined);
-  const completo = paginaDoAcompanhamento('cliente', assinada({ arquivos: ['matricula', 'contrato', 'minuta', 'proposta-assinada'] }), BASE);
+  // No acompanhamento, o contrato assinado sempre aparece; a minuta e a matrícula, só quando existem e já abrem.
+  const emEspera = (nota: string) => [{ arquivo: 'proposta-assinada', titulo: 'Contrato assinado', href: null, nota }];
+  const antes = paginaDoAcompanhamento('cliente', aceita(), BASE);
+  assert.ok(antes.tipo === 'acompanhamento');
+  assert.deepEqual(antes.arquivos, emEspera('Aparece aqui assim que todos assinarem.'));
+  const depois = paginaDoAcompanhamento('cliente', assinada(), BASE);
+  assert.ok(depois.tipo === 'acompanhamento');
+  assert.deepEqual(depois.arquivos, emEspera('Aparece aqui quando a Lotus anexar.'));
+  const completo = paginaDoAcompanhamento('cliente', assinada({ arquivos: ['matricula', 'contrato', 'proposta-assinada'] }), BASE);
   assert.ok(completo.tipo === 'acompanhamento');
-  assert.deepEqual(completo.arquivos.map((a) => a.titulo), ['Proposta assinada', 'Contrato de compra e venda', 'Matrícula do imóvel']);
+  assert.deepEqual(completo.arquivos.map((a) => a.titulo), ['Contrato assinado', 'Matrícula do imóvel']);
   assert.ok(completo.arquivos.every((a) => a.href === `${BASE}/arquivo/${a.arquivo}`));
 });
 
-test('a minuta abre na página da proposta, antes de o contrato ser assinado', () => {
-  const n = negocio({ estado: 'contrato', arquivos: ['proposta', 'minuta', 'contrato'] });
-  const proposta = paginaDaProposta('cliente', n, BASE);
-  assert.ok(proposta.tipo === 'proposta');
-  assert.deepEqual(proposta.arquivos.at(-1), { arquivo: 'minuta', titulo: 'Minuta do contrato', href: `${BASE}/arquivo/minuta`, nota: null });
-  assert.equal(arquivoLiberado('cliente', n, 'minuta'), true);
-  assert.equal(arquivoLiberado('cliente', n, 'contrato'), false);
+test('a minuta, que a Dash chama de "contrato", abre antes de todos assinarem, na proposta e no acompanhamento', () => {
+  // Cada arquivo listado, com o link; sem link, o título vai entre parênteses.
+  const listas = (n: NegocioDoCliente) => {
+    const proposta = paginaDaProposta('cliente', n, BASE);
+    const acompanhamento = paginaDoAcompanhamento('cliente', n, BASE);
+    assert.ok(proposta.tipo === 'proposta' && acompanhamento.tipo === 'acompanhamento');
+    const lista = (arquivos: { titulo: string; href: string | null }[]) => arquivos.map((a) => (a.href ? `${a.titulo} ${a.href}` : `(${a.titulo})`));
+    return { proposta: lista(proposta.arquivos), acompanhamento: lista(acompanhamento.arquivos) };
+  };
+  const proposta = `Proposta ${BASE}/arquivo/proposta`;
+  const minuta = `Minuta do contrato ${BASE}/arquivo/contrato`;
+  const n = aceita({ arquivos: ['proposta', 'contrato'] });
+  assert.deepEqual(listas(n), { proposta: [proposta, minuta, '(Contrato assinado)'], acompanhamento: [minuta, '(Contrato assinado)'] });
+  // Antes de liberada na aba Conferir, a Dash não manda, e as páginas nem citam.
+  assert.deepEqual(listas({ ...n, arquivos: ['proposta'] }), { proposta: [proposta, '(Contrato assinado)'], acompanhamento: ['(Contrato assinado)'] });
+  // Depois de assinado, a minuta fica só na proposta, ao lado do contrato assinado.
+  const assinado = `Contrato assinado ${BASE}/arquivo/proposta-assinada`;
+  assert.deepEqual(listas(assinada({ arquivos: ['proposta', 'contrato', 'proposta-assinada'] })), { proposta: [proposta, minuta, assinado], acompanhamento: [assinado] });
+});
+
+test('o "Voltar" do arquivo leva à página que mostra o arquivo', () => {
+  const antes = aceita({ arquivos: ['proposta', 'contrato'] });
+  assert.equal(paginaDeVoltaDoArquivo(antes, 'proposta', BASE), 'proposta');
+  assert.equal(paginaDeVoltaDoArquivo(antes, 'contrato', BASE), 'acompanhamento');
+  const depois = assinada({ arquivos: ['proposta', 'contrato', 'proposta-assinada', 'matricula'] });
+  assert.equal(paginaDeVoltaDoArquivo(depois, 'proposta', BASE), 'proposta');
+  assert.equal(paginaDeVoltaDoArquivo(depois, 'contrato', BASE), 'proposta');
+  assert.equal(paginaDeVoltaDoArquivo(depois, 'proposta-assinada', BASE), 'acompanhamento');
+  assert.equal(paginaDeVoltaDoArquivo(depois, 'matricula', BASE), 'acompanhamento');
+  // Minuta que chegasse ainda na negociação: o acompanhamento nem existe.
+  assert.equal(paginaDeVoltaDoArquivo(negocio({ arquivos: ['proposta', 'contrato'] }), 'contrato', BASE), 'proposta');
 });
 
 test('endereço com um arquivo que não é do negócio não abre', () => {
@@ -199,49 +249,50 @@ test('o link do arquivo vem da Dash, com a chave do servidor e o telefone digita
   assert.deepEqual(await bancoDoCliente().linkDoArquivo('token-do-cliente', 'contrato', '11999990000'), foraDoAr);
 });
 
-test('no lançamento, o contrato é com a construtora e não há matrícula', () => {
+test('no lançamento não há matrícula', () => {
   const n = assinada({ tipo: 'lancamento', imovel: { codigo: null, empreendimento: 'Allegrato', unidade: 'Torre A, unidade 38' }, arquivos: ['matricula'] });
   const acompanhamento = paginaDoAcompanhamento('cliente', n, BASE);
   assert.ok(acompanhamento.tipo === 'acompanhamento');
   assert.equal(acompanhamento.imovel, 'Allegrato, Torre A, unidade 38');
-  assert.deepEqual(acompanhamento.arquivos.map((a) => a.titulo), ['Proposta assinada', 'Contrato com a construtora']);
+  assert.deepEqual(acompanhamento.arquivos.map((a) => a.titulo), ['Contrato assinado']);
 });
 
 // --- Documentos do cliente ----------------------------------------------------
 
 test('os documentos só aparecem quando a Dash manda, e o aviso do passo leva à lista', () => {
-  const sem = paginaDoAcompanhamento('cliente', assinada({ responsavel: 'cliente' }), BASE);
+  const sem = paginaDoAcompanhamento('cliente', aceita({ responsavel: 'cliente' }), BASE);
   assert.ok(sem.tipo === 'acompanhamento');
   assert.equal(sem.documentos, null);
   assert.ok(sem.passos.every((p) => !p.esperaDocumentos));
 
   const documentos = [{ nome: 'CPF', recebido: true }, { nome: 'Holerite', recebido: false }];
-  const com = paginaDoAcompanhamento('cliente', assinada({ responsavel: 'cliente', documentos }), BASE);
+  const com = paginaDoAcompanhamento('cliente', aceita({ responsavel: 'cliente', documentos }), BASE);
   assert.ok(com.tipo === 'acompanhamento');
   assert.deepEqual(com.documentos, { lista: documentos, faltam: 1, portal: null });
   assert.deepEqual(com.passos.filter((p) => p.esperaDocumentos).map((p) => p.chave), ['contrato:feitura']);
   // Com a etapa em outras mãos, o passo não cobra o cliente.
-  assert.ok(passosDoAcompanhamento(assinada({ documentos })).every((p) => !p.esperaDocumentos));
+  assert.ok(passosDoAcompanhamento(aceita({ documentos })).every((p) => !p.esperaDocumentos));
 });
 
 // --- Linha do tempo da proposta -----------------------------------------------
 
 test('a proposta segue os estados da Dash, com a contraproposta e a data', () => {
   const passos = passosDaProposta(negocio());
-  assert.deepEqual(passos.map((p) => p.titulo), ['Negociação', 'Proposta enviada', 'Resposta do vendedor', 'Contrato da proposta', 'Proposta assinada']);
+  assert.deepEqual(passos.map((p) => p.titulo), ['Negociação', 'Proposta enviada', 'Resposta do vendedor', 'Contrato da proposta', 'Contrato assinado']);
   assert.deepEqual(passos.map((p) => p.situacao), ['feito', 'feito', 'agora', 'falta', 'falta']);
   assert.equal(passos[0].data, '2026-11-10');
   assert.match(passos[2].nota ?? '', /^Contraproposta de R\$\s1\.950\.000$/);
   assert.equal(passos[2].data, '2026-11-14');
   assert.equal(passos[3].data, null);
-  // Assinada: tudo feito, nada "agora".
+  // Aceita: o contrato da proposta é o passo atual. Assinada: tudo feito, nada "agora".
+  assert.deepEqual(passosDaProposta(aceita()).map((p) => p.situacao), ['feito', 'feito', 'feito', 'agora', 'falta']);
   assert.deepEqual(passosDaProposta(assinada()).map((p) => p.situacao), ['feito', 'feito', 'feito', 'feito', 'feito']);
 });
 
 // --- Acompanhamento ---------------------------------------------------------
 
 test('pronto: subetapas do Contrato com os nomes da Dash, e "Agora está com" no passo atual', () => {
-  const passos = passosDoAcompanhamento(assinada());
+  const passos = passosDoAcompanhamento(aceita());
   assert.deepEqual(passos.map((p) => p.titulo), [
     'Proposta aceita',
     'Contrato · Due diligence',
@@ -258,12 +309,17 @@ test('pronto: subetapas do Contrato com os nomes da Dash, e "Agora está com" no
   assert.equal(atual.comQuem, 'Agora está com a Lotus.');
   assert.equal(atual.previsto, '2026-12-02');
   assert.ok(passos.filter((p) => p.situacao !== 'agora').every((p) => p.comQuem === null && p.previsto === null));
-  // A data de cada subetapa concluída, só nos passos feitos.
-  const datas = passosDoAcompanhamento(assinada({ subetapas_concluidas: { 'Due Diligence': '2026-11-25', Feitura: '2026-12-01' } })).map((p) => p.data);
-  assert.deepEqual(datas.slice(0, 4), ['2026-11-18', '2026-11-25', null, null]);
   // Subetapa escrita de outro jeito na Dash ainda acha o passo.
   for (const subetapa of ['em analise', 'em-analise']) assert.equal(passosDoAcompanhamento(assinada({ subetapa }))[3].situacao, 'agora', subetapa);
-  assert.equal(passosDoAcompanhamento(assinada({ subetapa: 'due-diligence' }))[1].situacao, 'agora');
+  assert.equal(passosDoAcompanhamento(aceita({ subetapa: 'due-diligence' }))[1].situacao, 'agora');
+});
+
+test('a data de cada passo feito: a aceitação e a assinatura vêm da proposta; as outras, só se a Dash mandar', () => {
+  const datas = (n: NegocioDoCliente) => passosDoAcompanhamento(n).slice(0, 4).map((p) => p.data);
+  assert.deepEqual(datas(aceita()), ['2026-11-16', null, null, null]);
+  assert.deepEqual(datas(assinada()), ['2026-11-16', null, '2026-11-28', null]);
+  // A data que a Dash manda vale mais que a da proposta.
+  assert.deepEqual(datas(assinada({ subetapas_concluidas: { 'Due Diligence': '2026-11-20', Feitura: '2026-11-27' } })), ['2026-11-16', '2026-11-20', '2026-11-27', null]);
 });
 
 test('as subetapas do banco, na compra financiada, aparecem como "Em análise"', () => {
@@ -274,14 +330,23 @@ test('as subetapas do banco, na compra financiada, aparecem como "Em análise"',
   }
 });
 
-test('assinada ainda em "Proposta aceita": o atual é o primeiro passo do contrato', () => {
-  const passos = passosDoAcompanhamento(assinada({ etapa: 'proposta_aceita', subetapa: 'Em negociação' }));
-  assert.equal(passos[0].situacao, 'feito');
-  assert.equal(passos[1].situacao, 'agora');
+test('antes da assinatura, subetapa sem passo próprio fica no começo do contrato', () => {
+  for (const subetapa of [null, 'Conferência']) {
+    const atual = passosDoAcompanhamento(aceita({ subetapa })).find((p) => p.situacao === 'agora');
+    assert.equal(atual?.titulo, 'Contrato · Due diligence', String(subetapa));
+  }
+});
+
+test('aceita e ainda em "Proposta aceita" no Jurídico (ou sem etapa): o atual é o primeiro passo do contrato', () => {
+  for (const n of [aceita({ etapa: 'proposta_aceita', subetapa: 'Em negociação' }), aceita({ etapa: null, subetapa: null })]) {
+    const passos = passosDoAcompanhamento(n);
+    assert.equal(passos[0].situacao, 'feito');
+    assert.equal(passos[1].situacao, 'agora');
+  }
 });
 
 test('lançamento: o Termo de comissionamento aparece só como "Contrato"', () => {
-  const passos = passosDoAcompanhamento(assinada({ tipo: 'lancamento', subetapa: 'Termo de comissionamento', responsavel: 'construtora' }));
+  const passos = passosDoAcompanhamento(aceita({ tipo: 'lancamento', subetapa: 'Termo de comissionamento', responsavel: 'construtora' }));
   assert.deepEqual(passos.map((p) => p.titulo), ['Proposta aceita', 'Contrato', 'Compra concluída', 'Pós-vendas · Relacionamento']);
   assert.equal(passos[1].situacao, 'agora');
   assert.equal(passos[1].comQuem, 'Agora está com a construtora.');

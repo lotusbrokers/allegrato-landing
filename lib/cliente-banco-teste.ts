@@ -13,9 +13,10 @@
  *   convite:  /erick.ferrigatti/teste-convite-erick-0001
  *
  * Fase 3 (proposta e acompanhamento): SITE_DO_CLIENTE_TESTE_NEGOCIO escolhe o
- * negócio de exemplo do Jurídico: "nenhum", "proposta" (padrão, ainda não
- * assinada), "assinada" ou "lancamento". Depois, /proposta e /acompanhamento no
- * fim do endereço do cliente. Os arquivos abrem com o telefone (11) 99999-0000.
+ * negócio de exemplo do Jurídico: "nenhum", "proposta" (padrão, em
+ * negociação), "contrato" (aceita, contrato a assinar), "assinada" ou
+ * "lancamento". Depois, /proposta e /acompanhamento no fim do endereço do
+ * cliente. Os arquivos abrem com o telefone (11) 99999-0000.
  */
 import { diaEmSaoPaulo } from './cliente-aberturas';
 import { EXEMPLOS } from './cliente-exemplos';
@@ -62,6 +63,8 @@ function negocioDeTeste(): NegocioDoCliente | null {
   switch (process.env.SITE_DO_CLIENTE_TESTE_NEGOCIO) {
     case 'nenhum':
       return null;
+    case 'contrato':
+      return EXEMPLOS.contrato;
     case 'assinada':
       return EXEMPLOS.pronto;
     case 'lancamento':

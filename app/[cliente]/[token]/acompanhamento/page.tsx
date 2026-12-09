@@ -9,9 +9,9 @@ import { baseDoCliente, carregarNegocio, carregarPagina, fora } from '../carrega
  * Fase 3).
  *
  * Sem proposta no negócio, ou para convidado e link de convite: 404, como um
- * endereço qualquer. Com proposta ainda não assinada: só o aviso "começa assim
- * que a proposta for assinada", sem nenhum dado do acompanhamento na resposta.
- * Assinada: as etapas do Jurídico, a partir de "Proposta aceita".
+ * endereço qualquer. Com a proposta ainda em negociação: só o aviso "começa
+ * assim que a proposta for aceita", sem nenhum dado do acompanhamento na
+ * resposta. Aceita: as etapas do Jurídico, a partir de "Proposta aceita".
  */
 export const dynamic = 'force-dynamic';
 

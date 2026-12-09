@@ -8,8 +8,12 @@
  *   Seleção        sempre (Fase 1).
  *   Proposta       só depois que a proposta existe no negócio da Dash, e
  *                  enquanto ela não for arquivada.
- *   Acompanhamento só depois que a proposta entra em "Assinadas". Antes disso
- *                  a rota responde só "ainda não liberado", sem dado nenhum.
+ *   Acompanhamento quando a proposta é aceita e entra em "Contrato" na Dash,
+ *                  com o contrato sendo feito ("Assinadas" é o contrato
+ *                  assinado). Decisão da Lotus em 09/12/2026: abrindo só na
+ *                  assinatura, o cliente nunca via a due diligence nem a feitura.
+ *                  Antes disso a rota responde só "ainda não liberado", sem dado
+ *                  nenhum.
  *
  * Só o cliente vê as duas. Convidado e link de convite não têm essas páginas:
  * nem valor, nem arquivo, nem etapa (a função do banco também não manda nada a
@@ -56,8 +60,10 @@ export type PaginaDaProposta =
       passos: Passo[];
       arquivos: ArquivoNaPagina[];
       documentos: DocumentosNaPagina | null;
-      /** A proposta foi assinada: a página mostra o aviso e o botão para o acompanhamento. */
+      /** A proposta foi aceita: a página mostra o aviso e o botão para o acompanhamento. */
       acompanhamentoLiberado: boolean;
+      /** Todos assinaram o contrato. */
+      contratoAssinado: boolean;
     };
 
 export type PaginaDoAcompanhamento =
@@ -72,40 +78,31 @@ export function propostaExiste(n: NegocioDoCliente | null): n is NegocioDoClient
 }
 
 export function acompanhamentoLiberado(n: NegocioDoCliente | null): boolean {
+  return propostaExiste(n) && (n.estado === 'contrato' || n.estado === 'assinadas');
+}
+
+export function contratoAssinado(n: NegocioDoCliente | null): boolean {
   return propostaExiste(n) && n.estado === 'assinadas';
 }
 
 /**
- * Os arquivos da página da proposta. A minuta é o contrato para o cliente ler
- * antes de assinar: na Dash, ela sobe antes de "Assinadas".
- */
-export const arquivoDaProposta = (arquivo: string) => arquivo === 'proposta' || arquivo === 'minuta';
-
-/**
  * O arquivo pode ser aberto por este papel agora? Só o cliente, só arquivo que
- * existe no negócio, e só o da fase já liberada: os da proposta com a página de
- * proposta; os outros com o acompanhamento. `arquivo` pode vir do endereço.
+ * existe no negócio, e cada um na sua hora: a proposta e a minuta desde já; o
+ * contrato assinado e a matrícula, depois que todos assinam. `arquivo` pode
+ * vir do endereço.
  */
 export function arquivoLiberado(papel: Papel, n: NegocioDoCliente | null, arquivo: string): arquivo is ArquivoDoNegocio {
   if (papel !== 'cliente' || !propostaExiste(n) || !n.arquivos.some((a) => a === arquivo)) return false;
-  return arquivoDaProposta(arquivo) || acompanhamentoLiberado(n);
+  return arquivo === 'proposta' || arquivo === 'contrato' || contratoAssinado(n);
 }
 
-/** O nome do arquivo para o cliente. */
-export function tituloDoArquivo(n: NegocioDoCliente, arquivo: ArquivoDoNegocio): string {
-  switch (arquivo) {
-    case 'proposta':
-      return 'Proposta';
-    case 'proposta-assinada':
-      return 'Proposta assinada';
-    case 'minuta':
-      return 'Minuta do contrato';
-    case 'contrato':
-      return n.tipo === 'pronto' ? 'Contrato de compra e venda' : 'Contrato com a construtora';
-    case 'matricula':
-      return 'Matrícula do imóvel';
-  }
-}
+/** O nome do arquivo para o cliente. Não é o nome da Dash: ver ArquivoDoNegocio. */
+export const TITULO_DO_ARQUIVO: Record<ArquivoDoNegocio, string> = {
+  proposta: 'Proposta',
+  contrato: 'Minuta do contrato',
+  'proposta-assinada': 'Contrato assinado',
+  matricula: 'Matrícula do imóvel',
+};
 
 /** Página que abre o arquivo, depois do cadastro e do telefone: /<slug>/<token>/arquivo/<tipo>. */
 export const hrefDoArquivo = (base: string, arquivo: ArquivoDoNegocio) => `${base}/arquivo/${arquivo}`;
@@ -128,7 +125,7 @@ const TITULO_DO_ESTADO: Record<EstadoDaProposta, string> = {
   proposta: 'Proposta enviada',
   respondidas: 'Resposta do vendedor',
   contrato: 'Contrato da proposta',
-  assinadas: 'Proposta assinada',
+  assinadas: 'Contrato assinado',
   arquivadas: 'Proposta arquivada',
 };
 
@@ -164,7 +161,7 @@ export function passosDaProposta(n: NegocioDoCliente): Passo[] {
 /** Subetapas do Contrato no imóvel pronto, na ordem da Dash, com a linha de explicação do protótipo. */
 const SUBETAPAS_DO_PRONTO: { nome: string; nota: (n: NegocioDoCliente) => string | null }[] = [
   { nome: 'Due diligence', nota: () => 'Conferência dos documentos e das certidões' },
-  { nome: 'Feitura', nota: () => 'Redação do contrato' },
+  { nome: 'Feitura', nota: () => 'Redação e assinatura do contrato' },
   { nome: 'Em análise', nota: (n) => (n.com_financiamento ? 'O banco analisa o financiamento' : null) },
   { nome: 'ITBI', nota: () => 'Imposto de transmissão' },
   { nome: 'Escritura', nota: () => null },
@@ -200,7 +197,7 @@ function moldesDoAcompanhamento(n: NegocioDoCliente): Molde[] {
       ? SUBETAPAS_DO_PRONTO.map((s) => ({ chave: chaveDaSubetapa(s.nome), titulo: `Contrato · ${s.nome}`, nota: s.nota(n) }))
       : [{ chave: 'contrato', titulo: 'Contrato', nota: 'Contrato com a construtora' }];
   return [
-    { chave: 'proposta_aceita', titulo: 'Proposta aceita', nota: 'Em negociação até as assinaturas' },
+    { chave: 'proposta_aceita', titulo: 'Proposta aceita', nota: null },
     ...contrato,
     { chave: 'compra_concluida', titulo: 'Compra concluída', nota: null },
     { chave: 'pos_vendas', titulo: 'Pós-vendas · Relacionamento', nota: n.tipo === 'lancamento' ? 'Até as chaves' : null },
@@ -217,9 +214,11 @@ function posicaoAtual(n: NegocioDoCliente, moldes: Molde[]): { indice: number; f
     case 'contrato': {
       if (n.tipo === 'lancamento') return { indice: indiceDe('contrato'), feito: false };
       const subetapa = indiceDe(chaveDaSubetapa(n.subetapa ?? ''));
-      // Na compra financiada, a Dash divide a análise em outras subetapas (crédito,
-      // avaliação, conformidade...). Para o cliente, todas são "Em análise".
-      return { indice: subetapa >= 0 ? subetapa : indiceDe(chaveDaSubetapa('Em análise')), feito: false };
+      if (subetapa >= 0) return { indice: subetapa, feito: false };
+      // Subetapa sem passo próprio. Antes da assinatura, é o começo do contrato.
+      // Depois, na compra financiada, a Dash divide a análise em outras subetapas
+      // (crédito, avaliação, conformidade...), que para o cliente são "Em análise".
+      return { indice: indiceDe(chaveDaSubetapa(contratoAssinado(n) ? 'Em análise' : 'Due diligence')), feito: false };
     }
     case 'a_receber':
     case 'recebido':
@@ -227,7 +226,7 @@ function posicaoAtual(n: NegocioDoCliente, moldes: Molde[]): { indice: number; f
     case 'pos_vendas':
       return { indice: indiceDe('pos_vendas'), feito: false };
     default:
-      // Assinada e ainda em "Proposta aceita" (ou sem etapa): a aceitação já
+      // Ainda em "Proposta aceita" no Jurídico (ou sem etapa): a aceitação já
       // está feita, e o atual é o primeiro passo do contrato.
       return { indice: 1, feito: false };
   }
@@ -237,7 +236,12 @@ function posicaoAtual(n: NegocioDoCliente, moldes: Molde[]): { indice: number; f
 export function passosDoAcompanhamento(n: NegocioDoCliente): Passo[] {
   const moldes = moldesDoAcompanhamento(n);
   const { indice, feito } = posicaoAtual(n, moldes);
-  const concluidaEm: Record<string, string | undefined> = { proposta_aceita: n.datas_do_estado.assinadas };
+  // O histórico da proposta já dá duas datas: a aceitação é a entrada em
+  // "Contrato", e a feitura termina quando todos assinam. As outras, só se a Dash mandar.
+  const concluidaEm: Record<string, string | undefined> = {
+    proposta_aceita: n.datas_do_estado.contrato,
+    [chaveDaSubetapa('Feitura')]: n.datas_do_estado.assinadas,
+  };
   for (const [subetapa, data] of Object.entries(n.subetapas_concluidas ?? {})) concluidaEm[chaveDaSubetapa(subetapa)] = data;
   const faltamDocumentos = (documentosNaPagina(n)?.faltam ?? 0) > 0;
   return moldes.map((m, i) => {
@@ -261,19 +265,24 @@ function nomeDoImovel(n: NegocioDoCliente): string {
   return n.imovel.codigo ?? 'Seu imóvel';
 }
 
-/** Só o cliente chega aqui. Sem o arquivo, ou com a fase dele ainda fechada, fica o texto de espera. */
+/** Só o cliente chega aqui. Sem o arquivo, ou antes da hora dele, fica o texto de espera. */
 function arquivoNaPagina(base: string, n: NegocioDoCliente, arquivo: ArquivoDoNegocio, espera: string, nota: string | null = null): ArquivoNaPagina {
   const aberto = arquivoLiberado('cliente', n, arquivo);
-  return { arquivo, titulo: tituloDoArquivo(n, arquivo), href: aberto ? hrefDoArquivo(base, arquivo) : null, nota: aberto ? nota : espera };
+  return { arquivo, titulo: TITULO_DO_ARQUIVO[arquivo], href: aberto ? hrefDoArquivo(base, arquivo) : null, nota: aberto ? nota : espera };
 }
 
 const comData = (texto: string, data: string | undefined) => (data ? `${texto} ${dataBr(data)}` : null);
 
 const QUANDO_ANEXAR = 'Aparece aqui quando a Lotus anexar.';
 
-function propostaAssinada(base: string, n: NegocioDoCliente): ArquivoNaPagina {
-  const espera = acompanhamentoLiberado(n) ? QUANDO_ANEXAR : 'Aparece aqui assim que todos assinarem.';
-  return arquivoNaPagina(base, n, 'proposta-assinada', espera, comData('Assinada por todos em', n.datas_do_estado.assinadas));
+function arquivoDoContratoAssinado(base: string, n: NegocioDoCliente): ArquivoNaPagina {
+  const espera = contratoAssinado(n) ? QUANDO_ANEXAR : 'Aparece aqui assim que todos assinarem.';
+  return arquivoNaPagina(base, n, 'proposta-assinada', espera, comData('Assinado por todos em', n.datas_do_estado.assinadas));
+}
+
+/** Minuta e matrícula: nem toda compra tem, então só entram na lista quando dá para abrir. */
+function arquivoSeHouver(base: string, n: NegocioDoCliente, arquivo: ArquivoDoNegocio): ArquivoNaPagina[] {
+  return arquivoLiberado('cliente', n, arquivo) ? [{ arquivo, titulo: TITULO_DO_ARQUIVO[arquivo], href: hrefDoArquivo(base, arquivo), nota: null }] : [];
 }
 
 /** `base` é /<slug>/<token>. */
@@ -281,10 +290,9 @@ export function paginaDaProposta(papel: Papel, n: NegocioDoCliente | null, base:
   if (papel !== 'cliente' || !propostaExiste(n)) return { tipo: 'nao_existe' };
   const arquivos = [
     arquivoNaPagina(base, n, 'proposta', 'Seu corretor vai anexar a proposta aqui.', comData('Enviada em', n.datas_do_estado.proposta)),
-    propostaAssinada(base, n),
+    ...arquivoSeHouver(base, n, 'contrato'),
+    arquivoDoContratoAssinado(base, n),
   ];
-  // Nem toda compra tem minuta: ela só aparece quando a Lotus anexa.
-  if (n.arquivos.includes('minuta')) arquivos.push(arquivoNaPagina(base, n, 'minuta', QUANDO_ANEXAR));
   return {
     tipo: 'proposta',
     imovel: nomeDoImovel(n),
@@ -295,17 +303,22 @@ export function paginaDaProposta(papel: Papel, n: NegocioDoCliente | null, base:
     arquivos,
     documentos: documentosNaPagina(n),
     acompanhamentoLiberado: acompanhamentoLiberado(n),
+    contratoAssinado: contratoAssinado(n),
   };
 }
 
-/** `base` é /<slug>/<token>. Antes da assinatura, só o "aguardando", sem nenhum dado. */
+/** `base` é /<slug>/<token>. Antes da proposta aceita, só o "aguardando", sem nenhum dado. */
 export function paginaDoAcompanhamento(papel: Papel, n: NegocioDoCliente | null, base: string): PaginaDoAcompanhamento {
   if (papel !== 'cliente' || !propostaExiste(n)) return { tipo: 'nao_existe' };
   if (!acompanhamentoLiberado(n)) return { tipo: 'aguardando' };
   const pronto = n.tipo === 'pronto';
-  const arquivos = [propostaAssinada(base, n), arquivoNaPagina(base, n, 'contrato', QUANDO_ANEXAR)];
-  // A matrícula é só do imóvel pronto, e só aparece quando a Lotus anexa.
-  if (pronto && n.arquivos.includes('matricula')) arquivos.push(arquivoNaPagina(base, n, 'matricula', QUANDO_ANEXAR));
+  const arquivos = [
+    // A minuta é para ler antes de assinar. Depois, fica só na página da proposta.
+    ...(contratoAssinado(n) ? [] : arquivoSeHouver(base, n, 'contrato')),
+    arquivoDoContratoAssinado(base, n),
+    // A matrícula é só do imóvel pronto.
+    ...(pronto ? arquivoSeHouver(base, n, 'matricula') : []),
+  ];
   return {
     tipo: 'acompanhamento',
     imovel: nomeDoImovel(n),
@@ -314,4 +327,15 @@ export function paginaDoAcompanhamento(papel: Papel, n: NegocioDoCliente | null,
     arquivos,
     documentos: documentosNaPagina(n),
   };
+}
+
+/**
+ * Para onde o "Voltar" de um arquivo leva: o acompanhamento, se o arquivo está
+ * nele; senão, a proposta. A minuta, por exemplo, sai do acompanhamento depois
+ * da assinatura e fica só na proposta.
+ */
+export function paginaDeVoltaDoArquivo(n: NegocioDoCliente, arquivo: ArquivoDoNegocio, base: string): 'proposta' | 'acompanhamento' {
+  const acompanhamento = paginaDoAcompanhamento('cliente', n, base);
+  const listado = acompanhamento.tipo === 'acompanhamento' && acompanhamento.arquivos.some((a) => a.arquivo === arquivo && a.href !== null);
+  return listado ? 'acompanhamento' : 'proposta';
 }

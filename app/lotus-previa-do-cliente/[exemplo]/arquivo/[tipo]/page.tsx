@@ -9,7 +9,7 @@ export default async function ArquivoDaPrevia({ params }: { params: Promise<{ ti
       <p style={{ margin: 0 }}>
         {tipo === 'portal'
           ? 'O cliente confirma o telefone e vê os próprios documentos. Nenhum arquivo passa pelo site da Lotus.'
-          : 'Antes dele, o cliente entra no cadastro do site e confirma o telefone. É o arquivo que o Jurídico anexou na Dash, aberto por um endereço que vale por poucos minutos.'}{' '}
+          : 'Antes dele, o cliente entra no cadastro do site e confirma o telefone. É o arquivo que o Jurídico anexou na Dash, aberto por um endereço que vale 1 minuto.'}{' '}
         Esta é só a prévia, então não há arquivo.
       </p>
     </main>

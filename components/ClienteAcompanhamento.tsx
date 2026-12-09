@@ -1,7 +1,7 @@
 /**
  * Página do acompanhamento da compra (/<slug>/<token>/acompanhamento), Fase 3.
- * Só abre depois que a proposta entra em "Assinadas" na Dash; antes disso a
- * rota desenha só o aviso de espera, sem nenhum dado do negócio
+ * Abre quando a proposta é aceita ("Contrato" na Dash); antes disso a rota
+ * desenha só o aviso de espera, sem nenhum dado do negócio
  * (lib/cliente-fases). Começa em "Proposta aceita", já concluída.
  */
 import type { PaginaDoAcompanhamento } from '@/lib/cliente-fases';
@@ -20,7 +20,7 @@ export default function ClienteAcompanhamento({
 }) {
   if (acompanhamento.tipo === 'aguardando') {
     return (
-      <ClienteMoldura sobretitulo="Até as chaves" titulo="Seu acompanhamento começa assim que a proposta for assinada." corretor={corretor} mensagem="Olá! Quero saber da minha proposta.">
+      <ClienteMoldura sobretitulo="Até as chaves" titulo="Seu acompanhamento começa assim que a proposta for aceita." corretor={corretor} mensagem="Olá! Quero saber da minha proposta.">
         <p style={{ color: COR.texto, margin: '0 0 18px' }}>Enquanto isso, a proposta mostra cada passo da negociação.</p>
         <a href={`${base}/proposta`} style={botaoVerde}>
           Ver a proposta →

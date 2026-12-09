@@ -11,7 +11,7 @@ type Proposta = Extract<PaginaDaProposta, { tipo: 'proposta' }>;
 const reais = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 export default function ClienteProposta({ primeiroNome, corretor, proposta, base }: { primeiroNome: string; corretor: Corretor | null; proposta: Proposta; base: string }) {
-  const { imovel, valorProposto, entrada, financiamento, acompanhamentoLiberado: assinada, documentos } = proposta;
+  const { imovel, valorProposto, entrada, financiamento, acompanhamentoLiberado: aceita, contratoAssinado: assinado, documentos } = proposta;
   const valores: [rotulo: string, valor: string][] = [];
   if (valorProposto !== null) valores.push(['Valor proposto', reais(valorProposto)]);
   if (entrada !== null) valores.push(['Entrada', reais(entrada)]);
@@ -21,11 +21,11 @@ export default function ClienteProposta({ primeiroNome, corretor, proposta, base
   return (
     <ClienteMoldura
       sobretitulo="Sua proposta"
-      titulo={`Olá, ${primeiroNome}. ${assinada ? 'Sua proposta foi assinada.' : 'Sua proposta está andando.'}`}
+      titulo={`Olá, ${primeiroNome}. ${assinado ? 'Seu contrato foi assinado.' : aceita ? 'Sua proposta foi aceita.' : 'Sua proposta está andando.'}`}
       corretor={corretor}
       mensagem={`Olá! Quero falar sobre a minha proposta do ${imovel}${corretor ? ` com ${corretor.nome}` : ''}.`}
     >
-      {assinada && (
+      {aceita && (
         <div style={{ ...caixa, background: COR.verde, color: COR.creme }}>
           <p style={{ margin: '0 0 12px' }}>O acompanhamento da compra já começou.</p>
           <a href={`${base}/acompanhamento`} style={botaoDourado}>

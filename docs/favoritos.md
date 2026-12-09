@@ -26,13 +26,14 @@ São as opções da seleção do protótipo do Site do Cliente, pedidas para a l
 
 ## O mesmo cadastro na página do cliente
 
-Na página do cliente (`/<slug>/<token>`), a conta dos favoritos abre os arquivos da compra: proposta, minuta, contrato e
-matrícula. Combinado com o dev da Dashboard em 08/12/2026:
+Na página do cliente (`/<slug>/<token>`), a conta dos favoritos abre os arquivos da compra: proposta, minuta do contrato,
+contrato assinado e matrícula. Na Dashboard, a minuta se chama `contrato` e o contrato assinado, `proposta-assinada`.
+Combinado com o dev em 08/12/2026:
 
 1. **O cliente faz o cadastro**, ou entra no que já tem. Ali o formulário não pede o nome nem cria lead, porque ele já está
    na Dashboard.
 2. **Ele digita o telefone.** O servidor do site manda `{ token, arquivo, telefone }` para `POST /api/v1/site-do-cliente/arquivo`,
-   na Dashboard, que devolve um link de poucos minutos. O telefone vai com 8 a 30 caracteres, com ou sem máscara.
+   na Dashboard, que devolve um link de 1 minuto. O telefone vai com 8 a 30 caracteres, com ou sem máscara.
 3. **Telefone errado e página travada dão a mesma resposta** (404 `arquivo_indisponivel`). Depois de 5 erros seguidos, a
    Dashboard trava os arquivos daquela página por 15 minutos.
 

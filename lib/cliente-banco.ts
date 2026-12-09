@@ -44,7 +44,7 @@ export type BancoDoCliente = {
    */
   negocio(token: string): Promise<NegocioDoCliente | null>;
   /**
-   * Fase 3: link de vida curta para abrir um arquivo do negócio, gerado pela
+   * Fase 3: link de 1 minuto para abrir um arquivo do negócio, gerado pela
    * Dash na hora, depois de ela conferir o telefone do cliente. O arquivo nunca
    * passa pelo portal nem fica guardado aqui.
    */
@@ -102,7 +102,7 @@ const bancoSupabase: BancoDoCliente = {
 /**
  * Pede à Dash o link de um arquivo do negócio: POST /api/v1/site-do-cliente/arquivo.
  * Servidor a servidor, com a chave da API da Dash, que nunca vai ao navegador. A
- * Dash confere o token e o telefone e devolve um link assinado de poucos minutos.
+ * Dash confere o token e o telefone e devolve um link assinado que vale 1 minuto.
  *
  * Telefone errado e página travada (15 minutos, depois de 5 erros seguidos) dão
  * o mesmo 404 arquivo_indisponivel. Outro 404 é endereço errado ou Dash antiga:

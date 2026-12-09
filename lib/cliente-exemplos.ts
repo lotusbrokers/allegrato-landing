@@ -28,11 +28,11 @@ const negociando: NegocioDoCliente = {
   documentos: documentosSem('Holerite', 'Declaração de imposto de renda', 'Extrato do FGTS', 'Certidão'),
 };
 
-/** Imóvel de terceiro com a proposta assinada e o contrato sendo escrito. */
-const pronto: NegocioDoCliente = {
+/** Proposta aceita: a Lotus escreve o contrato, e a minuta já dá para ler. */
+const contrato: NegocioDoCliente = {
   ...negociando,
-  estado: 'assinadas',
-  datas_do_estado: { negociacao: '2026-11-10', proposta: '2026-11-12', respondidas: '2026-11-14', contrato: '2026-11-16', assinadas: '2026-11-18' },
+  estado: 'contrato',
+  datas_do_estado: { negociacao: '2026-11-10', proposta: '2026-11-12', respondidas: '2026-11-14', contrato: '2026-11-16' },
   valor_proposto: 1950000,
   entrada: 450000,
   contraproposta: { valor: 1950000, em: '2026-11-14' },
@@ -40,18 +40,28 @@ const pronto: NegocioDoCliente = {
   subetapa: 'Feitura',
   responsavel: 'imobiliaria',
   previsto: '2026-12-18',
-  arquivos: ['proposta', 'proposta-assinada'],
+  arquivos: ['proposta', 'contrato'],
   documentos: documentosSem(),
-  subetapas_concluidas: { 'Due diligence': '2026-12-04' },
+  subetapas_concluidas: { 'Due diligence': '2026-11-25' },
 };
 
-/** Lançamento assinado, esperando um documento do cliente para o contrato da construtora. */
+/** Imóvel de terceiro com o contrato assinado e o banco analisando o financiamento. */
+const pronto: NegocioDoCliente = {
+  ...contrato,
+  estado: 'assinadas',
+  datas_do_estado: { ...contrato.datas_do_estado, assinadas: '2026-12-04' },
+  subetapa: 'Em análise',
+  responsavel: 'banco',
+  arquivos: ['proposta', 'contrato', 'proposta-assinada'],
+};
+
+/** Lançamento com a proposta aceita, esperando um documento do cliente para o contrato com a construtora. */
 const lancamento: NegocioDoCliente = {
-  ...pronto,
+  ...contrato,
   tipo: 'lancamento',
   com_financiamento: false,
   imovel: { codigo: null, empreendimento: 'Residencial Modelo', unidade: 'Torre A, unidade 38' },
-  datas_do_estado: { negociacao: '2026-11-20', proposta: '2026-11-21', respondidas: '2026-11-24', contrato: '2026-11-26', assinadas: '2026-11-28' },
+  datas_do_estado: { negociacao: '2026-11-20', proposta: '2026-11-21', respondidas: '2026-11-24', contrato: '2026-11-26' },
   valor_proposto: 620000,
   entrada: 62000,
   financiamento: null,
@@ -59,9 +69,10 @@ const lancamento: NegocioDoCliente = {
   subetapa: 'Termo de comissionamento',
   responsavel: 'cliente',
   previsto: '2026-12-15',
+  arquivos: ['proposta'],
   documentos: documentosSem('Holerite'),
   subetapas_concluidas: undefined,
 };
 
-export const EXEMPLOS = { negociando, pronto, lancamento };
+export const EXEMPLOS = { negociando, contrato, pronto, lancamento };
 export type Exemplo = keyof typeof EXEMPLOS;

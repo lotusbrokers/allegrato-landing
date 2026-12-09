@@ -4,7 +4,7 @@ import type { Exemplo } from '@/lib/cliente-exemplos';
 export type PaginaDaPrevia = 'proposta' | 'acompanhamento';
 
 const PAGINAS: Record<PaginaDaPrevia, string> = { proposta: 'Proposta', acompanhamento: 'Acompanhamento' };
-const EXEMPLOS: Record<Exemplo, string> = { negociando: 'Em negociação', pronto: 'Imóvel pronto', lancamento: 'Lançamento' };
+const EXEMPLOS: Record<Exemplo, string> = { negociando: 'Em negociação', contrato: 'Contrato a assinar', pronto: 'Contrato assinado', lancamento: 'Lançamento' };
 
 const grupo: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 8 };
 const opcao = (atual: boolean): CSSProperties => ({

@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
 // não existe: a resposta não diz qual foi.
 const recusado = () => recusar('Confira o telefone ou fale com o seu corretor. Depois de 5 erros seguidos, os arquivos travam por 15 minutos.', 404);
 
-/** { token, arquivo, telefone } → { url }, um endereço que vale por poucos minutos. */
+/** { token, arquivo, telefone } → { url }, um endereço que vale 1 minuto: o navegador abre na hora. */
 export async function POST(req: NextRequest) {
   if (!(await contaDaSessao(req))) return recusar('Entre no seu cadastro para abrir o arquivo.', 401);
 
