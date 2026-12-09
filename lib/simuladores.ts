@@ -3,10 +3,13 @@
  *
  * Pedido do radar competitivo (item aberto desde o ciclo C2, "hub de
  * simuladores de banco"): concorrentes da praça levam o visitante ao
- * simulador de cada banco. A Lotus não calcula parcela no site, por decisão
- * de 2026 (ver components/CtaSimulacao.tsx: número de simulador próprio
- * envelhece e vira expectativa quebrada). Aqui é só o caminho até o
- * simulador OFICIAL de cada banco, mais o que ter em mãos para simular.
+ * simulador de cada banco. Até 09/12/2026 a Lotus não calculava parcela no
+ * site, por decisão de 2026 (ver components/CtaSimulacao.tsx: número de
+ * simulador próprio envelhece e vira expectativa quebrada). Desde então, a
+ * pedido da Lotus, há o simulador próprio em
+ * /lotus-simuladores/simulador-de-financiamento (lib/simulador-financiamento.ts),
+ * com fonte e data em cada regra. Aqui continua o caminho até o simulador
+ * OFICIAL de cada banco, mais o que ter em mãos para simular.
  *
  * ENDEREÇOS trocados em 30/11/2026, a pedido da Lotus (página "Financiamento
  * e bancos", com o logo de cada banco), e conferidos no navegador:

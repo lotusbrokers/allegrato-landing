@@ -205,8 +205,27 @@ const favoritos = buildLeadPayload(
 assert.equal(favoritos.data.source, 'landing_lotus-favoritos');
 assert.equal(favoritos.data.message, `Data de nascimento: 05/09/1985 · ${CONSENTIMENTO}`);
 
+// simulador de financiamento: a conta inteira vai no message, para o especialista
+const simulador = buildLeadPayload(
+  leadDoPortal(
+    'simulador',
+    {
+      name: 'Gil',
+      phone: '11999998888',
+      email: 'gil@exemplo.com',
+      interest: 'Simulador de financiamento · imóvel até R$ 455 mil em Jundiaí',
+      detalhes: ['Renda bruta: R$ 13.000/mês', 'Idade: 36 anos'],
+    },
+    'k7m2qx',
+    agora,
+  ),
+);
+assert.equal(simulador.data.source, 'landing_lotus-simulador');
+assert.equal(simulador.data.id, 'portal:landing_lotus-simulador:5511999998888');
+assert.equal(simulador.data.message, `Renda bruta: R$ 13.000/mês · Idade: 36 anos · código do corretor: k7m2qx · ${CONSENTIMENTO}`);
+
 // todos passam na regra de consentimento da rota e no formato de source dela
-for (const p of [imovel, condominio, lancamentos, corretores, busca, favoritos]) {
+for (const p of [imovel, condominio, lancamentos, corretores, busca, favoritos, simulador]) {
   assert.match(p.data.source, /^landing_[a-z0-9-]{1,48}$/);
 }
 const declarado = leadDoPortal('imovel', { name: 'Ana', phone: '1', interest: 'x' }, null, agora);

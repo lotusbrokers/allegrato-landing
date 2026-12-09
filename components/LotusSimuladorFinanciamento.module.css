@@ -1,0 +1,384 @@
+/*
+ * Cartão do simulador de financiamento: etapas, campos e resultado.
+ * Cores e fontes do portal (verde #1d3a2c, dourado #b18a4a, creme #f7f2e8).
+ * Módulo de CSS, e não estilo inline, por causa de :focus-visible, :has() e
+ * do pseudo-elemento das etapas.
+ */
+
+.cartao {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 28px 26px 26px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 60px -40px rgba(21, 36, 28, 0.45);
+  color: #15241c;
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passos li {
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(21, 36, 28, 0.5);
+}
+
+.passos li::before {
+  content: '';
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(21, 36, 28, 0.12);
+}
+
+.passos li[data-feito]::before,
+.passos li[aria-current]::before {
+  background: #b18a4a;
+}
+
+.passos li[aria-current] {
+  color: #15241c;
+}
+
+.cabeca {
+  display: grid;
+  gap: 8px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.15;
+  /* O título recebe o foco a cada etapa; o cabeçalho fixo do site não pode cobri-lo. */
+  scroll-margin-top: 100px;
+}
+
+.titulo:focus {
+  outline: none;
+}
+
+.texto {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #3f6249;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(21, 36, 28, 0.3);
+  border-radius: 10px;
+  background: #fff;
+  color: #15241c;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.opcoes label:has(input:focus-visible) {
+  outline: 2px solid #b18a4a;
+  outline-offset: 1px;
+}
+
+.dica {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #3f6249;
+}
+
+/* "R$" dentro do campo, à esquerda do valor. */
+.reais {
+  position: relative;
+}
+
+.reais::before {
+  content: 'R$';
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: 500;
+  color: #3f6249;
+  pointer-events: none;
+}
+
+.reais input {
+  padding-left: 44px;
+}
+
+.escolha {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.escolha legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.opcoes label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(21, 36, 28, 0.3);
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.opcoes label:has(input:checked) {
+  border-color: #1d3a2c;
+  background: rgba(29, 58, 44, 0.06);
+}
+
+.opcoes input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #1d3a2c;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.botao,
+.botaoDourado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 40px;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao {
+  margin-left: auto;
+  background: #1d3a2c;
+  color: #f7f2e8;
+}
+
+.botao:hover {
+  background: #15241c;
+}
+
+.botaoDourado {
+  background: #cdab6e;
+  color: #15241c;
+}
+
+.botaoDourado:hover {
+  background: #b18a4a;
+}
+
+.botao:focus-visible,
+.botaoDourado:focus-visible,
+.voltar:focus-visible {
+  outline: 2px solid #b18a4a;
+  outline-offset: 2px;
+}
+
+.voltar {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #3f6249;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* "Refazer a simulação", solto no cartão do resultado. */
+.cartao > .voltar {
+  justify-self: start;
+}
+
+.aviso {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f7e6df;
+  color: #7a2e1f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.aviso a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Resultado */
+
+.destaque {
+  display: grid;
+  gap: 4px;
+}
+
+.rotulo {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b18a4a;
+}
+
+.valor {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(36px, 6vw, 46px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #1d3a2c;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.numeros > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7f2e8;
+}
+
+.numeros dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3f6249;
+}
+
+.numeros dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeros dd + dd {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #3f6249;
+}
+
+.notas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3f6249;
+}
+
+.notas li::marker {
+  color: #b18a4a;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ctas .botao {
+  margin-left: 0;
+}
+
+.letraMiuda {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(21, 36, 28, 0.62);
+}
+
+.letraMiuda a {
+  color: #1d3a2c;
+}
+
+@media (max-width: 420px) {
+  .cartao {
+    padding: 24px 18px 20px;
+  }
+
+  .botao,
+  .botaoDourado {
+    width: 100%;
+  }
+
+  .acoes .voltar {
+    order: 2;
+  }
+}

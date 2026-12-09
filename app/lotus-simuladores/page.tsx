@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import LotusHeader from '@/components/LotusHeader';
-import RodapeLotus from '@/components/RodapeLotus';
+import RodapeDoPortal from '@/components/RodapeDoPortal';
 import { IMAGEM_COMPARTILHAMENTO, SITE } from '@/lib/site';
 import { ANTES_DE_SIMULAR, PERGUNTAS_SIMULADORES, SIMULADORES, SIMULADORES_CONFERIDOS_EM } from '@/lib/simuladores';
 
@@ -89,6 +89,28 @@ export default function SimuladoresPage() {
               simuladores oficiais dos principais bancos do crédito imobiliário e o que ter em mãos para a simulação
               sair perto da realidade.
             </p>
+          </div>
+        </section>
+
+        {/* Desde 09/12/2026 a Lotus tem simulador próprio (pedido da Lotus): ele vem
+            antes dos bancos, porque responde à primeira pergunta de quem chega aqui. */}
+        <section style={{ padding: '0 32px 28px' }}>
+          <div style={{ maxWidth: 1080, margin: '0 auto', background: '#1d3a2c', borderRadius: 18, padding: '26px 28px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '18px 28px' }}>
+            <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+              <h2 style={{ fontFamily: "'Fraunces',serif", fontWeight: 300, fontSize: 'clamp(22px,2.6vw,28px)', color: '#f7f2e8', lineHeight: 1.15, margin: '0 0 8px' }}>
+                Quanto imóvel cabe na sua renda?
+              </h2>
+              <p style={{ ...S.texto, color: 'rgba(247,242,232,.8)', fontSize: 15 }}>
+                O simulador da Lotus mostra em 3 passos o valor do imóvel, a entrada com FGTS e a primeira parcela, com as
+                regras do Minha Casa, Minha Vida e as taxas dos bancos.
+              </p>
+            </div>
+            <Link
+              href="/lotus-simuladores/simulador-de-financiamento"
+              style={{ background: '#cdab6e', color: '#15241c', fontWeight: 600, fontSize: 15, padding: '13px 24px', borderRadius: 40, textDecoration: 'none' }}
+            >
+              Simular em 3 passos
+            </Link>
           </div>
         </section>
 
@@ -182,7 +204,7 @@ export default function SimuladoresPage() {
         </section>
       </main>
 
-      <RodapeLotus />
+      <RodapeDoPortal />
     </>
   );
 }

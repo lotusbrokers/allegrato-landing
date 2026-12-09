@@ -16,6 +16,10 @@ import AtendimentoChat from './AtendimentoChat';
  * No lugar, o botão abre a LIA, que é onde a simulação de verdade acontece com
  * dados da pessoa. Fluxo: empreendimento → botão → LIA.
  *
+ * Desde 09/12/2026, a pedido da Lotus, o site tem um simulador próprio numa
+ * página só (/lotus-simuladores/simulador-de-financiamento), com a fonte e a
+ * data de cada regra à vista. As landings continuam com este botão.
+ *
  * Componente compartilhado de propósito: enquanto cada landing tinha o seu, o
  * site acumulou doze variações de texto para a mesma ação ("Quero a simulação
  * oficial", "Quero simular meu financiamento", "Faça uma simulação de

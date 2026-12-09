@@ -71,7 +71,7 @@ export default function LotusPrivacidadePage() {
       </header>
       <main>
         <h1>Política de Privacidade</h1>
-        <p className="upd">Última atualização: 8 de dezembro de 2026</p>
+        <p className="upd">Última atualização: 9 de dezembro de 2026</p>
         <div className="note">
           📋 Conteúdo-base padrão para imobiliária com LGPD.{' '}
           <strong>Recomenda-se revisão jurídica</strong> antes da divulgação pública (go-live),
@@ -131,6 +131,15 @@ export default function LotusPrivacidadePage() {
           faz um cadastro com WhatsApp, e-mail, data de nascimento e senha, o mesmo dos favoritos, e
           digita o telefone, que conferimos com o da sua negociação. Você tira a página do ar quando
           quiser, em &ldquo;Remover minha página&rdquo;.
+        </p>
+        <p>
+          <strong>Simulador de financiamento.</strong> No{' '}
+          <a href="/lotus-simuladores/simulador-de-financiamento">simulador de financiamento</a>, a
+          conta é feita no seu navegador. Para ver o resultado, você informa nome, WhatsApp e e-mail
+          e autoriza o contato. Com essa autorização, a Lotus recebe esses dados, a renda, a idade
+          (calculada no seu navegador, sem a data de nascimento), o saldo do FGTS, se você informar,
+          a cidade e o bairro escolhidos e o resultado, para um especialista falar com você sobre o
+          financiamento.
         </p>
         <h2>4. Por que coletamos (finalidades)</h2>
         <p>
@@ -212,7 +221,8 @@ export default function LotusPrivacidadePage() {
           <a href="/meus-dados">/meus-dados</a>.
         </p>
         <p>
-          <strong>Histórico de versões:</strong> v1.3 · 8 de dezembro de 2026 · página pessoal do
+          <strong>Histórico de versões:</strong> v1.4 · 9 de dezembro de 2026 · simulador de
+          financiamento; v1.3 · 8 de dezembro de 2026 · página pessoal do
           cliente; v1.2 · 8 de dezembro de 2026 · opiniões nas listas compartilhadas; v1.1 · 8 de dezembro de 2026 · cadastro dos favoritos; v1.0 · 27 de julho de 2026 · versão inicial.
         </p>
         <p style={{ marginTop: '40px' }}>

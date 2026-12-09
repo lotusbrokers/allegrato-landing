@@ -120,8 +120,9 @@ export function buildLeadPayload(lead: Lead): {
 /**
  * Lead dos formulários das páginas do portal: imóvel, condomínio, lançamentos,
  * corretores e, desde 08/12/2026, "Salvar esta busca" e o cadastro dos
- * favoritos. Até 18/10/2026 os quatro primeiros só mostravam "Recebido!" e não
- * mandavam nada; quem preenchia sumia.
+ * favoritos; desde 09/12/2026, o simulador de financiamento. Até 18/10/2026 os
+ * quatro primeiros só mostravam "Recebido!" e não mandavam nada; quem
+ * preenchia sumia.
  *
  * `source` é "landing_lotus-<página>": passa no SOURCE_RE da rota e não é
  * landing de lançamento (rota lotus-*), então o lead não ganha marca de
@@ -130,7 +131,7 @@ export function buildLeadPayload(lead: Lead): {
  * de todos é obrigatório.
  */
 export function leadDoPortal(
-  pagina: 'imovel' | 'condominio' | 'lancamentos' | 'corretores' | 'busca' | 'favoritos',
+  pagina: 'imovel' | 'condominio' | 'lancamentos' | 'corretores' | 'busca' | 'favoritos' | 'simulador',
   campos: Pick<Lead, 'name' | 'phone' | 'email' | 'interest'> & { detalhes?: string[] },
   codigoDoCorretor: string | null,
   agora = new Date(),

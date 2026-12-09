@@ -1,0 +1,65 @@
+/*
+ * Topo da página do simulador. No computador: título e lista à esquerda,
+ * simulador à direita. No celular: o simulador logo depois do título e a lista
+ * depois dele, para o formulário aparecer já na primeira tela.
+ * Largura de 1080 px, a mesma das outras seções e do rodapé.
+ */
+
+.topo {
+  padding: 64px 24px 72px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  /* A segunda linha leva a sobra de altura do simulador: a lista fica colada ao texto. */
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'intro cartao'
+    'lista cartao';
+  column-gap: 56px;
+  align-items: start;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.intro {
+  grid-area: intro;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.cartao {
+  grid-area: cartao;
+  min-width: 0;
+}
+
+.lista {
+  grid-area: lista;
+  min-width: 0;
+  margin-top: 26px;
+}
+
+@media (max-width: 900px) {
+  .topo {
+    padding: 36px 16px 56px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'intro'
+      'cartao'
+      'lista';
+    row-gap: 28px;
+  }
+
+  .intro {
+    padding-top: 0;
+  }
+
+  .lista {
+    margin-top: 0;
+  }
+}
