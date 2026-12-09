@@ -10,7 +10,7 @@ export const viewport: Viewport = { themeColor: '#2A3826' };
 
 export const metadata: Metadata = {
   title:
-    'Gran Ville Santo Angelo, loteamento de alto padrão em Itupeva | Imobiliária Lotus Brokers',
+    'Gran Ville Santo Angelo: loteamento em Itupeva | Lotus Brokers',
   description:
     'Gran Ville Santo Angelo, bairro planejado em Itupeva: lotes a partir de 360 m², 200 mil m² de Mata Atlântica preservada, clube e complexo esportivo.',
   keywords:

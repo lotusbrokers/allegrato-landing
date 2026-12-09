@@ -8,7 +8,7 @@ import RodapeLotus from '@/components/RodapeLotus';
 // Metadata portada do <head> de terrace-serra-do-japi/index.html (valores EXATOS).
 export const metadata: Metadata = {
   title:
-    'Terrace Serra do Japi, apartamentos de alto padrão em Jundiaí | Imobiliária Lotus Brokers',
+    'Terrace Serra do Japi: alto padrão em Jundiaí | Lotus Brokers',
   description:
     'Terrace Serra do Japi, no Jardim das Samambaias, Jundiaí: apartamentos de 157 a 203 m² em 3 torres, com vista permanente para a Serra do Japi.',
   keywords:

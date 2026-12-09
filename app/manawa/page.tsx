@@ -9,7 +9,7 @@ import RodapeLotus from '@/components/RodapeLotus';
 export const viewport: Viewport = { themeColor: '#2c1e10' };
 
 export const metadata: Metadata = {
-  title: 'Manawa Residencial, 2 e 3 dormitórios com suíte em Jundiaí | Imobiliária Lotus Brokers',
+  title: 'Manawa Residencial: apartamentos em Jundiaí | Lotus Brokers',
   description:
     'Manawa Residencial, em Jundiaí: apartamentos de 65,96 a 102,79 m², 2 e 3 dorms com suíte, mais de 15 itens de lazer e vagas cobertas.',
   keywords:

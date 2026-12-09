@@ -10,7 +10,7 @@ export const viewport: Viewport = { themeColor: '#123c47' };
 
 // Metadata portada do <helmet> do index.html original (valores EXATOS).
 export const metadata: Metadata = {
-  title: 'Brisas do Japi, apartamentos e studios Minha Casa Minha Vida em Jundiaí | Imobiliária Lotus Brokers',
+  title: 'Brisas do Japi: Minha Casa Minha Vida em Jundiaí | Lotus Brokers',
   description:
     'Brisas do Japi: studios e apartamentos de 2 dorms com varanda, lazer completo e vista da Serra do Japi no Bairro Medeiros, Jundiaí. Minha Casa Minha Vida.',
   keywords:

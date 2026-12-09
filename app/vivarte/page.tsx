@@ -7,7 +7,7 @@ import RodapeLotus from '@/components/RodapeLotus';
 
 // Metadata portada do <helmet> de vivarte/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
-  title: 'Vivarte Grand Alamedas, apartamentos na Serra do Japi, Jundiaí | Imobiliária Lotus Brokers',
+  title: 'Vivarte Grand Alamedas: apartamentos em Jundiaí | Lotus Brokers',
   description:
     'Vivarte Grand Alamedas, do Grupo Diretiva: apartamentos de 2 e 3 dormitórios em Jundiaí, com vista para a Serra do Japi, ampla varanda e +30 itens de lazer.',
   keywords:
