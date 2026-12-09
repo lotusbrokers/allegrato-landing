@@ -17,6 +17,11 @@
  *
  * O texto é publicado como veio da Lotus. Não é lugar de reescrever a história
  * de uma empresa parceira.
+ *
+ * Desde 09/12/2026 há também textos escritos pela própria Lotus, para
+ * construtoras que não mandaram o seu e cuja página tinha pouco texto (MRV,
+ * Trend Canadá e TERRIÁ). Eles só dizem o que tem fonte: a fonte de cada fato
+ * está no comentário da entrada, e o que não foi achado ficou de fora.
  */
 
 export type NumeroDaConstrutora = { valor: string; rotulo: string };
@@ -480,6 +485,78 @@ const CONTEUDO: Record<string, ConteudoConstrutora> = {
     ],
     paragrafosFinais: [
       'Com seriedade, compromisso com prazos e qualidade, respeito às pessoas e ao meio ambiente, a Applausi transforma desenvolvimento urbano em projetos pensados para viver melhor — com propósito, cuidado e excelência em cada detalhe.',
+    ],
+  },
+
+  // Texto escrito pela Lotus em 09/12/2026 (a página tinha cerca de 140
+  // palavras). Fontes, lidas nesse dia:
+  //  - fundação em 01/10/1979, foco em empreendimentos econômicos e entrada no
+  //    Novo Mercado em julho de 2007: ri.mrv.com.br/pt/sobre-a-mrv/nossa-historia.
+  //    A mesma página diz que a MRV ajudou a criar o Minha Casa, Minha Vida em
+  //    2009 "através da ABRAINC", mas a Abrainc é de 2013: ficou de fora.
+  //  - sede em Belo Horizonte: ri.mrv.com.br/pt/servicos-aos-investidores/fale-conosco
+  //  - "mais de 550 mil chaves entregues em 22 estados": www.mrv.com.br (sem
+  //    data na página; o número de cidades fica de fora porque a própria home
+  //    se contradiz)
+  //  - público (FGTS e SBPE) e marcas do grupo MRV&CO:
+  //    ri.mrv.com.br/pt/sobre-a-mrv/plataforma-habitacional
+  //  - empreendimentos de Jundiaí no Minha Casa, Minha Vida, Reserva di
+  //    Medeiros com 180 unidades e Vale da Aurora (pré-lançamento em
+  //    09/12/2026, 180 unidades de 40,83 e 44,83 m²):
+  //    www.mrv.com.br/imoveis/sao-paulo/jundiai e as páginas de cada um;
+  //    plantas e lazer como na landing /reserva-di-medeiros; Medeiros na região
+  //    oeste, como no guia /lotus-bairro/medeiros.
+  // Sem fase nem preço no texto: o card da página lê os dois da Dashboard.
+  mrv: {
+    paragrafos: [
+      'A MRV é uma construtora e incorporadora de Belo Horizonte, fundada em 1º de outubro de 1979, há mais de 45 anos, com foco em empreendimentos econômicos. Abriu o capital em julho de 2007 no Novo Mercado, o segmento de regras mais exigentes de governança da bolsa brasileira, hoje B3. Segundo a empresa, já são mais de 550 mil chaves entregues, em 22 estados.',
+      'A marca MRV é voltada a famílias que compram com financiamento habitacional, com recursos do FGTS, como no Minha Casa, Minha Vida, ou do SBPE. No site da MRV, os empreendimentos dela em Jundiaí aparecem no Minha Casa, Minha Vida. A empresa faz parte do grupo MRV&CO, que tem outras marcas: a Sensia, de apartamentos para a média renda; a Urba, de loteamentos; a Luggo, de aluguel; e a Resia, de aluguel nos Estados Unidos.',
+      'Em Jundiaí, a Lotus acompanha o Reserva di Medeiros, no Medeiros, bairro da região oeste da cidade. São 180 apartamentos de 2 dormitórios com varanda, de 43,78 a 46,14 m², com opção de área privativa e lazer completo, e as plantas estão na página do empreendimento. Em dezembro de 2026, a MRV também anunciava no site dela o Vale da Aurora, no mesmo bairro, em pré-lançamento: 180 apartamentos, de 40,83 e 44,83 m².',
+      'Comprar pelo Minha Casa, Minha Vida envolve muitas contas: renda, entrada, FGTS, subsídio e parcela. No programa, é a faixa de renda da família que define o subsídio e os juros do financiamento. O especialista do Squad Lançamentos da Lotus faz essas contas com você e acompanha as visitas, as simulações de financiamento e a proposta até o contrato.',
+    ],
+  },
+
+  // Texto escrito pela Lotus em 09/12/2026 (a página tinha cerca de 180
+  // palavras). Não foi achada empresa chamada "Trend Canadá": o nome junta o
+  // prédio (Trend) e a incorporadora (Canadá), e o primeiro parágrafo diz isso
+  // porque ele também é a descrição da Organization nos dados estruturados da
+  // página. O que há está na landing
+  // /edificio-trend, feita com o material do incorporador: a marca "Canadá
+  // Incorporação & Construção", a SPE "Canadá Empreendimentos Imobiliários", o
+  // endereço, as 76 unidades, os pavimentos, as vagas, o terreno, o rooftop, a
+  // obra a preço de custo e o patrimônio de afetação. O resto explica a lei
+  // 4.591/1964: preço de custo é o "regime de administração" (art. 58), o
+  // patrimônio de afetação fica fora da falência (arts. 31-A e 31-F) e a venda
+  // só começa depois do registro da incorporação (art. 32). Sem história, sede
+  // nem números da empresa: não foram achados.
+  'trend-canada': {
+    paragrafos: [
+      'Trend Canadá reúne o Edifício Trend, no Centro de Jundiaí, e a Canadá Incorporação & Construção, que o realiza. A incorporação está em nome da Canadá Empreendimentos Imobiliários, uma Sociedade de Propósito Específico (SPE), o tipo de empresa constituída para um objetivo determinado, como um empreendimento imobiliário.',
+      'O prédio fica na Avenida Doutor Cavalcanti, 742, num terreno de 933,78 m², e tem 6 pavimentos, 2 subsolos, 54 vagas e um rooftop com piscina e coworking. São 76 unidades: 40 studios e 35 apartamentos, de 26 a 106 m², e 1 unidade comercial. É um projeto para quem quer morar no Centro e para quem procura um studio para investir.',
+      'A obra é a preço de custo, que a lei de incorporações (Lei 4.591/1964) chama de regime de administração. Nele, quem compra assume o custo integral da obra, apurado ao longo da construção e revisto periodicamente. Por isso, além do valor de entrada, vale entender o orçamento da obra, como o custo é revisto e como é feita a prestação de contas.',
+      'O empreendimento também tem patrimônio de afetação, previsto na mesma lei: o terreno, a construção e os bens e direitos ligados ao empreendimento ficam separados do patrimônio da incorporadora e servem para concluir a obra e entregar as unidades a quem comprou. Se a incorporadora falir, a falência não atinge esse patrimônio.',
+      'Como em todo lançamento, a venda das unidades só começa depois do registro da incorporação no Registro de Imóveis, exigido pela lei. O especialista do Squad Lançamentos da Lotus mostra em que etapa o projeto está, apresenta as plantas, explica o regime de preço de custo e tira as dúvidas antes de qualquer proposta.',
+    ],
+  },
+
+  // Texto escrito pela Lotus em 09/12/2026 (a página tinha cerca de 200
+  // palavras). Fontes, lidas nesse dia:
+  //  - "uma marca nova", "Incorporadora & Co. — Jundiaí, SP", sócios e
+  //    "Residencial de alto padrão": terriaincorporadora.com.br
+  //  - "Fundada em 2024" e "Experiência que antecede a marca":
+  //    terriaincorporadora.com.br/sobre. Os números dessa seção (anos, m²,
+  //    unidades) são a trajetória dos sócios, não obras da TERRIÁ, e ficaram
+  //    de fora.
+  //  - o empreendimento (parceria com Rodrigo Faro, Hoch Arquitetura, Rua
+  //    Congo, plantas, lazer, bairro, registro e lista de prioridade): landing
+  //    /terria-by-rodrigo-faro, feita com o material de apresentação.
+  'terria-incorporadora': {
+    paragrafos: [
+      'A TERRIÁ é uma incorporadora de Jundiaí, fundada em 2024, que se apresenta como uma marca nova no segmento residencial de alto padrão. À frente dela estão os sócios Jonas Moital, engenheiro civil, e Jhonny Vilaronga, responsável pela estratégia comercial. Segundo a própria incorporadora, a experiência dos dois no setor vem de antes da marca.',
+      'O empreendimento da TERRIÁ que a Lotus acompanha é o Terriá by Rodrigo Faro, na Rua Congo, no Jardim Bonfiglioli. É uma branded residence, um empreendimento residencial associado ao nome de uma marca ou de uma personalidade: aqui, o apresentador Rodrigo Faro, em parceria com a incorporadora. O projeto é de Rafael e Fabíola Hoch, da Hoch Arquitetura.',
+      'São residências de 64 e 88 m², com ofurô na sacada. O lazer reúne piscina semiolímpica, espaço de recovery e spa, academia, espaço para as crianças, pet place e bicicletário. O Jardim Bonfiglioli é um bairro consolidado, perto de comércio, serviços e das principais vias da região.',
+      'O Terriá by Rodrigo Faro só será comercializado depois do registro da incorporação, como determina a lei de incorporações (Lei 4.591/1964). Até lá, quem tem interesse pode entrar na lista de prioridade, pela página do empreendimento: um consultor da Lotus envia plantas, informações e novidades pelo WhatsApp assim que o lançamento for liberado.',
+      'Em um lançamento, conhecer bem o projeto e quem o realiza faz diferença na decisão. O especialista do Squad Lançamentos da Lotus apresenta o projeto e as plantas, explica as etapas até o lançamento e ajuda a comparar com outros empreendimentos de Jundiaí no mesmo padrão.',
     ],
   },
 };

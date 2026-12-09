@@ -69,3 +69,16 @@ test('a busca ignora hifens: mudar a grafia no dash não apaga a seção', () =>
 test('a VVC declara marca empilhada — sem isso o nome dela sai ilegível', () => {
   assert.equal(conteudoDaConstrutora('vvc-construtora')?.logoVertical, true);
 });
+
+test('os textos escritos pela Lotus têm de 250 a 350 palavras', () => {
+  // Pedido de 09/12/2026: as três páginas tinham de 140 a 200 palavras, pouco
+  // para aparecer no Google. Mexer no texto e sair da faixa quebra aqui.
+  const palavras = (textos: readonly string[]) =>
+    textos.join(' ').split(/\s+/).filter((p) => /[\p{L}\p{N}]/u.test(p)).length;
+  for (const slug of ['mrv', 'trend-canada', 'terria-incorporadora']) {
+    const c = conteudoDaConstrutora(slug);
+    assert.ok(c, `${slug} precisa ter texto`);
+    const total = palavras([...c.paragrafos, ...(c.paragrafosFinais ?? [])]);
+    assert.ok(total >= 250 && total <= 350, `${slug}: ${total} palavras`);
+  }
+});
