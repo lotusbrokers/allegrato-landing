@@ -10,7 +10,7 @@ import RodapeLotus from '@/components/RodapeLotus';
 export const viewport: Viewport = { themeColor: '#091b20' };
 
 export const metadata: Metadata = {
-  title: 'Portal dos Lagos, loteamento residencial em Jundiaí | Imobiliária Lotus Brokers',
+  title: 'Portal dos Lagos: loteamento em Jundiaí | Lotus Brokers',
   description:
     'Portal dos Lagos, em Jundiaí: loteamento com clube e portaria blindada, a 45 min de SP. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   alternates: {

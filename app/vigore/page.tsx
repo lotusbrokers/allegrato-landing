@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 // canonical/og:url seguem o padrão das demais rotas (domínio lotusbrokers.com.br).
 export const metadata: Metadata = {
   title:
-    'Residencial Vigóre, apartamentos de 2 dorms no Colônia, Jundiaí | Imobiliária Lotus Brokers',
+    'Residencial Vigóre: apartamentos no Colônia | Lotus Brokers',
   description:
     'Residencial Vigóre, no Colônia, Jundiaí: apartamentos de 2 dorms, de 53 a 54 m², em 3 torres. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   keywords: [

@@ -8,7 +8,7 @@ import RodapeLotus from '@/components/RodapeLotus';
 // Metadata portada do <head>/<helmet> de jardins-do-horto/index.html (paridade de SEO).
 export const metadata: Metadata = {
   title:
-    'Jardins do Horto, apartamentos no Horto Florestal, Jundiaí | Imobiliária Lotus Brokers',
+    'Jardins do Horto: apartamentos no Horto Florestal | Lotus Brokers',
   description:
     'Jardins do Horto, no Horto Florestal: apartamentos de 72 e 95 m² ao lado do Maxi Shopping. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   keywords:

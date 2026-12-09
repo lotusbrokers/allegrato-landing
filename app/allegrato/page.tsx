@@ -7,7 +7,7 @@ import RodapeLotus from '@/components/RodapeLotus';
 
 // Metadata portada do <head> do fonte estático.
 export const metadata: Metadata = {
-  title: 'Allegrato Residencial, apartamentos de 2 dorms no Medeiros, Jundiaí | Imobiliária Lotus Brokers',
+  title: 'Allegrato Residencial: apartamentos no Medeiros | Lotus Brokers',
   description:
     'Allegrato Residencial, no Medeiros, Jundiaí: lazer entregue decorado e Minha Casa Minha Vida. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   keywords:

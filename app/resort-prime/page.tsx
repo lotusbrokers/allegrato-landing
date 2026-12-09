@@ -8,7 +8,7 @@ import RodapeLotus from '@/components/RodapeLotus';
 // Metadata portada do <head> de resort-prime/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
   title:
-    'Resort Prime Santa Angela, apartamentos de 68 a 112 m² em Jundiaí | Imobiliária Lotus Brokers',
+    'Resort Prime Santa Angela: apartamento em Jundiaí | Lotus Brokers',
   description:
     'Resort Prime Santa Angela: 4 torres, apartamentos de 68 a 112 m² e lazer de resort. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   alternates: { canonical: 'https://www.lotusbrokers.com.br/resort-prime' },
