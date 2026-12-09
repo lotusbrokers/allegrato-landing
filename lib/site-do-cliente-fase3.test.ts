@@ -15,7 +15,7 @@ import {
   propostaExiste,
 } from './cliente-fases.ts';
 import { ehPaginaDeCliente } from './cliente-slug.ts';
-import type { NegocioDoCliente } from './cliente-tipos.ts';
+import type { EtapaDoJuridico, NegocioDoCliente } from './cliente-tipos.ts';
 
 // Critérios de aceite da Fase 3 do Site do Cliente (proposta e acompanhamento).
 // As rotas só desenham o que estas funções devolvem; testar aqui é testar o que
@@ -47,9 +47,12 @@ function negocio(n: Partial<NegocioDoCliente> = {}): NegocioDoCliente {
 const aceita = (n: Partial<NegocioDoCliente> = {}) =>
   negocio({ estado: 'contrato', datas_do_estado: { contrato: '2026-11-16' }, etapa: 'contrato', subetapa: 'Feitura', responsavel: 'imobiliaria', previsto: '2026-12-02', ...n });
 
-/** Contrato assinado por todos: "Assinadas" na Dash, com o banco analisando o financiamento. */
+/** Contrato assinado por todos: "Assinadas" na Dash, com o banco analisando o crédito. */
 const assinada = (n: Partial<NegocioDoCliente> = {}) =>
-  aceita({ estado: 'assinadas', datas_do_estado: { contrato: '2026-11-16', assinadas: '2026-11-28' }, subetapa: 'Em análise', responsavel: 'banco', ...n });
+  aceita({ estado: 'assinadas', datas_do_estado: { contrato: '2026-11-16', assinadas: '2026-11-28' }, subetapa: 'Em análise · Aprovação de crédito', responsavel: 'banco', ...n });
+
+/** Compra sem financiamento. */
+const A_VISTA: Partial<NegocioDoCliente> = { com_financiamento: false, financiamento: null };
 
 // --- Quando cada página existe ----------------------------------------------
 
@@ -291,8 +294,11 @@ test('a proposta segue os estados da Dash, com a contraproposta e a data', () =>
 
 // --- Acompanhamento ---------------------------------------------------------
 
-test('pronto: subetapas do Contrato com os nomes da Dash, e "Agora está com" no passo atual', () => {
-  const passos = passosDoAcompanhamento(aceita());
+/** Os títulos dos passos atuais: tem que haver sempre um, e só um. */
+const atuais = (n: NegocioDoCliente) => passosDoAcompanhamento(n).filter((p) => p.situacao === 'agora').map((p) => p.titulo);
+
+test('pronto à vista: subetapas do Contrato com os nomes da Dash, como antes, e "Agora está com" no passo atual', () => {
+  const passos = passosDoAcompanhamento(aceita(A_VISTA));
   assert.deepEqual(passos.map((p) => p.titulo), [
     'Proposta aceita',
     'Contrato · Due diligence',
@@ -304,14 +310,59 @@ test('pronto: subetapas do Contrato com os nomes da Dash, e "Agora está com" no
     'Compra concluída',
     'Pós-vendas · Relacionamento',
   ]);
+  assert.equal(passos[3].nota, null);
   assert.deepEqual(passos.map((p) => p.situacao), ['feito', 'feito', 'agora', 'falta', 'falta', 'falta', 'falta', 'falta', 'falta']);
   const atual = passos[2];
   assert.equal(atual.comQuem, 'Agora está com a Lotus.');
   assert.equal(atual.previsto, '2026-12-02');
   assert.ok(passos.filter((p) => p.situacao !== 'agora').every((p) => p.comQuem === null && p.previsto === null));
   // Subetapa escrita de outro jeito na Dash ainda acha o passo.
-  for (const subetapa of ['em analise', 'em-analise']) assert.equal(passosDoAcompanhamento(assinada({ subetapa }))[3].situacao, 'agora', subetapa);
+  for (const subetapa of ['em analise', 'em-analise']) assert.deepEqual(atuais(assinada({ ...A_VISTA, subetapa })), ['Contrato · Em análise'], subetapa);
   assert.equal(passosDoAcompanhamento(aceita({ subetapa: 'due-diligence' }))[1].situacao, 'agora');
+});
+
+test('pronto financiado: os 5 passos do banco no lugar do "Em análise", na ordem do card do Jurídico', () => {
+  assert.deepEqual(passosDoAcompanhamento(aceita()).map((p) => [p.titulo, p.nota]), [
+    ['Proposta aceita', null],
+    ['Contrato · Due diligence', 'Conferência dos documentos e das certidões'],
+    ['Contrato · Feitura', 'Redação e assinatura do contrato'],
+    ['Contrato · Aprovação de crédito', 'O banco analisa o seu crédito'],
+    ['Contrato · Avaliação do banco', 'O banco avalia o imóvel'],
+    ['Contrato · Conformidade', 'O banco confere os documentos antes do contrato'],
+    ['Contrato · Assinatura no banco', 'Assinatura do contrato de financiamento'],
+    ['Contrato · Liberação do recurso', 'O banco libera o valor financiado'],
+    ['Contrato · ITBI', 'Imposto de transmissão'],
+    ['Contrato · Escritura', null],
+    ['Contrato · Registro', 'Registro na matrícula'],
+    ['Compra concluída', null],
+    ['Pós-vendas · Relacionamento', null],
+  ]);
+});
+
+test('cada título do banco que a Dash manda vira o seu passo, antes e depois da assinatura', () => {
+  const doBanco = [
+    ['Em análise · Aprovação de crédito', 'Contrato · Aprovação de crédito'],
+    ['Em análise · Avaliação do banco', 'Contrato · Avaliação do banco'],
+    ['Em análise · Conformidade', 'Contrato · Conformidade'],
+    ['Em análise · Assinatura', 'Contrato · Assinatura no banco'],
+    ['Em análise · Liberação do recurso', 'Contrato · Liberação do recurso'],
+  ];
+  for (const [subetapa, noSite] of doBanco) {
+    assert.deepEqual(atuais(aceita({ subetapa })), [noSite], `contrato: ${subetapa}`);
+    assert.deepEqual(atuais(assinada({ subetapa })), [noSite], `assinadas: ${subetapa}`);
+  }
+});
+
+test('título sem passo no site: antes da assinatura, a Due diligence; depois, o passo que vem depois da Feitura', () => {
+  // No financiado, a Dash nunca manda o "Em análise" sozinho.
+  for (const subetapa of [null, 'Conferência', 'Em análise']) {
+    assert.deepEqual(atuais(aceita({ subetapa })), ['Contrato · Due diligence'], `financiado, contrato: ${subetapa}`);
+    assert.deepEqual(atuais(assinada({ subetapa })), ['Contrato · Aprovação de crédito'], `financiado, assinadas: ${subetapa}`);
+  }
+  for (const subetapa of [null, 'Conferência', 'Em análise · Avaliação do banco']) {
+    assert.deepEqual(atuais(aceita({ ...A_VISTA, subetapa })), ['Contrato · Due diligence'], `à vista, contrato: ${subetapa}`);
+    assert.deepEqual(atuais(assinada({ ...A_VISTA, subetapa })), ['Contrato · Em análise'], `à vista, assinadas: ${subetapa}`);
+  }
 });
 
 test('a data de cada passo feito: a aceitação e a assinatura vêm da proposta; as outras, só se a Dash mandar', () => {
@@ -322,18 +373,89 @@ test('a data de cada passo feito: a aceitação e a assinatura vêm da proposta;
   assert.deepEqual(datas(assinada({ subetapas_concluidas: { 'Due Diligence': '2026-11-20', Feitura: '2026-11-27' } })), ['2026-11-16', '2026-11-20', '2026-11-27', null]);
 });
 
-test('as subetapas do banco, na compra financiada, aparecem como "Em análise"', () => {
-  for (const subetapa of ['Em análise · Aprovação de crédito', 'avaliacao', 'assinatura-financiamento', null]) {
-    const atual = passosDoAcompanhamento(assinada({ subetapa, responsavel: 'banco' })).find((p) => p.situacao === 'agora');
-    assert.equal(atual?.titulo, 'Contrato · Em análise', String(subetapa));
-    assert.equal(atual?.nota, 'O banco analisa o financiamento');
-  }
+test('as datas do banco e da "Compra concluída", que é a do Registro; título que o cliente não vê não leva data', () => {
+  const subetapas_concluidas = {
+    'Em negociação': '2026-11-15',
+    'Due diligence': '2026-11-20',
+    'Em análise · Aprovação de crédito': '2026-12-01',
+    'Em análise · Avaliação do banco': '2026-12-03',
+    'Em análise · Conformidade': '2026-12-05',
+    'Em análise · Assinatura': '2026-12-08',
+    'Em análise · Liberação do recurso': '2026-12-10',
+    ITBI: '2026-12-12',
+    Escritura: '2026-12-15',
+    Registro: '2026-12-20',
+    'Aguardando o pagamento': '2026-12-22',
+    'Titularidades e chaves': '2026-12-23',
+  };
+  const passos = passosDoAcompanhamento(assinada({ etapa: 'pos_vendas', subetapa: 'Relacionamento', subetapas_concluidas }));
+  assert.deepEqual(passos.map((p) => [p.titulo, p.data]), [
+    ['Proposta aceita', '2026-11-16'],
+    ['Contrato · Due diligence', '2026-11-20'],
+    ['Contrato · Feitura', '2026-11-28'],
+    ['Contrato · Aprovação de crédito', '2026-12-01'],
+    ['Contrato · Avaliação do banco', '2026-12-03'],
+    ['Contrato · Conformidade', '2026-12-05'],
+    ['Contrato · Assinatura no banco', '2026-12-08'],
+    ['Contrato · Liberação do recurso', '2026-12-10'],
+    ['Contrato · ITBI', '2026-12-12'],
+    ['Contrato · Escritura', '2026-12-15'],
+    ['Contrato · Registro', '2026-12-20'],
+    ['Compra concluída', '2026-12-20'],
+    ['Pós-vendas · Relacionamento', null],
+  ]);
+  // Sem a data do Registro, a compra concluída fica sem data.
+  const semRegistro = passosDoAcompanhamento(assinada({ etapa: 'a_receber', subetapa: 'Aguardando o pagamento', subetapas_concluidas: { Escritura: '2026-12-15' } }));
+  assert.equal(semRegistro.find((p) => p.chave === 'compra_concluida')?.data, null);
 });
 
-test('antes da assinatura, subetapa sem passo próprio fica no começo do contrato', () => {
-  for (const subetapa of [null, 'Conferência']) {
-    const atual = passosDoAcompanhamento(aceita({ subetapa })).find((p) => p.situacao === 'agora');
-    assert.equal(atual?.titulo, 'Contrato · Due diligence', String(subetapa));
+test('passo feito sem data na Dash fica sem data, e o atual nunca leva data', () => {
+  const passos = passosDoAcompanhamento(assinada({ subetapa: 'Em análise · Conformidade', subetapas_concluidas: { 'Em análise · Conformidade': '2026-12-05' } }));
+  assert.deepEqual(passos.slice(0, 6).map((p) => [p.situacao, p.data]), [
+    ['feito', '2026-11-16'],
+    ['feito', null],
+    ['feito', '2026-11-28'],
+    ['feito', null],
+    ['feito', null],
+    ['agora', null],
+  ]);
+});
+
+test('lançamento: a data do Termo de comissionamento é a do "Contrato" e a da "Compra concluída"', () => {
+  const lancamento = (n: Partial<NegocioDoCliente>) => passosDoAcompanhamento(assinada({ tipo: 'lancamento', ...A_VISTA, ...n })).map((p) => [p.titulo, p.situacao, p.data]);
+  const subetapas_concluidas = { 'Em negociação': '2026-11-15', 'Termo de comissionamento': '2026-11-30', 'Aguardando a construtora': '2026-12-10' };
+  assert.deepEqual(lancamento({ etapa: 'recebido', subetapa: 'Comissão recebida', subetapas_concluidas }), [
+    ['Proposta aceita', 'feito', '2026-11-16'],
+    ['Contrato', 'feito', '2026-11-30'],
+    ['Compra concluída', 'feito', '2026-11-30'],
+    ['Pós-vendas · Relacionamento', 'falta', null],
+  ]);
+  // Sem a data do Termo, nem o Contrato nem a compra concluída têm data.
+  assert.deepEqual(lancamento({ etapa: 'a_receber', subetapa: 'Aguardando a construtora', subetapas_concluidas: {} }).map((p) => p[2]), ['2026-11-16', null, null, null]);
+});
+
+test('todo título que a Dash manda, nos 3 caminhos, deixa um passo atual (ou a compra concluída feita)', () => {
+  const titulos: [EtapaDoJuridico, string][] = [
+    ['proposta_aceita', 'Em negociação'],
+    ...['Due diligence', 'Feitura', 'Em análise', 'ITBI', 'Escritura', 'Registro', 'Termo de comissionamento', 'Desconhecido'].map((t): [EtapaDoJuridico, string] => ['contrato', t]),
+    ...['Aprovação de crédito', 'Avaliação do banco', 'Conformidade', 'Assinatura', 'Liberação do recurso'].map((t): [EtapaDoJuridico, string] => ['contrato', `Em análise · ${t}`]),
+    ['a_receber', 'Aguardando o pagamento'],
+    ['a_receber', 'Aguardando a construtora'],
+    ['recebido', 'Titularidades e chaves'],
+    ['recebido', 'Comissão recebida'],
+    ['pos_vendas', 'Relacionamento'],
+  ];
+  const caminhos: Partial<NegocioDoCliente>[] = [A_VISTA, { com_financiamento: true }, { tipo: 'lancamento', ...A_VISTA }];
+  for (const [etapa, subetapa] of titulos) {
+    for (const caminho of caminhos) {
+      for (const n of [aceita({ ...caminho, etapa, subetapa }), assinada({ ...caminho, etapa, subetapa })]) {
+        const passos = passosDoAcompanhamento(n);
+        const situacoes = passos.map((p) => p.situacao);
+        const concluida = passos.find((p) => p.chave === 'compra_concluida')?.situacao === 'feito';
+        assert.equal(situacoes.filter((s) => s === 'agora').length, ['a_receber', 'recebido'].includes(etapa) ? 0 : 1, `${n.tipo} ${n.com_financiamento} ${n.estado} ${subetapa}`);
+        assert.ok(situacoes.includes('agora') || concluida, `${n.tipo} ${n.estado} ${subetapa}`);
+      }
+    }
   }
 });
 

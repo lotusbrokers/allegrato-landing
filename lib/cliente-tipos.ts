@@ -54,9 +54,9 @@ export type PaginaDoCliente = {
 };
 
 // --- Fase 3: proposta e acompanhamento, lidos do Jurídico da Dash -----------
-// Formato que `pagina_do_cliente_juridico` devolve
-// (supabase/migrations/0008_site_do_cliente_juridico.sql). A função só responde
-// ao token do cliente: para convidado e link de convite ela devolve null.
+// Formato que `pagina_do_cliente_juridico` devolve. A função fica no banco da
+// Dash, não nas migrations deste repositório. Ela só responde ao token do
+// cliente: para convidado e link de convite, devolve null.
 
 /** Estados da proposta no Jurídico da Dash, na ordem. */
 export type EstadoDaProposta = 'negociacao' | 'proposta' | 'respondidas' | 'contrato' | 'assinadas' | 'arquivadas';
@@ -91,7 +91,11 @@ export type NegocioDoCliente = {
   /** A última resposta do vendedor com outro valor. */
   contraproposta: { valor: number; em: string } | null;
   etapa: EtapaDoJuridico | null;
-  /** A subetapa com o nome da Dash ("Due diligence", "Feitura"...). */
+  /**
+   * O título do passo atual, igual ao do card do Jurídico da Dash: "Feitura",
+   * "Em análise · Avaliação do banco" (pronto financiado), "Termo de
+   * comissionamento" (lançamento)... Desde 09/12/2026 vem em todo estado.
+   */
   subetapa: string | null;
   responsavel: ResponsavelPelaEtapa | null;
   /** YYYY-MM-DD previsto para a subetapa atual. */
@@ -101,12 +105,16 @@ export type NegocioDoCliente = {
    * /<slug>/<token>/arquivo/<tipo> pede à Dash um link de vida curta na hora.
    */
   arquivos: ArquivoDoNegocio[];
+  /**
+   * YYYY-MM-DD em que cada passo já deixado terminou, pelo mesmo título de
+   * `subetapa`. Desde 09/12/2026 a Dash manda sempre: `{}` quando nenhum passo
+   * tem data, e nunca o passo atual. Sem ela, a página só fica sem as datas.
+   */
+  subetapas_concluidas?: Record<string, string>;
 
-  // A Dash ainda não manda os três campos abaixo. Sem eles, a página só deixa
+  // A Dash ainda não manda os dois campos abaixo. Sem eles, a página só deixa
   // de mostrar a parte de cada um.
   documentos?: DocumentoDoCliente[];
   /** O "Link do portal do cliente" do Jurídico, onde a pessoa envia e vê os documentos. */
   portal?: string;
-  /** YYYY-MM-DD em que cada subetapa do contrato terminou, pelo nome da Dash. */
-  subetapas_concluidas?: Record<string, string>;
 };

@@ -113,12 +113,17 @@ const BOLA: Record<Passo['situacao'], CSSProperties> = {
   falta: { background: 'transparent', borderColor: COR.suave },
 };
 
-/** A linha do tempo: feito (verde), atual (dourado) e o que falta (cinza). */
-export function ListaDePassos({ passos, titulo }: { passos: Passo[]; titulo: string }) {
+/**
+ * A linha do tempo: feito (verde), atual (dourado) e o que falta (cinza).
+ * `datasDeConclusao`: a data do passo é o dia em que ele terminou (o
+ * acompanhamento). Sem ela, é o dia em que aconteceu (a proposta).
+ */
+export function ListaDePassos({ passos, titulo, datasDeConclusao = false }: { passos: Passo[]; titulo: string; datasDeConclusao?: boolean }) {
+  const antesDaData = datasDeConclusao ? 'concluído em ' : '';
   return (
     <ol aria-label={titulo} style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
       {passos.map((p) => {
-        const nota = [p.nota, p.data && dataBr(p.data), p.previsto && `previsto para ${dataBr(p.previsto)}`].filter(Boolean).join(' · ');
+        const nota = [p.nota, p.data && `${antesDaData}${dataBr(p.data)}`, p.previsto && `previsto para ${dataBr(p.previsto)}`].filter(Boolean).join(' · ');
         return (
           <li key={p.chave} aria-current={p.situacao === 'agora' ? 'step' : undefined} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
             <span aria-hidden="true" style={{ width: 22, height: 22, borderRadius: '50%', border: '2px solid', flexShrink: 0, marginTop: 2, ...BOLA[p.situacao] }} />

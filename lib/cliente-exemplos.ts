@@ -45,14 +45,15 @@ const contrato: NegocioDoCliente = {
   subetapas_concluidas: { 'Due diligence': '2026-11-25' },
 };
 
-/** Imóvel de terceiro com o contrato assinado e o banco analisando o financiamento. */
+/** Imóvel de terceiro com o contrato assinado, o crédito aprovado e o banco avaliando o imóvel. */
 const pronto: NegocioDoCliente = {
   ...contrato,
   estado: 'assinadas',
   datas_do_estado: { ...contrato.datas_do_estado, assinadas: '2026-12-04' },
-  subetapa: 'Em análise',
+  subetapa: 'Em análise · Avaliação do banco',
   responsavel: 'banco',
   arquivos: ['proposta', 'contrato', 'proposta-assinada'],
+  subetapas_concluidas: { 'Due diligence': '2026-11-25', Feitura: '2026-12-04', 'Em análise · Aprovação de crédito': '2026-12-08' },
 };
 
 /** Lançamento com a proposta aceita, esperando um documento do cliente para o contrato com a construtora. */

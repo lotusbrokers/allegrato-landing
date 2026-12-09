@@ -22,7 +22,8 @@
  * Os nomes das etapas são os da Dash, com os ajustes aprovados em 16/11/2026:
  * "A receber" e "Recebido" (comissão) viram "Compra concluída", e o "Termo de
  * comissionamento" do lançamento aparece só como "Contrato". A obra do
- * lançamento fica fora.
+ * lançamento fica fora. Em 09/12/2026, no pronto financiado, os 5 passos do
+ * banco tomaram o lugar do "Em análise", sem o "Em análise ·" do título.
  */
 import type { ArquivoDoNegocio, DocumentoDoCliente, EstadoDaProposta, NegocioDoCliente, Papel, ResponsavelPelaEtapa } from './cliente-tipos';
 
@@ -158,15 +159,33 @@ export function passosDaProposta(n: NegocioDoCliente): Passo[] {
 
 // --- Acompanhamento ---------------------------------------------------------
 
-/** Subetapas do Contrato no imóvel pronto, na ordem da Dash, com a linha de explicação do protótipo. */
-const SUBETAPAS_DO_PRONTO: { nome: string; nota: (n: NegocioDoCliente) => string | null }[] = [
-  { nome: 'Due diligence', nota: () => 'Conferência dos documentos e das certidões' },
-  { nome: 'Feitura', nota: () => 'Redação e assinatura do contrato' },
-  { nome: 'Em análise', nota: (n) => (n.com_financiamento ? 'O banco analisa o financiamento' : null) },
-  { nome: 'ITBI', nota: () => 'Imposto de transmissão' },
-  { nome: 'Escritura', nota: () => null },
-  { nome: 'Registro', nota: () => 'Registro na matrícula' },
+/**
+ * Um passo do Contrato no imóvel pronto. `nome` é o título que a Dash manda
+ * (a chave da comparação); `mostra`, o texto do site, quando é outro.
+ */
+type SubetapaDoPronto = { nome: string; mostra?: string; nota: string | null };
+
+/** No financiado, a Dash troca o "Em análise" por estes 5 passos do banco, na ordem do card do Jurídico. */
+const PASSOS_DO_BANCO: SubetapaDoPronto[] = [
+  { nome: 'Em análise · Aprovação de crédito', mostra: 'Aprovação de crédito', nota: 'O banco analisa o seu crédito' },
+  { nome: 'Em análise · Avaliação do banco', mostra: 'Avaliação do banco', nota: 'O banco avalia o imóvel' },
+  { nome: 'Em análise · Conformidade', mostra: 'Conformidade', nota: 'O banco confere os documentos antes do contrato' },
+  // "no banco": a assinatura do contrato de compra é a Feitura.
+  { nome: 'Em análise · Assinatura', mostra: 'Assinatura no banco', nota: 'Assinatura do contrato de financiamento' },
+  { nome: 'Em análise · Liberação do recurso', mostra: 'Liberação do recurso', nota: 'O banco libera o valor financiado' },
 ];
+
+/** Subetapas do Contrato no imóvel pronto, na ordem da Dash, com a linha de explicação do protótipo. */
+function subetapasDoPronto(financiado: boolean): SubetapaDoPronto[] {
+  return [
+    { nome: 'Due diligence', nota: 'Conferência dos documentos e das certidões' },
+    { nome: 'Feitura', nota: 'Redação e assinatura do contrato' },
+    ...(financiado ? PASSOS_DO_BANCO : [{ nome: 'Em análise', nota: null }]),
+    { nome: 'ITBI', nota: 'Imposto de transmissão' },
+    { nome: 'Escritura', nota: null },
+    { nome: 'Registro', nota: 'Registro na matrícula' },
+  ];
+}
 
 const COM_QUEM: Record<ResponsavelPelaEtapa, string> = {
   imobiliaria: 'Agora está com a Lotus.',
@@ -189,12 +208,20 @@ const semAcento = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toL
 
 const chaveDaSubetapa = (nome: string) => `contrato:${semAcento(nome).replace(/\s+/g, '-')}`;
 
+const TERMO = chaveDaSubetapa('Termo de comissionamento');
+
+/** O passo que recebe a data de um título da Dash. O Termo de comissionamento é o passo "Contrato" do lançamento. */
+function chaveDaData(titulo: string): string {
+  const chave = chaveDaSubetapa(titulo);
+  return chave === TERMO ? 'contrato' : chave;
+}
+
 type Molde = { chave: string; titulo: string; nota: string | null };
 
 function moldesDoAcompanhamento(n: NegocioDoCliente): Molde[] {
   const contrato: Molde[] =
     n.tipo === 'pronto'
-      ? SUBETAPAS_DO_PRONTO.map((s) => ({ chave: chaveDaSubetapa(s.nome), titulo: `Contrato · ${s.nome}`, nota: s.nota(n) }))
+      ? subetapasDoPronto(n.com_financiamento).map((s) => ({ chave: chaveDaSubetapa(s.nome), titulo: `Contrato · ${s.mostra ?? s.nome}`, nota: s.nota }))
       : [{ chave: 'contrato', titulo: 'Contrato', nota: 'Contrato com a construtora' }];
   return [
     { chave: 'proposta_aceita', titulo: 'Proposta aceita', nota: null },
@@ -215,10 +242,13 @@ function posicaoAtual(n: NegocioDoCliente, moldes: Molde[]): { indice: number; f
       if (n.tipo === 'lancamento') return { indice: indiceDe('contrato'), feito: false };
       const subetapa = indiceDe(chaveDaSubetapa(n.subetapa ?? ''));
       if (subetapa >= 0) return { indice: subetapa, feito: false };
-      // Subetapa sem passo próprio. Antes da assinatura, é o começo do contrato.
-      // Depois, na compra financiada, a Dash divide a análise em outras subetapas
-      // (crédito, avaliação, conformidade...), que para o cliente são "Em análise".
-      return { indice: indiceDe(chaveDaSubetapa(contratoAssinado(n) ? 'Em análise' : 'Due diligence')), feito: false };
+      // Título sem passo no site. A Dash manda sempre um título do card do
+      // Jurídico, então isto é só a rede, e nunca deixa todos os passos como
+      // "falta". Antes da assinatura, é o começo do contrato. Depois, a Feitura
+      // acabou e o atual é o passo seguinte: "Em análise" à vista, a aprovação de
+      // crédito no financiado.
+      if (!contratoAssinado(n)) return { indice: indiceDe(chaveDaSubetapa('Due diligence')), feito: false };
+      return { indice: indiceDe(chaveDaSubetapa('Feitura')) + 1, feito: false };
     }
     case 'a_receber':
     case 'recebido':
@@ -237,12 +267,16 @@ export function passosDoAcompanhamento(n: NegocioDoCliente): Passo[] {
   const moldes = moldesDoAcompanhamento(n);
   const { indice, feito } = posicaoAtual(n, moldes);
   // O histórico da proposta já dá duas datas: a aceitação é a entrada em
-  // "Contrato", e a feitura termina quando todos assinam. As outras, só se a Dash mandar.
+  // "Contrato", e a feitura termina quando todos assinam. As outras, só se a Dash
+  // mandar. Título da Dash sem passo no site (Em negociação, Aguardando...,
+  // Titularidades, Comissão recebida) não acha chave e fica de fora.
   const concluidaEm: Record<string, string | undefined> = {
     proposta_aceita: n.datas_do_estado.contrato,
     [chaveDaSubetapa('Feitura')]: n.datas_do_estado.assinadas,
   };
-  for (const [subetapa, data] of Object.entries(n.subetapas_concluidas ?? {})) concluidaEm[chaveDaSubetapa(subetapa)] = data;
+  for (const [titulo, data] of Object.entries(n.subetapas_concluidas ?? {})) concluidaEm[chaveDaData(titulo)] = data;
+  // A compra conclui no último passo do contrato: o Registro no pronto, o Termo no lançamento.
+  concluidaEm.compra_concluida = concluidaEm[n.tipo === 'pronto' ? chaveDaSubetapa('Registro') : 'contrato'];
   const faltamDocumentos = (documentosNaPagina(n)?.faltam ?? 0) > 0;
   return moldes.map((m, i) => {
     const situacao: SituacaoDoPasso = i < indice || (i === indice && feito) ? 'feito' : i === indice ? 'agora' : 'falta';

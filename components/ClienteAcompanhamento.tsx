@@ -42,7 +42,7 @@ export default function ClienteAcompanhamento({
           <p style={{ margin: '0 0 14px', fontWeight: 700 }}>
             {negocio} · {imovel}
           </p>
-          <ListaDePassos passos={passos} titulo="Etapas da compra" />
+          <ListaDePassos passos={passos} titulo="Etapas da compra" datasDeConclusao />
           <p style={{ margin: '14px 0 0', fontSize: 12.5, color: COR.texto }}>Quando o Jurídico da Lotus move a compra de etapa, esta lista muda junto.</p>
         </div>
       </Secao>
