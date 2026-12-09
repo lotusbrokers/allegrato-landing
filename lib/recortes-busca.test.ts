@@ -1,7 +1,7 @@
 // Recortes da busca (lib/recortes-busca.ts): quem entra em "casas em Jundiaí".
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RECORTES_DA_BUSCA, imoveisDoRecorte, paginaDaCidade, recorteDaBusca, recortesDaCidade } from './recortes-busca.ts';
+import { RECORTES_DA_BUSCA, frasesDaFaixaDePreco, imoveisDoRecorte, paginaDaCidade, recorteDaBusca, recortesDaCidade } from './recortes-busca.ts';
 
 const imovel = (codigo: string, type: string, city: string, fin: 'comprar' | 'alugar' = 'comprar') => ({ codigo, type, city, fin });
 
@@ -79,4 +79,23 @@ test('slug desconhecido não é recorte, e os slugs não se repetem', () => {
   const slugs = RECORTES_DA_BUSCA.map((r) => r.slug);
   assert.equal(new Set(slugs).size, slugs.length);
   for (const s of slugs) assert.match(s, /^[a-z0-9-]+$/);
+});
+
+test('faixa de preço: sai dos anúncios da página e some quando nenhum tem preço', () => {
+  const casa = ['casa', 'casas'] as const;
+  assert.equal(frasesDaFaixaDePreco([], 'Itupeva', casa), null);
+  assert.equal(frasesDaFaixaDePreco([0, Number.NaN], 'Itupeva', casa), null, 'sem preço não é preço zero');
+  const uma = frasesDaFaixaDePreco([0, 790000], 'Itupeva', casa) ?? '';
+  assert.ok(uma.includes('tem 1 casa à venda em Itupeva com preço anunciado: R$ 790.000.'), uma);
+  const varias = frasesDaFaixaDePreco([1250000, 640000.4, 980000], 'Itupeva', casa) ?? '';
+  assert.ok(varias.includes('tem 3 casas à venda em Itupeva com preço anunciado, de R$ 640.000 a R$ 1.250.000.'), varias);
+  const iguais = frasesDaFaixaDePreco([500000, 500000], 'Itupeva', casa) ?? '';
+  assert.ok(iguais.includes('a R$ 500.000 cada.'), iguais);
+});
+
+test('texto da cidade: casas em Itupeva tem de 300 a 400 palavras sem contar a frase do preço', () => {
+  const sobre = recorteDaBusca('casas-em-itupeva')?.sobre;
+  assert.ok(sobre, 'casas em Itupeva precisa do texto');
+  const palavras = [sobre.titulo, ...sobre.paragrafos].join(' ').split(/\s+/).filter((p) => /[\p{L}\p{N}]/u.test(p));
+  assert.ok(palavras.length >= 300 && palavras.length <= 400, `${palavras.length} palavras`);
 });

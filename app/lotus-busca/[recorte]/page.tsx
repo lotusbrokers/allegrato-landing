@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import LotusBusca from '@/components/LotusBusca';
 import { listBairros } from '@/lib/bairros';
 import { getImoveisBusca } from '@/lib/imoveis';
-import { RECORTES_DA_BUSCA, imoveisDoRecorte, recorteDaBusca } from '@/lib/recortes-busca';
+import { RECORTES_DA_BUSCA, frasesDaFaixaDePreco, imoveisDoRecorte, recorteDaBusca } from '@/lib/recortes-busca';
 
 const SITE = 'https://www.lotusbrokers.com.br';
 
@@ -66,26 +66,47 @@ export default async function RecorteDaBuscaPage({ params }: Params) {
   const guias = listBairros()
     .filter((b) => b.publicado && b.cidade === recorte.cidade)
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-  const complemento = guias.length > 0 && (
+  // Texto sobre a cidade (lib/recortes-busca, campo `sobre`), com a faixa de
+  // preço tirada dos anúncios que a página mostra.
+  const sobre = recorte.sobre;
+  const faixaDePreco = sobre
+    ? frasesDaFaixaDePreco(imoveis.map((im) => im.priceNum), recorte.cidade, sobre.imovel)
+    : null;
+  const estiloDoTitulo = { fontFamily: "'Fraunces',serif", fontWeight: 300, fontSize: 'clamp(22px,2.6vw,30px)', color: '#15241c' };
+  const estiloDoTexto = { fontSize: 16.5, color: '#3f6249', fontWeight: 300, lineHeight: 1.65, margin: '0 0 16px' };
+  const complemento = (sobre || guias.length > 0) && (
     <section style={{ background: '#f7f2e8', padding: '56px 32px 40px' }}>
       <div style={{ maxWidth: 1480, margin: '0 auto' }}>
-        <h2 style={{ fontFamily: "'Fraunces',serif", fontWeight: 300, fontSize: 'clamp(22px,2.6vw,30px)', color: '#15241c', margin: '0 0 8px' }}>
-          Bairros de {recorte.cidade}
-        </h2>
-        <p style={{ fontSize: 15, color: '#3f6249', fontWeight: 300, margin: '0 0 22px' }}>
-          Guias da Lotus com o dia a dia, os acessos e os imóveis de cada bairro.
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          {guias.map((b) => (
-            <Link
-              key={b.slug}
-              href={`/lotus-bairro/${b.slug}`}
-              style={{ fontSize: 14, color: '#15241c', background: '#ece2cf', borderRadius: 40, padding: '9px 16px' }}
-            >
-              {b.nome}
-            </Link>
-          ))}
-        </div>
+        {sobre && (
+          <div style={{ maxWidth: 760, marginBottom: guias.length > 0 ? 40 : 0 }}>
+            <h2 style={{ ...estiloDoTitulo, margin: '0 0 16px' }}>{sobre.titulo}</h2>
+            {sobre.paragrafos.map((p) => (
+              <p key={p.slice(0, 48)} style={estiloDoTexto}>
+                {p}
+              </p>
+            ))}
+            {faixaDePreco && <p style={estiloDoTexto}>{faixaDePreco}</p>}
+          </div>
+        )}
+        {guias.length > 0 && (
+          <>
+            <h2 style={{ ...estiloDoTitulo, margin: '0 0 8px' }}>Bairros de {recorte.cidade}</h2>
+            <p style={{ fontSize: 15, color: '#3f6249', fontWeight: 300, margin: '0 0 22px' }}>
+              Guias da Lotus com o dia a dia, os acessos e os imóveis de cada bairro.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {guias.map((b) => (
+                <Link
+                  key={b.slug}
+                  href={`/lotus-bairro/${b.slug}`}
+                  style={{ fontSize: 14, color: '#15241c', background: '#ece2cf', borderRadius: 40, padding: '9px 16px' }}
+                >
+                  {b.nome}
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
