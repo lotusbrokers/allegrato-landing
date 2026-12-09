@@ -13,6 +13,7 @@ import {
 import { getImoveisDoCondominio } from '@/lib/imoveis';
 import { getLancamentosList, isListItemApresentavel, type LancamentoListItem } from '@/lib/lancamentos';
 import { descricaoComDados, descricaoDoCondominio, tituloDoCondominio } from '@/lib/metadados-condominio';
+import { nomeNaPagina } from '@/lib/nome-do-condominio';
 import { comodidadesParaABusca } from '@/lib/comodidades-condominio';
 import { textoSemMarkdown } from '@/lib/texto-sem-markdown';
 import { guiaDoBairro } from '@/lib/bairros';
@@ -121,8 +122,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
   const cidade = cond.cidade || 'Jundiaí e Itupeva';
   const capa = (cond.fotos?.find((f) => f.isCapa) ?? cond.fotos?.[0])?.url;
+  // O nome que a página mostra (lib/nome-do-condominio). O endereço continua
+  // saindo do nome da Dashboard: ver `url` abaixo.
+  const nome = nomeNaPagina(cond.nome);
   // Até 70 caracteres, com a cidade (lib/metadados-condominio).
-  const title = tituloDoCondominio(cond.nome, cidade);
+  const title = tituloDoCondominio(nome, cidade);
   // Descrição feita com os dados: bairro, cidade, imóveis à venda com o menor
   // preço e comodidades (N15, 25/11/2026). Conta todos os imóveis com foto do
   // condomínio, e não só os 6 da vitrine, para o número e o "a partir de"
@@ -131,7 +135,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const precos = aVenda.map((i) => i.priceNum).filter((p) => p > 0);
   const description =
     descricaoComDados({
-      nome: cond.nome,
+      nome,
       bairro: cond.bairro,
       cidade: cond.cidade,
       comodidades: comodidadesParaABusca(cond),
@@ -146,9 +150,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     descricaoDoCondominio(
       (
         textoSemMarkdown(cond.descricao_site) ||
-        `Tudo sobre morar no ${cond.nome}, ${cidade}: estrutura, localização e imóveis disponíveis com o especialista da Lotus.`
+        `Tudo sobre morar no ${nome}, ${cidade}: estrutura, localização e imóveis disponíveis com o especialista da Lotus.`
       ).replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, ''),
-      cond.nome,
+      nome,
     );
   // Canonical sempre no endereço novo, mesmo quando se chegou pelo UUID: duas
   // URLs para o mesmo texto é o que o canonical existe para evitar.
@@ -161,7 +165,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       siteName: 'Lotus Brokers',
       type: 'website',
       url,
-      title: `Morar no ${cond.nome}, ${cidade}, guia da Lotus`,
+      title: `Morar no ${nome}, ${cidade}, guia da Lotus`,
       description,
       images: capa ? [capa] : undefined,
     },
@@ -297,7 +301,11 @@ export default async function LotusCondominioPage({ params }: Params) {
     .sort((a, b) => b.peso - a.peso)
     .map((x) => x.l)
     .slice(0, 4);
-  const jsonLd = buildJsonLd(cond, slugCondominio(cond.nome));
+  // A página mostra o nome de lib/nome-do-condominio; o endereço segue o nome
+  // da Dashboard. A ordem dos "Perto do" acima também usa o da Dashboard, como
+  // os outros cards.
+  const naPagina = { ...cond, nome: nomeNaPagina(cond.nome) };
+  const jsonLd = buildJsonLd(naPagina, slugCondominio(cond.nome));
 
   return (
     <>
@@ -309,7 +317,7 @@ export default async function LotusCondominioPage({ params }: Params) {
         />
       ))}
       <LotusCondominio
-        data={cond}
+        data={naPagina}
         relacionados={relacionados}
         imoveis={imoveis}
         lancamentos={lancamentos}
