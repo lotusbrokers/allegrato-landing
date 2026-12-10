@@ -21,11 +21,29 @@ const HOSTS_LIBERADOS = [
 ];
 
 /**
- * Larguras dos `deviceSizes` padrão do Next. O otimizador aceita só estas e
- * as de `imageSizes` (16, 32, 48, 64, 96, 128, 256, 384) — ícones e logos
- * pequenos passam as menores explicitamente.
+ * Larguras do srcset, tiradas dos `deviceSizes` padrão do Next (640, 750, 828,
+ * 1080, 1200, 1920, 2048, 3840). O otimizador aceita só estas e as de
+ * `imageSizes` (16, 32, 48, 64, 96, 128, 256, 384) — ícones e logos pequenos
+ * passam as menores explicitamente.
+ *
+ * O navegador baixa a primeira largura igual ou maior que a da foto na tela
+ * vezes a densidade da tela. Até 10/12/2026 a lista era 640, 1080 e 1920, e no
+ * celular o salto pesava: o do teste do PageSpeed (412 px, densidade 1,75)
+ * precisa de 721 px e baixava a de 1080; o iPhone (390 px, densidade 3) precisa
+ * de 1170 e baixava a de 1920. A foto do topo do guia do bairro tinha 137 KB e
+ * 237 KB; com 828 e 1200 na lista, fica com 89 KB e 160 KB. Cada largura a mais
+ * é uma versão a mais no cache do otimizador (ver images em next.config.mjs).
  */
-export const LARGURAS_PADRAO = [640, 1080, 1920];
+export const LARGURAS_PADRAO = [640, 828, 1080, 1200, 1920];
+
+/**
+ * Capa que ocupa a altura da tela no celular (home, Doppio, Altos da Avenida,
+ * Lotus Links). Com object-fit: cover, a foto deitada aparece de 3 a 5 vezes
+ * mais larga que o celular, e `sizes="100vw"` já pede menos do que ela
+ * precisa. Estas ficam com os degraus antigos, que no celular baixam a de 1080
+ * ou a de 1920: com 828 ou 1200 elas perderiam nitidez.
+ */
+export const LARGURAS_CAPA_EM_TELA_CHEIA = [640, 1080, 1920];
 const QUALIDADE_PADRAO = 72;
 
 export function otimizavel(src: string | null | undefined): boolean {

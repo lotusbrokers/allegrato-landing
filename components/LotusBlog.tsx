@@ -436,7 +436,7 @@ export default function LotusBlog({
             <div style={parseStyle('position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#1d3a2c;margin-bottom:30px;')}>
               {/* A capa é o LCP do artigo: sem prioridade, o navegador só a pedia
                   depois do resto, e o JPEG cru da capa ocupava quase todo o LCP. */}
-              <ImageSlot prioridade sizes="(max-width: 820px) 100vw, 756px" id={art.slot} src={art.img} style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={art.title} />
+              <ImageSlot prioridade sizes="(max-width: 820px) calc(100vw - 64px), 756px" id={art.slot} src={art.img} style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={art.title} />
             </div>
             <div style={parseStyle('background:#1d3a2c;border-radius:14px;padding:20px 24px;margin-bottom:34px;')}>
               <div style={parseStyle('font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#cdab6e;margin-bottom:8px;')}>Resumo</div>

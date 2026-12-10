@@ -9,7 +9,7 @@
  * abrir uma.
  */
 import { NOTA_NO_GOOGLE, notaComVirgula } from '@/lib/depoimentos';
-import { imagemOtimizada } from '@/lib/imagem-otimizada';
+import { LARGURAS_CAPA_EM_TELA_CHEIA, imagemOtimizada } from '@/lib/imagem-otimizada';
 import { PERFIL_GOOGLE, SITE } from '@/lib/site';
 import { falarComALotus } from './favoritos/whatsapp';
 import s from './LinksUteis.module.css';
@@ -92,7 +92,7 @@ export default function LinksUteis() {
   return (
     <main className={s.pagina}>
       <div className={s.topo}>
-        <img {...imagemOtimizada('/home-hero-jundiai.jpg')} sizes="100vw" alt="Vista aérea de Jundiaí ao amanhecer" fetchPriority="high" className={s.foto} />
+        <img {...imagemOtimizada('/home-hero-jundiai.jpg', LARGURAS_CAPA_EM_TELA_CHEIA)} sizes="100vw" alt="Vista aérea de Jundiaí ao amanhecer" fetchPriority="high" className={s.foto} />
         <div className={s.veu} />
         <div className={s.abertura}>
           <img {...imagemOtimizada('/logo-lotus-dourado.png', [256, 384, 640], 90)} sizes="220px" width={800} height={300} alt="Lotus Brokers" className={s.logo} />

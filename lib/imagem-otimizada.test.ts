@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { imagemOtimizada, logoLotus, otimizavel } from './imagem-otimizada.ts';
+import { LARGURAS_CAPA_EM_TELA_CHEIA, imagemOtimizada, logoLotus, otimizavel } from './imagem-otimizada.ts';
 
 test('arquivo de public/ e hosts do feed passam pelo otimizador', () => {
   assert.equal(otimizavel('/altos-da-avenida/a005.png'), true);
@@ -20,8 +20,11 @@ test('srcset com as larguras pedidas e src na variante de 1080', () => {
   assert.equal(r.src, '/_next/image?url=%2Faltos-da-avenida%2Fa005.png&w=1080&q=72');
   assert.equal(
     r.srcSet,
-    '/_next/image?url=%2Faltos-da-avenida%2Fa005.png&w=640&q=72 640w, /_next/image?url=%2Faltos-da-avenida%2Fa005.png&w=1080&q=72 1080w, /_next/image?url=%2Faltos-da-avenida%2Fa005.png&w=1920&q=72 1920w',
+    [640, 828, 1080, 1200, 1920].map((w) => `/_next/image?url=%2Faltos-da-avenida%2Fa005.png&w=${w}&q=72 ${w}w`).join(', '),
   );
+  const capa = imagemOtimizada('/home-hero-jundiai.jpg', LARGURAS_CAPA_EM_TELA_CHEIA);
+  assert.equal(capa.src, '/_next/image?url=%2Fhome-hero-jundiai.jpg&w=1080&q=72');
+  assert.deepEqual(capa.srcSet?.split(', ').map((c) => c.split(' ')[1]), ['640w', '1080w', '1920w']);
   const pequeno = imagemOtimizada('/x.jpg', [640], 60);
   assert.equal(pequeno.src, '/_next/image?url=%2Fx.jpg&w=640&q=60');
 });

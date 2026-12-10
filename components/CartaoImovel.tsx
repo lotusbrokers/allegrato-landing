@@ -44,7 +44,7 @@ export default function CartaoImovel({
           {imovel.img && (
             <img
               {...imagemOtimizada(imovel.img)}
-              sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"
+              sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1100px) 50vw, 33vw"
               alt={type + ' · ' + neighborhood}
               loading={prioridade ? 'eager' : 'lazy'}
               fetchPriority={prioridade ? 'high' : undefined}

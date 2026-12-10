@@ -25,7 +25,7 @@ import { parseStyle, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
 import { SITE } from '@/lib/site';
 import TourVirtual from './TourVirtual';
-import { imagemOtimizada } from '@/lib/imagem-otimizada';
+import { LARGURAS_CAPA_EM_TELA_CHEIA, imagemOtimizada } from '@/lib/imagem-otimizada';
 
 const WA_NUMBER = '5511926143393';
 const waMain = waHref(
@@ -451,7 +451,7 @@ export default function DoppioJundiai() {
         {/* HERO */}
         <section style={parseStyle('position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#140c06')} id="topo">
           <div style={parseStyle('position:absolute;inset:0;overflow:hidden')}>
-            <img style={parseStyle('width:100%;height:100%;object-fit:cover;object-position:72% center;transform:scale(1.12);animation:kenburns 22s ease-out forwards;will-change:transform')} id="lp-hero-img" {...imagemOtimizada('/doppio-jundiai/midia/861562a30a34a09c.webp')} sizes="100vw" fetchPriority="high" alt="Doppio Jundiaí ao entardecer, em Campos Elísios, perspectiva artística preliminar" />
+            <img style={parseStyle('width:100%;height:100%;object-fit:cover;object-position:72% center;transform:scale(1.12);animation:kenburns 22s ease-out forwards;will-change:transform')} id="lp-hero-img" {...imagemOtimizada('/doppio-jundiai/midia/861562a30a34a09c.webp', LARGURAS_CAPA_EM_TELA_CHEIA)} sizes="100vw" fetchPriority="high" alt="Doppio Jundiaí ao entardecer, em Campos Elísios, perspectiva artística preliminar" />
           </div>
           <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(to right,rgba(18,11,6,.86) 0%,rgba(18,11,6,.62) 26%,rgba(18,11,6,.22) 48%,transparent 64%)')}>
           </div>

@@ -3,7 +3,7 @@ import { getBairro, listBairros } from '@/lib/bairros';
 import { footerLegalLine, PERFIL_GOOGLE } from '@/lib/site';
 import { DEPOIMENTOS, NOTA_NO_GOOGLE, notaComVirgula } from '@/lib/depoimentos';
 import { LogoGoogle } from './NotaNoGoogle';
-import { imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
+import { LARGURAS_CAPA_EM_TELA_CHEIA, imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
 
 /**
  * LotusHome — porte 1:1 de lotus-home/index.html (mecanismo dc-runtime) para React.
@@ -602,7 +602,7 @@ export default function LotusHome({
       {/* ============ HERO ============ */}
       <section id="topo" style={parseStyle('position:relative;min-height:680px;display:flex;align-items:flex-start;background:#1d3a2c;overflow:visible;')}>
         {/* Hero = LCP da home: fetchPriority high para o browser priorizar o download. */}
-        <img {...imagemOtimizada('/home-hero-jundiai.jpg')} sizes="100vw" alt="Vista aérea de Jundiaí ao amanhecer, Lotus Brokers" fetchPriority="high" decoding="sync" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;')} />
+        <img {...imagemOtimizada('/home-hero-jundiai.jpg', LARGURAS_CAPA_EM_TELA_CHEIA)} sizes="100vw" alt="Vista aérea de Jundiaí ao amanhecer, Lotus Brokers" fetchPriority="high" decoding="sync" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;')} />
         <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(180deg, rgba(21,36,28,.55) 0%, rgba(21,36,28,.15) 38%, rgba(21,36,28,.78) 82%, rgba(21,36,28,.95) 100%);')}></div>
         <div style={{ position: 'absolute', inset: 0, opacity: 0.06, mixBlendMode: 'overlay', pointerEvents: 'none', backgroundImage: NOISE_BG }}></div>
         <div style={parseStyle('position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:150px 40px 80px;')}>
