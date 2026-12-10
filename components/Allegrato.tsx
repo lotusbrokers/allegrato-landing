@@ -1036,10 +1036,10 @@ export default function Allegrato() {
                   calculava Tabela Price a 8,16% a.a. sobre 80% do valor em 360
                   meses e mostrava um numero exato na tela, sem FGTS, sem
                   subsidio e sem analise de credito. Numero preciso e errado
-                  vira expectativa quebrada no atendimento. A simulacao passa a
-                  ser feita pela LIA, com os dados da pessoa. */}
+                  vira expectativa quebrada no atendimento. Desde 10/12/2026 o
+                  botão leva ao simulador do site, com as taxas da Caixa. */}
               <p className="sim-note" style={parseStyle('margin-bottom:18px')}>
-                A simulacao considera renda, FGTS, subsidio do Minha Casa Minha Vida e o banco escolhido. Fazemos com voce, sem custo e sem compromisso.
+                A simulação considera renda, FGTS e o subsídio do Minha Casa, Minha Vida, com as taxas da Caixa. É uma prévia gratuita e sem compromisso.
               </p>
               <CtaSimulacao />
             </div>

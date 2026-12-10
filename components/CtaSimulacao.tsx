@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
-import AtendimentoChat from './AtendimentoChat';
 
 /**
  * Botão único de simulação das landings: "Faça uma simulação sem custos".
@@ -13,18 +13,20 @@ import AtendimentoChat from './AtendimentoChat';
  * subsídio não entravam na conta, e nada disso sobrevive à análise de crédito.
  * Um valor errado na tela vira expectativa quebrada no atendimento.
  *
- * No lugar, o botão abre a LIA, que é onde a simulação de verdade acontece com
- * dados da pessoa. Fluxo: empreendimento → botão → LIA.
- *
- * Desde 09/12/2026, a pedido da Lotus, o site tem um simulador próprio numa
- * página só (/lotus-simuladores/simulador-de-financiamento), com a fonte e a
- * data de cada regra à vista. As landings continuam com este botão.
+ * No lugar, o botão abria a LIA, para a simulação ser feita com os dados da
+ * pessoa. Desde 09/12/2026 o site tem um simulador próprio numa página só, com
+ * a fonte e a data de cada regra à vista e o aviso de que a conta é uma prévia.
+ * Desde 10/12/2026, a pedido da Lotus, o botão leva a ele, como os da página
+ * do imóvel, e a LIA não abre mais daqui.
  *
  * Componente compartilhado de propósito: enquanto cada landing tinha o seu, o
  * site acumulou doze variações de texto para a mesma ação ("Quero a simulação
  * oficial", "Quero simular meu financiamento", "Faça uma simulação de
  * financiamento pelo programa..."). Aqui é um rótulo só, num arquivo só.
  */
+
+/** A mesma página dos botões da página do imóvel. */
+const SIMULADOR = '/lotus-simuladores/simulador-de-financiamento';
 
 const base: CSSProperties = {
   display: 'inline-flex',
@@ -36,8 +38,7 @@ const base: CSSProperties = {
   lineHeight: 1,
   padding: '15px 26px',
   borderRadius: 40,
-  border: 'none',
-  cursor: 'pointer',
+  textDecoration: 'none',
   transition: 'background .2s, transform .2s',
 };
 
@@ -55,14 +56,12 @@ export default function CtaSimulacao({
   corTexto?: string;
   style?: CSSProperties;
 }) {
-  const [aberto, setAberto] = useState(false);
   const [hover, setHover] = useState(false);
 
   return (
     <div data-cta-simulacao="" style={style}>
-      <button
-        type="button"
-        onClick={() => setAberto(true)}
+      <Link
+        href={SIMULADOR}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         style={{
@@ -77,23 +76,7 @@ export default function CtaSimulacao({
           <path d="M8 6h8M8 10h8M8 14h4" />
         </svg>
         Faça uma simulação sem custos
-      </button>
-
-      {aberto && (
-        <div
-          style={{
-            position: 'fixed',
-            right: 24,
-            bottom: 'calc(24px + env(safe-area-inset-bottom, 0px))',
-            zIndex: 96,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-end',
-          }}
-        >
-          <AtendimentoChat onClose={() => setAberto(false)} />
-        </div>
-      )}
+      </Link>
     </div>
   );
 }

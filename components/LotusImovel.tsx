@@ -3,7 +3,6 @@ import { footerLegalLine } from '@/lib/site';
 import { juntarEndereco } from '@/lib/endereco';
 import { imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
 import { demonstrativoDe, temAreaDeTerreno } from '@/lib/tipologia';
-import CtaSimulacao from './CtaSimulacao';
 import MapaEmbed from './MapaEmbed';
 import { useFavoritos } from './favoritos/useFavoritos';
 import { guiaDoBairro } from '@/lib/bairros';
@@ -126,6 +125,7 @@ function ImageSlot({
   prioridade = false,
   imediata = false,
   sizes = '100vw',
+  larguras,
 }: {
   src?: string;
   id?: string;
@@ -133,6 +133,11 @@ function ImageSlot({
   alt?: string;
   /** Largura que a imagem ocupa na tela, para o navegador escolher no srcset. */
   sizes?: string;
+  /**
+   * Larguras do srcset, para foto pequena na tela. Sem isto, a menor é 640:
+   * a foto do corretor (56 px) e as miniaturas do mosaico vinham nela.
+   */
+  larguras?: number[];
   /**
    * Imagem acima da dobra (hero, capa, primeira foto da galeria).
    *
@@ -172,7 +177,7 @@ function ImageSlot({
     >
       {src && !falhou && (
         <img
-          {...imagemOtimizada(src)}
+          {...imagemOtimizada(src, larguras)}
           sizes={sizes}
           alt={alt}
           loading={prioridade || imediata ? 'eager' : 'lazy'}
@@ -218,6 +223,11 @@ function ImageSlot({
 
 // data-props default do <script data-props="{...whatsapp:{default:'5511926143393'}}">
 const WHATSAPP_DEFAULT = '5511926143393';
+
+/** Os dois botões da seção Financiamento levam ao simulador do site. */
+const SIMULADOR = '/lotus-simuladores/simulador-de-financiamento';
+const BOTAO_DO_SIMULADOR =
+  "display:inline-flex;align-items:center;gap:10px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1;padding:15px 26px;border-radius:40px;text-decoration:none;";
 
 const FALLBACK_CIDADE = 'Jundiaí e Itupeva';
 
@@ -496,7 +506,7 @@ export default function LotusImovel({
                     (first ? '#1d3a2c' : '#3f6249') + ';',
                 )}
               >
-                <ImageSlot prioridade={first} imediata={!first} sizes={first ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 900px) 50vw, 20vw'} id={`imovel-foto-${slot + 1}`} src={src} style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={fotoLegenda(slot)} />
+                <ImageSlot prioridade={first} imediata={!first} sizes={first ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 900px) 50vw, 20vw'} larguras={first ? undefined : [384, 640, 1080]} id={`imovel-foto-${slot + 1}`} src={src} style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={fotoLegenda(slot)} />
                 {first && (
                   <>
                     <span style={parseStyle('position:absolute;top:16px;left:16px;background:#b18a4a;color:#15241c;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border-radius:30px;')}>Lotus Listing</span>
@@ -539,7 +549,7 @@ export default function LotusImovel({
         {/* STICKY PANEL */}
         <div data-sticky-panel="" style={parseStyle('position:sticky;top:88px;background:#fff;border-radius:20px;box-shadow:0 24px 60px -34px rgba(21,36,28,.45);overflow:hidden;')}>
           <div style={parseStyle('padding:24px 24px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(21,36,28,.08);')}>
-            <div style={parseStyle('width:56px;height:56px;border-radius:50%;background:#1d3a2c;flex-shrink:0;overflow:hidden;position:relative;')}><ImageSlot id="imovel-corretor" src={pessoaDoCartao.foto ?? undefined} sizes="56px" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={pessoaDoCartao.nome} /></div>
+            <div style={parseStyle('width:56px;height:56px;border-radius:50%;background:#1d3a2c;flex-shrink:0;overflow:hidden;position:relative;')}><ImageSlot id="imovel-corretor" src={pessoaDoCartao.foto ?? undefined} sizes="56px" larguras={[128, 256]} style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={pessoaDoCartao.nome} /></div>
             <div>
               <div style={parseStyle('font-size:15.5px;font-weight:600;color:#15241c;')}>
                 {/* Só o captador tem página; o genérico chega aqui com perfilDoCaptador null. */}
@@ -636,29 +646,32 @@ export default function LotusImovel({
         </div>
       </section>
 
-      {/* CALCULADORA */}
-      {/* Simulador de financiamento REMOVIDO a pedido da Lotus.
-          Havia sliders de entrada, prazo e taxa calculando a parcela pela
-          Tabela Price. O numero saia exato na tela e desatualizado na vida
-          real: a taxa e chute, FGTS e subsidio nao entram, e nada disso
-          sobrevive a analise de credito. Numero preciso e errado vira
-          expectativa quebrada no atendimento. A simulacao passa a ser feita
-          pela LIA, com os dados da pessoa.
-          Desde 13/11/2026 (decisão D094, cobrada na auditoria do site) o
-          caminho principal é o simulador oficial de cada banco, reunido em
-          /lotus-simuladores; a LIA fica como segunda opção. */}
+      {/* FINANCIAMENTO */}
+      {/* Aqui havia uma calculadora de parcela pela Tabela Price, removida a
+          pedido da Lotus: a taxa era chute, FGTS e subsídio não entravam, e o
+          número exato na tela virava expectativa quebrada no atendimento.
+          De 13/11/2026 (decisão D094) a 10/12/2026 os botões levavam aos
+          simuladores dos bancos (/lotus-simuladores) e à LIA. Desde 10/12/2026,
+          a pedido da Lotus, os dois levam ao simulador do site, que mostra a
+          fonte e a data de cada regra e tem os links dos bancos. */}
       <section style={parseStyle('background:#f7f2e8;padding:90px 32px;')}>
         <div style={parseStyle('max-width:820px;margin:0 auto;text-align:center;')}>
           <div style={parseStyle('font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b18a4a;margin-bottom:16px;')}>Financiamento</div>
-          <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.4vw,42px);color:#15241c;margin:0 0 16px;")}>Simule o financiamento nos bancos</h2>
+          <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.4vw,42px);color:#15241c;margin:0 0 16px;")}>Simule o seu financiamento</h2>
           <p style={parseStyle('font-size:16px;color:#3f6249;font-weight:300;line-height:1.6;margin:0 0 28px;')}>
-            A parcela depende da sua renda, do FGTS, do subsídio a que você tem direito e do banco escolhido. Os simuladores oficiais da Caixa, do Banco do Brasil, do Itaú, do Bradesco e do Santander estão numa página só; se preferir, a gente faz a conta com os seus dados, sem custo e sem compromisso.
+            Em 3 passos, veja o valor de imóvel que cabe na sua renda, quanto o FGTS ajuda na entrada e a primeira parcela, com as regras do Minha Casa, Minha Vida e as taxas da Caixa. É uma prévia gratuita e sem compromisso; para ter os valores certos e com validade, fale com um corretor da Lotus.
           </p>
           <div style={parseStyle('display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;')}>
-            <Link href="/lotus-simuladores" style={parseStyle("display:inline-flex;align-items:center;gap:10px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1;padding:15px 26px;border-radius:40px;background:#b18a4a;color:#15241c;text-decoration:none;")}>
-              Ver os simuladores dos bancos <span aria-hidden="true">→</span>
+            <Link href={SIMULADOR} style={parseStyle(BOTAO_DO_SIMULADOR + 'background:#b18a4a;color:#15241c;')}>
+              Simular meu financiamento <span aria-hidden="true">→</span>
             </Link>
-            <CtaSimulacao cor="#1d3a2c" corHover="#15241c" corTexto="#f7f2e8" />
+            <Link href={SIMULADOR} style={parseStyle(BOTAO_DO_SIMULADOR + 'background:#1d3a2c;color:#f7f2e8;')}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <path d="M8 6h8M8 10h8M8 14h4" />
+              </svg>
+              Faça uma simulação sem custos
+            </Link>
           </div>
         </div>
       </section>
