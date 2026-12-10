@@ -40,6 +40,49 @@
   margin-top: 26px;
 }
 
+/*
+ * Aviso sobre a simulação. Fica dentro da lista: no computador, à esquerda do
+ * simulador; no celular, depois do formulário, sem empurrá-lo para baixo.
+ */
+.aviso {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid rgba(177, 138, 74, 0.45);
+  border-radius: 14px;
+}
+
+.aviso p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #3f6249;
+}
+
+.aviso strong {
+  font-weight: 600;
+  color: #15241c;
+}
+
+/* Sublinhado: o negrito sozinho confundiria o link com os destaques do texto. */
+.aviso a {
+  color: #1d3a2c;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aviso .avisoTitulo {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #15241c;
+}
+
 @media (max-width: 900px) {
   .topo {
     padding: 36px 16px 56px;

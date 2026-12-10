@@ -287,9 +287,10 @@ export default function LotusSimuladorFinanciamento({
           Refazer a simulação
         </button>
         <p className={s.letraMiuda}>
-          Estimativa com as regras conferidas em {conferidoEm}. Não entram os seguros obrigatórios, as tarifas, a correção
-          pela TR e os custos da compra, como ITBI e registro. Não é aprovação de crédito: o banco analisa a renda e o
-          cadastro e avalia o imóvel. <a href="#como-a-conta-e-feita">Como a conta é feita</a>
+          Prévia com as taxas da Caixa e as regras conferidas em {conferidoEm}, que podem mudar. Não entram os seguros
+          obrigatórios, as tarifas, a correção pela TR e os custos da compra, como ITBI e registro. Não é aprovação de
+          crédito: o banco analisa a renda e o cadastro e avalia o imóvel. Para ter os valores certos e com validade, fale
+          com um corretor da Lotus. <a href="#como-a-conta-e-feita">Como a conta é feita</a>
         </p>
       </div>
     );

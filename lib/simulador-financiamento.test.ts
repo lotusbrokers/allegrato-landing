@@ -4,7 +4,7 @@ import {
   COTA_DE_REFERENCIA,
   LINHAS_MCMV,
   LINHA_DE_MERCADO,
-  TAXAS_DE_MERCADO,
+  TAXA_DE_MERCADO_DA_CAIXA,
   TETO_DO_FGTS,
   emMilhares,
   emPercentual,
@@ -15,7 +15,6 @@ import {
   linhaDaRenda,
   mascararData,
   mascararReais,
-  mediana,
   prazoEmTexto,
   simular,
   taxaMensal,
@@ -74,16 +73,15 @@ test('subsídio e teto que varia por cidade só nas Faixas 1 e 2', () => {
   assert.equal(linhaDaRenda(9600).tetoDoImovel, 400_000);
 });
 
-test('taxa de mercado: mediana dos cinco bancos, efetiva ao ano', () => {
-  assert.equal(TAXAS_DE_MERCADO.bancos.length, 5);
-  assert.equal(LINHA_DE_MERCADO.taxaCotista, 12.27);
+test('taxa de mercado: a média da Caixa, efetiva ao ano', () => {
+  assert.equal(TAXA_DE_MERCADO_DA_CAIXA.taxa, 11.97);
+  assert.equal(LINHA_DE_MERCADO.taxaCotista, TAXA_DE_MERCADO_DA_CAIXA.taxa);
+  assert.equal(LINHA_DE_MERCADO.taxaNaoCotista, TAXA_DE_MERCADO_DA_CAIXA.taxa);
   assert.equal(LINHA_DE_MERCADO.tipoDeTaxa, 'efetiva');
   assert.equal(LINHA_DE_MERCADO.tetoDoImovel, null);
-  assert.equal(mediana([3, 1, 2]), 2);
-  assert.equal(mediana([4, 1, 3, 2]), 2.5);
   // efetiva: 12 meses compostos devolvem a taxa do ano
   const mensal = taxaMensal(LINHA_DE_MERCADO, false);
-  assert.ok(Math.abs((1 + mensal) ** 12 - 1.1227) < 1e-12);
+  assert.ok(Math.abs((1 + mensal) ** 12 - 1.1197) < 1e-12);
   // nominal: divide por 12
   assert.ok(Math.abs(taxaMensal(linhaDaRenda(9000), true) - 0.0766 / 12) < 1e-12);
   assert.ok(Math.abs(taxaMensal(linhaDaRenda(9000), false) - 0.0816 / 12) < 1e-12);
@@ -206,9 +204,9 @@ test('renda acima de R$ 13 mil: taxa de mercado e entrada de pelo menos 20%', ()
   const r = simular(entrada({ rendaMensal: 20_000, nascimento: nascido('20/06/1985'), tresAnosDeFgts: false }), HOJE);
   assert.ok(r.ok);
   assert.equal(r.linha, LINHA_DE_MERCADO);
-  assert.equal(r.taxaAnual, 12.27);
-  assert.equal(r.valorDoImovel, 621_000);
-  assert.equal(r.financiamento, 496_000);
+  assert.equal(r.taxaAnual, 11.97);
+  assert.equal(r.valorDoImovel, 632_000);
+  assert.equal(r.financiamento, 505_000);
   assert.ok(r.financiamento <= r.valorDoImovel * COTA_DE_REFERENCIA);
   assert.ok(r.primeiraParcela <= 20_000 * 0.3);
 });

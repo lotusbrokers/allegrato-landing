@@ -9,7 +9,7 @@ import {
   LINHAS_MCMV,
   LINHA_DE_MERCADO,
   PARAMETROS_CONFERIDOS_EM,
-  TAXAS_DE_MERCADO,
+  TAXA_DE_MERCADO_DA_CAIXA,
   TETO_DO_FGTS,
   emMilhares,
   emPercentual,
@@ -27,7 +27,7 @@ const URL_DA_PAGINA = 'https://www.lotusbrokers.com.br/lotus-simuladores/simulad
 export const metadata: Metadata = {
   title: 'Simulador de financiamento imobiliário | Lotus Brokers',
   description:
-    'Simule em 3 passos o valor do imóvel que cabe na sua renda, com FGTS, Minha Casa, Minha Vida e as taxas dos bancos. Estimativa gratuita e sem compromisso.',
+    'Simule em 3 passos o valor do imóvel que cabe na sua renda, com FGTS, Minha Casa, Minha Vida e as taxas da Caixa. Estimativa gratuita e sem compromisso.',
   alternates: { canonical: URL_DA_PAGINA },
   openGraph: {
     siteName: 'Lotus Brokers',
@@ -46,8 +46,6 @@ const FAIXA_1 = LINHAS_MCMV[0];
 /** A última linha com desconto do governo: o topo da Faixa 2. */
 const TOPO_DA_FAIXA_2 = LINHAS_MCMV.filter((l) => l.subsidioAte).at(-1) ?? FAIXA_1;
 const TAXA_DE_MERCADO = emPercentual(LINHA_DE_MERCADO.taxaCotista);
-const BANCOS = TAXAS_DE_MERCADO.bancos.map((b) => b.banco);
-const bancosEmTexto = `${BANCOS.slice(0, -1).join(', ')} e ${BANCOS[BANCOS.length - 1]}`;
 
 /** "Faixa 4 (Classe Média)" a partir de "Minha Casa, Minha Vida, Faixa 4 (Classe Média)". */
 const nomeDaFaixa = (nome: string) => nome.replace(/^Minha Casa, Minha Vida, /, '');
@@ -67,7 +65,7 @@ const COMO_A_CONTA_E_FEITA = [
   },
   {
     titulo: 'Juros da sua faixa, mais a TR',
-    texto: `Os do Minha Casa, Minha Vida até ${emReais(FAIXA_4.rendaAte)} de renda. Acima disso, ${TAXA_DE_MERCADO} ao ano, a mediana de cinco bancos em ${TAXAS_DE_MERCADO.mes}.`,
+    texto: `Os do Minha Casa, Minha Vida até ${emReais(FAIXA_4.rendaAte)} de renda. Acima disso, ${TAXA_DE_MERCADO} ao ano, a taxa média da Caixa em ${TAXA_DE_MERCADO_DA_CAIXA.mes}.`,
   },
 ];
 
@@ -109,7 +107,7 @@ const PERGUNTAS = [
   },
   {
     q: 'Quais taxas de juros o simulador usa?',
-    a: `Até ${emReais(FAIXA_4.rendaAte)} de renda, as do Minha Casa, Minha Vida para o Sudeste, publicadas pelo Ministério das Cidades: de ${emPercentual(FAIXA_1.taxaCotista)} a ${emPercentual(FAIXA_4.taxaCotista)} ao ano, conforme a faixa, e menores para quem tem 3 anos de FGTS. Acima disso, ${TAXA_DE_MERCADO} ao ano, a mediana das taxas médias de ${bancosEmTexto} em ${TAXAS_DE_MERCADO.mes}, segundo o Banco Central. Nas duas, soma-se a TR.`,
+    a: `As da Caixa. Até ${emReais(FAIXA_4.rendaAte)} de renda, as do Minha Casa, Minha Vida para o Sudeste, que o Ministério das Cidades publica e a Caixa aplica: de ${emPercentual(FAIXA_1.taxaCotista)} a ${emPercentual(FAIXA_4.taxaCotista)} ao ano, conforme a faixa, e menores para quem tem 3 anos de FGTS. Acima disso, ${TAXA_DE_MERCADO} ao ano, a taxa média da Caixa em ${TAXA_DE_MERCADO_DA_CAIXA.mes}, segundo o Banco Central. Nas duas, soma-se a TR. As taxas foram conferidas em ${conferidoEm} e podem mudar.`,
   },
   {
     q: 'Qual é a renda máxima do Minha Casa, Minha Vida?',
@@ -174,7 +172,7 @@ export default function SimuladorDeFinanciamentoPage() {
               </h1>
               <p style={{ ...S.texto, fontSize: 17.5, maxWidth: 520 }}>
                 Em 3 passos, veja o valor do imóvel que cabe na sua renda, quanto o FGTS ajuda na entrada e a primeira
-                parcela, com as regras do Minha Casa, Minha Vida e as taxas dos bancos.
+                parcela, com as regras do Minha Casa, Minha Vida e as taxas da Caixa.
               </p>
             </div>
             <div className={css.cartao}>
@@ -196,9 +194,31 @@ export default function SimuladorDeFinanciamentoPage() {
                   </li>
                 ))}
               </ul>
-              <p style={{ ...S.texto, fontSize: 13.5, marginTop: 26 }}>
-                Gratuito e sem compromisso. Regras e taxas conferidas em {conferidoEm}.
-              </p>
+              <p style={{ ...S.texto, fontSize: 13.5, marginTop: 26 }}>Gratuito e sem compromisso.</p>
+              {/* Texto do aviso escrito pela Lotus. A data vem de PARAMETROS_CONFERIDOS_EM, para mudar junto
+                  quando as taxas forem conferidas de novo. */}
+              <aside className={css.aviso} aria-labelledby="aviso-sobre-a-simulacao">
+                <p id="aviso-sobre-a-simulacao" className={css.avisoTitulo}>
+                  Importante – sobre a simulação
+                </p>
+                <p>
+                  As taxas utilizadas nesta simulação são calculadas com base nas condições de financiamento
+                  disponibilizadas pela <strong>Caixa Econômica Federal</strong>, com valores atualizados em{' '}
+                  <strong>{conferidoEm}</strong>.
+                </p>
+                <p>
+                  Esta simulação é apenas uma prévia, com caráter informativo e sem validade como proposta ou aprovação
+                  de crédito. As taxas, condições e valores apresentados poderão sofrer alterações conforme as
+                  atualizações da instituição financeira e a análise de crédito.
+                </p>
+                <p>
+                  Para obter informações precisas, confirmar as condições vigentes e ter uma simulação válida,{' '}
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                    entre em contato com um de nossos corretores
+                  </a>
+                  . Nossa equipe está pronta para orientar você!
+                </p>
+              </aside>
             </div>
           </div>
         </section>
@@ -261,8 +281,8 @@ export default function SimuladorDeFinanciamentoPage() {
               Fonte: Ministério das Cidades, valores do Sul, Sudeste e Centro-Oeste, conferidos em {conferidoEm}. Nas
               Faixas 1 e 2, o valor máximo do imóvel depende da cidade, e o programa pode dar desconto de até{' '}
               {emMilhares(FAIXA_1.subsidioAte ?? 0)}. Acima de {emReais(FAIXA_4.rendaAte)} de renda, o financiamento
-              segue as taxas de mercado: {TAXA_DE_MERCADO} ao ano em {TAXAS_DE_MERCADO.mes}, mediana de cinco bancos
-              segundo o Banco Central.
+              segue a taxa de mercado da Caixa: {TAXA_DE_MERCADO} ao ano em {TAXA_DE_MERCADO_DA_CAIXA.mes}, segundo o
+              Banco Central.
             </p>
           </div>
         </section>

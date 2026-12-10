@@ -21,11 +21,14 @@
  *    O teto das Faixas 1 e 2 vai de R$ 210 mil a R$ 275 mil conforme o
  *    município (planilha da Caixa, TABELA_MUNICIPIOS_VIGENCIA_01JAN2026.xlsx,
  *    não baixada); a conta usa o maior, e a página diz "conforme a cidade".
- *  - Taxa de mercado, para renda acima do MCMV: taxas médias de outubro de
- *    2026 do Banco Central, modalidade "Financiamento imobiliário com taxas de
- *    mercado - Pós-fixado referenciado em TR" (API olinda, serviço taxaJuros,
- *    TaxasJurosMensalPorMes). São taxas EFETIVAS ao ano, sem a TR. A conta usa
- *    a mediana dos cinco bancos de /lotus-simuladores.
+ *  - Taxa de mercado, para renda acima do MCMV: taxa média da Caixa em outubro
+ *    de 2026, do Banco Central, modalidade "Financiamento imobiliário com taxas
+ *    de mercado - Pós-fixado referenciado em TR" (API olinda, serviço taxaJuros,
+ *    TaxasJurosMensalPorMes; conferida de novo em 10/12/2026, quando novembro
+ *    ainda não tinha saído). É taxa EFETIVA ao ano, sem a TR. Até 09/12/2026 a
+ *    conta usava a mediana dos cinco bancos de /lotus-simuladores (12,27%); em
+ *    10/12/2026 a Lotus pediu que a página dissesse que as taxas são as da
+ *    Caixa, e a conta passou a usar a dela.
  *  - Prazo de até 35 anos, que diminui com a idade; quota de financiamento de
  *    até 90%; SAC e PRICE; TR como indexador do FGTS e do MCMV: Caixa,
  *    "Perguntas frequentes - novos financiamentos".
@@ -97,34 +100,16 @@ export const LINHAS_MCMV: readonly LinhaDeCredito[] = [
 ];
 
 /**
- * Taxas médias de outubro de 2026 (Banco Central), dos cinco bancos da página
- * Financiamento e bancos. Para atualizar: trocar os números, o mês e a data
- * de PARAMETROS_CONFERIDOS_EM; a mediana sai sozinha.
+ * Taxa média da Caixa (Banco Central), na modalidade descrita no topo. Para
+ * atualizar: trocar a taxa, o mês e a data de PARAMETROS_CONFERIDOS_EM.
  */
-export const TAXAS_DE_MERCADO = {
-  mes: 'outubro de 2026',
-  bancos: [
-    { banco: 'Caixa', taxa: 11.97 },
-    { banco: 'Itaú', taxa: 12.22 },
-    { banco: 'Bradesco', taxa: 12.27 },
-    { banco: 'Santander', taxa: 12.32 },
-    { banco: 'Banco do Brasil', taxa: 14.42 },
-  ],
-} as const;
-
-export function mediana(valores: readonly number[]): number {
-  const v = [...valores].sort((a, b) => a - b);
-  const meio = Math.floor(v.length / 2);
-  return v.length % 2 ? v[meio] : (v[meio - 1] + v[meio]) / 2;
-}
-
-const TAXA_DE_MERCADO = mediana(TAXAS_DE_MERCADO.bancos.map((b) => b.taxa));
+export const TAXA_DE_MERCADO_DA_CAIXA = { mes: 'outubro de 2026', taxa: 11.97 } as const;
 
 export const LINHA_DE_MERCADO: LinhaDeCredito = {
   nome: 'Financiamento com taxa de mercado',
   rendaAte: Number.POSITIVE_INFINITY,
-  taxaCotista: TAXA_DE_MERCADO,
-  taxaNaoCotista: TAXA_DE_MERCADO,
+  taxaCotista: TAXA_DE_MERCADO_DA_CAIXA.taxa,
+  taxaNaoCotista: TAXA_DE_MERCADO_DA_CAIXA.taxa,
   tipoDeTaxa: 'efetiva',
   tetoDoImovel: null,
   subsidioAte: null,
