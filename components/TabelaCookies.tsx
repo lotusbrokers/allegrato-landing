@@ -59,7 +59,7 @@ const COOKIES: Cookie[] = [
   {
     nome: '_ga, _ga_*',
     categoria: 'Analytics',
-    finalidade: 'Google Analytics 4, carregado via Google Tag Manager. Mede páginas vistas e origem do acesso, de forma agregada.',
+    finalidade: 'Google Analytics 4. Mede páginas vistas e origem do acesso, de forma agregada.',
     retencao: '24 meses',
     parte: '3ª',
     condicional: 'Só existe se você aceitar os cookies não-essenciais.',

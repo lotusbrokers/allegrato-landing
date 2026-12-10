@@ -13,10 +13,10 @@ import { ehPaginaDeCliente } from '@/lib/cliente-slug';
 // simplesmente não renderiza, então dev/preview ficam limpos e o deploy liga
 // tudo só pelas envs.
 //
-// LGPD / Consent Mode v2: o script inline abaixo roda antes do GTM e declara
+// LGPD / Consent Mode v2: o script inline abaixo roda antes do GA4 e declara
 // analytics_storage/ad_storage = denied por padrão (ou granted, se já existe
 // cookie lotus_consent=all). CookieConsent faz o `consent update` no aceite.
-// Clarity e Meta Pixel não têm consent mode: só carregam com consentimento 'all'.
+// GTM, Clarity e Meta Pixel só carregam com consentimento 'all' (ver TagManager).
 //
 // GA4 em SPA, no tempo em que ia pelo GTM: o GTM não vê a navegação client-side
 // do Next, então cada troca de rota faz push de `page_view` no dataLayer, que
@@ -101,6 +101,27 @@ function PageViews() {
   return null;
 }
 
+/**
+ * GTM só com consentimento 'all', como o Clarity e o Pixel. Até 10/12/2026 ele
+ * carregava para todo visitante, e a única tag ativa do contêiner (versão 3;
+ * as do GA4 estão pausadas desde 25/11) era a do Clarity, que gravava os cookies
+ * _clck e _clsk antes do aceite, ao contrário do que diz /lotus-cookies. O
+ * Clarity do próprio site (abaixo) já esperava o aceite. Fora isso, o gtm.js
+ * (120 KB) e o Clarity somavam de 0,4 a 0,6 s de trabalho na carga, no celular
+ * lento. Tag nova no contêiner passa a valer só para quem aceitou.
+ */
+function TagManager() {
+  const consent = useConsent();
+  if (!GTM_ID || consent !== 'all') return null;
+  return (
+    <Script id="gtm" strategy="afterInteractive">
+      {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+    </Script>
+  );
+}
+
 function Clarity() {
   const consent = useConsent();
   if (!CLARITY_ID || consent !== 'all') return null;
@@ -157,11 +178,7 @@ export default function Analytics() {
       <script dangerouslySetInnerHTML={{ __html: ga4Config }} />
       {GTM_ID && (
         <>
-          <Script id="gtm" strategy="afterInteractive">
-            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
-j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
-          </Script>
+          <TagManager />
           <PageViews />
           <Clarity />
           <MetaPixel />
