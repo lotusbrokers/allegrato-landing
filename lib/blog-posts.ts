@@ -206,8 +206,107 @@ export function relacionados(posts: Post[], atual: Post, quantos = 3): Post[] {
 // mão, que envelheceu: títulos que não existiam mais no blog e nenhuma capa.
 export const POSTS: Post[] = [
   /* ------------------------------------------------------------------
-   * Enviado pela Lotus em 08/12/2026, com a foto do marcador vermelho.
+   * Enviado pela Lotus em 15/12/2026, com a foto aérea da capa, meta title,
+   * meta description e palavras-chave ("Bairro Anhangabaú em Jundiaí").
    * Primeiro da lista, e por isso o novo destaque da capa do blog.
+   *
+   * CONFERIDO em 15/12/2026:
+   *  - Região Oeste: é o que diz o cabeçalho da ficha "Conheça seu Bairro –
+   *    Anhangabaú" da Prefeitura (jundiai.sp.gov.br/conhecaseubairro,
+   *    bairro 15);
+   *  - Parque da Uva (Parque Comendador Antônio Carbonari): Avenida Jundiaí,
+   *    s/nº, no Anhangabaú, onde acontece a Festa da Uva (notícias da
+   *    Prefeitura sobre a Festa da Uva; Tribuna de Jundiaí);
+   *  - Bolão: Complexo Educacional, Cultural e Esportivo Dr. Nicolino de
+   *    Lucca, na Rua Rodrigo Soares de Oliveira, s/nº, Anhangabaú (lista de
+   *    complexos esportivos da Prefeitura, que grafa "Luca"; as notícias da
+   *    Prefeitura escrevem "Lucca", como o texto);
+   *  - JundiaíShopping: Avenida Nove de Julho, 3.333, Anhangabaú.
+   * Mudou:
+   *  - "compradores e locatários" virou "compradores": a Lotus não trabalha
+   *    com locação (pedido de 27/10/2026), como no artigo do Medeiros;
+   *  - os fatores da seção de investimento ("Localização: …") viraram lista,
+   *    e as listas perderam o ponto e vírgula do fim de cada item;
+   *  - links internos: "diversas regiões interessantes para morar" leva ao
+   *    artigo dos melhores bairros, e "outras regiões de Jundiaí" à busca de
+   *    imóveis em Jundiaí;
+   *  - a meta description virou `excerpt`, e o meta title, `tituloSeo`. O
+   *    Anhangabaú não tem guia em /lotus-bairro, então "como é morar" não
+   *    disputa a busca com nenhum guia. Se o guia sair, o tituloSeo passa a
+   *    responder "vale a pena morar", como os outros posts de bairro
+   *    (auditoria de SEO de 10/11/2026);
+   *  - o id saiu da palavra-chave principal, porque não veio URL sugerida.
+   * Imóveis no bairro ("abaixo coloque os imóveis no bairro"): os dois blocos
+   * do fim mostram os imóveis à venda e os lançamentos com página no
+   * Anhangabaú no momento em que a página é gerada. Em 15/12/2026 só havia o
+   * Auten Jundiaí, um lançamento. Sem imóvel de revenda no bairro, o bloco de
+   * imóveis fica escondido até o primeiro anúncio.
+   * Capa: a foto enviada (WebP de 1024x683), recortada em 16:10 sem os 43 px
+   * de céu do topo, em 1024x640, qualidade 88.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'bairro-anhangabau-jundiai', cat: 'Região', date: 'Dez 2026', publicadoEm: '2026-12-15', read: '5 min', img: '/blog/bairro-anhangabau-jundiai.jpg', slot: 'blog-bairro-anhangabau-jundiai', title: 'Bairro Anhangabaú em Jundiaí: conheça a região, sua infraestrutura e as vantagens de morar no bairro', tituloSeo: 'Bairro Anhangabaú em Jundiaí: como é morar na região?', excerpt: 'Descubra como é morar no Anhangabaú, em Jundiaí. Conheça a localização, infraestrutura, lazer, comércio e oportunidades imobiliárias do bairro.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'O Anhangabaú fica na Região Oeste de Jundiaí, com as avenidas Jundiaí e Nove de Julho e os acessos à Rodovia Anhanguera. É um bairro tradicional, com apartamentos, casas, comércio variado e o JundiaíShopping por perto. Ali ficam o Parque da Uva, onde acontece a Festa da Uva, e o Bolão, o Complexo Esportivo Dr. Nicolino de Lucca. Atende de casais e famílias a investidores; para investir, vale comparar imóveis e preços da região, porque a valorização futura não é garantida.',
+    body: [
+      { titulo: 'Bairro Anhangabaú em Jundiaí: tradição, localização e qualidade de vida' },
+      'Escolher onde morar é uma decisão que envolve muito mais do que encontrar um imóvel bonito. A localização, a infraestrutura do entorno, a mobilidade e a proximidade dos serviços essenciais fazem toda a diferença no dia a dia. Nesse cenário, o bairro Anhangabaú, em Jundiaí (SP), se destaca como uma das regiões tradicionais e estratégicas do município.',
+      'Com uma localização privilegiada, importantes avenidas, opções de comércio, serviços, educação e lazer, o Anhangabaú oferece uma combinação interessante para quem procura praticidade sem abrir mão de uma boa estrutura urbana.',
+      'Seja para morar ou investir, conhecer as características dessa região é um excelente ponto de partida para encontrar oportunidades no mercado imobiliário de Jundiaí.',
+      { titulo: 'Onde fica o bairro Anhangabaú em Jundiaí?' },
+      'O Anhangabaú está localizado na região oeste de Jundiaí e possui conexão com importantes corredores viários da cidade, entre eles a Avenida Jundiaí, a Avenida Nove de Julho e os acessos à Rodovia Anhanguera.',
+      'Essa localização favorece os deslocamentos para diferentes regiões do município e facilita o acesso a serviços, estabelecimentos comerciais e áreas de interesse.',
+      'O bairro também integra uma área urbana diversificada, que reúne diferentes loteamentos e núcleos residenciais, contribuindo para uma paisagem que combina edifícios, casas, estabelecimentos comerciais e serviços.',
+      { titulo: 'Infraestrutura e comércio: praticidade no dia a dia' },
+      'Um dos grandes diferenciais do Anhangabaú é sua infraestrutura. A região reúne estabelecimentos comerciais e serviços que atendem às necessidades de moradores e visitantes.',
+      'Entre os destaques estão:',
+      { itens: ['Restaurantes, cafeterias e estabelecimentos gastronômicos', 'Supermercados e lojas de diferentes segmentos', 'Clínicas, hospitais e serviços de saúde', 'Instituições de ensino', 'Academias e centros esportivos', 'Serviços profissionais e empresariais'] },
+      'Outro ponto importante é a proximidade com o JundiaíShopping, que amplia as opções de compras, alimentação, entretenimento e conveniência.',
+      'Essa variedade torna a região interessante para quem busca otimizar a rotina e ter diferentes serviços a uma distância acessível.',
+      { titulo: 'Lazer e pontos de referência do Anhangabaú' },
+      'Além da infraestrutura comercial, o bairro conta com importantes espaços de lazer e convivência.',
+      { titulo: 'Parque da Uva', nivel: 3 },
+      'Um dos principais cartões-postais de Jundiaí, o Parque Comendador Antônio Carbonari, conhecido como Parque da Uva, está entre os grandes destaques da região.',
+      'O espaço recebe eventos tradicionais do município, como a Festa da Uva, além de feiras, exposições e atividades culturais.',
+      { titulo: 'Complexo Esportivo Bolão', nivel: 3 },
+      'O Complexo Educacional, Cultural e Esportivo Dr. Nicolino de Lucca, conhecido como Bolão, é uma importante referência esportiva de Jundiaí.',
+      'O local oferece estrutura voltada à prática de atividades físicas e ao desenvolvimento esportivo, contribuindo para as opções de lazer e bem-estar da população.',
+      { titulo: 'Avenida Nove de Julho', nivel: 3 },
+      'A Avenida Nove de Julho é uma das principais referências comerciais e gastronômicas da cidade.',
+      'Com estabelecimentos variados, restaurantes e serviços, representa um importante eixo de circulação e conveniência para quem vive ou trabalha nas proximidades.',
+      { titulo: 'Como é morar no Anhangabaú?' },
+      'Morar no Anhangabaú significa estar em uma região com características urbanas consolidadas e uma boa variedade de serviços no entorno.',
+      'O bairro apresenta diferentes perfis de imóveis, desde apartamentos em edifícios residenciais até casas e propriedades de padrões variados.',
+      'Essa diversidade permite atender a diferentes necessidades, como:',
+      { itens: ['Casais que procuram praticidade e boa localização', 'Famílias que valorizam a proximidade de escolas e serviços', 'Profissionais que desejam reduzir deslocamentos', 'Pessoas que procuram apartamentos com infraestrutura de condomínio', 'Compradores que buscam imóveis em regiões tradicionais de Jundiaí'] },
+      'A escolha do imóvel ideal depende do estilo de vida, da rotina e das prioridades de cada comprador.',
+      { titulo: 'O Anhangabaú é uma boa região para investir em imóveis?' },
+      'O mercado imobiliário do Anhangabaú chama a atenção por sua localização e pela presença de uma infraestrutura urbana diversificada.',
+      'Regiões com acesso a serviços, comércio, lazer e importantes vias de circulação costumam despertar o interesse de compradores.',
+      'Para quem deseja investir, alguns fatores merecem atenção:',
+      { itens: ['Localização: a proximidade de avenidas importantes e serviços pode contribuir para a atratividade do imóvel.', 'Perfil do imóvel: apartamentos, casas e unidades em condomínios possuem públicos e características diferentes.', 'Infraestrutura do condomínio: áreas de lazer, segurança, vagas de garagem e manutenção são aspectos relevantes na decisão.', 'Potencial de valorização: deve ser analisado considerando histórico de preços, oferta e demanda, conservação do imóvel e perspectivas da região. A valorização futura não é garantida.'] },
+      'Antes de fechar negócio, é importante avaliar as características específicas do imóvel e comparar oportunidades disponíveis na região.',
+      { titulo: 'Anhangabaú ou outros bairros de Jundiaí: como escolher?' },
+      'Jundiaí possui [diversas regiões interessantes para morar](/lotus-blog/melhores-bairros-para-morar-em-jundiai), cada uma com características próprias.',
+      'O Anhangabaú pode ser uma boa escolha para quem prioriza localização estratégica, comércio próximo e facilidade de acesso a diferentes pontos da cidade.',
+      'Já quem procura mais contato com áreas verdes, condomínios horizontais ou uma rotina mais afastada dos corredores comerciais pode preferir avaliar outras regiões.',
+      'O mais importante é encontrar um bairro que combine com suas necessidades e com o estilo de vida que deseja construir.',
+      { titulo: 'Vale a pena morar no Anhangabaú em Jundiaí?' },
+      'Para quem procura praticidade, infraestrutura e uma localização estratégica, o Anhangabaú merece estar entre as opções de bairros para conhecer em Jundiaí.',
+      'A combinação de comércio, serviços, lazer, educação e acesso viário faz da região uma alternativa interessante tanto para quem deseja comprar o primeiro imóvel quanto para famílias e investidores que buscam oportunidades no mercado imobiliário local.',
+      'Mais do que escolher um endereço, é importante encontrar um lugar que faça sentido para seus planos.',
+      { titulo: 'Encontre seu próximo imóvel no Anhangabaú com a Lotus Brokers' },
+      'Está procurando apartamento ou casa no Anhangabaú, em Jundiaí?',
+      'A Lotus Brokers Negócios Imobiliários pode ajudar você a encontrar oportunidades alinhadas ao seu perfil, às suas necessidades e ao seu planejamento.',
+      'Nossa equipe acompanha o mercado imobiliário de Jundiaí e está preparada para orientar você em cada etapa da busca pelo imóvel ideal.',
+      'Entre em contato com a Lotus Brokers e descubra as oportunidades disponíveis no Anhangabaú e em [outras regiões de Jundiaí](/lotus-busca/imoveis-em-jundiai)!',
+      'Seu próximo endereço pode estar aqui.',
+      { titulo: 'Imóveis à venda no Anhangabaú', imoveisNosBairros: { cidade: 'Jundiaí', bairros: ['Anhangabaú'] } },
+      { titulo: 'Lançamentos no Anhangabaú', lancamentosNosBairros: { cidade: 'Jundiaí', bairros: ['Anhangabaú'] } },
+    ],
+  },
+  /* ------------------------------------------------------------------
+   * Enviado pela Lotus em 08/12/2026, com a foto do marcador vermelho.
+   * Foi o destaque da capa do blog de 08/12 a 15/12/2026.
    *
    * NÚMEROS, conferidos em 08/12/2026 na transcrição do vídeo citado ("A conta
    * que me fez começar a comprar imóveis", Investidor Sardinha, 06/10/2026):
