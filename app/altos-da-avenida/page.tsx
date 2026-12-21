@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import AltosDaAvenida from '@/components/AltosDaAvenida';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import './altos-da-avenida.css';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head>/<helmet> de altos-da-avenida/index.html (paridade de SEO).
 export const metadata: Metadata = {
@@ -58,7 +63,7 @@ export default function AltosDaAvenidaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(residenceLd) }}
       />
-      <AltosDaAvenida />
+      <AltosDaAvenida outrosLancamentos={<OutrosLancamentos slug="altos-da-avenida" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

@@ -201,9 +201,11 @@ const FAQS = [
 /* ------------------------------------------------------------------ */
 
 export default function AltosDaAvenida({
+  outrosLancamentos,
   whatsapp = WHATSAPP_DEFAULT,
   phoneDisplay = PHONE_DISPLAY_DEFAULT,
 }: {
+  outrosLancamentos?: ReactNode;
   whatsapp?: string;
   phoneDisplay?: string;
 } = {}) {
@@ -926,6 +928,9 @@ export default function AltosDaAvenida({
           </Hoverable>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer style={parseStyle('background:#0f201a; color:rgba(255,255,255,.7); padding:64px clamp(20px,4vw,64px) 38px;')}>

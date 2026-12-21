@@ -9,7 +9,7 @@
  * galeria e formulário com handoff para o WhatsApp.
  */
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { parseStyle, useReveal, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
 
@@ -99,7 +99,7 @@ const WaGlyph = () => (
   </svg>
 );
 
-export default function Maita() {
+export default function Maita({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [plantaIdx, setPlantaIdx] = useState(0);
   const [lbIdx, setLbIdx] = useState<number | null>(null);
@@ -1296,6 +1296,9 @@ export default function Maita() {
           )}
         </div>
       </section>
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
+
       {/* ============ FOOTER ============ */}
       <footer className="footer">
         <div className="wrap">

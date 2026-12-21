@@ -12,7 +12,7 @@
  * que vinha vazio (gerava wa.me sem destino). Aqui usa o número do portal.
  */
 
-import React, { useEffect, useState, type CSSProperties } from 'react';
+import React, { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Hoverable, parseStyle, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
 import { SITE } from '@/lib/site';
@@ -113,7 +113,7 @@ const thumbWrapStyle: CSSProperties = {
 
 type LbItem = { src: string; alt: string };
 
-export default function Odeon() {
+export default function Odeon({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [planta, setPlanta] = useState<'95' | '112'>('95');
   const [filtro, setFiltro] = useState<'todos' | '95' | '112'>('todos');
@@ -927,6 +927,9 @@ export default function Odeon() {
             </form>
           </div>
         </section>
+        {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+        {outrosLancamentos}
+
         {/* ============ FOOTER ============ */}
         <footer style={parseStyle('background: #1C2330; padding: 56px 0 40px; color: rgba(255,255,255,.6);')} data-screen-label="Footer">
           <div style={parseStyle('max-width: 1240px; margin: 0 auto; padding: 0 28px;')}>

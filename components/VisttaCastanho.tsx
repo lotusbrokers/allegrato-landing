@@ -20,7 +20,7 @@
  * Imagens locais: /vistta-castanho/aNNN.* (URLs exatas do fonte). Mapa e Vimeo mantidos.
  */
 
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
 const WA_NUMBER = '5511926143393';
@@ -28,7 +28,7 @@ function waLink(msg: string) {
   return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
 }
 
-export default function VisttaCastanho() {
+export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   useEffect(() => {
     /* ---- Header scroll state + float WA ---- */
     const header = document.querySelector<HTMLElement>('.header');
@@ -1055,6 +1055,9 @@ export default function VisttaCastanho() {
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ===================== FOOTER ===================== */}
       <footer className="footer">

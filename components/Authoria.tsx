@@ -18,10 +18,10 @@
  * componente monta a árvore inteira, o effect reusa exatamente essas queries (mesmo comportamento).
  */
 
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
-export default function Authoria() {
+export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   useEffect(() => {
     'use strict';
 
@@ -1709,6 +1709,9 @@ export default function Authoria() {
           </div>
         </section>
       </main>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ====================== FOOTER ====================== */}
       <footer className="ft">

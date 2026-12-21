@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import './maita.css';
 import Maita from '@/components/Maita';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> do fonte estático. O canonical aponta para o domínio
 // do portal (o original apontava para japilancamentos.com.br).
@@ -27,7 +32,7 @@ export const metadata: Metadata = {
 export default function MaitaPage() {
   return (
     <>
-      <Maita />
+      <Maita outrosLancamentos={<OutrosLancamentos slug="maita" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import './avela.css';
 import Avela from '@/components/Avela';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <helmet> de avela/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
 export default function AvelaPage() {
   return (
     <>
-      <Avela />
+      <Avela outrosLancamentos={<OutrosLancamentos slug="avela" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

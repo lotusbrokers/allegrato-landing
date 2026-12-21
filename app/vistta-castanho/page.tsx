@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import './vistta-castanho.css';
 import VisttaCastanho from '@/components/VisttaCastanho';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> do index.html original (valores EXATOS).
 export const metadata: Metadata = {
@@ -60,7 +65,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <VisttaCastanho />
+      <VisttaCastanho outrosLancamentos={<OutrosLancamentos slug="vistta-castanho" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import './best-view-residence.css';
 import BestViewResidence from '@/components/BestViewResidence';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <helmet> do fonte estático.
 export const metadata: Metadata = {
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
 export default function BestViewResidencePage() {
   return (
     <>
-      <BestViewResidence />
+      <BestViewResidence outrosLancamentos={<OutrosLancamentos slug="best-view-residence" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

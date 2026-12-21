@@ -9,7 +9,7 @@
  * formulário que abre o WhatsApp com a mensagem pronta.
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, type ReactNode } from 'react';
 import { parseStyle, useReveal, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
 import { SITE } from '@/lib/site';
@@ -21,7 +21,7 @@ const FONE_FORMATADO =
 const waLink = (msg: string) => waHref(WHATSAPP, msg);
 const waFloatHref = waLink(`Olá! Tenho interesse no ${EMP} em Jundiaí.`);
 
-export default function SkyVideiras() {
+export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const [navOpen, setNavOpen] = useState(false);
   const [planta, setPlanta] = useState(0);
   const [sent, setSent] = useState(false);
@@ -831,6 +831,9 @@ export default function SkyVideiras() {
           </div>
         </div>
       </section>
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
+
       {/* FOOTER */}
       <footer>
         <div className="wrap">

@@ -31,6 +31,9 @@ const nextConfig = {
       // Nome "Financiamento e bancos" pedido pela Lotus em 30/11/2026 para o hub
       // de simuladores, que continua em /lotus-simuladores (já linkado no site).
       { source: '/lotus-financiamento-e-bancos', destination: '/lotus-simuladores', permanent: true },
+      // Endereço interno das landings estáticas (ver rewrites): quem chegar por
+      // ele vai para o endereço de verdade, e o Google não vê a página duas vezes.
+      { source: '/landing-estatica/:slug', destination: '/:slug', permanent: true },
     ];
   },
   // X-Robots-Tag vale para toda resposta, inclusive as landings estáticas de
@@ -107,23 +110,30 @@ const nextConfig = {
   // O que elas NÃO herdam por não serem React: cabeçalho e rodapé do portal,
   // botão flutuante de volta para /lotus-lancamentos e o banner de cookies.
   // Ao convertê-las para componente, apagar a entrada aqui e criar app/<slug>/.
+  //
+  // Desde 15/12/2026 o endereço limpo não vai direto ao arquivo: passa por
+  // app/landing-estatica/[slug]/route.ts, que devolve o mesmo HTML com o bloco
+  // "Outros lançamentos" antes do rodapé (lib/outros-lancamentos.ts), como nas
+  // landings em React. O arquivo de public/<slug>/index.html continua sendo a
+  // fonte: é nele que se mexe. Landing estática nova entra aqui, em
+  // LANDINGS_HTML (lib/landings.ts) e no scripts/datas-de-alteracao.mjs.
   async rewrites() {
     return [
-      { source: '/altissimi', destination: '/altissimi/index.html' },
-      { source: '/oasis', destination: '/oasis/index.html' },
-      { source: '/vila-triunfo', destination: '/vila-triunfo/index.html' },
-      { source: '/reserva-castanheira', destination: '/reserva-castanheira/index.html' },
-      { source: '/santorini', destination: '/santorini/index.html' },
-      { source: '/epic-jundiai', destination: '/epic-jundiai/index.html' },
-      { source: '/mistral-jundiai', destination: '/mistral-jundiai/index.html' },
-      { source: '/gioviale', destination: '/gioviale/index.html' },
-      { source: '/lago-samambaia', destination: '/lago-samambaia/index.html' },
-      { source: '/villaggio-engordadouro', destination: '/villaggio-engordadouro/index.html' },
-      { source: '/reserva-di-medeiros', destination: '/reserva-di-medeiros/index.html' },
-      { source: '/edificio-trend', destination: '/edificio-trend/index.html' },
-      { source: '/auten-serrah', destination: '/auten-serrah/index.html' },
-      { source: '/terria-by-rodrigo-faro', destination: '/terria-by-rodrigo-faro/index.html' },
-      { source: '/vinhas-da-invernada', destination: '/vinhas-da-invernada/index.html' },
+      { source: '/altissimi', destination: '/landing-estatica/altissimi' },
+      { source: '/oasis', destination: '/landing-estatica/oasis' },
+      { source: '/vila-triunfo', destination: '/landing-estatica/vila-triunfo' },
+      { source: '/reserva-castanheira', destination: '/landing-estatica/reserva-castanheira' },
+      { source: '/santorini', destination: '/landing-estatica/santorini' },
+      { source: '/epic-jundiai', destination: '/landing-estatica/epic-jundiai' },
+      { source: '/mistral-jundiai', destination: '/landing-estatica/mistral-jundiai' },
+      { source: '/gioviale', destination: '/landing-estatica/gioviale' },
+      { source: '/lago-samambaia', destination: '/landing-estatica/lago-samambaia' },
+      { source: '/villaggio-engordadouro', destination: '/landing-estatica/villaggio-engordadouro' },
+      { source: '/reserva-di-medeiros', destination: '/landing-estatica/reserva-di-medeiros' },
+      { source: '/edificio-trend', destination: '/landing-estatica/edificio-trend' },
+      { source: '/auten-serrah', destination: '/landing-estatica/auten-serrah' },
+      { source: '/terria-by-rodrigo-faro', destination: '/landing-estatica/terria-by-rodrigo-faro' },
+      { source: '/vinhas-da-invernada', destination: '/landing-estatica/vinhas-da-invernada' },
     ];
   },
 };

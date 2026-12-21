@@ -19,7 +19,7 @@
  * script produz exatamente o mesmo comportamento.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 import { SITE } from '@/lib/site';
 
@@ -113,7 +113,7 @@ const plantaAlts = [
 
 const IMG = (n: string) => `/auten-jundiai/${n}`;
 
-export default function AutenJundiai() {
+export default function AutenJundiai({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -1039,6 +1039,9 @@ export default function AutenJundiai() {
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer className="footer">

@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import './terrace-serra-do-japi.css';
 import TerraceSerraDoJapi from '@/components/TerraceSerraDoJapi';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> de terrace-serra-do-japi/index.html (valores EXATOS).
 export const metadata: Metadata = {
@@ -70,7 +75,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(apartmentComplexLd) }}
       />
-      <TerraceSerraDoJapi />
+      <TerraceSerraDoJapi outrosLancamentos={<OutrosLancamentos slug="terrace-serra-do-japi" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

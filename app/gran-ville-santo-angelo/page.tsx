@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import './gran-ville-santo-angelo.css';
 import GranVilleSantoAngelo from '@/components/GranVilleSantoAngelo';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> do index.html original (valores EXATOS).
 export const viewport: Viewport = { themeColor: '#2A3826' };
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <GranVilleSantoAngelo />
+      <GranVilleSantoAngelo outrosLancamentos={<OutrosLancamentos slug="gran-ville-santo-angelo" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

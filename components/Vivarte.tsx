@@ -152,11 +152,13 @@ const WA_PATH =
 /* ------------------------------------------------------------------ */
 
 export default function Vivarte({
+  outrosLancamentos,
   agencyName = AGENCY_NAME_DEFAULT,
   creci = CRECI_DEFAULT,
   whatsappNumber = WHATSAPP_NUMBER_DEFAULT,
   whatsappDisplay = WHATSAPP_DISPLAY_DEFAULT,
 }: {
+  outrosLancamentos?: ReactNode;
   agencyName?: string;
   creci?: string;
   whatsappNumber?: string;
@@ -775,6 +777,9 @@ export default function Vivarte({
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer data-screen-label="Rodapé" style={parseStyle('background:#0A140E;padding:clamp(60px,9vh,100px) clamp(20px,5vw,72px) 40px;')}>

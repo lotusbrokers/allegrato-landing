@@ -172,11 +172,13 @@ const faqsData = [
 /* ------------------------------------------------------------------ */
 
 export default function BrisasDoJapi({
+  outrosLancamentos,
   agencyName = AGENCY_NAME_DEFAULT,
   whatsappPhone = WHATSAPP_PHONE_DEFAULT,
   promoText = PROMO_TEXT_DEFAULT,
   showPromoBar = SHOW_PROMO_BAR_DEFAULT,
 }: {
+  outrosLancamentos?: ReactNode;
   agencyName?: string;
   whatsappPhone?: string;
   promoText?: string;
@@ -680,6 +682,9 @@ export default function BrisasDoJapi({
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer style={parseStyle('background:#0a1f27;color:rgba(232,240,239,.6);padding:clamp(50px,6vw,80px) clamp(20px,5vw,64px) 40px;')}>

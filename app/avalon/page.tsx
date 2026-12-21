@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import './avalon.css';
 import Avalon from '@/components/Avalon';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
 // Playfair Display e Montserrat ficam no projeto (app/_fontes): o build não
 // depende do Google. As variáveis alimentam --serif/--sans do avalon.css.
 import { montserrat, playfair } from '@/app/_fontes/playfair-montserrat';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> do fonte estático.
 export const metadata: Metadata = {
@@ -29,7 +34,7 @@ export const metadata: Metadata = {
 export default function AvalonPage() {
   return (
     <div className={`${playfair.variable} ${montserrat.variable} avalon-root`}>
-      <Avalon />
+      <Avalon outrosLancamentos={<OutrosLancamentos slug="avalon" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

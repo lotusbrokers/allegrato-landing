@@ -20,10 +20,10 @@
  * exatamente como no fonte original.
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
-export default function PortalDosLagos() {
+export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   useEffect(() => {
     const WA = '5511926143393';
     const $ = <T extends Element = Element>(s: string, c?: Element | Document): T | null =>
@@ -644,6 +644,9 @@ export default function PortalDosLagos() {
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer className="footer">

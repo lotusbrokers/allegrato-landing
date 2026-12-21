@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import MaxxSantaAngela from '@/components/MaxxSantaAngela';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import './maxx-santa-angela.css';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // theme-color do <helmet> estático (no Next 15 vai no export `viewport`).
 export const viewport: Viewport = {
@@ -56,7 +61,7 @@ export default function MaxxSantaAngelaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(residenceLd) }}
       />
-      <MaxxSantaAngela />
+      <MaxxSantaAngela outrosLancamentos={<OutrosLancamentos slug="maxx-santa-angela" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

@@ -250,9 +250,11 @@ const tabOff =
 type FormState = { nome: string; tel: string; email: string; interesse: string };
 
 export default function Avela({
+  outrosLancamentos,
   whatsappPhone = WHATSAPP_DEFAULT,
   revealAnimations = REVEAL_ANIM_DEFAULT,
 }: {
+  outrosLancamentos?: ReactNode;
   whatsappPhone?: string;
   revealAnimations?: boolean;
 } = {}) {
@@ -845,6 +847,9 @@ export default function Avela({
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer style={parseStyle('background:#211f19;color:rgba(246,242,233,.78);padding:clamp(54px,7vw,80px) 26px 34px;')}>

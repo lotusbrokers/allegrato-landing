@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import './manawa.css';
 import Manawa from '@/components/Manawa';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> de manawa/index.html (paridade de SEO com o estático).
 export const viewport: Viewport = { themeColor: '#2c1e10' };
@@ -37,7 +42,7 @@ export const metadata: Metadata = {
 export default function ManawaPage() {
   return (
     <>
-      <Manawa />
+      <Manawa outrosLancamentos={<OutrosLancamentos slug="manawa" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

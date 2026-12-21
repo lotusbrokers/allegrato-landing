@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import './resort-prime.css';
 import ResortPrime from '@/components/ResortPrime';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> de resort-prime/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
 export default function ResortPrimePage() {
   return (
     <>
-      <ResortPrime />
+      <ResortPrime outrosLancamentos={<OutrosLancamentos slug="resort-prime" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

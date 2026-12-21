@@ -215,11 +215,13 @@ const plantas = [
 /* ------------------------------------------------------------------ */
 
 export default function MaxxSantaAngela({
+  outrosLancamentos,
   heroHeadline = HERO_HEADLINE_DEFAULT,
   heroSubtitle = HERO_SUBTITLE_DEFAULT,
   showPrice = SHOW_PRICE_DEFAULT,
   whatsappNumber = WHATSAPP_DEFAULT,
 }: {
+  outrosLancamentos?: ReactNode;
   heroHeadline?: string;
   heroSubtitle?: string;
   showPrice?: boolean;
@@ -759,6 +761,9 @@ export default function MaxxSantaAngela({
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer style={parseStyle('background:#211c17;color:#cabfae;padding:clamp(56px,7vw,90px) 32px 40px')}>

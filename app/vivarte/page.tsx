@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import './vivarte.css';
 import Vivarte from '@/components/Vivarte';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <helmet> de vivarte/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
 export default function VivartePage() {
   return (
     <>
-      <Vivarte />
+      <Vivarte outrosLancamentos={<OutrosLancamentos slug="vivarte" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

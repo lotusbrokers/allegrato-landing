@@ -13,10 +13,10 @@
  *    que opera sobre o DOM montado, escopado ao rootRef (nao vaza pra fora da rota).
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
-export default function ResortPrime() {
+export default function ResortPrime({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -713,6 +713,9 @@ export default function ResortPrime() {
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ===================== Footer ===================== */}
       <footer className="footer">

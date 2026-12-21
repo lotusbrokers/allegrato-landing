@@ -15,7 +15,7 @@
  *  - fallback de imagem (.imgph) quando o <img> falha
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
 /* ------------------------------------------------------------------ */
@@ -196,7 +196,7 @@ function FallbackImg({
 /* Componente                                                          */
 /* ------------------------------------------------------------------ */
 
-export default function Manawa() {
+export default function Manawa({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const [solid, setSolid] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [lbOpen, setLbOpen] = useState(false);
@@ -778,6 +778,9 @@ export default function Manawa() {
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer>

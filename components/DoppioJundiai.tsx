@@ -20,7 +20,7 @@
  *    do PlanImg — ver IMAGENS-FALTANDO.md.
  */
 
-import React, { useCallback, useEffect, useState, type CSSProperties } from 'react';
+import React, { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { parseStyle, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
 import { SITE } from '@/lib/site';
@@ -156,7 +156,7 @@ function PlanImg({ src, alt, style }: { src: string; alt: string; style?: CSSPro
   return <img src={src} alt={alt} loading="lazy" style={style} onError={() => setSrcQueFalhou(src)} />;
 }
 
-export default function DoppioJundiai() {
+export default function DoppioJundiai({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const [activeTipo, setActiveTipo] = useState(0);
   const [activePlan, setActivePlan] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -1476,6 +1476,9 @@ export default function DoppioJundiai() {
             </div>
           </div>
         </section>
+        {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+        {outrosLancamentos}
+
         {/* FOOTER */}
         <footer style={parseStyle('background:#0f0904;padding:clamp(56px,8vh,90px) 0 40px;border-top:1px solid rgba(231,205,156,.12)')}>
           <div className="container">

@@ -14,7 +14,7 @@
  * cada id vira o caminho estável do asset em public/ (ver ext_resources).
  */
 
-import React, { useEffect, useState, type CSSProperties } from 'react';
+import React, { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Hoverable, parseStyle, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
 
@@ -156,7 +156,7 @@ const FAQS = [
 
 type LbState = { src: string; alt: string; t: string; bg?: string; sub?: string };
 
-export default function BestViewResidence() {
+export default function BestViewResidence({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const [plan, setPlan] = useState<PlanKey>('62');
   const [lightbox, setLightbox] = useState<LbState | null>(null);
   const [sent, setSent] = useState(false);
@@ -918,6 +918,9 @@ export default function BestViewResidence() {
             </>)}
           </div>
         </section>
+        {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+        {outrosLancamentos}
+
         {/* ===================== FOOTER ===================== */}
         <footer style={parseStyle('background: #1C1213; padding: 70px 0 40px; border-top: 1px solid rgba(162,163,126,.2);')}>
           <div style={parseStyle('max-width: 1240px; margin: 0 auto; padding: 0 28px;')}>

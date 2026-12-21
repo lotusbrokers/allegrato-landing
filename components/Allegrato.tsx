@@ -15,7 +15,7 @@
  *    apontava para caminhos relativos que não existem fora do bundle.
  */
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { parseStyle, useReveal, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
 import CtaSimulacao from './CtaSimulacao';
@@ -39,7 +39,7 @@ function maskFone(raw: string) {
 }
 
 
-export default function Allegrato() {
+export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const [lb, setLb] = useState<{ items: LbItem[]; i: number } | null>(null);
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const [fone, setFone] = useState('');
@@ -1309,6 +1309,9 @@ export default function Allegrato() {
           </div>
         </div>
       </section>
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
+
       {/* ============ FOOTER ============ */}
       <footer className="foot">
         <div className="wrap">

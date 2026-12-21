@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import Vigore from '@/components/Vigore';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import './vigore.css';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // theme-color do <head> do estático (Next 15: vai no export viewport, não em metadata).
 export const viewport: Viewport = {
@@ -92,7 +97,7 @@ export default function VigorePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Vigore />
+      <Vigore outrosLancamentos={<OutrosLancamentos slug="vigore" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

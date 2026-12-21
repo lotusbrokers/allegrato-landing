@@ -177,7 +177,7 @@ const INPUT_FOCUS = 'border-color:#F2581E';
 /* Componente                                                          */
 /* ------------------------------------------------------------------ */
 
-export default function Vigore() {
+export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -1959,6 +1959,9 @@ export default function Vigore() {
           </form>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer

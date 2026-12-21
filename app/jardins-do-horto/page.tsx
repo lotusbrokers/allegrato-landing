@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import JardinsDoHorto from '@/components/JardinsDoHorto';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import './jardins-do-horto.css';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head>/<helmet> de jardins-do-horto/index.html (paridade de SEO).
 export const metadata: Metadata = {
@@ -54,7 +59,7 @@ export default function JardinsDoHortoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(residenceLd) }}
       />
-      <JardinsDoHorto />
+      <JardinsDoHorto outrosLancamentos={<OutrosLancamentos slug="jardins-do-horto" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

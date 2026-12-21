@@ -9,10 +9,10 @@
  * (classe `js` em <html> + reveal de fallback) via um único useEffect.
  */
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
-export default function ForestHouses() {
+export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const yrRef = useRef<HTMLSpanElement>(null);
 
@@ -762,6 +762,9 @@ export default function ForestHouses() {
           </div>
         </section>
       </main>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ====================== FOOTER ====================== */}
       <footer className="footer" data-screen-label="Rodapé">

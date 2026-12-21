@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import './forest-houses.css';
 import ForestHouses from '@/components/ForestHouses';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> do index.html original (valores EXATOS).
 export const viewport: Viewport = { themeColor: '#022B1D' };
@@ -71,7 +76,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ForestHouses />
+      <ForestHouses outrosLancamentos={<OutrosLancamentos slug="forest-houses" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

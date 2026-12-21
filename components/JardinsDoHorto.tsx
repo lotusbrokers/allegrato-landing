@@ -161,6 +161,8 @@ const faqs = [
 /* ------------------------------------------------------------------ */
 
 export type JardinsDoHortoProps = {
+  /** Bloco "Outros lançamentos" (components/OutrosLancamentos), antes do rodapé. */
+  outrosLancamentos?: ReactNode;
   whatsappUrl?: string;
   imobiliaria?: string;
   telefone?: string;
@@ -175,6 +177,7 @@ const WHATSAPP_DEFAULT =
   encodeURIComponent('Olá! Vi a página do Jardins do Horto (Imobiliária Lotus Brokers) e gostaria de mais informações.');
 
 export default function JardinsDoHorto({
+  outrosLancamentos,
   whatsappUrl = WHATSAPP_DEFAULT,
   imobiliaria = '',
   telefone = '',
@@ -760,6 +763,9 @@ export default function JardinsDoHorto({
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer style={parseStyle('background:#16140F; color:rgba(244,238,228,.6); padding:64px 32px 40px;')}>

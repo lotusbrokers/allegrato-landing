@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import './portal-dos-lagos.css';
 import PortalDosLagos from '@/components/PortalDosLagos';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> do fonte portal-dos-lagos (title/description EXATOS).
 // canonical / OpenGraph seguem a convenção das demais landings.
@@ -39,7 +44,7 @@ export const metadata: Metadata = {
 export default function PortalDosLagosPage() {
   return (
     <>
-      <PortalDosLagos />
+      <PortalDosLagos outrosLancamentos={<OutrosLancamentos slug="portal-dos-lagos" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

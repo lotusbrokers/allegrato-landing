@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import AutenJundiai from '@/components/AutenJundiai';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import './auten-jundiai.css';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Metadata portada do <head> de auten-jundiai/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
@@ -81,7 +86,7 @@ export default function AutenJundiaiPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(apartmentLd) }}
       />
-      <AutenJundiai />
+      <AutenJundiai outrosLancamentos={<OutrosLancamentos slug="auten-jundiai" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

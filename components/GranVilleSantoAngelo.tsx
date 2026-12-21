@@ -17,12 +17,12 @@
  * Referências "img/..." (og/data-lb) mantidas EXATAS conforme original.
  */
 
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
 const IMG = '/gran-ville-santo-angelo';
 
-export default function GranVilleSantoAngelo() {
+export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   useEffect(() => {
     const WA = '5511926143393';
     const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2096,6 +2096,9 @@ export default function GranVilleSantoAngelo() {
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ====================== FOOTER ====================== */}
       <footer className="footer">

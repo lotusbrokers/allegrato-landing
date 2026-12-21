@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import './brisas-do-japi.css';
 import BrisasDoJapi from '@/components/BrisasDoJapi';
+import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+
+// O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
+// a página é refeita a cada hora, como a listagem de lançamentos.
+export const revalidate = 3600;
 
 // Next 15: themeColor vive no export `viewport`, não em `metadata`.
 export const viewport: Viewport = { themeColor: '#123c47' };
@@ -31,7 +36,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <BrisasDoJapi />
+      <BrisasDoJapi outrosLancamentos={<OutrosLancamentos slug="brisas-do-japi" />} />
       <RodapeLotus />
       <AtalhosLanding />
       <LightboxPlantas />

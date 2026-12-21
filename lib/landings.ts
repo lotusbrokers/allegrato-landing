@@ -38,9 +38,10 @@ export function isLandingDir(appDir: string, name: string): boolean {
 
 /**
  * Landings servidas como HTML estático de public/<slug>/index.html, com rewrite
- * em next.config.mjs. Não vivem em app/, então a varredura do diretório não as
- * enxerga — daí a lista explícita. Ao converter uma para componente React,
- * remover o slug daqui e criar app/<slug>/.
+ * em next.config.mjs para app/landing-estatica/[slug] (o mesmo arquivo, com o
+ * bloco "Outros lançamentos"). Não vivem em app/, então a varredura do
+ * diretório não as enxerga — daí a lista explícita. Ao converter uma para
+ * componente React, remover o slug daqui e criar app/<slug>/.
  */
 export const LANDINGS_HTML = ['altissimi', 'oasis', 'vila-triunfo', 'reserva-castanheira', 'santorini', 'epic-jundiai', 'mistral-jundiai', 'gioviale', 'lago-samambaia', 'villaggio-engordadouro', 'reserva-di-medeiros', 'edificio-trend', 'auten-serrah', 'terria-by-rodrigo-faro', 'vinhas-da-invernada'] as const;
 

@@ -15,10 +15,10 @@
  *    data-full (lightbox) mantém os caminhos EXATOS do original (web/renders, web/img).
  */
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
 
-export default function TerraceSerraDoJapi() {
+export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -2300,6 +2300,9 @@ export default function TerraceSerraDoJapi() {
           </div>
         </div>
       </section>
+
+      {/* Outros lançamentos: vem pronto da page.tsx (components/OutrosLancamentos). */}
+      {outrosLancamentos}
 
       {/* ============ FOOTER ============ */}
       <footer className="footer" id="rodape">
