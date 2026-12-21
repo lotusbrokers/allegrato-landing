@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DEV — Certidões no Site do Cliente (21-12-2026)</title>
+<style>
+  :root { --verde:#1d3a2c; --escuro:#15241c; --dourado:#b18a4a; --creme:#f7f2e8; --texto:#2c3b31; --suave:#566f5e; --linha:#e3d9c6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--creme); color:var(--texto); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:30px; line-height:1.2; color:var(--escuro); margin:12px 0 20px; }
+  h2 { font-size:22px; color:var(--verde); margin:40px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--linha); }
+  h3 { font-size:17px; color:var(--escuro); margin:26px 0 8px; }
+  p, ul, ol { margin:0 0 14px; }
+  li { margin-bottom:6px; }
+  code { font:14px/1.4 ui-monospace,Consolas,monospace; background:#efe7d7; padding:1px 5px; border-radius:4px; }
+  pre { background:var(--escuro); color:#f1eadc; padding:16px; border-radius:10px; overflow-x:auto; margin:0 0 16px; }
+  pre code { background:none; padding:0; color:inherit; font-size:13.5px; }
+  .com { color:#9fb8a6; }
+  blockquote { margin:0 0 20px; padding:12px 16px; background:#fff; border-left:4px solid var(--dourado); border-radius:0 10px 10px 0; }
+  blockquote p:last-child { margin:0; }
+  .meta { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; font-size:14px; background:#fff; border-radius:10px; padding:12px 16px; margin:0; }
+  .meta dt { color:var(--suave); font-weight:600; }
+  .meta dd { margin:0; }
+  .opcao { background:#fff; border-radius:10px; padding:4px 16px 8px; margin:0 0 12px; }
+  .opcao.recomendada { outline:2px solid var(--verde); }
+  .opcao p { margin:0 0 6px; }
+  .recomendacao { background:#d9ead3; color:#1f4a1a; border-radius:10px; padding:12px 16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; font-size:14.5px; margin:0 0 14px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--linha); vertical-align:top; overflow-wrap:anywhere; }
+  th { background:var(--verde); color:var(--creme); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  .falta { color:#7a5a12; background:#fdf0d5; font-weight:700; padding:2px 8px; border-radius:20px; }
+  .pronta { color:#2d5a27; background:#d9ead3; padding:2px 8px; border-radius:20px; }
+  .rodape { margin-top:40px; color:var(--suave); font-size:14px; font-style:italic; }
+  @media print { body { background:#fff; } pre { white-space:pre-wrap; } }
+</style>
+</head>
+<body>
+<main>
+
+<dl class="meta">
+  <dt>Tipo</dt><dd>Ticket para o dev da Octo Dash</dd>
+  <dt>Área</dt><dd>Lotus Brokers — Site do Cliente (Fase 3) e Jurídico</dd>
+  <dt>Criado</dt><dd>21/12/2026</dd>
+  <dt>Status</dt><dd>🔴 pendente dev</dd>
+  <dt>Tags</dt><dd>lotus, dev-handoff, dash, site-do-cliente, juridico</dd>
+</dl>
+
+<h1>🛠️ DEV — Certidões no Site do Cliente</h1>
+
+<blockquote>
+  <p><strong>Descoberto em sessão Claude + Erick 21/12/2026, via conversa e leitura da aba Certidões do Jurídico.</strong></p>
+</blockquote>
+
+<h2>Problema</h2>
+<p>A Lotus quer mandar ao comprador um link da proposta que mostre <strong>as certidões que já foram tiradas</strong> para a compra. O portal já tem a parte dele pronta. A Dash ainda não manda certidões ao portal.</p>
+<p>No negócio que originou o pedido (o Erick passa ao dev qual é, para testar), a aba Certidões tem 6 certidões do comprador com arquivo: Justiça Federal, Executivos Fiscais (TJSP), CND Federais (Receita/PGFN), Ações Trabalhistas (TST), Protesto (CENPROT) e SPC. Todas aparecem como "Negativa · Manual", e cada uma tem um "Abrir arquivo". Mesmo assim, a página do cliente (<code>/&lt;nome&gt;/&lt;token&gt;/proposta</code>) não mostra nenhuma delas.</p>
+<p><strong>Comportamento atual:</strong> <code>pagina_do_cliente_juridico(p_token)</code> não devolve certidões. <code>POST /api/v1/site-do-cliente/arquivo</code> só aceita os 4 nomes de arquivo (<code>proposta</code>, <code>contrato</code>, <code>proposta-assinada</code>, <code>matricula</code>).</p>
+<p><strong>Comportamento esperado:</strong> a página da proposta lista as certidões com arquivo, em blocos ("Dos compradores", "Do imóvel", "Dos vendedores"). Para cada uma aparecem o resultado, a data de emissão e a validade. A certidão vencida ganha um selo amarelo. Cada certidão abre como os arquivos: cadastro no site, telefone conferido pela Dash e link de 1 minuto.</p>
+
+<h2>O que precisamos</h2>
+<ol>
+  <li><strong>Dados:</strong> a função <code>pagina_do_cliente_juridico</code> passa a devolver um campo <code>certidoes</code>, com uma lista. O portal já lê esse campo e, enquanto ele não vier, simplesmente não mostra a seção.</li>
+  <li><strong>Arquivo:</strong> o endpoint de arquivo passa a aceitar uma certidão pelo id e conferir o telefone do mesmo jeito que já faz hoje.</li>
+</ol>
+
+<h3>Formato do campo <code>certidoes</code> (já implementado no portal)</h3>
+<pre><code>"certidoes": [
+  {
+    "id": "8f0c…",                     <span class="com">// id da certidão na Dash (uuid); é o que o portal manda de volta para abrir</span>
+    "nome": "Certidão de Ações Trabalhistas",
+    "de": "comprador",                 <span class="com">// "comprador" | "imovel" | "vendedor"</span>
+    "titular": "JOAO DA SILVA",        <span class="com">// nome da pessoa/empresa, SEM CPF/CNPJ; null nas do imóvel</span>
+    "orgao": "Tribunal Superior do Trabalho (TST)",   <span class="com">// ou null</span>
+    "resultado": "Negativa",           <span class="com">// texto como na Dash, ou null</span>
+    "emitida_em": "2026-12-19",        <span class="com">// YYYY-MM-DD</span>
+    "valida_ate": "2027-01-17"         <span class="com">// YYYY-MM-DD, ou null se não tem validade</span>
+  }
+]</code></pre>
+<ul>
+  <li>Só certidão <strong>com arquivo anexado</strong>. As "Não solicitada" ou sem arquivo não vêm.</li>
+  <li>A ordem é a da aba Certidões. O portal agrupa as certidões por <code>de</code>.</li>
+  <li>O portal decide sozinho se a certidão venceu (pelo dia em São Paulo). A Dash não precisa mandar esse status.</li>
+  <li>A regra de hoje continua valendo: só o token do <strong>cliente</strong> recebe o negócio (convidado e convite, nada).</li>
+</ul>
+
+<h3>Pedido de arquivo de certidão (já implementado no portal)</h3>
+<pre><code>POST {DASH_API_URL}/api/v1/site-do-cliente/arquivo
+Authorization: Bearer {DASH_API_KEY}
+{ "token": "...", "certidao": "8f0c…", "telefone": "(11) 99999-0000" }</code></pre>
+<ul>
+  <li>O corpo traz <strong>ou</strong> <code>arquivo</code> <strong>ou</strong> <code>certidao</code>, nunca os dois.</li>
+  <li>As respostas são as mesmas de hoje: <code>{ "url": "https://…" }</code> (1 minuto), ou 404 <code>arquivo_indisponivel</code> para telefone errado, página travada ou <strong>certidão que não é deste negócio</strong>.</li>
+  <li>A Dash precisa conferir que a certidão pertence ao negócio do token. O portal também confere, mas a trava que conta é a da Dash.</li>
+  <li>As 5 tentativas e a trava de 15 minutos são compartilhadas com os arquivos.</li>
+</ul>
+
+<p><strong>Opções possíveis:</strong></p>
+
+<div class="opcao recomendada">
+  <h3>Opção A · Campo <code>certidao</code> no endpoint que já existe (recomendada, já é o que o portal manda)</h3>
+  <p>O mesmo endpoint, com a mesma chave, o mesmo telefone e o mesmo contador de erros.</p>
+  <p><strong>Prós:</strong> menos código, um só lugar para auditar, e o portal já está pronto.</p>
+  <p><strong>Contras:</strong> o endpoint passa a ter dois tipos de pedido.</p>
+</div>
+
+<div class="opcao">
+  <h3>Opção B · Endpoint separado <code>/api/v1/site-do-cliente/certidao</code></h3>
+  <p><strong>Prós:</strong> separa as responsabilidades.</p>
+  <p><strong>Contras:</strong> duplica a validação do token e do telefone e a trava, e o portal teria de mudar.</p>
+</div>
+
+<div class="opcao">
+  <h3>Opção C · Link público da certidão no próprio JSON (bônus, não recomendada)</h3>
+  <p><strong>Prós:</strong> é a mais simples.</p>
+  <p><strong>Contras:</strong> o link vaza em histórico, cache e captura de tela, e a certidão abriria sem o telefone. Isso quebra a regra que a Lotus aprovou para os arquivos.</p>
+</div>
+
+<p class="recomendacao"><strong>Recomendação:</strong> Opção A · o portal já foi feito assim, e ela reaproveita toda a segurança que já existe.</p>
+
+<h2>Dados / contexto adicional</h2>
+<table>
+  <thead><tr><th>Peça</th><th>Onde</th><th>Situação</th></tr></thead>
+  <tbody>
+    <tr><td>Seção "Certidões" na proposta</td><td>portal, <code>components/ClienteMoldura.tsx</code> (<code>SuasCertidoes</code>)</td><td><span class="pronta">pronta</span>, aparece quando <code>certidoes</code> vier</td></tr>
+    <tr><td>Regras (quem vê, vencida, grupos)</td><td>portal, <code>lib/cliente-fases.ts</code></td><td><span class="pronta">pronta</span>, com testes</td></tr>
+    <tr><td>Página que abre a certidão</td><td>portal, <code>/&lt;nome&gt;/&lt;token&gt;/certidao/&lt;id&gt;</code></td><td><span class="pronta">pronta</span></td></tr>
+    <tr><td>Envio <code>{ token, certidao, telefone }</code> à Dash</td><td>portal, <code>lib/cliente-banco.ts</code></td><td><span class="pronta">pronto</span></td></tr>
+    <tr><td><code>certidoes</code> em <code>pagina_do_cliente_juridico</code></td><td>Dash</td><td><span class="falta">falta</span></td></tr>
+    <tr><td><code>certidao</code> em <code>/api/v1/site-do-cliente/arquivo</code></td><td>Dash</td><td><span class="falta">falta</span></td></tr>
+  </tbody>
+</table>
+<p>Prévia com dados de exemplo (sem dado real): <code>/lotus-previa-do-cliente/contrato/proposta#certidoes</code>.</p>
+
+<h2>Workaround até dev entregar</h2>
+<p>O corretor manda os PDFs das certidões pelo WhatsApp, a partir do "Abrir arquivo" da aba Certidões. O link da proposta continua funcionando, só que sem a seção.</p>
+
+<h2>Perguntas pro Erick antes do dev começar</h2>
+<ol>
+  <li>As certidões <strong>dos vendedores</strong> também aparecem ao comprador? Hoje o portal mostra o que a Dash mandar. Se não devem aparecer, basta a Dash não mandar <code>de: "vendedor"</code>.</li>
+  <li>Certidão <strong>positiva</strong> também aparece, ou só as negativas e as "positivas com efeito de negativa"?</li>
+  <li>A Guia de ITBI ("Do negócio") entra nessa lista, ou fica para os arquivos?</li>
+</ol>
+
+<h2>Perguntas pro dev</h2>
+<ul>
+  <li>O id da certidão é estável, ou muda quando o arquivo é substituído? O portal só usa o id na hora de abrir, então mudar não quebra nada além de um link aberto há pouco.</li>
+  <li>Certidão tirada mais de uma vez (reemissão): a Dash manda só a mais recente? Recomendação: sim.</li>
+  <li><code>titular</code>: há como mandar só o nome, sem CPF/CNPJ? Nada de documento deve ir à página.</li>
+</ul>
+
+<h2>Conexões</h2>
+<ul>
+  <li>DEV — Site do Cliente (16-11-2026): Fase 1 e o contrato da <code>pagina_do_cliente_juridico</code>.</li>
+  <li>Briefing da Fase 3 (arquivos com telefone): fora do repositório, com o Erick.</li>
+</ul>
+
+<p class="rodape">Criado 2026-12-21 por Claude + Erick.</p>
+
+</main>
+</body>
+</html>
