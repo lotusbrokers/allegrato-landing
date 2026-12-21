@@ -765,7 +765,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
             <div className="li">
               <span className="bd">
               </span>
-              Bicicletário com o{' '}ficina
+              Bicicletário com oficina
             </div>
             <div className="li">
               <span className="bd">
@@ -1329,7 +1329,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
                     </path>
                   </svg>
                 </a>
-                <a href={wa('Olá! Quero informações sobre o Maitá Residencial.')} target="_blank" rel="noopener" aria-label="{' '}WhatsApp{' '}">
+                <a href={wa('Olá! Quero informações sobre o Maitá Residencial.')} target="_blank" rel="noopener" aria-label="WhatsApp">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 1 1 12 20Z">
                     </path>
@@ -1440,7 +1440,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
         </div>
       </div>
       {/* {' '}WhatsApp{' '} float */}
-      <a className="wafloat" href={wa('Olá! Quero informações sobre o Maitá Residencial em Jundiaí.')} target="_blank" rel="noopener" aria-label="Falar no {' '}WhatsApp{' '}">
+      <a className="wafloat" href={wa('Olá! Quero informações sobre o Maitá Residencial em Jundiaí.')} target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.1.1.3 0 .5l-.3.4-.3.3c-.1.1-.2.3-.1.5.1.2.6 1 1.3 1.6.9.8 1.6 1 1.8 1.1.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z">
           </path>
