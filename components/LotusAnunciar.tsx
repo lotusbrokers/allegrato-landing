@@ -14,13 +14,17 @@ import { FAQ_ANUNCIAR } from '@/lib/anunciar-faq';
  *  - image-slot           -> <ImageSlot> (gradiente de fundo + <img> quando há src)
  *
  * O fonte NÃO tem elementos data-reveal (sem IntersectionObserver de entrada).
- * Único comportamento imperativo: contador data-count (data-stats) via rAF + IO threshold .4.
+ *
+ * Números sem fonte saíram em 21/12/2026 (roteiro de SEO de dez/2026, tarefa 7):
+ * o preço do m² fixo por bairro que gerava a estimativa, os prazos de venda, a
+ * faixa de números com contador e os depoimentos de exemplo do modelo. Número
+ * só volta com a fonte e a data ao lado; depoimento, só de cliente real que
+ * autorizou.
  */
 
 import Link from 'next/link';
 import LotusHeader from './LotusHeader';
 import React, {
-  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -158,40 +162,6 @@ function ImageSlot({
 // data-props do fonte: { whatsapp: { default: '5511926143393' } }
 const WHATSAPP_DEFAULT = '5511926143393';
 
-// Constantes de precificação/comparáveis do renderVals() (valores exatos).
-const M2: Record<string, number> = {
-  'Eloy Chaves': 7500,
-  'Anhangabaú': 6800,
-  Malota: 7000,
-  Medeiros: 6500,
-  'Centro Jundiaí': 6000,
-  Itupeva: 5500,
-  Vinhedo: 7200,
-  Outro: 6500,
-};
-const TIPO_F: Record<string, number> = {
-  Casa: 1.0,
-  Apartamento: 1.0,
-  'Casa em condomínio': 1.06,
-  Terreno: 0.55,
-  Comercial: 0.95,
-};
-const EST_F: Record<string, number> = {
-  Novo: 1.08,
-  Bom: 1.0,
-  Reformar: 0.88,
-};
-const COMPS: Record<string, number> = {
-  'Eloy Chaves': 14,
-  'Anhangabaú': 11,
-  Malota: 9,
-  Medeiros: 10,
-  'Centro Jundiaí': 13,
-  Itupeva: 8,
-  Vinhedo: 7,
-  Outro: 6,
-};
-
 const metodo = [
   { num: '1', title: 'Avaliação com dado (ACM)', text: 'Análise Comparativa de Mercado com 3 imóveis reais do seu bairro, preço justo, não chute.' },
   { num: '2', title: 'Marketing premium', text: 'Fotografia profissional, tour 3D e drone. Seu imóvel aparece bem em todos os canais certos.' },
@@ -227,7 +197,6 @@ const comum = [
   'Anúncio genérico em vários portais e silêncio',
   'Alto risco de golpe ou falhas na negociação',
   'Você correndo atrás de notícia',
-  'Média nacional de 460 dias para vender',
 ];
 
 const exclusiva = [
@@ -236,13 +205,6 @@ const exclusiva = [
   'Ações de marketing semanais',
   'Relatórios mensais',
   'Comunicação mensal com você',
-  'Média de 72 dias para vender',
-];
-
-const depo = [
-  { initial: 'S', name: 'Sandra M.', where: 'vendeu em Eloy Chaves', text: 'Vendi em 41 dias, acima do que eu esperava. O boletim semanal me deixou tranquila, eu sempre sabia o que estava acontecendo.' },
-  { initial: 'C', name: 'Carlos e Vera', where: 'venderam no Anhangabaú', text: 'As fotos e o tour fizeram diferença real. Só apareceu gente séria pra visitar. Negociação redonda, sem dor de cabeça.' },
-  { initial: 'J', name: 'João P.', where: 'vendeu em Itupeva', text: 'Tinha tentado sozinho por meses. Com a Lotus, em duas semanas já tinha proposta. Especialista que conhece o bairro faz toda a diferença.' },
 ];
 
 /* Lotus SVG (idêntico ao fonte, reutilizado no header e footer, tamanho variável). */
@@ -261,8 +223,6 @@ export default function LotusAnunciar({
 }: {
   whatsapp?: string;
 }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-
   // Estado do fonte: state = { step, done, areaError, f{...}, openFaq }
   const [step, setStep] = useState(1);
   const [done, setDone] = useState(false);
@@ -291,25 +251,12 @@ export default function LotusAnunciar({
     setAreaError(false);
   };
 
-  // fmt(n): arredonda p/ milhar e formata em pt-BR (idêntico ao fonte).
-  const fmt = (n: number) => {
-    const v = Math.round(n / 1000) * 1000;
-    return 'R$ ' + v.toLocaleString('pt-BR');
-  };
-
   // waLink: monta a URL do WhatsApp exatamente como o fonte.
   const waLink =
     'https://wa.me/' +
     String(whatsapp ?? WHATSAPP_DEFAULT) +
     '?text=' +
     encodeURIComponent('Quero avaliar meu imóvel com a Lotus.');
-
-  // Estimativa (base/low/high/comps) — valores exatos do renderVals().
-  const area = parseFloat(f.area) || 0;
-  const base = area * (M2[f.bairro] || 6500) * (TIPO_F[f.tipo] || 1) * (EST_F[f.estado] || 1);
-  const low = fmt(base * 0.92);
-  const high = fmt(base * 1.08);
-  const comps = COMPS[f.bairro] || 6;
 
   // Derivados de fase (sc-if do widget).
   const isStep1 = !done && step === 1;
@@ -352,7 +299,7 @@ export default function LotusAnunciar({
       email: f.email,
       source: 'landing_lotus-anunciar',
       interest: `Avaliação de imóvel em ${f.bairro}`,
-      message: `Avaliação online: ${f.tipo}, ${f.area} m², ${f.dorms} dorm., ${f.vagas} vaga(s), estado ${f.estado}, ${f.bairro}. Estimativa ${low} a ${high}.`,
+      message: `Avaliação online: ${f.tipo}, ${f.area} m², ${f.dorms} dorm., ${f.vagas} vaga(s), estado ${f.estado}, ${f.bairro}.`,
       consent: true,
       consentAt: new Date().toISOString(),
     });
@@ -373,55 +320,8 @@ export default function LotusAnunciar({
     toggle: () => setOpenFaq((cur) => (cur === i ? -1 : i)),
   }));
 
-  // componentDidMount/WillUnmount: contador data-count (rAF + IO threshold .4).
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const reduce =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wrap = root.querySelector<HTMLElement>('[data-stats]');
-    if (!wrap) return;
-
-    const run = () => {
-      wrap.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-        const to = parseFloat(el.getAttribute('data-count') || '0');
-        const suf = el.getAttribute('data-suffix') || '';
-        const start = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / 1400);
-          const e = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(to * e)) + suf;
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    };
-
-    if (reduce || !('IntersectionObserver' in window)) {
-      run();
-      return;
-    }
-    wrap.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-      el.textContent = '0' + (el.getAttribute('data-suffix') || '');
-    });
-    const obs = new IntersectionObserver(
-      (ents) => {
-        ents.forEach((en) => {
-          if (en.isIntersecting) {
-            run();
-            obs.disconnect();
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    obs.observe(wrap);
-    return () => obs.disconnect();
-  }, []);
-
   return (
-    <div ref={rootRef}>
+    <div>
       {/*
         Estilos page-specific do fonte (2º <style> do <head>): .lt-field, seta do
         select e scrollbar oculta. Não existem no CSS global do portal; ficam aqui,
@@ -456,7 +356,7 @@ export default function LotusAnunciar({
           <div style={parseStyle('background:#f7f2e8;border-radius:22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.5);overflow:hidden;')}>
             <div style={parseStyle('background:#fff;padding:22px 26px;border-bottom:1px solid rgba(21,36,28,.08);')}>
               <div style={parseStyle('display:flex;align-items:center;justify-content:space-between;gap:12px;')}>
-                <div style={parseStyle("font-family:'Fraunces',serif;font-size:20px;color:#15241c;")}>Avaliação instantânea</div>
+                <div style={parseStyle("font-family:'Fraunces',serif;font-size:20px;color:#15241c;")}>Avaliação gratuita</div>
                 {notResult && (
                   <>
                     <div style={parseStyle('font-size:12.5px;font-weight:600;color:#8aa593;')}>Passo {step} de 3</div>
@@ -542,7 +442,7 @@ export default function LotusAnunciar({
               {isStep3 && (
                 <>
                   <form onSubmit={submit} style={parseStyle('display:flex;flex-direction:column;gap:14px;')}>
-                    <p style={parseStyle('font-size:14px;color:#3f6249;margin:0;')}>Quase lá! Deixe seu contato para ver a estimativa e receber a avaliação precisa.</p>
+                    <p style={parseStyle('font-size:14px;color:#3f6249;margin:0;')}>Quase lá! Deixe seu contato e o especialista do seu bairro prepara a sua avaliação.</p>
                     <input className="lt-field" type="text" required placeholder="Seu nome" value={f.nome} onInput={(e) => setFVal('nome', (e.target as HTMLInputElement).value)} />
                     <input className="lt-field" type="text" required placeholder="WhatsApp" value={f.whats} onInput={(e) => setFVal('whats', (e.target as HTMLInputElement).value)} />
                     <input className="lt-field" type="email" placeholder="E-mail (opcional)" value={f.email} onInput={(e) => setFVal('email', (e.target as HTMLInputElement).value)} />
@@ -574,23 +474,22 @@ export default function LotusAnunciar({
                     )}
                     <div style={parseStyle('display:flex;gap:10px;margin-top:4px;')}>
                       <button type="button" onClick={back} style={parseStyle('flex:0 0 auto;background:none;border:1px solid rgba(21,36,28,.18);color:#3f6249;font-weight:600;font-size:15px;padding:15px 20px;border-radius:11px;cursor:pointer;')}>←</button>
-                      <Hoverable as="button" type="submit" baseStyle={parseStyle('flex:1;background:#1d3a2c;color:#f7f2e8;font-weight:600;font-size:15.5px;padding:15px;border:none;border-radius:11px;cursor:pointer;transition:background .2s;')} hoverStyle={parseStyle('background:#15241c')}>Ver minha estimativa</Hoverable>
+                      <Hoverable as="button" type="submit" baseStyle={parseStyle('flex:1;background:#1d3a2c;color:#f7f2e8;font-weight:600;font-size:15.5px;padding:15px;border:none;border-radius:11px;cursor:pointer;transition:background .2s;')} hoverStyle={parseStyle('background:#15241c')}>Quero saber quanto vale</Hoverable>
                     </div>
                   </form>
                 </>
               )}
 
-              {/* RESULT */}
+              {/* RESULT: pedido recebido. Não mostra preço (ver o topo do
+                  arquivo): quem diz quanto vale é o especialista do bairro. */}
               {isResult && (
                 <>
                   <div style={parseStyle('text-align:center;')}>
-                    <div style={parseStyle('font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#b18a4a;margin-bottom:10px;')}>Estimativa para {f.bairro}</div>
-                    <div style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(24px,3vw,30px);color:#1d3a2c;line-height:1.2;")}>{low}</div>
-                    <div style={parseStyle('font-size:13px;color:#8aa593;margin:4px 0;')}>até</div>
-                    <div style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.6vw,38px);color:#1d3a2c;line-height:1.1;")}>{high}</div>
-                    <p style={parseStyle('font-size:13.5px;color:#3f6249;margin:16px 0 0;line-height:1.5;')}>Com base em <strong>{comps} imóveis comparáveis</strong> em {f.bairro}. <strong style={parseStyle('color:#15241c;')}>Isto é apenas uma estimativa.</strong> Para uma avaliação realista do seu imóvel, fale com um corretor especialista, é de graça.</p>
-                    <Hoverable as="a" href={waLink} target="_blank" rel="noopener" baseStyle={parseStyle('display:block;margin-top:20px;background:#b18a4a;color:#15241c;font-weight:600;font-size:15px;padding:15px;border-radius:11px;transition:background .2s;')} hoverStyle={parseStyle('background:#a07a3c')}>Quero uma avaliação precisa com especialista</Hoverable>
-                    <button onClick={restart} style={parseStyle('margin-top:12px;background:none;border:none;color:#8aa593;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;')}>Refazer estimativa</button>
+                    <div style={parseStyle('font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#b18a4a;margin-bottom:10px;')}>Pedido recebido</div>
+                    <div style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(22px,2.6vw,28px);color:#1d3a2c;line-height:1.2;")}>Um especialista do seu bairro te chama no WhatsApp.</div>
+                    <p style={parseStyle('font-size:13.5px;color:#3f6249;margin:16px 0 0;line-height:1.5;')}>Na avaliação, a gente compara o seu imóvel com os parecidos à venda no bairro e te mostra a faixa de preço para anunciar. Sem custo e sem compromisso.</p>
+                    <Hoverable as="a" href={waLink} target="_blank" rel="noopener" baseStyle={parseStyle('display:block;margin-top:20px;background:#b18a4a;color:#15241c;font-weight:600;font-size:15px;padding:15px;border-radius:11px;transition:background .2s;')} hoverStyle={parseStyle('background:#a07a3c')}>Falar no WhatsApp agora</Hoverable>
+                    <button onClick={restart} style={parseStyle('margin-top:12px;background:none;border:none;color:#8aa593;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;')}>Avaliar outro imóvel</button>
                   </div>
                 </>
               )}
@@ -676,35 +575,6 @@ export default function LotusAnunciar({
               ))}
               <Hoverable as="a" href={waLink} target="_blank" rel="noopener" baseStyle={parseStyle('display:block;text-align:center;margin-top:22px;background:#b18a4a;color:#15241c;font-weight:600;font-size:15px;padding:14px;border-radius:11px;transition:background .2s;')} hoverStyle={parseStyle('background:#cdab6e')}>Quero a Gestão Exclusiva</Hoverable>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PROVA / COMPARATIVO */}
-      <section style={parseStyle('background:#3f6249;padding:80px 32px;')}>
-        <div data-stats="" style={parseStyle('max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;text-align:center;')}>
-          <div><div style={parseStyle('font-size:13px;color:rgba(247,242,232,.6);margin-bottom:2px;')}>até</div><div data-count="80" data-suffix="%" style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,5vw,62px);color:#f7f2e8;line-height:1;")}>80%</div><div style={parseStyle('font-size:14px;color:rgba(247,242,232,.78);margin-top:10px;')}>mais rápido que um anúncio genérico</div></div>
-          <div><div style={parseStyle('font-size:13px;color:rgba(247,242,232,.6);margin-bottom:2px;')}>média de</div><div data-count="72" data-suffix=" dias" style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,5vw,62px);color:#f7f2e8;line-height:1;")}>72 dias</div><div style={parseStyle('font-size:14px;color:rgba(247,242,232,.78);margin-top:10px;')}>para vender, a média nacional é 460 dias</div></div>
-          <div><div style={parseStyle('font-size:13px;color:rgba(247,242,232,.6);margin-bottom:2px;')}>&nbsp;</div><div data-count="100" data-suffix="%" style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,5vw,62px);color:#f7f2e8;line-height:1;")}>100%</div><div style={parseStyle('font-size:14px;color:rgba(247,242,232,.78);margin-top:10px;')}>visitas qualificadas, só quem tem perfil real</div></div>
-        </div>
-      </section>
-
-      {/* DEPOIMENTOS */}
-      <section style={parseStyle('background:#ece2cf;padding:100px 32px;')}>
-        <div style={parseStyle('max-width:1200px;margin:0 auto;')}>
-          <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.6vw,44px);color:#15241c;margin:0 0 44px;max-width:600px;line-height:1.08;")}>Proprietários que venderam com a gente.</h2>
-          <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;')}>
-            {/* hint-placeholder-count:3 */}
-            {depo.map((d, i) => (
-              <div key={i} style={parseStyle('background:#fff;border-radius:18px;padding:30px;box-shadow:0 16px 40px -34px rgba(21,36,28,.3);')}>
-                <div style={parseStyle('color:#b18a4a;font-size:17px;letter-spacing:3px;margin-bottom:14px;')}>★★★★★</div>
-                <p style={parseStyle('font-size:15.5px;color:#15241c;font-weight:300;line-height:1.55;margin:0 0 18px;')}>“{d.text}”</p>
-                <div style={parseStyle('display:flex;align-items:center;gap:11px;border-top:1px solid rgba(21,36,28,.08);padding-top:16px;')}>
-                  <div style={parseStyle("width:40px;height:40px;border-radius:50%;background:#1d3a2c;display:flex;align-items:center;justify-content:center;color:#cdab6e;font-family:'Fraunces',serif;font-size:17px;")}>{d.initial}</div>
-                  <div><div style={parseStyle('font-size:14px;font-weight:600;color:#15241c;')}>{d.name}</div><div style={parseStyle('font-size:12.5px;color:#8aa593;')}>{d.where}</div></div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

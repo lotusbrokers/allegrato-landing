@@ -72,7 +72,6 @@ const eloyChaves: Bairro = {
   // aqui sem aviso. Fotos de bairro agora vivem em /public/bairros/.
   heroImg: '/bairros/eloy-chaves.jpg',
   stats: [
-    { value: 'R$ 7.500', label: 'preço médio do m² (compra)' },
     { value: 'Famílias', label: 'perfil predominante' },
     { value: '~12 min', label: 'até o centro de Jundiaí' },
     { value: '~10 min', label: 'até a Serra do Japi' },
@@ -87,16 +86,15 @@ const eloyChaves: Bairro = {
     { num: '5', title: 'Lazer e natureza', text: 'Um grande diferencial é a proximidade com a Serra do Japi e com o Parque Botânico Eloy Chaves, que oferecem lazer ao ar livre, caminhadas, trilhas e descanso em meio ao verde.' },
     { num: '6', title: 'Condomínios e perfil imobiliário', text: 'A região abriga condomínios residenciais reconhecidos pela segurança e pela qualidade de vida. Para quem busca morar bem ou investir numa região sólida e em constante valorização, é uma das escolhas mais completas da cidade.' },
   ],
-  dados: [
-    { value: 'R$ 7.500', count: 7500, prefix: 'R$ ', sep: true, label: 'm² médio · compra' },
-    { value: 'R$ 32', count: 32, prefix: 'R$ ', label: 'm² médio · locação' },
-    { value: '+8%', count: 8, prefix: '+', suffix: '%', label: 'valorização · 12 meses' },
-    { value: '68 dias', count: 68, suffix: ' dias', label: 'tempo médio de venda' },
-  ],
+  // O m² de compra e de locação, a valorização em 12 meses e o tempo médio de
+  // venda saíram em 21/12/2026, com o m² do topo e as faixas de preço do FAQ:
+  // nenhum tinha fonte (roteiro de SEO de dez/2026, tarefa 7). Com o array
+  // vazio a seção de números não aparece; só voltam com a fonte e a data.
+  dados: [],
   tipologias: ['Casa térrea', 'Casa em condomínio', 'Sobrado', 'Apartamento 3 dorms'],
   faq: [
     { q: 'Eloy Chaves é um bom bairro para famílias?', a: 'É um dos mais procurados por famílias em Jundiaí: ruas arborizadas e tranquilas, boas escolas a poucos minutos, comércio de bairro no dia a dia e a Serra do Japi e parques por perto.' },
-    { q: 'Quanto custa morar em Eloy Chaves?', a: 'O m² para compra fica em torno de R$ 7.500. Casas variam de R$ 600 mil a R$ 2,5 milhões; apartamentos a partir de cerca de R$ 450 mil. Locação de casa parte de aproximadamente R$ 3.000/mês.' },
+    { q: 'Quanto custa morar em Eloy Chaves?', a: 'Depende do tipo de imóvel, do tamanho, do estado e da rua. Para ver preços reais, veja os imóveis à venda no bairro; para saber quanto vale um imóvel específico, a gente faz a avaliação sem custo.' },
     { q: 'Quais condomínios existem em Eloy Chaves?', a: 'A região concentra condomínios de casas e loteamentos fechados, além de ruas residenciais abertas. Fale com a gente que indicamos o melhor para o seu perfil.' },
     { q: 'Eloy Chaves é seguro?', a: 'É percebido como um dos bairros mais tranquilos de Jundiaí, com forte presença residencial e ruas movimentadas por moradores. Como em qualquer lugar, varia por trecho, a gente te orienta com honestidade.' },
   ],
