@@ -5,6 +5,7 @@ import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+import { jsonLdDoEmpreendimento, type Empreendimento } from '@/lib/json-ld-empreendimento';
 
 // O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
 // a página é refeita a cada hora, como a listagem de lançamentos.
@@ -34,9 +35,38 @@ export const metadata: Metadata = {
   },
 };
 
+// Dados do empreendimento para o Google (lib/json-ld-empreendimento.ts), só com
+// o que esta página mostra.
+const EMPREENDIMENTO: Empreendimento = {
+  tipo: 'ApartmentComplex',
+  nome: 'Vivarte Grand Alamedas',
+  caminho: '/vivarte',
+  descricao:
+    'Apartamentos de 2 e 3 dormitórios, de 65,18 e 78,35 m², na Av. Juvenal Arantes, em Jundiaí/SP, com mais de 30 itens de lazer.',
+  foto: '/vivarte/a003.jpg',
+  construtora: 'Grupo Diretiva',
+  endereco: { rua: 'Av. Juvenal Arantes, s/n', cidade: 'Jundiaí' },
+  aceitaPet: true,
+  lazer: [
+    'Boulevard', 'Piscina Adulto', 'Piscina Infantil', 'Deck Molhado', 'Solário', 'Quadra de Areia',
+    'Quadra Gramada', 'Academia ao Ar Livre', 'CrossFit', 'Churrasqueira Gourmet', 'Fire Place',
+    'Fitness', 'Salão de Festas', 'Sala de Jogos', 'Brinquedoteca', 'Playground', 'Play Baby',
+    'Cine Open', 'Pet Place', 'Beach Lounge', 'Sauna', 'Descanso Sauna', 'Praça das Mães',
+    'Praça dos Ipês', 'Trilha', 'Mini-horta',
+  ],
+  plantas: [
+    { nome: '2 dormitórios', m2: 65.18, dormitorios: 2 },
+    { nome: '3 dormitórios', m2: 78.35, dormitorios: 3 },
+  ],
+};
+
 export default function VivartePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdDoEmpreendimento(EMPREENDIMENTO)) }}
+      />
       <Vivarte outrosLancamentos={<OutrosLancamentos slug="vivarte" />} />
       <RodapeLotus />
       <AtalhosLanding />

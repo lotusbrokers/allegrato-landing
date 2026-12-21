@@ -5,6 +5,7 @@ import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+import { jsonLdDoEmpreendimento, type Empreendimento } from '@/lib/json-ld-empreendimento';
 
 // O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
 // a página é refeita a cada hora, como a listagem de lançamentos.
@@ -35,9 +36,38 @@ export const metadata: Metadata = {
   },
 };
 
+// Dados do empreendimento para o Google (lib/json-ld-empreendimento.ts), só com
+// o que esta página mostra.
+const EMPREENDIMENTO: Empreendimento = {
+  tipo: 'ApartmentComplex',
+  nome: 'Authoria by Tebas',
+  caminho: '/authoria',
+  descricao:
+    'Apartamentos de 3 e 4 suítes, de 137 a 211 m², no Jardim Santa Teresa, em Jundiaí/SP. 4 torres e 102 unidades.',
+  foto: '/authoria/a046.jpg',
+  construtora: 'Tebas Construtora e Incorporadora',
+  endereco: { rua: 'Rua Ernesto Rappa', bairro: 'Jardim Santa Teresa', cidade: 'Jundiaí' },
+  unidades: 102,
+  aceitaPet: true,
+  lazer: [
+    'Piscinas adulto e infantil', 'Deck molhado', 'Piscina coberta', 'Gourmet', 'Beach tennis',
+    'Fitness', 'Yoga e pilates', 'SPA e relaxamento', 'Sauna', 'Beauty', 'Salão de festas',
+    'Espaço massagem', 'Praça zen', 'Brinquedoteca', 'Playground', 'Lazer juvenil', 'Coworking',
+    'Praça central', 'Mini market', 'Pet care', 'Bicicletário',
+  ],
+  plantas: [
+    { nome: '3 suítes · Torres A e D', m2: 137.39, dormitorios: 3 },
+    { nome: '4 suítes · Torres B e C', m2: 211.91, dormitorios: 4 },
+  ],
+};
+
 export default function AuthoriaPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdDoEmpreendimento(EMPREENDIMENTO)) }}
+      />
       <Authoria outrosLancamentos={<OutrosLancamentos slug="authoria" />} />
       <RodapeLotus />
       <AtalhosLanding />

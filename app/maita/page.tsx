@@ -5,6 +5,7 @@ import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+import { jsonLdDoEmpreendimento, type Empreendimento } from '@/lib/json-ld-empreendimento';
 
 // O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
 // a página é refeita a cada hora, como a listagem de lançamentos.
@@ -29,9 +30,39 @@ export const metadata: Metadata = {
   },
 };
 
+// Dados do empreendimento para o Google (lib/json-ld-empreendimento.ts), só com
+// o que esta página mostra.
+const EMPREENDIMENTO: Empreendimento = {
+  tipo: 'ApartmentComplex',
+  nome: 'Maitá Residencial',
+  caminho: '/maita',
+  descricao:
+    'Apartamentos de 2 e 3 dormitórios, de 63 a 80 m² privativos, na Vila Marlene, em Jundiaí/SP. 2 torres e 194 unidades.',
+  foto: '/maita/a007.jpg',
+  construtora: 'Mac Lucer',
+  endereco: { cidade: 'Jundiaí' },
+  unidades: 194,
+  aceitaPet: true,
+  lazer: [
+    'Piscina adulto e infantil', 'Espaço gourmet com piscina', 'Salão de festas', 'Churrasqueira',
+    'Academia', 'Quadra recreativa', 'Playground', 'Brinquedoteca', 'Coworking', 'Escada fitness',
+    'Bicicletário com oficina', 'Espaço pet com higienização', 'Lavanderia coletiva', 'Mini market',
+  ],
+  plantas: [
+    { nome: '2 Dormitórios · 1 Suíte · Torre A', m2: 63.45, dormitorios: 2 },
+    { nome: '2 Dormitórios · 2 Suítes · Torre A', m2: 65.52, dormitorios: 2 },
+    { nome: '2 Dormitórios · 1 Suíte · Torre B', m2: 67.12, dormitorios: 2 },
+    { nome: '3 Dormitórios · 1 Suíte · Torre B', m2: 80.87, dormitorios: 3 },
+  ],
+};
+
 export default function MaitaPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdDoEmpreendimento(EMPREENDIMENTO)) }}
+      />
       <Maita outrosLancamentos={<OutrosLancamentos slug="maita" />} />
       <RodapeLotus />
       <AtalhosLanding />

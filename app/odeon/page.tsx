@@ -5,6 +5,7 @@ import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+import { jsonLdDoEmpreendimento, type Empreendimento } from '@/lib/json-ld-empreendimento';
 
 // O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
 // a página é refeita a cada hora, como a listagem de lançamentos.
@@ -28,9 +29,37 @@ export const metadata: Metadata = {
   },
 };
 
+// Dados do empreendimento para o Google (lib/json-ld-empreendimento.ts), só com
+// o que esta página mostra.
+const EMPREENDIMENTO: Empreendimento = {
+  tipo: 'ApartmentComplex',
+  nome: 'Odeon Residencial',
+  caminho: '/odeon',
+  descricao:
+    'Apartamentos de 95,85 e 112,3 m², com até 3 dormitórios e suíte, no Portal do Paraíso II, em Jundiaí/SP. 14 espaços de lazer.',
+  foto: '/odeon/a011.jpg',
+  construtora: 'F A Oliva',
+  endereco: { cidade: 'Jundiaí' },
+  aceitaPet: true,
+  lazer: [
+    'Piscina coberta com hidro', 'Piscina adulto e infantil', 'Sauna e sala de descanso',
+    'Academia com pilates', 'Sala de yoga', 'Sportbar', 'Coworking', 'Churrasqueira com chopeira',
+    'Salão de festas com chopeira', 'Brinquedoteca', 'Playground', 'Quadra recreativa',
+    'Praça Odeon', 'Espaço Pet',
+  ],
+  plantas: [
+    { nome: 'Suíte + dormitório + sala ampliada ou 3º dormitório', m2: 95.85 },
+    { nome: 'Suíte com closet + 2 dormitórios', m2: 112.3, dormitorios: 3 },
+  ],
+};
+
 export default function OdeonPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdDoEmpreendimento(EMPREENDIMENTO)) }}
+      />
       <Odeon outrosLancamentos={<OutrosLancamentos slug="odeon" />} />
       <RodapeLotus />
       <AtalhosLanding />

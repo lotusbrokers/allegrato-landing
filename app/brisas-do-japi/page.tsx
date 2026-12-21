@@ -5,6 +5,7 @@ import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+import { jsonLdDoEmpreendimento, type Empreendimento } from '@/lib/json-ld-empreendimento';
 
 // O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
 // a página é refeita a cada hora, como a listagem de lançamentos.
@@ -33,9 +34,41 @@ export const metadata: Metadata = {
   },
 };
 
+// Dados do empreendimento para o Google (lib/json-ld-empreendimento.ts), só com
+// o que esta página mostra.
+const EMPREENDIMENTO: Empreendimento = {
+  tipo: 'ApartmentComplex',
+  nome: 'Brisas do Japi',
+  caminho: '/brisas-do-japi',
+  descricao:
+    'Studios de 34 m² e apartamentos de 2 dormitórios de 49 a 66 m², todos com varanda e vaga, no bairro Medeiros, em Jundiaí/SP. 9 torres e 920 unidades.',
+  foto: '/brisas-do-japi/compartilhar.jpg',
+  construtora: 'VVC Construtora',
+  endereco: { cidade: 'Jundiaí' },
+  unidades: 920,
+  aceitaPet: true,
+  lazer: [
+    'Piscina Adulto com Prainha e Raia de 25m', 'Piscina Infantil', 'Quadra Recreativa',
+    'Playground Infantil', '4 Quiosques com Churrasqueiras', 'Pista de Caminhada', 'Área Pet',
+    'Quadra de Beach Tennis', 'Espaço Gourmet', 'Espaço para Minimercado / Conveniência',
+    'Mini quadras gramadas', 'Academia', 'Salão de Festas Independente', 'Salão de Jogos',
+    'Coworking', 'Bicicletários',
+  ],
+  plantas: [
+    { nome: 'Studio', m2: 34 },
+    { nome: '2 Dormitórios', m2: 49, dormitorios: 2 },
+    { nome: '2 Dorms · 1 Suíte', m2: 52, dormitorios: 2 },
+    { nome: '2 Dorms · 1 Suíte · maior planta', m2: 66, dormitorios: 2 },
+  ],
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdDoEmpreendimento(EMPREENDIMENTO)) }}
+      />
       <BrisasDoJapi outrosLancamentos={<OutrosLancamentos slug="brisas-do-japi" />} />
       <RodapeLotus />
       <AtalhosLanding />

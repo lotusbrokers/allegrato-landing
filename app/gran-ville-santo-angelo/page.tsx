@@ -5,6 +5,7 @@ import OutrosLancamentos from '@/components/OutrosLancamentos';
 import AtalhosLanding from '@/components/AtalhosLanding';
 import LightboxPlantas from '@/components/LightboxPlantas';
 import RodapeLotus from '@/components/RodapeLotus';
+import { jsonLdDoEmpreendimento, type Empreendimento } from '@/lib/json-ld-empreendimento';
 
 // O bloco "Outros lançamentos" lê a vitrine (Dashboard + cards do código):
 // a página é refeita a cada hora, como a listagem de lançamentos.
@@ -44,9 +45,32 @@ export const metadata: Metadata = {
   },
 };
 
+// Dados do empreendimento para o Google (lib/json-ld-empreendimento.ts), só com
+// o que esta página mostra.
+const EMPREENDIMENTO: Empreendimento = {
+  tipo: 'Residence',
+  nome: 'Gran Ville Santo Angelo',
+  caminho: '/gran-ville-santo-angelo',
+  descricao:
+    'Loteamento com controle de acesso em Itupeva/SP: 395 lotes residenciais a partir de 360 m², em 450 mil m² de área, com 200 mil m² de Mata Atlântica preservada e clube privativo.',
+  foto: '/gran-ville-santo-angelo/a038.jpg',
+  construtora: 'GP Desenvolvimento Urbano',
+  endereco: { cidade: 'Itupeva' },
+  lazer: [
+    'Piscinas', 'Solário', 'Academia', 'Spa', 'Saunas seca e molhada', 'Salão de festas',
+    'Espaço gourmet', 'Quiosques com churrasqueira e forno de pizza', 'Automercado', 'Playground',
+    'Pet place', 'Horta coletiva', 'Deck e fitness ao ar livre', 'Quadras poliesportivas',
+    'Quadras de areia (beach tennis/volley)', 'Campo de futebol society',
+  ],
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdDoEmpreendimento(EMPREENDIMENTO)) }}
+      />
       <GranVilleSantoAngelo outrosLancamentos={<OutrosLancamentos slug="gran-ville-santo-angelo" />} />
       <RodapeLotus />
       <AtalhosLanding />
