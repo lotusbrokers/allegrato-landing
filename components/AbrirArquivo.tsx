@@ -8,7 +8,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { lerTelefone } from '@/lib/cliente-fases';
-import type { ArquivoDoNegocio } from '@/lib/cliente-tipos';
+import type { PedidoDeArquivo } from '@/lib/cliente-tipos';
 import { esquecerConta, lembrarConta, temConta } from '@/lib/preferencias';
 import { caixa, COR } from './ClienteMoldura';
 import JanelaDeCadastro, { Campo, type PedidoDeCadastro } from './favoritos/JanelaDeCadastro';
@@ -16,7 +16,8 @@ import s from './favoritos/favoritos.module.css';
 
 const texto = { margin: 0, color: COR.texto };
 
-export default function AbrirArquivo({ token, arquivo }: { token: string; arquivo: ArquivoDoNegocio }) {
+/** `pedido`: um arquivo do negócio ou uma certidão; vai como está para a API. */
+export default function AbrirArquivo({ token, pedido }: { token: string; pedido: PedidoDeArquivo }) {
   // null até o navegador dizer se a pessoa já entrou: no HTML do servidor não dá para saber.
   const [conectado, setConectado] = useState<boolean | null>(null);
   const [modo, setModo] = useState<PedidoDeCadastro['modo'] | null>(null);
@@ -42,7 +43,7 @@ export default function AbrirArquivo({ token, arquivo }: { token: string; arquiv
     const resposta = await fetch('/api/favoritos/arquivo-do-cliente', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token, arquivo, telefone: digitado }),
+      body: JSON.stringify({ token, ...pedido, telefone: digitado }),
     }).catch(() => null);
     const corpo = await resposta?.json().catch(() => null);
     setAbrindo(false);

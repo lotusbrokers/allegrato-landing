@@ -12,7 +12,7 @@
  * 20px de padding em toda <section> no celular, e a coluna já tem a margem dela.
  */
 import type { CSSProperties, ReactNode } from 'react';
-import { dataBr, type ArquivoNaPagina, type DocumentosNaPagina, type Passo } from '@/lib/cliente-fases';
+import { dataBr, type ArquivoNaPagina, type DocumentosNaPagina, type GrupoDeCertidoes, type Passo } from '@/lib/cliente-fases';
 import type { PaginaDoCliente } from '@/lib/cliente-tipos';
 import { imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
 import { falarComALotus } from './favoritos/whatsapp';
@@ -186,6 +186,45 @@ export function ListaDeArquivos({ arquivos }: { arquivos: ArquivoNaPagina[] }) {
         );
       })}
     </div>
+  );
+}
+
+/**
+ * As certidões que a Lotus tirou para a compra, nos blocos da aba Certidões da
+ * Dash. Cada uma abre como os arquivos: cadastro e telefone antes.
+ */
+export function SuasCertidoes({ grupos }: { grupos: GrupoDeCertidoes[] }) {
+  const linha: CSSProperties = { ...caixa, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', textDecoration: 'none', color: 'inherit' };
+  return (
+    <Secao id="certidoes" titulo="Certidões">
+      <p style={{ margin: '0 0 12px', color: COR.texto }}>As certidões que a Lotus já tirou para a sua compra. Cada uma abre com o seu telefone, como os arquivos.</p>
+      {grupos.map(({ titulo, certidoes }) => (
+        <div key={titulo} style={{ marginTop: 16 }}>
+          <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: COR.suave, margin: '0 0 8px' }}>{titulo}</h3>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
+            {certidoes.map((c) => (
+              <li key={c.id}>
+                <a href={c.href} target="_blank" rel="noopener noreferrer" style={linha}>
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <strong>{c.titulo}</strong>
+                    {c.origem && <span style={{ display: 'block', fontSize: 13, color: COR.texto }}>{c.origem}</span>}
+                    <span style={{ display: 'block', fontSize: 13, color: COR.texto }}>{c.resumo}</span>
+                    {c.validade && (
+                      <span style={{ ...(c.vencida ? PENDENTE : { background: '#d9ead3', color: '#2d5a27' }), display: 'inline-block', marginTop: 6, fontSize: 12, fontWeight: 700, borderRadius: 20, padding: '3px 9px' }}>
+                        {c.validade}
+                      </span>
+                    )}
+                  </span>
+                  <span style={{ color: COR.verde, fontWeight: 600, fontSize: 14, whiteSpace: 'nowrap' }}>
+                    Abrir<span style={SO_LEITOR}> a certidão</span> →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Secao>
   );
 }
 

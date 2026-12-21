@@ -15,7 +15,9 @@ export default async function PaginaDaPreviaDoCliente({ params }: { params: Prom
   const base = `/lotus-previa-do-cliente/${exemplo}`;
   const negocio = { ...EXEMPLOS[exemplo], portal: `${base}/arquivo/portal` };
   const cliente = { primeiroNome: 'Marina', corretor: { nome: 'Paula Andrade', foto: null }, base };
-  const proposta = paginaDaProposta('cliente', negocio, base);
+  // A prévia é gerada no build: um "hoje" fixo, perto das datas dos exemplos,
+  // mostra sempre uma certidão vencida e as outras válidas.
+  const proposta = paginaDaProposta('cliente', negocio, base, '2026-12-10');
   const acompanhamento = paginaDoAcompanhamento('cliente', negocio, base);
   return (
     <>

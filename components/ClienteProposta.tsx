@@ -4,7 +4,7 @@
  * (lib/cliente-fases). Lê, não edita: quem move o estado é o Jurídico na Dash.
  */
 import type { PaginaDaProposta } from '@/lib/cliente-fases';
-import { botaoDourado, caixa, ClienteMoldura, COR, ListaDeArquivos, ListaDePassos, Secao, SeusDocumentos, type Corretor } from './ClienteMoldura';
+import { botaoDourado, caixa, ClienteMoldura, COR, ListaDeArquivos, ListaDePassos, Secao, SeusDocumentos, SuasCertidoes, type Corretor } from './ClienteMoldura';
 
 type Proposta = Extract<PaginaDaProposta, { tipo: 'proposta' }>;
 
@@ -54,6 +54,8 @@ export default function ClienteProposta({ primeiroNome, corretor, proposta, base
       <Secao id="arquivos" titulo="Arquivos da proposta">
         <ListaDeArquivos arquivos={proposta.arquivos} />
       </Secao>
+
+      {proposta.certidoes.length > 0 && <SuasCertidoes grupos={proposta.certidoes} />}
 
       {documentos && <SeusDocumentos documentos={documentos} />}
 

@@ -77,6 +77,35 @@ export type ArquivoDoNegocio = 'proposta' | 'contrato' | 'proposta-assinada' | '
 /** Um documento que o Jurídico pede ao cliente, como na aba Documentos da Dash. */
 export type DocumentoDoCliente = { nome: string; recebido: boolean };
 
+/**
+ * Uma certidão da aba Certidões do Jurídico que a Dash já pode mostrar ao
+ * cliente: tem arquivo anexado. As que ainda não foram tiradas não vêm.
+ */
+export type CertidaoDoNegocio = {
+  /** O id da certidão na Dash: é com ele que o site pede o arquivo. */
+  id: string;
+  /** "Certidão de Ações Trabalhistas", como na Dash. */
+  nome: string;
+  /** De quem é: os blocos da aba Certidões. */
+  de: 'comprador' | 'imovel' | 'vendedor';
+  /** O nome da pessoa ou empresa (sem CPF nem CNPJ); null nas do imóvel. */
+  titular: string | null;
+  /** "Tribunal Superior do Trabalho (TST)". */
+  orgao: string | null;
+  /** "Negativa", "Positiva", "Positiva com efeito de negativa", como na Dash. */
+  resultado: string | null;
+  /** YYYY-MM-DD. */
+  emitida_em: string;
+  /** YYYY-MM-DD; null quando a certidão não tem validade. */
+  valida_ate: string | null;
+};
+
+/**
+ * O que o cliente pede para abrir: um arquivo do negócio pelo nome, ou uma
+ * certidão pelo id. Vai assim, sem mudar, para o endpoint da Dash.
+ */
+export type PedidoDeArquivo = { arquivo: ArquivoDoNegocio } | { certidao: string };
+
 export type NegocioDoCliente = {
   tipo: 'pronto' | 'lancamento';
   com_financiamento: boolean;
@@ -112,9 +141,11 @@ export type NegocioDoCliente = {
    */
   subetapas_concluidas?: Record<string, string>;
 
-  // A Dash ainda não manda os dois campos abaixo. Sem eles, a página só deixa
-  // de mostrar a parte de cada um.
+  // A Dash ainda não manda os campos abaixo. Sem eles, a página só deixa de
+  // mostrar a parte de cada um.
   documentos?: DocumentoDoCliente[];
   /** O "Link do portal do cliente" do Jurídico, onde a pessoa envia e vê os documentos. */
   portal?: string;
+  /** As certidões com arquivo, na ordem da aba Certidões (pedido de 21/12/2026). */
+  certidoes?: CertidaoDoNegocio[];
 };

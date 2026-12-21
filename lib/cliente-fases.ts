@@ -24,8 +24,22 @@
  * comissionamento" do lançamento aparece só como "Contrato". A obra do
  * lançamento fica fora. Em 09/12/2026, no pronto financiado, os 5 passos do
  * banco tomaram o lugar do "Em análise", sem o "Em análise ·" do título.
+ *
+ * Certidões (pedido de 21/12/2026): a página da proposta lista as que a Dash
+ * manda (só as que têm arquivo), e cada uma abre como os arquivos, com o
+ * cadastro e o telefone.
  */
-import type { ArquivoDoNegocio, DocumentoDoCliente, EstadoDaProposta, NegocioDoCliente, Papel, ResponsavelPelaEtapa } from './cliente-tipos';
+import type {
+  ArquivoDoNegocio,
+  CertidaoDoNegocio,
+  DocumentoDoCliente,
+  EstadoDaProposta,
+  NegocioDoCliente,
+  Papel,
+  PedidoDeArquivo,
+  ResponsavelPelaEtapa,
+} from './cliente-tipos';
+import { diaEmSaoPaulo } from './cliente-aberturas';
 
 export type SituacaoDoPasso = 'feito' | 'agora' | 'falta';
 
@@ -50,6 +64,22 @@ export type ArquivoNaPagina = { arquivo: ArquivoDoNegocio; titulo: string; href:
 /** Os documentos pedidos ao cliente, e o endereço do portal da Dash para enviar. */
 export type DocumentosNaPagina = { lista: DocumentoDoCliente[]; faltam: number; portal: string | null };
 
+/** Uma certidão como a página mostra: sempre com link, porque só chega a que tem arquivo. */
+export type CertidaoNaPagina = {
+  id: string;
+  titulo: string;
+  /** Órgão e, quando há, de quem é: "TST · JOAO DA SILVA". */
+  origem: string | null;
+  /** "Negativa · emitida em 19/12/2026". */
+  resumo: string;
+  /** "Vale até 17/01/2027" ou "Venceu em 30/11/2026"; null sem validade. */
+  validade: string | null;
+  vencida: boolean;
+  href: string;
+};
+
+export type GrupoDeCertidoes = { titulo: string; certidoes: CertidaoNaPagina[] };
+
 export type PaginaDaProposta =
   | { tipo: 'nao_existe' }
   | {
@@ -61,6 +91,8 @@ export type PaginaDaProposta =
       passos: Passo[];
       arquivos: ArquivoNaPagina[];
       documentos: DocumentosNaPagina | null;
+      /** Vazio enquanto a Dash não mandar certidão nenhuma: a seção não aparece. */
+      certidoes: GrupoDeCertidoes[];
       /** A proposta foi aceita: a página mostra o aviso e o botão para o acompanhamento. */
       acompanhamentoLiberado: boolean;
       /** Todos assinaram o contrato. */
@@ -107,6 +139,38 @@ export const TITULO_DO_ARQUIVO: Record<ArquivoDoNegocio, string> = {
 
 /** Página que abre o arquivo, depois do cadastro e do telefone: /<slug>/<token>/arquivo/<tipo>. */
 export const hrefDoArquivo = (base: string, arquivo: ArquivoDoNegocio) => `${base}/arquivo/${arquivo}`;
+
+/**
+ * A certidão pode ser aberta por este papel agora? Só o cliente, e só uma que a
+ * Dash mandou no negócio: a Dash só manda certidão com arquivo, então não há
+ * hora a esperar. `id` vem do endereço.
+ */
+export function certidaoLiberada(papel: Papel, n: NegocioDoCliente | null, id: string): boolean {
+  return papel === 'cliente' && propostaExiste(n) && (n.certidoes ?? []).some((c) => c.id === id);
+}
+
+export function acharCertidao(n: NegocioDoCliente, id: string): CertidaoDoNegocio | null {
+  return n.certidoes?.find((c) => c.id === id) ?? null;
+}
+
+/** Página que abre a certidão, depois do cadastro e do telefone: /<slug>/<token>/certidao/<id>. */
+export const hrefDaCertidao = (base: string, id: string) => `${base}/certidao/${id}`;
+
+/** Um pedido como chega do navegador, antes de saber se é do negócio. */
+export type PedidoRecebido = { arquivo: string } | { certidao: string };
+
+/** O arquivo ou a certidão pedidos podem ser abertos por este papel agora? */
+export function pedidoLiberado(papel: Papel, n: NegocioDoCliente | null, pedido: PedidoRecebido): pedido is PedidoDeArquivo {
+  return 'arquivo' in pedido ? arquivoLiberado(papel, n, pedido.arquivo) : certidaoLiberada(papel, n, pedido.certidao);
+}
+
+/** Um arquivo ou uma certidão, nunca os dois; null quando não é nenhum. Se é do negócio, quem diz é pedidoLiberado. */
+export function lerPedido(corpo: { arquivo?: unknown; certidao?: unknown }): PedidoRecebido | null {
+  const { arquivo, certidao } = corpo;
+  if (typeof arquivo === 'string' && certidao === undefined) return { arquivo };
+  if (typeof certidao === 'string' && arquivo === undefined) return { certidao };
+  return null;
+}
 
 /**
  * O telefone que a pessoa digita para abrir um arquivo, ou '' se não serve. A
@@ -319,8 +383,37 @@ function arquivoSeHouver(base: string, n: NegocioDoCliente, arquivo: ArquivoDoNe
   return arquivoLiberado('cliente', n, arquivo) ? [{ arquivo, titulo: TITULO_DO_ARQUIVO[arquivo], href: hrefDoArquivo(base, arquivo), nota: null }] : [];
 }
 
-/** `base` é /<slug>/<token>. */
-export function paginaDaProposta(papel: Papel, n: NegocioDoCliente | null, base: string): PaginaDaProposta {
+const GRUPOS_DE_CERTIDOES: [CertidaoDoNegocio['de'], string][] = [
+  ['comprador', 'Dos compradores'],
+  ['imovel', 'Do imóvel'],
+  ['vendedor', 'Dos vendedores'],
+];
+
+function certidaoNaPagina(base: string, c: CertidaoDoNegocio, hoje: string): CertidaoNaPagina {
+  // A certidão vale até o fim do dia da validade.
+  const vencida = c.valida_ate !== null && c.valida_ate.slice(0, 10) < hoje;
+  return {
+    id: c.id,
+    titulo: c.nome,
+    origem: [c.orgao, c.titular].filter(Boolean).join(' · ') || null,
+    resumo: [c.resultado, `emitida em ${dataBr(c.emitida_em)}`].filter(Boolean).join(' · '),
+    validade: c.valida_ate && `${vencida ? 'Venceu em' : 'Vale até'} ${dataBr(c.valida_ate)}`,
+    vencida,
+    href: hrefDaCertidao(base, c.id),
+  };
+}
+
+/** As certidões que a Dash mandou, nos blocos da aba Certidões; bloco sem certidão não aparece. */
+export function certidoesNaPagina(n: NegocioDoCliente, base: string, hoje: string): GrupoDeCertidoes[] {
+  const certidoes = n.certidoes ?? [];
+  return GRUPOS_DE_CERTIDOES.map(([de, titulo]) => ({
+    titulo,
+    certidoes: certidoes.filter((c) => c.de === de).map((c) => certidaoNaPagina(base, c, hoje)),
+  })).filter((g) => g.certidoes.length > 0);
+}
+
+/** `base` é /<slug>/<token>. `hoje` (YYYY-MM-DD) decide se uma certidão venceu. */
+export function paginaDaProposta(papel: Papel, n: NegocioDoCliente | null, base: string, hoje = diaEmSaoPaulo(new Date())): PaginaDaProposta {
   if (papel !== 'cliente' || !propostaExiste(n)) return { tipo: 'nao_existe' };
   const arquivos = [
     arquivoNaPagina(base, n, 'proposta', 'Seu corretor vai anexar a proposta aqui.', comData('Enviada em', n.datas_do_estado.proposta)),
@@ -336,6 +429,7 @@ export function paginaDaProposta(papel: Papel, n: NegocioDoCliente | null, base:
     passos: passosDaProposta(n),
     arquivos,
     documentos: documentosNaPagina(n),
+    certidoes: certidoesNaPagina(n, base, hoje),
     acompanhamentoLiberado: acompanhamentoLiberado(n),
     contratoAssinado: contratoAssinado(n),
   };

@@ -182,8 +182,9 @@ export const bancoDeTeste: BancoDoCliente = {
   },
 
   // O papel da Dash: confere o telefone. Não há PDF: abre a página da prévia que explica o arquivo.
-  async linkDoArquivo(token, arquivo, telefone) {
+  async linkDoArquivo(token, pedido, telefone) {
     const confere = resolver(token)?.papel === 'cliente' && telefone.replace(/\D/g, '').endsWith('11999990000');
-    return confere ? { url: `/lotus-previa-do-cliente/pronto/arquivo/${arquivo}` } : { falha: 'recusado' };
+    const caminho = 'arquivo' in pedido ? `arquivo/${pedido.arquivo}` : `certidao/${pedido.certidao}`;
+    return confere ? { url: `/lotus-previa-do-cliente/pronto/${caminho}` } : { falha: 'recusado' };
   },
 };

@@ -36,7 +36,7 @@ export default async function ArquivoDoCliente({ params }: Params) {
       corretor={pagina.corretor}
       mensagem="Olá! Preciso de ajuda para abrir um arquivo da minha compra."
     >
-      <AbrirArquivo token={token} arquivo={tipo} />
+      <AbrirArquivo token={token} pedido={{ arquivo: tipo }} />
       <p style={{ margin: '28px 0 0' }}>
         <a href={`${base}/${paginaDeVoltaDoArquivo(negocio, tipo, base)}`} style={{ color: COR.verde }}>
           ← Voltar

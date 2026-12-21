@@ -4,18 +4,21 @@ import { bancoDoCliente } from './cliente-banco.ts';
 import {
   acompanhamentoLiberado,
   arquivoLiberado,
+  certidaoLiberada,
   comQuemEstaAEtapa,
   contratoAssinado,
+  lerPedido,
   lerTelefone,
   paginaDaProposta,
   paginaDeVoltaDoArquivo,
   paginaDoAcompanhamento,
   passosDaProposta,
   passosDoAcompanhamento,
+  pedidoLiberado,
   propostaExiste,
 } from './cliente-fases.ts';
 import { ehPaginaDeCliente } from './cliente-slug.ts';
-import type { EtapaDoJuridico, NegocioDoCliente } from './cliente-tipos.ts';
+import type { CertidaoDoNegocio, EtapaDoJuridico, NegocioDoCliente } from './cliente-tipos.ts';
 
 // Critérios de aceite da Fase 3 do Site do Cliente (proposta e acompanhamento).
 // As rotas só desenham o que estas funções devolvem; testar aqui é testar o que
@@ -217,7 +220,7 @@ test('o link do arquivo vem da Dash, com a chave do servidor e o telefone digita
   t.mock.method(console, 'error', () => {});
   const responder = (status: number, corpo: string) => {
     resposta = () => Promise.resolve(new Response(corpo, { status }));
-    return bancoDoCliente().linkDoArquivo('token-do-cliente', 'contrato', '(11) 99999-0000');
+    return bancoDoCliente().linkDoArquivo('token-do-cliente', { arquivo: 'contrato' }, '(11) 99999-0000');
   };
   const foraDoAr = { falha: 'fora_do_ar' };
 
@@ -249,7 +252,106 @@ test('o link do arquivo vem da Dash, com a chave do servidor e o telefone digita
   assert.deepEqual(await responder(200, '<html></html>'), foraDoAr);
   assert.deepEqual(await responder(200, '{"url":"javascript:alert(1)"}'), foraDoAr);
   resposta = () => Promise.reject(new Error('sem rede'));
-  assert.deepEqual(await bancoDoCliente().linkDoArquivo('token-do-cliente', 'contrato', '11999990000'), foraDoAr);
+  assert.deepEqual(await bancoDoCliente().linkDoArquivo('token-do-cliente', { arquivo: 'contrato' }, '11999990000'), foraDoAr);
+});
+
+// --- Certidões ----------------------------------------------------------------
+
+function certidao(c: Partial<CertidaoDoNegocio> = {}): CertidaoDoNegocio {
+  return {
+    id: 'c1',
+    nome: 'Certidão de Ações Trabalhistas',
+    de: 'comprador',
+    titular: 'JOAO DA SILVA',
+    orgao: 'Tribunal Superior do Trabalho (TST)',
+    resultado: 'Negativa',
+    emitida_em: '2026-12-19',
+    valida_ate: '2027-01-17',
+    ...c,
+  };
+}
+
+test('sem certidão da Dash, a proposta não tem a seção', () => {
+  const proposta = paginaDaProposta('cliente', aceita(), BASE, '2026-12-21');
+  assert.ok(proposta.tipo === 'proposta');
+  assert.deepEqual(proposta.certidoes, []);
+});
+
+test('as certidões aparecem nos blocos da aba Certidões, com resultado, emissão e validade', () => {
+  const certidoes = [
+    certidao({ id: 'onus', nome: 'Certidão de Ônus Reais', de: 'imovel', titular: null, orgao: null, resultado: null, valida_ate: null }),
+    certidao(),
+    certidao({ id: 'protesto', nome: 'Certidão de Protesto', orgao: 'CENPROT', emitida_em: '2026-11-01', valida_ate: '2026-12-20' }),
+  ];
+  const proposta = paginaDaProposta('cliente', negocio({ certidoes }), BASE, '2026-12-21');
+  assert.ok(proposta.tipo === 'proposta');
+  assert.deepEqual(
+    proposta.certidoes.map((g) => [g.titulo, g.certidoes.map((c) => c.id)]),
+    [['Dos compradores', ['c1', 'protesto']], ['Do imóvel', ['onus']]],
+  );
+  const [trabalhista, protesto] = proposta.certidoes[0].certidoes;
+  assert.deepEqual(trabalhista, {
+    id: 'c1',
+    titulo: 'Certidão de Ações Trabalhistas',
+    origem: 'Tribunal Superior do Trabalho (TST) · JOAO DA SILVA',
+    resumo: 'Negativa · emitida em 19/12/2026',
+    validade: 'Vale até 17/01/2027',
+    vencida: false,
+    href: `${BASE}/certidao/c1`,
+  });
+  assert.equal(protesto.validade, 'Venceu em 20/12/2026');
+  assert.equal(protesto.vencida, true);
+  const [onus] = proposta.certidoes[1].certidoes;
+  assert.equal(onus.origem, null);
+  assert.equal(onus.resumo, 'emitida em 19/12/2026');
+  assert.equal(onus.validade, null);
+});
+
+test('a certidão vale até o fim do último dia', () => {
+  const proposta = paginaDaProposta('cliente', negocio({ certidoes: [certidao({ valida_ate: '2026-12-21' })] }), BASE, '2026-12-21');
+  assert.ok(proposta.tipo === 'proposta');
+  assert.equal(proposta.certidoes[0].certidoes[0].vencida, false);
+});
+
+test('só o cliente abre certidão, e só uma que a Dash mandou', () => {
+  const n = negocio({ certidoes: [certidao()] });
+  assert.equal(certidaoLiberada('cliente', n, 'c1'), true);
+  for (const papel of ['convidado', 'convite'] as const) assert.equal(certidaoLiberada(papel, n, 'c1'), false, papel);
+  for (const id of ['c2', '', 'C1', '../c1']) assert.equal(certidaoLiberada('cliente', n, id), false, id);
+  assert.equal(certidaoLiberada('cliente', negocio(), 'c1'), false);
+  assert.equal(certidaoLiberada('cliente', negocio({ estado: 'arquivadas', certidoes: [certidao()] }), 'c1'), false);
+  assert.equal(certidaoLiberada('cliente', null, 'c1'), false);
+});
+
+test('o pedido de abertura é um arquivo ou uma certidão, nunca os dois', () => {
+  assert.deepEqual(lerPedido({ arquivo: 'proposta' }), { arquivo: 'proposta' });
+  assert.deepEqual(lerPedido({ certidao: 'c1' }), { certidao: 'c1' });
+  assert.equal(lerPedido({ arquivo: 'proposta', certidao: 'c1' }), null);
+  assert.equal(lerPedido({}), null);
+  assert.equal(lerPedido({ certidao: 1 }), null);
+
+  const n = negocio({ arquivos: ['proposta'], certidoes: [certidao()] });
+  assert.equal(pedidoLiberado('cliente', n, { arquivo: 'proposta' }), true);
+  assert.equal(pedidoLiberado('cliente', n, { certidao: 'c1' }), true);
+  // O id de uma certidão não abre como arquivo, nem o nome de um arquivo como certidão.
+  assert.equal(pedidoLiberado('cliente', n, { arquivo: 'c1' }), false);
+  assert.equal(pedidoLiberado('cliente', n, { certidao: 'proposta' }), false);
+});
+
+test('a certidão vai à Dash pelo id, no mesmo endpoint dos arquivos', async (t) => {
+  let corpo: unknown = null;
+  t.mock.method(globalThis, 'fetch', (_url: string, init: RequestInit) => {
+    corpo = JSON.parse(String(init.body));
+    return Promise.resolve(new Response('{"url":"https://dash/certidao"}'));
+  });
+  process.env.DASH_API_URL = 'https://dash.exemplo';
+  process.env.DASH_API_KEY = 'chave-de-teste';
+  t.after(() => {
+    delete process.env.DASH_API_URL;
+    delete process.env.DASH_API_KEY;
+  });
+  assert.deepEqual(await bancoDoCliente().linkDoArquivo('token-do-cliente', { certidao: 'c1' }, '11999990000'), { url: 'https://dash/certidao' });
+  assert.deepEqual(corpo, { token: 'token-do-cliente', certidao: 'c1', telefone: '11999990000' });
 });
 
 test('no lançamento não há matrícula', () => {

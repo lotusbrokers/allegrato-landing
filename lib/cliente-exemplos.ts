@@ -3,7 +3,25 @@
  * para o modo de teste (lib/cliente-banco-teste). Imóvel, valores e datas são
  * inventados: a prévia pode ir ao ar, e proposta de imóvel real não se publica.
  */
-import type { DocumentoDoCliente, NegocioDoCliente } from './cliente-tipos';
+import type { CertidaoDoNegocio, DocumentoDoCliente, NegocioDoCliente } from './cliente-tipos';
+
+/** As certidões do comprador que a Lotus tira para a due diligence, como na aba Certidões. */
+const CERTIDOES: CertidaoDoNegocio[] = [
+  ['justica-federal', 'Certidão da Justiça Federal', 'Justiça Federal (TRF3)'],
+  ['executivos-fiscais', 'Certidão de Executivos Fiscais', 'Tribunal de Justiça de São Paulo (TJSP)'],
+  ['cnd-federal', 'CND de Débitos Federais', 'Receita Federal e PGFN'],
+  ['trabalhista', 'Certidão de Ações Trabalhistas', 'Tribunal Superior do Trabalho (TST)'],
+  ['protesto', 'Certidão de Protesto', 'CENPROT'],
+].map(([id, nome, orgao]) => ({
+  id,
+  nome,
+  de: 'comprador',
+  titular: 'Marina Exemplo',
+  orgao,
+  resultado: 'Negativa',
+  emitida_em: '2026-11-20',
+  valida_ate: id === 'protesto' ? '2026-11-30' : '2026-12-30',
+}));
 
 const DOCUMENTOS = ['RG ou CNH', 'CPF', 'Comprovante de residência', 'Holerite', 'Declaração de imposto de renda', 'Extrato do FGTS', 'Certidão'];
 
@@ -43,6 +61,10 @@ const contrato: NegocioDoCliente = {
   arquivos: ['proposta', 'contrato'],
   documentos: documentosSem(),
   subetapas_concluidas: { 'Due diligence': '2026-11-25' },
+  certidoes: [
+    ...CERTIDOES,
+    { id: 'onus-reais', nome: 'Certidão de Ônus Reais', de: 'imovel', titular: null, orgao: 'Cartório de Registro de Imóveis', resultado: null, emitida_em: '2026-11-21', valida_ate: '2026-12-21' },
+  ],
 };
 
 /** Imóvel de terceiro com o contrato assinado, o crédito aprovado e o banco avaliando o imóvel. */

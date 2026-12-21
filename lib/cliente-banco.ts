@@ -12,7 +12,7 @@
  * Em produção a variável é ignorada.
  */
 import { createClient } from '@supabase/supabase-js';
-import type { ArquivoDoNegocio, NegocioDoCliente, PaginaDoCliente } from './cliente-tipos';
+import type { NegocioDoCliente, PaginaDoCliente, PedidoDeArquivo } from './cliente-tipos';
 import { bancoDeTeste } from './cliente-banco-teste';
 
 export type TipoDeEvento = 'abriu' | 'viu_imovel' | 'tempo_imovel' | 'favoritou' | 'desfavoritou' | 'votou' | 'comparou' | 'compartilhou';
@@ -44,11 +44,11 @@ export type BancoDoCliente = {
    */
   negocio(token: string): Promise<NegocioDoCliente | null>;
   /**
-   * Fase 3: link de 1 minuto para abrir um arquivo do negócio, gerado pela
-   * Dash na hora, depois de ela conferir o telefone do cliente. O arquivo nunca
-   * passa pelo portal nem fica guardado aqui.
+   * Fase 3: link de 1 minuto para abrir um arquivo do negócio ou uma certidão,
+   * gerado pela Dash na hora, depois de ela conferir o telefone do cliente. O
+   * arquivo nunca passa pelo portal nem fica guardado aqui.
    */
-  linkDoArquivo(token: string, arquivo: ArquivoDoNegocio, telefone: string): Promise<LinkDoArquivo>;
+  linkDoArquivo(token: string, pedido: PedidoDeArquivo, telefone: string): Promise<LinkDoArquivo>;
 };
 
 export { FORMATO_DO_TOKEN } from './cliente-slug';
@@ -100,17 +100,19 @@ const bancoSupabase: BancoDoCliente = {
 };
 
 /**
- * Pede à Dash o link de um arquivo do negócio: POST /api/v1/site-do-cliente/arquivo.
- * Servidor a servidor, com a chave da API da Dash, que nunca vai ao navegador. A
- * Dash confere o token e o telefone e devolve um link assinado que vale 1 minuto.
+ * Pede à Dash o link de um arquivo do negócio ou de uma certidão:
+ * POST /api/v1/site-do-cliente/arquivo com { token, arquivo, telefone } ou
+ * { token, certidao, telefone }. Servidor a servidor, com a chave da API da
+ * Dash, que nunca vai ao navegador. A Dash confere o token e o telefone e
+ * devolve um link assinado que vale 1 minuto.
  *
  * Telefone errado e página travada (15 minutos, depois de 5 erros seguidos) dão
  * o mesmo 404 arquivo_indisponivel. Outro 404 é endereço errado ou Dash antiga:
  * não adianta a pessoa conferir o telefone.
  */
-async function pedirLinkDoArquivo(token: string, arquivo: ArquivoDoNegocio, telefone: string): Promise<LinkDoArquivo> {
+async function pedirLinkDoArquivo(token: string, pedido: PedidoDeArquivo, telefone: string): Promise<LinkDoArquivo> {
   const foraDoAr = (motivo: unknown): LinkDoArquivo => {
-    console.error(`[site-do-cliente] link do arquivo ${arquivo}:`, motivo);
+    console.error(`[site-do-cliente] link de ${'arquivo' in pedido ? pedido.arquivo : `certidão ${pedido.certidao}`}:`, motivo);
     return { falha: 'fora_do_ar' };
   };
   const base = process.env.DASH_API_URL;
@@ -120,7 +122,7 @@ async function pedirLinkDoArquivo(token: string, arquivo: ArquivoDoNegocio, tele
     const r = await fetch(`${base.replace(/\/$/, '')}/api/v1/site-do-cliente/arquivo`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${chave}` },
-      body: JSON.stringify({ token, arquivo, telefone }),
+      body: JSON.stringify({ token, ...pedido, telefone }),
       cache: 'no-store',
       signal: AbortSignal.timeout(8000),
     });
