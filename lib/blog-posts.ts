@@ -206,9 +206,104 @@ export function relacionados(posts: Post[], atual: Post, quantos = 3): Post[] {
 // mão, que envelheceu: títulos que não existiam mais no blog e nenhuma capa.
 export const POSTS: Post[] = [
   /* ------------------------------------------------------------------
+   * Enviado pela Lotus em 21/12/2026, com a foto da capa, título SEO, meta
+   * description, slug, palavras-chave e categoria ("Mercado Imobiliário").
+   * Primeiro da lista, e por isso o novo destaque da capa do blog.
+   *
+   * CONFERIDO em 21/12/2026:
+   *  - a aprovação foi na reunião extraordinária do Conselho Curador do FGTS
+   *    de 17/12/2026 (comunicado do Ministério do Trabalho e Emprego e
+   *    Agência Brasil, os dois de 17/12/2026);
+   *  - os 15 tetos das Faixas 1 e 2: 13 estão no comunicado do MTE e na
+   *    Agência Brasil. Os dois dos centros sub-regionais de 100 a 300 mil
+   *    habitantes (R$ 240 mil) e de menos de 100 mil (R$ 225 mil) só
+   *    aparecem na tabela do Voto nº 28/2026 do Ministério das Cidades, que o
+   *    Portas publicou (portas.com.br, 17/12/2026) com os "reajustes de
+   *    aproximadamente 4% a 7%";
+   *  - a tabela de juros é a do Ministério das Cidades (página "Minha Casa,
+   *    Minha Vida - Linha Financiada", atualizada em 28/10/2026): coluna dos
+   *    cotistas do Norte e Nordeste até R$ 3.500, com as duas reduções de
+   *    17/12;
+   *  - Faixa 3, de R$ 5.000,01 a R$ 7.600: de 7,66% para 7,00% para cotistas
+   *    (tabela do Ministério das Cidades, pelo Portas) e de 8,16% para 7,5%
+   *    para não cotistas (MTE). Classe Média até R$ 11.600: de 10% para 9%
+   *    (MTE). O MTE escreveu "R$ 11,8 mil até 13 mil" para a faixa que fica em
+   *    10%; a tabela do Ministério das Cidades diz R$ 11.600,01 a R$ 13 mil,
+   *    como o texto;
+   *  - em 17/12/2026 ainda não havia data para as condições chegarem aos
+   *    bancos (Portas), o que o texto já diz.
+   * Mudou:
+   *  - as duas tabelas viraram listas com os mesmos números (o blog não
+   *    desenha tabela);
+   *  - o segundo parágrafo ganhou a data da reunião;
+   *  - o desconto de 0,5 ponto dos cotistas vale até a Faixa 3: a Classe
+   *    Média tem taxa única na tabela do Ministério das Cidades. O texto dizia
+   *    que todas as taxas o incluíam;
+   *  - na redução da Faixa 3 entraram as taxas dos não cotistas (de 8,16%
+   *    para 7,5%), que são as do comunicado oficial e das notícias;
+   *  - entrou uma frase com as taxas do Sul, Sudeste e Centro-Oeste, 0,25
+   *    ponto maiores até R$ 3.500 (mesma tabela), porque Jundiaí fica no
+   *    Sudeste;
+   *  - links: "possibilidades de financiamento" leva ao guia do primeiro
+   *    imóvel, "imóveis compatíveis com seu perfil" à busca em Jundiaí e
+   *    "Fale com nossos especialistas" ao WhatsApp da Lotus; as fontes viraram
+   *    links no fim;
+   *  - a categoria sugerida, "Mercado Imobiliário", não existe: ficou
+   *    "Mercado", a mesma do artigo da greve da Caixa;
+   *  - a meta description virou `excerpt`, com "a casa própria" no lugar de
+   *    "sua casa própria" para caber em 160 caracteres (tinha 161), e o título
+   *    SEO virou `tituloSeo`.
+   * Capa: a foto enviada, de 735x453 (quase 16:10), sem recorte. Ela veio de
+   * programaminhacasaminhavida.net, cuja marca d'água fica no canto de baixo,
+   * e traz o logo do programa; a Lotus foi avisada e manteve a foto.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'minha-casa-minha-vida-novos-limites-taxas-de-juros', cat: 'Mercado', date: 'Dez 2026', publicadoEm: '2026-12-21', read: '4 min', img: '/blog/minha-casa-minha-vida-novos-limites-taxas-de-juros.jpg', slot: 'blog-minha-casa-minha-vida-novos-limites-taxas-de-juros', title: 'Minha Casa, Minha Vida: conheça os novos limites de financiamento e as taxas de juros', tituloSeo: 'Minha Casa, Minha Vida: novos limites e taxas de juros', excerpt: 'Confira os novos limites de financiamento e as mudanças nas taxas de juros do Minha Casa, Minha Vida e entenda as oportunidades para conquistar a casa própria.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'Em 17 de dezembro de 2026, o Conselho Curador do FGTS aprovou novos tetos para os imóveis das Faixas 1 e 2 do Minha Casa, Minha Vida: de R$ 225 mil a R$ 290 mil, conforme o porte e a classificação do município. Também reduziu os juros de duas subfaixas de renda. Na Faixa 3, de R$ 5.000,01 a R$ 7.600, a taxa cai de 7,66% para 7,00% ao ano para cotistas do FGTS (de 8,16% para 7,5% para os demais); na Classe Média, de R$ 9.600,01 a R$ 11.600, de 10% para 9%. As novas condições só chegam aos bancos depois da regulamentação.',
+    body: [
+      'Mudanças aprovadas pelo Conselho Curador do FGTS ampliam os limites de valores dos imóveis e reduzem as taxas de juros para determinados perfis de renda.',
+      'O sonho da casa própria pode ficar ainda mais perto de se tornar realidade. O Conselho Curador do Fundo de Garantia do Tempo de Serviço (FGTS) aprovou, em 17 de dezembro de 2026, importantes mudanças nas condições do programa Minha Casa, Minha Vida.',
+      'Entre as novidades estão o aumento dos valores máximos dos imóveis nas Faixas 1 e 2 e a redução das taxas de juros para determinados grupos da Faixa 3 e da Classe Média.',
+      'Confira as principais mudanças e entenda como elas podem impactar a compra do seu próximo imóvel.',
+      { titulo: 'Novos limites de valores dos imóveis' },
+      'Uma das principais mudanças é a ampliação dos tetos de valores dos imóveis que podem ser financiados pelas Faixas 1 e 2 do programa.',
+      'Os novos limites variam entre R$ 225 mil e R$ 290 mil, considerando a classificação e o número de habitantes de cada município.',
+      { titulo: 'Grande Metrópole Nacional', nivel: 3 },
+      { itens: ['Acima de 750 mil habitantes: R$ 290 mil', 'De 300 a 750 mil habitantes: R$ 280 mil', 'De 100 a 300 mil habitantes: R$ 260 mil', 'Abaixo de 100 mil habitantes: R$ 245 mil'] },
+      { titulo: 'Metrópoles e arranjos', nivel: 3 },
+      { itens: ['Acima de 750 mil habitantes: R$ 280 mil', 'De 300 a 750 mil habitantes: R$ 270 mil', 'De 100 a 300 mil habitantes: R$ 255 mil', 'Abaixo de 100 mil habitantes: R$ 240 mil'] },
+      { titulo: 'Capitais Regionais e arranjos', nivel: 3 },
+      { itens: ['Acima de 750 mil habitantes: R$ 275 mil', 'De 300 a 750 mil habitantes: R$ 265 mil', 'De 100 a 300 mil habitantes: R$ 250 mil', 'Abaixo de 100 mil habitantes: R$ 235 mil'] },
+      { titulo: 'Centros Sub-Regionais', nivel: 3 },
+      { itens: ['De 300 a 750 mil habitantes: R$ 245 mil', 'De 100 a 300 mil habitantes: R$ 240 mil', 'Abaixo de 100 mil habitantes: R$ 225 mil'] },
+      'Com reajustes entre 4% e 7%, a medida pode ampliar a oferta de imóveis elegíveis ao programa, proporcionando mais opções de localização, metragem e infraestrutura para as famílias brasileiras.',
+      { titulo: 'Quais são as novas taxas de juros do Minha Casa, Minha Vida?' },
+      'As taxas de juros do programa variam de acordo com a renda familiar mensal, a região e as condições de vinculação ao FGTS.',
+      'Confira as taxas anuais apresentadas nas novas condições, por renda familiar mensal:',
+      { itens: ['Até R$ 2.160,00: 4,00%', 'De R$ 2.160,01 a R$ 2.850,00: 4,25%', 'De R$ 2.850,01 a R$ 3.200,00: 4,50%', 'De R$ 3.200,01 a R$ 3.500,00: 4,75%', 'De R$ 3.500,01 a R$ 4.000,00: 5,50%', 'De R$ 4.000,01 a R$ 5.000,00: 6,50%', 'De R$ 5.000,01 a R$ 7.600,00: 7,00%', 'De R$ 7.600,01 a R$ 9.600,00: 7,66%', 'De R$ 9.600,01 a R$ 11.600,00: 9,00%', 'De R$ 11.600,01 a R$ 13.000,00: 10,00%'] },
+      'Para rendas de até R$ 3.500,00, foram consideradas as taxas das regiões Norte e Nordeste. Até a Faixa 3 (renda de até R$ 9.600,00), as taxas apresentadas incluem o desconto de 0,5 ponto percentual destinado aos cotistas do FGTS com, no mínimo, 36 meses de vinculação.',
+      'No Sul, no Sudeste e no Centro-Oeste, onde fica Jundiaí, as taxas das rendas de até R$ 3.500,00 são 0,25 ponto percentual maiores.',
+      { titulo: 'Redução dos juros na Faixa 3 e na Classe Média' },
+      'Outra novidade importante é a redução das taxas de juros para dois grupos de renda familiar:',
+      { itens: ['Famílias com renda entre R$ 5.000,01 e R$ 7.600,00: de 7,66% para 7,00% ao ano + TR para cotistas do FGTS, redução de 0,66 ponto percentual (para os não cotistas, de 8,16% para 7,5%)', 'Famílias com renda entre R$ 9.600,01 e R$ 11.600,00: de 10,00% para 9,00% ao ano + TR, redução de 1 ponto percentual'] },
+      'Na prática, a redução dos juros pode representar parcelas menores, economia ao longo do financiamento e maior capacidade de compra, dependendo das condições de cada operação.',
+      { titulo: 'O que essas mudanças significam para quem deseja comprar um imóvel?' },
+      'As novas condições podem trazer benefícios importantes para quem está planejando conquistar a casa própria:',
+      { itens: ['Maior variedade de imóveis disponíveis pelo programa', 'Possibilidade de redução das parcelas do financiamento', 'Menor custo com juros ao longo do contrato', 'Maior capacidade de compra para determinados perfis de renda', 'Mais oportunidades para famílias que desejam sair do aluguel'] },
+      'É importante lembrar que cada financiamento depende de uma análise individual, considerando renda familiar, entrada, localização, prazo e aprovação de crédito.',
+      { titulo: 'Quando as novas regras começam a valer?' },
+      'Embora as mudanças tenham sido aprovadas pelo Conselho Curador do FGTS, as novas condições estarão disponíveis para contratação somente após a publicação da regulamentação específica e conforme os prazos de vigência estabelecidos.',
+      { titulo: 'Conquiste seu próximo imóvel com a Lotus Brokers' },
+      'Comprar um imóvel é uma das decisões mais importantes da vida. Por isso, contar com orientação especializada faz toda a diferença.',
+      'Na Lotus Brokers, nossa equipe está preparada para ajudar você a conhecer as [possibilidades de financiamento](/lotus-blog/como-financiar-o-primeiro-imovel), encontrar [imóveis compatíveis com seu perfil](/lotus-busca/imoveis-em-jundiai) e conduzir sua negociação com segurança, transparência e excelência no atendimento.',
+      'Quer descobrir quais imóveis se encaixam na sua renda? [Fale com nossos especialistas](https://wa.me/5511926143393) e dê o próximo passo rumo à conquista da sua casa própria.',
+      'Fontes: [comunicado do Ministério do Trabalho e Emprego](https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/conselho-curador-do-fgts-aprova-reducao-de-juros-e-ampliacao-dos-limites-de-financiamento-do-minha-casa-minha-vida) e [Agência Brasil](https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/conselho-do-fgts-eleva-limite-e-reduz-juros-do-minha-casa-minha-vida), os dois de 17/12/2026; [taxas do Minha Casa, Minha Vida com recursos do FGTS](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/mcmv-fgts), do Ministério das Cidades; e a tabela completa dos novos limites, do Voto nº 28/2026 do Ministério das Cidades, publicada pelo [Portas](https://portas.com.br/noticias/minha-casa-minha-vida-novos-juros-tetos/).',
+    ],
+  },
+  /* ------------------------------------------------------------------
    * Enviado pela Lotus em 15/12/2026, com a foto aérea da capa, meta title,
    * meta description e palavras-chave ("Bairro Anhangabaú em Jundiaí").
-   * Primeiro da lista, e por isso o novo destaque da capa do blog.
+   * Foi o destaque da capa do blog de 15/12 a 21/12/2026.
    *
    * CONFERIDO em 15/12/2026:
    *  - Região Oeste: é o que diz o cabeçalho da ficha "Conheça seu Bairro –
