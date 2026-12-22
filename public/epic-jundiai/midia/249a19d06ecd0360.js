@@ -1,12 +1,12 @@
 /* ============================================================
-   MISTRAL JUNDIAÍ — interações
+   EPIC JUNDIAÍ — interações
    ============================================================ */
 
 /* >>> CONFIGURE AQUI <<< WhatsApp da Lotus Brokers */
-const WPP_NUMBER = '5511900000000';
+const WPP_NUMBER = '5511926143393';
 
 function wppLink(msg){
-  return 'https://wa.me/' + WPP_NUMBER + '?text=' + encodeURIComponent(msg || 'Olá! Quero informações sobre o Mistral Jundiaí.');
+  return 'https://wa.me/' + WPP_NUMBER + '?text=' + encodeURIComponent(msg || 'Olá! Quero informações sobre o Epic Jundiaí.');
 }
 document.querySelectorAll('.js-wpp').forEach(function(el){
   el.setAttribute('href', wppLink(el.dataset.msg));
@@ -23,7 +23,7 @@ document.querySelectorAll('.js-lead').forEach(function(form){
     var tel = (d.get('tel')||'').toString().trim();
     var email = (d.get('email')||'').toString().trim();
     var tipo = (d.get('tipo')||'').toString().trim();
-    var msg = 'Olá! Tenho interesse no Mistral Jundiaí.';
+    var msg = 'Olá! Tenho interesse no Epic Jundiaí.';
     if (nome) msg += ' Meu nome é ' + nome + '.';
     if (tipo) msg += ' Interesse: ' + tipo + '.';
     if (tel) msg += ' Meu WhatsApp: ' + tel + '.';
@@ -81,7 +81,7 @@ function renderLb(){
   var it = lbItems[lbIndex];
   if (!it) return;
   lightboxImg.src = it.src;
-  lightboxImg.alt = it.alt || 'Imagem ampliada do Mistral Jundiaí';
+  lightboxImg.alt = it.alt || 'Imagem ampliada do Epic Jundiaí';
   lightboxCap.textContent = it.cap || '';
   var multi = lbItems.length > 1;
   lbPrev.hidden = !multi;
@@ -143,92 +143,19 @@ function buildGroup(sel){
   });
 });
 
+/* planta */
+var plantaZoom = document.querySelector('.js-planta-zoom');
+if (plantaZoom){
+  plantaZoom.addEventListener('click', function(){
+    var img = document.querySelector('.js-planta');
+    openLightboxSrc(img.currentSrc || img.src, img.alt, 'Planta ilustrativa · 207 m², incluindo hall privativo e depósito');
+  });
+}
+
 /* portaria (sobre) */
 var aboutImg = document.querySelector('.about-img img');
 if (aboutImg){
   aboutImg.addEventListener('click', function(){
     openLightboxSrc(aboutImg.currentSrc || aboutImg.src, aboutImg.alt, aboutImg.dataset.cap || aboutImg.alt);
-  });
-}
-
-/* resolve caminhos de imagem (compatível com bundle standalone) */
-function res(id, path){
-  return (window.__resources && window.__resources[id]) || path;
-}
-
-/* ---------- Tipologias (dados reais do book) ---------- */
-var TIPOS = [
-  {
-    kicker: 'Opção de 2 ou 3 suítes',
-    area: '131 m²',
-    sub: 'Com ventilação cruzada e depósito privativo',
-    img: res('livingGourmet', 'assets/mistral/living-gourmet.jpg'),
-    imgAlt: 'Varanda gourmet integrada à sala de jantar do Mistral Jundiaí',
-    vcap: 'Varanda gourmet integrada ao living · Imagem meramente ilustrativa',
-    specs: [
-      { l: 'Suítes', v: '2 e 3' },
-      { l: 'Vagas', v: '2 e 3' },
-      { l: 'Varandas', v: '2' },
-      { l: 'Lavabo', v: '1' }
-    ],
-    rooms: ['Sala de estar','Sala de jantar','Varanda social','Varanda gourmet','Cozinha','Área de serviço','Quintal aberto','Lavabo','Suíte master','Closet','Depósito privativo'],
-    note: 'Vagas que acomodam caminhonete grande, tipo RAM 1500. A área da unidade informada inclui todas as paredes internas, que dividem os ambientes, as paredes externas de fechamento da unidade, mais depósito privativo.'
-  },
-  {
-    kicker: 'Planta com 3 suítes',
-    area: '164 m²',
-    sub: 'Dupla vista, ventilação cruzada e depósito privativo',
-    img: res('livingEstar', 'assets/mistral/living-estar.jpg'),
-    imgAlt: 'Varanda social com vista aberta do apartamento de 164 m² do Mistral Jundiaí',
-    vcap: 'Varanda social do apartamento de 164 m² · Imagem meramente ilustrativa',
-    specs: [
-      { l: 'Suítes', v: '3' },
-      { l: 'Vagas', v: '3' },
-      { l: 'Varandas', v: '2' },
-      { l: 'Lavabo', v: '1' }
-    ],
-    rooms: ['Entrada social','Hall privativo','Sala de estar','Sala de jantar','Varanda social','Varanda gourmet','Cozinha','Área de serviço','Quintal aberto','Lavabo','Suíte master','Banho master','Closet','Suíte 2','Banho 2','Suíte 3','Banho 3','Entrada de serviço','Depósito privativo'],
-    note: 'Planta ilustrativa. Material preliminar sujeito à alteração. Os móveis, objetos e revestimentos de piso são sugestões decorativas e não fazem parte do Memorial Descritivo. As medidas internas dos ambientes são calculadas de face a face das paredes, podendo variar devido à execução e aos acabamentos utilizados.'
-  }
-];
-
-var infoEl = document.querySelector('.js-tipo-info');
-var tipoImg = document.querySelector('.js-tipo-img');
-var tipoVcap = document.querySelector('.js-tipo-vcap');
-var currentTipo = 0;
-
-function renderTipo(i){
-  var t = TIPOS[i];
-  currentTipo = i;
-  infoEl.innerHTML =
-    '<div class="kicker">' + t.kicker + '</div>' +
-    '<h3>' + t.area + '</h3>' +
-    '<div class="sub">' + t.sub + '</div>' +
-    '<div class="spec">' +
-      t.specs.map(function(s){ return '<div><div class="sl">'+s.l+'</div><div class="sv">'+s.v+'</div></div>'; }).join('') +
-    '</div>' +
-    '<div class="rooms">' + t.rooms.map(function(r){ return '<span>'+r+'</span>'; }).join('') + '</div>' +
-    '<p class="tipo-note">' + t.note + '</p>';
-  if (tipoImg){
-    tipoImg.src = t.img;
-    tipoImg.alt = t.imgAlt;
-  }
-  if (tipoVcap){ tipoVcap.textContent = t.vcap; }
-}
-
-document.querySelectorAll('.js-tabs .tipo-tab').forEach(function(tab){
-  tab.addEventListener('click', function(){
-    document.querySelectorAll('.js-tabs .tipo-tab').forEach(function(t){ t.classList.remove('active'); });
-    tab.classList.add('active');
-    renderTipo(parseInt(tab.dataset.tipo, 10));
-  });
-});
-renderTipo(0);
-
-var tipoVisual = document.querySelector('.js-tipo-visual');
-if (tipoVisual){
-  tipoVisual.addEventListener('click', function(){
-    var t = TIPOS[currentTipo];
-    openLightboxSrc(tipoImg.currentSrc || tipoImg.src, t.imgAlt, t.vcap);
   });
 }

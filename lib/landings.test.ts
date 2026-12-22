@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { slugify, hrefForSlug, isLandingDir, slugParaLanding, LANDINGS_HTML } from './landings.ts';
 import { developmentsFallback } from './developments.ts';
+import { SITE } from './site.ts';
 
 /* ---------- slugify ---------- */
 // acentos viram ASCII (é o que faz "Maxx Santa Ângela" bater com app/maxx-santa-angela)
@@ -188,6 +189,28 @@ for (const { name, img } of developmentsFallback) {
     img.startsWith('/') && existsSync(join(process.cwd(), 'public', decodeURI(img))),
     `${name} aponta a foto do card para ${img}, que não existe em public/`,
   );
+}
+
+/* ---------- o WhatsApp das páginas é o da Lotus ---------- */
+// O Mistral e o Epic ficaram no ar com o número de exemplo do modelo
+// (5511900000000): a página parecia certa, e todo botão e formulário abria uma
+// conversa com ninguém. Corrigido em 22/12/2026. Nas estáticas o número pode
+// estar no HTML ou num script de midia/, por isso a busca é nos dois.
+const WHATSAPP_DA_LOTUS = SITE.telefone.replace(/\D/g, '');
+
+const arquivosComTelefone = [
+  ...LANDINGS_HTML.flatMap((slug) => {
+    const midia = join('public', slug, 'midia');
+    const scripts = existsSync(midia) ? readdirSync(midia).filter((nome) => nome.endsWith('.js')) : [];
+    return [join('public', slug, 'index.html'), ...scripts.map((nome) => join(midia, nome))];
+  }),
+  ...readdirSync('components').filter((nome) => nome.endsWith('.tsx')).map((nome) => join('components', nome)),
+];
+
+for (const arquivo of arquivosComTelefone) {
+  for (const [numero] of readFileSync(arquivo, 'utf8').matchAll(/\b55\d{10,11}\b/g)) {
+    assert.equal(numero, WHATSAPP_DA_LOTUS, `${arquivo} usa o WhatsApp ${numero}, que não é o da Lotus`);
+  }
 }
 
 console.log(
