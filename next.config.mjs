@@ -134,6 +134,7 @@ const nextConfig = {
       { source: '/auten-serrah', destination: '/landing-estatica/auten-serrah' },
       { source: '/terria-by-rodrigo-faro', destination: '/landing-estatica/terria-by-rodrigo-faro' },
       { source: '/vinhas-da-invernada', destination: '/landing-estatica/vinhas-da-invernada' },
+      { source: '/reserva-dos-lagos', destination: '/landing-estatica/reserva-dos-lagos' },
     ];
   },
 };

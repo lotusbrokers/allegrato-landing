@@ -62,6 +62,12 @@ export const developmentsFallback: DevelopmentCard[] = [
   // preço. Nem a página nem a tabela dizem a construtora: fica o genérico, que
   // não gera página em /construtoras.
   { name: 'Vinhas da Invernada', location: 'Fazenda São Simão · Cabreúva', stage: 'Pré-lançamento', builder: 'Construtora', specs: 'Lotes de 20 a 35 mil m² com vinha privativa', price: 'Consultar valor', exclusive: false, img: '/vinhas-da-invernada/midia/6fa4e326bb914696.webp', href: '/vinhas-da-invernada' },
+  // Reserva dos Lagos (landing publicada em 22/12/2026), também sem linha na
+  // Dashboard. "Entregue" porque as obras terminaram e o TVO saiu, como no Portal
+  // dos Lagos. A realização é da Capital Empreendimentos e Participações, dita no
+  // rodapé da landing; aqui fica o genérico, porque o nome criaria uma página em
+  // /construtoras com um empreendimento só e sem texto próprio.
+  { name: 'Reserva dos Lagos', location: 'Jardim Currupira · Jundiaí', stage: 'Entregue', builder: 'Construtora', specs: 'Lotes a partir de 150 m² · obras concluídas', price: 'Consultar valor', exclusive: false, img: '/reserva-dos-lagos/midia/dbd98aaf13769a68.webp', href: '/reserva-dos-lagos' },
   { name: 'Vigóre', location: 'Colônia · Jundiaí', stage: 'Em obras', builder: 'Santa Angela', specs: '2 dorms · 53–54 m² · lazer completo', price: 'Consultar valor', exclusive: false, img: '/vigore/a18.jpg', href: '/vigore' },
   { name: 'Vistta Castanho', location: 'Castanho · Jundiaí', stage: 'Lançamento', builder: 'Construtora', specs: 'Loteamento fechado', price: 'Consultar valor', exclusive: false, img: '/vistta-castanho/a007.jpg', href: '/vistta-castanho' },
   { name: 'Doppio Jundiaí', location: 'Campos Elísios · Jundiaí', stage: 'Lançamento', builder: 'Alto padrão', specs: '156–442 m² · alto padrão', price: 'Consultar valor', exclusive: false, img: '/vivarte/a003.jpg', href: '/doppio-jundiai' },

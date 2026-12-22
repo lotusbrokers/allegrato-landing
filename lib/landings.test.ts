@@ -177,6 +177,19 @@ for (const slug of fallbackSlugs) {
   );
 }
 
+/* ---------- a foto do card existe ---------- */
+// Caminho errado não quebra a página: o card sai sem foto, em silêncio. Foi
+// quase o que aconteceu com o Reserva dos Lagos em 22/12/2026, quando o terminal
+// trocou "/reserva-dos-lagos/…" por "C:/Program Files/…". As fotos que moram
+// fora do site (https://) ficam de fora desta conferência.
+for (const { name, img } of developmentsFallback) {
+  if (!img || img.startsWith('https://')) continue;
+  assert.ok(
+    img.startsWith('/') && existsSync(join(process.cwd(), 'public', decodeURI(img))),
+    `${name} aponta a foto do card para ${img}, que não existe em public/`,
+  );
+}
+
 console.log(
   `ok — ${landings.length} landings em app/ + ${LANDINGS_HTML.length} estáticas, todas linkáveis`,
 );

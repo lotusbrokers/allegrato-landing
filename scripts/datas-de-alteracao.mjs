@@ -70,6 +70,7 @@ const LANDINGS_HTML = [
   'auten-serrah',
   'terria-by-rodrigo-faro',
   'vinhas-da-invernada',
+  'reserva-dos-lagos',
 ];
 
 // Componentes de moldura, presentes em dezenas de páginas: um ajuste no
