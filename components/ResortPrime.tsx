@@ -14,7 +14,7 @@
  */
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { sendLead } from '@/lib/lead';
+import { digitosComDdd, sendLead } from '@/lib/lead';
 
 export default function ResortPrime({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,8 +95,8 @@ export default function ResortPrime({ outrosLancamentos }: { outrosLancamentos?:
     );
 
     /* ---------- Phone mask (BR) ---------- */
-    function maskPhone(v: string) {
-      v = v.replace(/\D/g, '').slice(0, 11);
+    function maskPhone(raw: string) {
+      const v = digitosComDdd(raw);
       if (v.length <= 2) return v.length ? '(' + v : v;
       if (v.length <= 6) return '(' + v.slice(0, 2) + ') ' + v.slice(2);
       if (v.length <= 10)

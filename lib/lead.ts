@@ -68,6 +68,19 @@ export function toE164(raw: string): string {
 }
 
 /**
+ * Dígitos de um telefone com DDD, sem o código do país: é o que as máscaras das
+ * landings mostram no campo. O preenchimento automático do celular costuma
+ * trazer o número com +55, e cortar em 11 dígitos sem tirar o código fazia
+ * "+55 11 91234-5678" virar "(55) 11912-3456".
+ *
+ * O 55 só sai quando sobram 10 dígitos ou mais: ele também é DDD, no Rio Grande
+ * do Sul.
+ */
+export function digitosComDdd(raw: string): string {
+  return raw.replace(/\D/g, '').replace(/^55(?=\d{10})/, '').slice(0, 11);
+}
+
+/**
  * Chave natural de deduplicação: "portal:<source>:<telefone ou nome>".
  *
  * Determinística e sem estado, então a mesma pessoa preenchendo o mesmo

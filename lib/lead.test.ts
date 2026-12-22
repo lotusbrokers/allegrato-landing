@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { toE164, leadId, buildLeadPayload, consentimentoValido, leadDoPortal } from './lead.ts';
+import { toE164, digitosComDdd, leadId, buildLeadPayload, consentimentoValido, leadDoPortal } from './lead.ts';
 
 /* ---------- toE164 ---------- */
 // celular com DDD, com máscara
@@ -15,6 +15,18 @@ assert.equal(toE164(''), '');
 assert.equal(toE164('99999'), '99999');
 // landline com código do país (12 dígitos)
 assert.equal(toE164('+55 11 3333-4444'), '+551133334444');
+
+/* ---------- digitosComDdd ---------- */
+// o preenchimento automático do celular põe o +55 na frente
+assert.equal(digitosComDdd('+55 11 91234-5678'), '11912345678');
+assert.equal(digitosComDdd('+55 11 3333-4444'), '1133334444');
+assert.equal(digitosComDdd('(11) 91234-5678'), '11912345678');
+// 55 também é DDD: sem o código do país na frente, ele fica
+assert.equal(digitosComDdd('(55) 99123-4567'), '55991234567');
+assert.equal(digitosComDdd('+55 55 99123-4567'), '55991234567');
+// número pela metade e dígito a mais
+assert.equal(digitosComDdd('(11) 912'), '11912');
+assert.equal(digitosComDdd('(11) 91234-56789'), '11912345678');
 
 /* ---------- leadId ---------- */
 // determinístico: mesma entrada, mesmo id em chamadas separadas

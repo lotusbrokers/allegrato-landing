@@ -16,7 +16,7 @@
  */
 
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
-import { sendLead } from '@/lib/lead';
+import { digitosComDdd, sendLead } from '@/lib/lead';
 
 /* ------------------------------------------------------------------ */
 /* Constantes (valores exatos do a006.js)                             */
@@ -261,9 +261,9 @@ export default function Manawa({ outrosLancamentos }: { outrosLancamentos?: Reac
     setLbCur((cur) => (cur + d + LB_ITEMS.length) % LB_ITEMS.length);
   }
 
-  /* Máscara de telefone BR (igual ao a006.js). */
+  /* Máscara de telefone BR. */
   function onTelInput(e: React.ChangeEvent<HTMLInputElement>) {
-    const v = e.target.value.replace(/\D/g, '').slice(0, 11);
+    const v = digitosComDdd(e.target.value);
     let out = v;
     if (v.length > 6) out = '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
     else if (v.length > 2) out = '(' + v.slice(0, 2) + ') ' + v.slice(2);

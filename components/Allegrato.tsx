@@ -17,7 +17,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { parseStyle, useReveal, waHref } from '@/lib/dc-runtime';
-import { sendLead } from '@/lib/lead';
+import { digitosComDdd, sendLead } from '@/lib/lead';
 import CtaSimulacao from './CtaSimulacao';
 
 // TODO(Lotus): número de vendas real — o fonte marcava este como PLACEHOLDER.
@@ -29,9 +29,9 @@ const waDefault = waUrl();
 
 type LbItem = { src: string; cap: string };
 
-/** Máscara de telefone BR, idêntica à do fonte. */
+/** Máscara de telefone BR. */
 function maskFone(raw: string) {
-  const v = raw.replace(/\D/g, '').slice(0, 11);
+  const v = digitosComDdd(raw);
   if (v.length > 6) return `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
   if (v.length > 2) return `(${v.slice(0, 2)}) ${v.slice(2)}`;
   if (v.length > 0) return `(${v}`;
