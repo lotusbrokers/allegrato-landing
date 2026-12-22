@@ -85,15 +85,10 @@ export default async function CorretorPage({ params }: Params) {
     redirect('/lotus-corretores');
   }
 
-  // Os imóveis publicados que a pessoa captou. Banco fora do ar só tira a
-  // seção; a página continua de pé.
-  const [codigos, imoveis] = await Promise.all([
-    getCodigosDoCaptador(corretor.id),
-    getImoveisBusca().catch((e) => {
-      console.error('[lotus-corretores] imóveis indisponíveis:', e);
-      return [];
-    }),
-  ]);
+  // Os imóveis publicados que a pessoa captou. Com o banco fora, em produção
+  // getImoveisBusca lança e a página segue na versão anterior, com a seção
+  // (lib/falha-do-banco.ts).
+  const [codigos, imoveis] = await Promise.all([getCodigosDoCaptador(corretor.id), getImoveisBusca()]);
   const captados = new Set(codigos);
   const imoveisDoPerfil = imoveis.filter((im) => captados.has(im.codigo));
 

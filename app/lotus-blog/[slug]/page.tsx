@@ -159,22 +159,14 @@ const estaNoBloco = (sel: BairrosDoBloco, bairro: string, cidade: string) =>
  * Troca os blocos de imóveis e lançamentos pelo que está anunciado agora nos
  * bairros pedidos, na ordem em que os bairros foram escritos (o mais perto
  * primeiro): imóveis como lista de links, lançamentos como cartões com a foto
- * da vitrine (desde 04/11/2026). Sem anúncio, o bloco some; banco fora do ar
- * também só some com o bloco, sem derrubar o artigo.
+ * da vitrine (desde 04/11/2026). Sem anúncio, o bloco some. Com o banco fora
+ * do ar, em produção as duas leituras lançam, e o Next segue servindo a versão
+ * anterior do artigo, com os blocos (lib/falha-do-banco.ts).
  */
 async function comAnuncios(corpo: BlocoArtigo[]): Promise<BlocoArtigo[]> {
   const precisa = corpo.some((b) => typeof b !== 'string' && (b.imoveisNosBairros || b.lancamentosNosBairros));
   if (!precisa) return corpo;
-  const [imoveis, lancamentos] = await Promise.all([
-    getImoveisBusca().catch((e) => {
-      console.error('[blog] imóveis indisponíveis:', e);
-      return [];
-    }),
-    getLancamentosList().catch((e) => {
-      console.error('[blog] lançamentos indisponíveis:', e);
-      return [];
-    }),
-  ]);
+  const [imoveis, lancamentos] = await Promise.all([getImoveisBusca(), getLancamentosList()]);
   return corpo.flatMap((bloco): BlocoArtigo[] => {
     if (typeof bloco === 'string' || !(bloco.imoveisNosBairros || bloco.lancamentosNosBairros)) return [bloco];
     const links: LinkArtigo[] = [];

@@ -24,8 +24,14 @@ export const metadata: Metadata = {
 
 // Montada a cada visita (o ?lista= já exige): com o cache de uma hora da busca,
 // um imóvel recém-publicado e já favoritado apareceria aqui como "saiu do site".
+// Sem cache não há versão anterior para servir, e por isso o .catch: com o banco
+// fora, a página abre sem os imóveis em vez de dar erro.
 export default async function LotusFavoritosPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { lista, convite } = await searchParams;
   const compartilhados = lerCodigos(typeof lista === 'string' ? lista.split(',') : []);
-  return <LotusFavoritos imoveis={await getImoveisBusca()} compartilhados={compartilhados} convite={lerConvite(convite)} />;
+  const imoveis = await getImoveisBusca().catch((e) => {
+    console.error('[lotus-favoritos] imóveis indisponíveis:', e);
+    return [];
+  });
+  return <LotusFavoritos imoveis={imoveis} compartilhados={compartilhados} convite={lerConvite(convite)} />;
 }

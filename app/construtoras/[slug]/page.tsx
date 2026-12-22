@@ -54,7 +54,18 @@ const CAPA_EM_VERDE = {
   objectFit: 'cover', filter: 'grayscale(1)', opacity: 0.3,
 } as const;
 
-/** As construtoras vêm do banco, então a lista de rotas também. */
+/**
+ * As construtoras vêm do banco, então a lista de rotas também.
+ *
+ * Sem `.catch` de propósito. Com o Supabase fora, getLancamentosList lança em
+ * produção (lib/falha-do-banco.ts) e o Next segue servindo a página anterior.
+ * Engolindo o erro, a lista ficava só com as construtoras dos cards do código:
+ * as outras caíam no notFound() abaixo e o 404 ficava 1 h no cache (MRV, Trend
+ * Canadá, REM, Sebel, Manduca, Applausi e VVC, em 21/12/2026; as mesmas e a
+ * Auten, em 22/12). Quando o banco voltava, a página ainda passava mais 1 h com
+ * o título, o canonical e o `noindex` da página não encontrada: a regeneração
+ * lê o 404 da versão velha.
+ */
 async function todas() {
   const lancamentos = (await getLancamentosList()).filter(isListItemApresentavel);
   return comCuradasSemLancamento(agruparPorConstrutora(lancamentos), curadasSemLancamento());

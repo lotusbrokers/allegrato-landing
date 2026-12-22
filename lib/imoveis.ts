@@ -2,6 +2,7 @@ import { supabase, TENANT_ID } from './supabase';
 import { resumoDescricao } from './resumo-imovel';
 import { imovelDoGuia } from './bairros-taxonomia';
 import { formatValor } from './formatar-valor';
+import { tratarFalhaDoBanco } from './falha-do-banco';
 
 // Camada de dados dos IMÓVEIS do Portal.
 // Fonte: view pública portal_imoveis (Supabase, leitura anônima, RLS por
@@ -206,6 +207,12 @@ export function oportunidadesDaSemana(imoveis: ImovelBusca[], limite = 10): Imov
     .slice(0, limite);
 }
 
+// Falha do Supabase nas listas abaixo: no servidor de produção elas lançam, e a
+// página ISR segue com a versão anterior; no build e no dev, lista vazia
+// (lib/falha-do-banco.ts). Devolvendo vazio sempre, uma queda deixava a busca, as
+// páginas de cidade e a home 1 h no cache sem nenhum imóvel. Página montada a cada
+// visita não tem versão anterior para servir: nela, quem chama põe o .catch.
+
 /**
  * Imóveis de um condomínio, para a página dele.
  *
@@ -226,10 +233,7 @@ export async function getImoveisDoCondominio(
     .select(SELECT_FULL)
     .eq('tenant_id', TENANT_ID)
     .eq('condominio_id', condominioId);
-  if (error) {
-    console.error('[getImoveisDoCondominio] erro Supabase:', error.message);
-    return [];
-  }
+  if (error) return tratarFalhaDoBanco('getImoveisDoCondominio', error, []);
   return (data as unknown as ImovelRow[])
     .map((row, i) => toBusca(row, i))
     .filter((i) => i.img)
@@ -242,10 +246,7 @@ export async function getImoveisBusca(): Promise<ImovelBusca[]> {
     .from('portal_imoveis')
     .select(SELECT_FULL)
     .eq('tenant_id', TENANT_ID);
-  if (error) {
-    console.error('[getImoveisBusca] erro Supabase:', error.message);
-    return [];
-  }
+  if (error) return tratarFalhaDoBanco('getImoveisBusca', error, []);
   return (data as unknown as ImovelRow[]).map((row, i) => toBusca(row, i));
 }
 
@@ -307,10 +308,7 @@ export async function getImovelCodigosComData(): Promise<{ codigo: string; atual
     .from('portal_imoveis')
     .select('codigo_imovel, updated_at')
     .eq('tenant_id', TENANT_ID);
-  if (error) {
-    console.error('[getImovelCodigos] erro Supabase:', error.message);
-    return [];
-  }
+  if (error) return tratarFalhaDoBanco('getImovelCodigosComData', error, []);
   return (data as { codigo_imovel: string; updated_at: string | null }[]).map((r) => ({
     codigo: r.codigo_imovel,
     atualizadoEm: r.updated_at ?? null,
@@ -323,10 +321,7 @@ export async function getImoveisCards(excludeCodigo?: string): Promise<ImovelCar
     .from('portal_imoveis')
     .select('id, tenant_id, codigo_imovel, titulo, bairro, cidade, fotos, valor_venda, valor_locacao')
     .eq('tenant_id', TENANT_ID);
-  if (error) {
-    console.error('[getImoveisCards] erro Supabase:', error.message);
-    return [];
-  }
+  if (error) return tratarFalhaDoBanco('getImoveisCards', error, []);
   return (data as ImovelRow[])
     .filter((r) => r.codigo_imovel !== excludeCodigo)
     .map(toCard);

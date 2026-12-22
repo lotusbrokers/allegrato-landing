@@ -184,10 +184,12 @@ export default async function LotusImovelPage({ params }: Params) {
 
   // O condomínio e o captador vêm junto dos relacionados, sem somar uma ida ao
   // banco no tempo da página. getCondominio devolve null para condomínio não
-  // publicado ou se a leitura falhar; aí a seção do condomínio simplesmente não
-  // aparece. O captador sai no HTML em cache (o cartão não pisca nem consulta o
-  // banco por visita); sem ele, o cartão fica no genérico. Uma troca de
-  // captador aparece na próxima revalidação, em até 1h.
+  // publicado, e aí a seção do condomínio simplesmente não aparece; se a
+  // leitura falhar, em produção ele lança e a página segue na versão anterior,
+  // como em getImovelPublicado (lib/falha-do-banco.ts). O captador sai no HTML
+  // em cache (o cartão não pisca nem consulta o banco por visita); sem ele, o
+  // cartão fica no genérico. Uma troca de captador aparece na próxima
+  // revalidação, em até 1h.
   const [relacionados, condominio, captador, corretoresDoSite] = await Promise.all([
     getImoveisCards(codigo),
     imovel.condominio_id ? getCondominio(imovel.condominio_id) : null,

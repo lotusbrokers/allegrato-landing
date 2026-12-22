@@ -3,7 +3,7 @@ import { getImovelCodigosComData } from '@/lib/imoveis';
 import { getCondominiosCards, isCondominioApresentavel } from '@/lib/condominios';
 import { bairroSlugsIndexaveis } from '@/lib/bairros';
 import { landingSlugs } from '@/lib/landings';
-import { getLancamentosList, isListItemApresentavel, type LancamentoListItem } from '@/lib/lancamentos';
+import { getLancamentosList, isListItemApresentavel } from '@/lib/lancamentos';
 import { agruparPorConstrutora, comCuradasSemLancamento } from '@/lib/construtoras-paginas';
 import { curadasSemLancamento } from '@/lib/construtoras-conteudo';
 import { POSTS, hrefDoArtigo } from '@/lib/blog-posts';
@@ -55,29 +55,18 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.lotusbrokers.com.b
 type Frequencia = MetadataRoute.Sitemap[number]['changeFrequency'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Falha de banco não pode derrubar o sitemap inteiro: sem imóveis ele ainda
-  // declara as páginas fixas e as landings, que é melhor do que erro 500.
+  // Imóveis, condomínios e lançamentos ficam sem .catch: com o Supabase fora eles
+  // lançam em produção (lib/falha-do-banco.ts), e o Next segue servindo o sitemap
+  // anterior, inteiro. Engolindo o erro, as páginas deles e as de construtora
+  // saíam do sitemap por 1 h.
   const [codigos, condominios, lancamentos, corretores] = await Promise.all([
-    getImovelCodigosComData().catch((e) => {
-      console.error('[sitemap] imóveis indisponíveis:', e);
-      return [] as { codigo: string; atualizadoEm: string | null }[];
-    }),
+    getImovelCodigosComData(),
     // Os MESMOS cards do índice, e não todos os cadastros: o sitemap só pode
     // anunciar condomínio que a listagem mostra. Cadastro sem foto e sem
     // descrição não entra na página nem aqui — sitemap apontando para página
     // que o site não linka é o que vira "descoberta, não indexada".
-    getCondominiosCards()
-      .then((cs) => cs.filter(isCondominioApresentavel))
-      .catch((e) => {
-        console.error('[sitemap] condomínios indisponíveis:', e);
-        return [];
-      }),
-    // Sem lançamentos as páginas de construtora ficam só com as curadas, como
-    // já acontece com imóveis e condomínios.
-    getLancamentosList().catch((e) => {
-      console.error('[sitemap] lançamentos indisponíveis:', e);
-      return [] as LancamentoListItem[];
-    }),
+    getCondominiosCards().then((cs) => cs.filter(isCondominioApresentavel)),
+    getLancamentosList(),
     // Os mesmos corretores da listagem: só quem está no site tem página.
     getBrokers()
       .then((cs) => cs.filter(estaNoSite))

@@ -34,11 +34,9 @@ export default async function LotusBairroIndexPage() {
 
   // Quantos imóveis cada guia lista, pelo mesmo critério da página do guia
   // (auditoria do site de 13/11/2026: "Índice mostra quantos imóveis há por
-  // bairro"). Banco fora do ar só tira a contagem; o índice continua de pé.
-  const imoveis = await getImoveisBusca().catch((e) => {
-    console.error('[lotus-bairro] imóveis indisponíveis:', e);
-    return [];
-  });
+  // bairro"). Com o banco fora, em produção a leitura lança e o índice segue na
+  // versão anterior, com as contagens (lib/falha-do-banco.ts).
+  const imoveis = await getImoveisBusca();
   const contagens = Object.fromEntries(bairros.map((b) => [b.slug, imoveis.filter((im) => imovelDoGuia(im, b)).length]));
 
   // JSON-LD: coleção de guias de bairro (lista dos itens reais).

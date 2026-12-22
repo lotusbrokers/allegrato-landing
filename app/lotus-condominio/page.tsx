@@ -38,9 +38,10 @@ export const metadata: Metadata = {
 };
 
 export default async function LotusCondominioIndex() {
-  // Falha do banco não pode derrubar a rota: getCondominiosCards já loga e
-  // devolve lista vazia, e a página cai no estado vazio — que convida a falar
-  // com um especialista em vez de mostrar tela em branco ou inventar dados.
+  // Com o Supabase fora, a leitura lança em produção e o índice segue na versão
+  // anterior (lib/falha-do-banco.ts). Lista vazia (nenhum cadastro, ou build e
+  // dev sem banco) cai no estado vazio — que convida a falar com um
+  // especialista em vez de mostrar tela em branco ou inventar dados.
   const cards = await getCondominiosCards();
 
   // Mesma regra do resto do site: entra quem tem o que mostrar. Ordem

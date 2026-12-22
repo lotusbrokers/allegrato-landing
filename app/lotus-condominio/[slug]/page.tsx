@@ -11,7 +11,7 @@ import {
   isCondominioApresentavel,
 } from '@/lib/condominios';
 import { getImoveisDoCondominio } from '@/lib/imoveis';
-import { getLancamentosList, isListItemApresentavel, type LancamentoListItem } from '@/lib/lancamentos';
+import { getLancamentosList, isListItemApresentavel } from '@/lib/lancamentos';
 import { descricaoComDados, descricaoDoCondominio, tituloDoCondominio } from '@/lib/metadados-condominio';
 import { nomeNaPagina } from '@/lib/nome-do-condominio';
 import { comodidadesParaABusca } from '@/lib/comodidades-condominio';
@@ -251,17 +251,18 @@ export default async function LotusCondominioPage({ params }: Params) {
   if (principal) redirect(`/lotus-condominio/${principal}`);
   const { cond, redirecionarPara } = await resolver(slug);
   if (redirecionarPara) permanentRedirect(redirecionarPara);
+  // null é condomínio que não existe: com o Supabase fora, a leitura lança antes
+  // (lib/condominios.ts), e a queda não vira 404 guardado no cache.
   if (!cond) notFound();
 
-  // Em paralelo: os três dependem só do que já temos em mãos. Os lançamentos
-  // falham sozinhos — sem eles a seção de semelhantes mostra só condomínios.
+  // Em paralelo: os três dependem só do que já temos em mãos. Nenhum tem
+  // .catch: com o Supabase fora eles lançam em produção, e o Next segue servindo
+  // a versão anterior da página, com as três seções (lib/falha-do-banco.ts).
+  // Engolindo o erro, ficava 1 h sem elas.
   const [todosRelacionados, imoveis, lancamentosTodos] = await Promise.all([
     getCondominiosCards(cond.id),
     getImoveisDoCondominio(cond.id),
-    getLancamentosList().catch((e) => {
-      console.error('[condominio] lançamentos indisponíveis:', e);
-      return [] as LancamentoListItem[];
-    }),
+    getLancamentosList(),
   ]);
 
   // Semelhantes DE PERTO: mesmo bairro na frente, depois mesma cidade. Sem isso

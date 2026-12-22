@@ -163,19 +163,16 @@ function comDestaquesNaFrente(lista: DevelopmentCard[]): DevelopmentCard[] {
 export default async function LotusHomePage() {
   // Fonte = SÓ o banco (Supabase). Sem mock de fallback: a home mostra
   // exclusivamente os lançamentos apresentáveis (foto + localização) da view
-  // portal_lancamentos. Se vier vazio (banco sem dados / falha), passa undefined
-  // e o componente cai no seu fallback interno — rede de segurança contra página
+  // portal_lancamentos. Se vier vazio (banco sem dados), passa undefined e o
+  // componente cai no seu fallback interno — rede de segurança contra página
   // vazia, não completa a lista com mock.
-  // A falha dos condomínios não pode derrubar a home: sem eles a vitrine some
-  // e o resto da página continua. Lançamentos e imóveis já se protegem nas
-  // suas próprias camadas.
+  // A falha de qualquer uma das três leituras, em produção, lança: a home segue
+  // na versão anterior em vez de guardar uma vitrine sem o banco
+  // (lib/falha-do-banco.ts). Sem .catch aqui.
   const [cards, imoveis, condominiosTodos] = await Promise.all([
     getLancamentos(),
     getImoveisBusca(),
-    getCondominiosCards().catch((e) => {
-      console.error('[home] condomínios indisponíveis:', e);
-      return [];
-    }),
+    getCondominiosCards(),
   ]);
   const apresentaveis = comDestaquesNaFrente(
     cards.filter(isApresentavel).map(toDevelopment).map(comCapaDaHome),

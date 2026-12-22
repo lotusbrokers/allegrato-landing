@@ -4,6 +4,7 @@ import { developmentsFallback, type DevelopmentCard } from './developments';
 import { construtoraDoEmpreendimento, mapaDeConstrutoras } from './construtoras';
 import { corrigirCadastro } from './correcoes-cadastro';
 import { SEM_PRECO, semPrecoSobConsulta } from './preco-sob-consulta';
+import { tratarFalhaDoBanco } from './falha-do-banco';
 
 // Reexportados por compatibilidade: a descoberta das landings mora em landings.ts
 // (ver o comentário de lá), mas `toCard`/`toListItem` continuam sendo o ponto de
@@ -183,9 +184,11 @@ async function fetchRows(): Promise<LancamentoRow[]> {
     .eq('tenant_id', TENANT_ID);
 
   if (error) {
-    // ponytail: não derruba a página se o Supabase falhar; loga e devolve vazio.
-    console.error('[lancamentos] erro Supabase:', error.message);
-    return [];
+    // Em produção a falha sobe: a página ISR segue com a versão anterior em
+    // vez de guardar a vitrine sem o banco (lib/falha-do-banco.ts). No build e
+    // no dev, lista vazia, e a vitrine cai nos cards do código
+    // (landingsForaDoBanco).
+    return tratarFalhaDoBanco('lancamentos', error, []);
   }
   return data as LancamentoRow[];
 }
@@ -441,9 +444,10 @@ export async function getLancamentosRows(): Promise<LancamentoRow[]> {
  * do contrato do CRM). `nome` sai exatamente como cadastrado no dash, que é
  * como o outro lado casa o lead com o empreendimento.
  *
- * null = landing sem linha no banco (ou Supabase fora — fetchRows já degrada
- * para lista vazia). Nunca inventar id/nome aqui: lead marcado errado some da
- * fila do time certo; sem id ele só segue sem o vínculo.
+ * null = landing sem linha no banco. Com o Supabase fora, lança em produção
+ * (fetchRows) e o /api/lead segue sem o vínculo; no build e no dev, null.
+ * Nunca inventar id/nome aqui: lead marcado errado some da fila do time
+ * certo; sem id ele só segue sem o vínculo.
  */
 export async function getLancamentoParaLead(
   slug: string,

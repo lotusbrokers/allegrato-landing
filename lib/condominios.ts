@@ -2,6 +2,7 @@ import { supabase, TENANT_ID } from './supabase';
 import { slugCondominio } from './slug-condominio';
 import { principalDoRepetido } from './condominios-repetidos';
 import { textoSemMarkdown } from './texto-sem-markdown';
+import { tratarFalhaDoBanco } from './falha-do-banco';
 
 // Camada de dados dos CONDOMÍNIOS do Portal.
 // Fonte: view pública portal_condominios (Supabase, leitura anônima, RLS por
@@ -145,6 +146,11 @@ const SELECT_FULL =
   // infra_* usadas nos itens de lazer/estrutura da página
   'infra_piscina, infra_academia, infra_playground, infra_salao_festas, infra_churrasqueira, infra_quadra_poliesportiva, infra_portaria_24h, infra_espaco_gourmet, infra_brinquedoteca, infra_sauna_seca, infra_salao_jogos, infra_bicicletario, infra_espaco_pet, infra_wifi';
 
+// Falha do Supabase nas leituras abaixo: no servidor de produção elas lançam, e a
+// página ISR segue com a versão anterior; no build e no dev, vazio ou null
+// (lib/falha-do-banco.ts). Devolvendo vazio sempre, uma queda fazia a página do
+// condomínio cair no notFound() e ficar 1 h em 404 no cache.
+
 // Um condomínio por id. A rota entra por slug e chega aqui via getCondominioPorSlug;
 // o UUID antigo da URL também cai direto aqui antes de redirecionar.
 export async function getCondominio(id: string): Promise<CondominioRow | null> {
@@ -155,10 +161,7 @@ export async function getCondominio(id: string): Promise<CondominioRow | null> {
     .eq('id', id)
     .maybeSingle();
 
-  if (error) {
-    console.error('[getCondominio] erro Supabase:', error.message);
-    return null;
-  }
+  if (error) return tratarFalhaDoBanco('getCondominio', error, null);
   return (data as unknown as CondominioRow) ?? null;
 }
 
@@ -169,10 +172,7 @@ export async function getCondominioIds(): Promise<string[]> {
     .from('portal_condominios')
     .select('id')
     .eq('tenant_id', TENANT_ID);
-  if (error) {
-    console.error('[getCondominioIds] erro Supabase:', error.message);
-    return [];
-  }
+  if (error) return tratarFalhaDoBanco('getCondominioIds', error, []);
   return (data as { id: string }[]).map((r) => r.id);
 }
 
@@ -187,10 +187,7 @@ export async function getCondominioSlugs(): Promise<{ id: string; slug: string }
     .from('portal_condominios')
     .select('id, nome')
     .eq('tenant_id', TENANT_ID);
-  if (error) {
-    console.error('[getCondominioSlugs] erro Supabase:', error.message);
-    return [];
-  }
+  if (error) return tratarFalhaDoBanco('getCondominioSlugs', error, []);
   return (data as { id: string; nome: string }[])
     .map((r) => ({ id: r.id, slug: slugCondominio(r.nome) }))
     // Ordem estável por id: com slugs iguais, o vencedor é sempre o mesmo entre
@@ -205,6 +202,9 @@ export async function getCondominioSlugs(): Promise<{ id: string; slug: string }
  * serve para achar o id; a segunda traz a ficha completa daquele um. Puxar
  * SELECT_FULL de todos — são ~100 colunas infra_* — para depois descartar 48
  * seria muito mais caro do que o par de idas.
+ *
+ * null é condomínio que não existe (ou não está publicado). Banco fora, em
+ * produção, lança antes: queda não pode virar 404.
  */
 export async function getCondominioPorSlug(slug: string): Promise<CondominioRow | null> {
   const alvo = (await getCondominioSlugs()).find((c) => c.slug === slug);
@@ -228,10 +228,7 @@ export async function getCondominiosCards(excludeId?: string): Promise<Condomini
     .from('portal_condominios')
     .select('id, nome, bairro, cidade, logradouro, numero, cep, fotos, descricao_site, updated_at')
     .eq('tenant_id', TENANT_ID);
-  if (error) {
-    console.error('[getCondominiosCards] erro Supabase:', error.message);
-    return [];
-  }
+  if (error) return tratarFalhaDoBanco('getCondominiosCards', error, []);
   const cards = (data as CondominioRow[]).map(toCard);
   const publicados = new Set(cards.map((c) => c.slug));
   return cards.filter((c) => c.id !== excludeId && !principalDoRepetido(c.slug, publicados));

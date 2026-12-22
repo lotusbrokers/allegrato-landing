@@ -6,7 +6,7 @@ import { nomesDoBairro } from '@/lib/bairros-taxonomia';
 import { getImoveisPorBairro } from '@/lib/imoveis';
 import { getLancamentosList, isListItemApresentavel } from '@/lib/lancamentos';
 import { agruparPorConstrutora } from '@/lib/construtoras-paginas';
-import { getCondominiosCards, isCondominioApresentavel, type CondominioCard } from '@/lib/condominios';
+import { getCondominiosCards, isCondominioApresentavel } from '@/lib/condominios';
 import { recortesDaCidade } from '@/lib/recortes-busca';
 import { POSTS, hrefDoArtigo } from '@/lib/blog-posts';
 import { publicados } from '@/lib/blog-agenda';
@@ -98,8 +98,9 @@ function buildJsonLd(bairro: Bairro, slug: string) {
  * Lançamentos com página própria cujo bairro, no cadastro (já corrigido por
  * lib/correcoes-cadastro), é o deste guia. Até 16/10/2026 nenhum guia apontava
  * para os lançamentos do bairro, e as landings, que são as páginas que vendem,
- * não recebiam link dos guias. Banco fora do ar não derruba o guia: a seção
- * só não aparece.
+ * não recebiam link dos guias. Sem `.catch`: com o Supabase fora, a leitura
+ * lança em produção e o Next segue servindo o guia anterior, com a seção
+ * (lib/falha-do-banco.ts). Engolindo o erro, o guia ficava 1 h sem ela.
  *
  * Desde 06/11/2026 a construtora de cada um aponta para a página dela em
  * /construtoras, que até então só recebia link do índice e ficava em
@@ -107,10 +108,7 @@ function buildJsonLd(bairro: Bairro, slug: string) {
  * sitemap (agruparPorConstrutora), então o link só sai quando a página existe.
  */
 async function lancamentosDoBairro(slug: string) {
-  const lista = await getLancamentosList().catch((e) => {
-    console.error('[bairro] lançamentos indisponíveis:', e);
-    return [];
-  });
+  const lista = await getLancamentosList();
   const paginaDaConstrutora = new Map<(typeof lista)[number], { nome: string; href: string }>();
   for (const c of agruparPorConstrutora(lista.filter(isListItemApresentavel))) {
     for (const l of c.lancamentos) paginaDaConstrutora.set(l, { nome: c.nome, href: `/construtoras/${c.slug}` });
@@ -127,14 +125,12 @@ async function lancamentosDoBairro(slug: string) {
  * Condomínios do bairro com página própria: os mesmos do índice
  * /lotus-condominio e do sitemap (isCondominioApresentavel). Até 06/11/2026
  * essas páginas só recebiam link do índice e ficavam em "Detectada, mas não
- * indexada"; o guia do bairro é o lugar natural para elas. Banco fora do ar
- * não derruba o guia: a seção só não aparece.
+ * indexada"; o guia do bairro é o lugar natural para elas. Sem .catch: com o
+ * Supabase fora a leitura lança em produção, e o guia segue na versão anterior,
+ * com a seção (lib/falha-do-banco.ts). Engolindo o erro, ficava 1 h sem ela.
  */
 async function condominiosDoBairro(slug: string) {
-  const lista = await getCondominiosCards().catch((e) => {
-    console.error('[bairro] condomínios indisponíveis:', e);
-    return [] as CondominioCard[];
-  });
+  const lista = await getCondominiosCards();
   return lista
     .filter((c) => isCondominioApresentavel(c) && guiaDoBairro(c.bairro, c.cidade)?.slug === slug)
     .map((c) => ({ nome: c.nome, href: `/lotus-condominio/${c.slug}` }))
