@@ -8,6 +8,8 @@
   --verde-medio: #174c31;
   --ouro: #d9b36a;
   --ouro-escuro: #a77a2e;
+  /* O dourado do arquivo, mais escuro: no texto pequeno o contraste era de 2,9. */
+  --ouro-texto: #7d5c23;
   --bege: #e4e0cf;
   --creme: #f4f1e6;
   --linha: #8e9a88;
@@ -59,7 +61,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ouro-escuro);
+  color: var(--ouro-texto);
 }
 
 .escura .rotulo {
@@ -302,7 +304,7 @@
 .erros span {
   font-family: var(--font-playfair), Georgia, serif;
   font-size: 18px;
-  color: var(--ouro-escuro);
+  color: var(--ouro-texto);
 }
 
 .erros h3,
