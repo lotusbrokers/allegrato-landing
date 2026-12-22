@@ -438,7 +438,10 @@ h2.disp strong{font-weight:500}
 .addr .f{color:var(--on-dark-mut);font-size:15px}
 .addr .hl{margin-top:24px;padding-top:22px;border-top:1px solid var(--line-d);font-family:var(--display);font-weight:300;font-size:19px;color:var(--on-dark);line-height:1.4}
 .addr .btn{margin-top:22px;width:100%}
-.map{border:1px solid var(--line);background:var(--paper-2);aspect-ratio:4/3;min-height:340px}
+/* Sem width e min-width, a altura mínima exigia, pela proporção 4/3, 453px de largura: no
+   celular a página ficava mais larga que a tela, e o botão do WhatsApp saía dela. */
+.lg2>*{min-width:0}
+.map{border:1px solid var(--line);background:var(--paper-2);width:100%;aspect-ratio:4/3;min-height:340px}
 .map iframe{width:100%;height:100%;border:0;display:block}
 .mnote{margin-top:18px;padding:18px 20px;background:var(--paper-2);font-size:14px;color:var(--tx-soft);line-height:1.55}
 .mnote strong{color:var(--tx)}
@@ -874,15 +877,15 @@ h2.disp strong{font-weight:500}
         <div class="fld"><label for="m2">Mensagem</label><textarea id="m2" name="msg" placeholder="Conte o que você procura (opcional)"></textarea></div>
         <label class="cons js-cons">
           <input type="checkbox" name="consentimento" required="">
-          <span>Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Edifício Trend, conforme a <a href="/lotus-privacidade" target="_top">Política de Privacidade da Lotus Brokers</a>. A Lotus Brokers é imobiliária autorizada a comercializar os empreendimentos da Trend Canadá.</span>
+          <span>Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Edifício Trend, conforme a <a href="/lotus-privacidade" target="_top">Política de Privacidade da Lotus Brokers</a>. A Lotus Brokers é imobiliária autorizada a comercializar os empreendimentos da Trend Canadá. Ao enviar, você será direcionado ao WhatsApp da Lotus Brokers.</span>
         </label>
         <button type="submit" class="btn btn-dark">Agendar atendimento</button>
       </form>
       <div class="ok js-ok">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-        <h4>Recebemos seus dados</h4>
-        <p>Um especialista da <strong>Lotus Brokers</strong> entrará em contato. Prefere agora?</p>
-        <a class="btn btn-dark js-wpp" href="#" data-msg="Olá! Acabei de preencher o formulário do Edifício Trend no site da Lotus Brokers.">Falar no WhatsApp</a>
+        <h4>Pronto!</h4>
+        <p>Abrimos o WhatsApp da <strong>Lotus Brokers</strong> com a sua mensagem escrita. É só enviar. Não abriu? Use o botão.</p>
+        <a class="btn btn-dark js-wpp" href="#" data-msg="Olá! Acabei de preencher o formulário do Edifício Trend no site da Lotus Brokers.">Abrir o WhatsApp</a>
       </div>
       <p class="or">ou chame direto no <a class="js-wpp" style="font-weight:600" href="#" data-msg="Olá! Quero falar sobre o Edifício Trend.">WhatsApp →</a></p>
     </div>
@@ -1318,7 +1321,7 @@ h2.disp strong{font-weight:500}
    estes scripts rodavam depois do DOMContentLoaded, quando a página era
    montada; continuam assim para o comportamento ficar idêntico. */
 (function () {
-  var fila = [{"src":"/edificio-trend/midia/f70d4cfcb956d486.js","attrs":{}}];
+  var fila = [{"src":"/edificio-trend/midia/5feb806c22a2cfe1.js","attrs":{}}];
   function proximo() {
     var item = fila.shift();
     if (!item) return;

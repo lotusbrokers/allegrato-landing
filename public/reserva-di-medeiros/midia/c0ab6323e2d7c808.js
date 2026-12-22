@@ -10,14 +10,12 @@ const CONFIG = {
   WPP: '5511926143393',
 
   empreendimento: 'Reserva di Medeiros',
-  imobiliaria: 'Lotus Brokers',
+  // Origem do contato no CRM: sempre "landing_" + o endereço da página. É por ela
+  // que o contato é ligado ao lançamento (app/api/lead/route.ts).
+  origem: 'landing_reserva-di-medeiros',
 
-  // Integração futura (CRM / API / Webhook). Vazio = só fluxo de WhatsApp.
-  ENDPOINT: '',
-  METHOD: 'POST',
-
-  // Link da política de privacidade, quando houver.
-  PRIVACIDADE: ''
+  // Link da política de privacidade.
+  PRIVACIDADE: '/lotus-privacidade'
 };
 
 /* ---------- WhatsApp ---------- */
@@ -61,7 +59,9 @@ requestAnimationFrame(function(){ var h = document.getElementById('hero'); if (h
 /* ---------- Máscara de telefone ---------- */
 document.querySelectorAll('input[name="tel"]').forEach(function(inp){
   inp.addEventListener('input', function(){
-    var v = inp.value.replace(/\D/g, '').slice(0, 11);
+    // O preenchimento automático do celular costuma trazer o número com +55. Sem
+    // tirar o 55, o corte em 11 dígitos deixava um telefone errado.
+    var v = inp.value.replace(/\D/g, '').replace(/^55(?=\d{10})/, '').slice(0, 11);
     if (v.length > 6) inp.value = '(' + v.slice(0,2) + ') ' + v.slice(2, v.length > 10 ? 7 : 6) + '-' + v.slice(v.length > 10 ? 7 : 6);
     else if (v.length > 2) inp.value = '(' + v.slice(0,2) + ') ' + v.slice(2);
     else if (v.length > 0) inp.value = '(' + v;
@@ -101,30 +101,41 @@ document.querySelectorAll('.js-lead').forEach(function(form){
     e.preventDefault();
     if (!validate(form)) return;
     var fd = new FormData(form);
-    var data = {
-      nome:(fd.get('nome')||'').toString().trim(),
-      email:(fd.get('email')||'').toString().trim(),
-      tel:(fd.get('tel')||'').toString().trim(),
-      tipo:(fd.get('tipo')||'').toString().trim(),
-      msg:(fd.get('msg')||'').toString().trim(),
-      consent:!!fd.get('consent'),
-      empreendimento:CONFIG.empreendimento,
-      imobiliaria:CONFIG.imobiliaria,
-      origem:location.href,
-      enviadoEm:new Date().toISOString()
-    };
-    if (CONFIG.ENDPOINT){
-      try {
-        fetch(CONFIG.ENDPOINT, { method:CONFIG.METHOD, headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) }).catch(function(){});
-      } catch(err){}
-    }
-    try { if (window.dataLayer) window.dataLayer.push({ event:'lead_medeiros', lead:data }); } catch(err){}
-    try { if (window.fbq) window.fbq('track','Lead'); } catch(err){}
+    var campo = function(nome){ return (fd.get(nome) || '').toString().trim(); };
+    var data = { nome: campo('nome'), email: campo('email'), tel: campo('tel'), tipo: campo('tipo'), msg: campo('msg') };
+
+    // Grava o contato no CRM. Sem esperar a resposta: o WhatsApp precisa abrir no
+    // mesmo clique, senão o navegador bloqueia a aba. keepalive termina o envio
+    // mesmo se a pessoa fechar a página.
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        name: data.nome,
+        email: data.email,
+        phone: data.tel,
+        source: CONFIG.origem,
+        interest: CONFIG.empreendimento,
+        message: [data.tipo && 'Interesse: ' + data.tipo + '.', data.msg].filter(Boolean).join(' '),
+        consent: fd.has('consentimento'),
+        consentAt: new Date().toISOString()
+      })
+    }).catch(function(){});
+
+    // Medição: só o nome do evento. Nome, telefone e e-mail ficam fora dela.
+    try { if (window.dataLayer) window.dataLayer.push({ event: 'lead_medeiros' }); } catch(err){}
+    try { if (window.fbq) window.fbq('track', 'Lead'); } catch(err){}
+
+    // WhatsApp da Lotus com a mensagem escrita. O botão da tela final leva ao mesmo
+    // lugar, para quando o navegador não abre a aba.
+    var link = wppLink(leadMsg(data));
+    window.open(link, '_blank', 'noopener');
 
     var card = form.closest('.lead') || form.closest('.fform');
     var ok = card ? card.querySelector('.js-ok') : null;
     var wpp = ok ? ok.querySelector('.js-wpp') : null;
-    if (wpp) wpp.setAttribute('href', wppLink(leadMsg(data)));
+    if (wpp) wpp.setAttribute('href', link);
     form.style.display = 'none';
     if (ok) ok.classList.add('show');
     var or = card ? card.querySelector('.or') : null;

@@ -619,7 +619,10 @@ h2.display{font-size:clamp(34px,5vw,58px)}
 .addr .full{color:#d5cbba;font-size:15px}
 .addr .hl{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-family:var(--display);font-style:italic;font-size:20px;color:#efe7d9}
 .addr .btn{margin-top:22px;width:100%;justify-content:center}
-.map-frame{border-radius:3px;overflow:hidden;border:1px solid var(--line);background:var(--sand);aspect-ratio:4/3;min-height:340px}
+/* Sem width e min-width, a altura mínima exigia, pela proporção 4/3, 453px de largura: no
+   celular a página ficava mais larga que a tela, e o botão do WhatsApp saía dela. */
+.loc-grid>*{min-width:0}
+.map-frame{border-radius:3px;overflow:hidden;border:1px solid var(--line);background:var(--sand);width:100%;aspect-ratio:4/3;min-height:340px}
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
 .poi-note{margin-top:20px;padding:18px 20px;background:var(--cream);border:1px solid var(--line);border-radius:3px;font-size:14px;color:var(--ink-soft);line-height:1.5}
 .poi-note strong{color:var(--ink)}
@@ -1087,15 +1090,15 @@ h2.display{font-size:clamp(34px,5vw,58px)}
         <div class="field"><label for="m2">Mensagem</label><textarea id="m2" name="msg" placeholder="Conte o que você procura (opcional)"></textarea></div>
         <label class="consent js-consent">
           <input type="checkbox" name="consentimento" required="">
-          <span>Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Serrah, conforme a <a href="/lotus-privacidade" target="_top">Política de Privacidade da Lotus Brokers</a>. A Lotus Brokers é imobiliária autorizada a comercializar os empreendimentos da Auten Incorporadora.</span>
+          <span>Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Serrah, conforme a <a href="/lotus-privacidade" target="_top">Política de Privacidade da Lotus Brokers</a>. A Lotus Brokers é imobiliária autorizada a comercializar os empreendimentos da Auten Incorporadora. Ao enviar, você será direcionado ao WhatsApp da Lotus Brokers.</span>
         </label>
         <button type="submit" class="btn btn-primary">Agendar atendimento</button>
       </form>
       <div class="form-ok js-ok">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-        <h4>Recebemos seus dados</h4>
-        <p>Um especialista da <strong>Lotus Brokers</strong> entrará em contato. Prefere agora?</p>
-        <a class="btn btn-primary js-wpp" href="#" data-msg="Olá! Acabei de preencher o formulário do Auten Serrah no site da Lotus Brokers.">Falar no WhatsApp</a>
+        <h4>Pronto!</h4>
+        <p>Abrimos o WhatsApp da <strong>Lotus Brokers</strong> com a sua mensagem escrita. É só enviar. Não abriu? Use o botão.</p>
+        <a class="btn btn-primary js-wpp" href="#" data-msg="Olá! Acabei de preencher o formulário do Auten Serrah no site da Lotus Brokers.">Abrir o WhatsApp</a>
       </div>
       <p class="or" style="text-align:center;color:var(--muted)">ou chame direto no <a class="js-wpp" style="font-weight:700" href="#" data-msg="Olá! Quero falar sobre o Auten Serrah.">WhatsApp →</a></p>
     </div>
@@ -1531,7 +1534,7 @@ h2.display{font-size:clamp(34px,5vw,58px)}
    estes scripts rodavam depois do DOMContentLoaded, quando a página era
    montada; continuam assim para o comportamento ficar idêntico. */
 (function () {
-  var fila = [{"src":"/auten-serrah/midia/0e9032afce45b7e1.js","attrs":{}}];
+  var fila = [{"src":"/auten-serrah/midia/887952699c84fa2a.js","attrs":{}}];
   function proximo() {
     var item = fila.shift();
     if (!item) return;

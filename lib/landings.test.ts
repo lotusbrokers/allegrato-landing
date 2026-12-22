@@ -198,18 +198,41 @@ for (const { name, img } of developmentsFallback) {
 // estar no HTML ou num script de midia/, por isso a busca é nos dois.
 const WHATSAPP_DA_LOTUS = SITE.telefone.replace(/\D/g, '');
 
+/** O HTML e os scripts de uma landing estática. */
+function arquivosDaEstatica(slug: string): string[] {
+  const midia = join('public', slug, 'midia');
+  const scripts = existsSync(midia) ? readdirSync(midia).filter((nome) => nome.endsWith('.js')) : [];
+  return [join('public', slug, 'index.html'), ...scripts.map((nome) => join(midia, nome))];
+}
+
 const arquivosComTelefone = [
-  ...LANDINGS_HTML.flatMap((slug) => {
-    const midia = join('public', slug, 'midia');
-    const scripts = existsSync(midia) ? readdirSync(midia).filter((nome) => nome.endsWith('.js')) : [];
-    return [join('public', slug, 'index.html'), ...scripts.map((nome) => join(midia, nome))];
-  }),
+  ...LANDINGS_HTML.flatMap(arquivosDaEstatica),
   ...readdirSync('components').filter((nome) => nome.endsWith('.tsx')).map((nome) => join('components', nome)),
 ];
 
 for (const arquivo of arquivosComTelefone) {
   for (const [numero] of readFileSync(arquivo, 'utf8').matchAll(/\b55\d{10,11}\b/g)) {
     assert.equal(numero, WHATSAPP_DA_LOTUS, `${arquivo} usa o WhatsApp ${numero}, que não é o da Lotus`);
+  }
+}
+
+/* ---------- formulário de landing estática leva o contato até a Lotus ---------- */
+// Auten Serrah, Edifício Trend e Reserva di Medeiros ficaram de 23/09 a
+// 22/12/2026 dizendo "Recebemos seus dados" sem mandar nada: o modelo vinha com
+// o envio desligado. Todo formulário abre o WhatsApp da Lotus ou grava o contato
+// pela rota /api/lead, e quem grava usa a origem da própria página, que é o que
+// liga o contato ao lançamento no CRM.
+for (const slug of LANDINGS_HTML) {
+  const codigo = arquivosDaEstatica(slug).map((arquivo) => readFileSync(arquivo, 'utf8')).join('\n');
+  if (/<form\b/.test(codigo)) {
+    assert.match(codigo, /window\.open\(|['"]\/api\/lead['"]/, `/${slug} tem um formulário que não manda nada`);
+  }
+  const origens = [...codigo.matchAll(/['"]landing_([a-z0-9-]+)['"]/g)].map(([, origem]) => origem);
+  if (/['"]\/api\/lead['"]/.test(codigo)) {
+    assert.ok(origens.length > 0, `/${slug} grava o contato sem dizer de que página ele veio`);
+  }
+  for (const origem of origens) {
+    assert.equal(origem, slug, `/${slug} grava o contato como se viesse de /${origem}`);
   }
 }
 
