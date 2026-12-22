@@ -12,6 +12,7 @@ import {
   construtoraPorSlugParecido,
 } from '@/lib/construtoras-paginas';
 import { conteudoDaConstrutora, curadasSemLancamento, logoClaroDaConstrutora } from '@/lib/construtoras-conteudo';
+import { getBairro } from '@/lib/bairros';
 import { IMAGEM_COMPARTILHAMENTO } from '@/lib/site';
 import { girar } from '@/lib/girar';
 import { imagemOtimizada } from '@/lib/imagem-otimizada';
@@ -31,6 +32,11 @@ export const revalidate = 3600;
 const AJUSTE = { width: 'auto', height: 'auto', display: 'block' } as const;
 const CAIXA_HERO = { maxHeight: 104, maxWidth: 320, ...AJUSTE } as const;
 const CAIXA_HERO_EMPILHADA = { maxHeight: 230, maxWidth: 170, ...AJUSTE } as const;
+
+/** Os parágrafos do "Sobre" e do "em Jundiaí". */
+const PARAGRAFO = {
+  fontSize: 16.5, color: '#3f6249', fontWeight: 300, lineHeight: 1.65, margin: '0 0 16px', maxWidth: 760,
+} as const;
 
 /** Texto que o leitor de tela e o buscador leem, sem aparecer (o padrão "sr-only"). */
 const FORA_DA_VISTA = {
@@ -87,7 +93,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     quantos > 0
       ? `${quantos} ${quantos === 1 ? 'empreendimento' : 'empreendimentos'} da ${c.nome}` +
         `${cidades ? ` em ${cidades}` : ''} com acompanhamento da Lotus Brokers. Veja plantas, condições e fale com um especialista.`
-      : `Conheça a ${c.nome}, construtora parceira da Lotus Brokers em Jundiaí e região: história, números e diferenciais.`;
+      : conteudoDaConstrutora(c.slug)?.emJundiai
+        ? `Conheça a ${c.nome}, construtora parceira da Lotus Brokers: história, diferenciais e o que ela constrói em Jundiaí.`
+        : `Conheça a ${c.nome}, construtora parceira da Lotus Brokers em Jundiaí e região: história, números e diferenciais.`;
 
   // "Lançamentos da X em Jundiaí": a busca de quem procura a construtora na
   // cidade (Radar C9, 12/11/2026). Sem lançamento, fica o nome com a região.
@@ -216,6 +224,7 @@ export default async function ConstrutoraPage({ params }: { params: Promise<{ sl
 
   const cidades = [...new Set(c.lancamentos.map((l) => l.city).filter(Boolean))];
   const sobre = conteudoDaConstrutora(c.slug);
+  const guiaDaObra = sobre?.emJundiai ? getBairro(sobre.emJundiai.guia) : undefined;
 
   // O banner enviado pela Lotus vence a capa emprestada de um empreendimento.
   const fundoDoHero = sobre?.banner ?? c.capa?.img ?? null;
@@ -350,7 +359,7 @@ export default async function ConstrutoraPage({ params }: { params: Promise<{ sl
               </h2>
 
               {sobre.paragrafos.map((t, i) => (
-                <p key={i} style={{ fontSize: 16.5, color: '#3f6249', fontWeight: 300, lineHeight: 1.65, margin: '0 0 16px', maxWidth: 760 }}>
+                <p key={i} style={PARAGRAFO}>
                   {t}
                 </p>
               ))}
@@ -407,10 +416,32 @@ export default async function ConstrutoraPage({ params }: { params: Promise<{ sl
               )}
 
               {sobre.paragrafosFinais?.map((t, i) => (
-                <p key={i} style={{ fontSize: 16.5, color: '#3f6249', fontWeight: 300, lineHeight: 1.65, margin: '0 0 16px', maxWidth: 760 }}>
+                <p key={i} style={PARAGRAFO}>
                   {t}
                 </p>
               ))}
+
+              {sobre.emJundiai && (
+                <>
+                  <h2 style={{ fontFamily: "'Fraunces',serif", fontWeight: 300, fontSize: 'clamp(26px,3.2vw,38px)', color: '#15241c', lineHeight: 1.1, margin: '48px 0 22px' }}>
+                    A {c.nome} em Jundiaí
+                  </h2>
+                  {sobre.emJundiai.paragrafos.map((t, i) => (
+                    <p key={i} style={PARAGRAFO}>
+                      {t}
+                    </p>
+                  ))}
+                  {guiaDaObra && (
+                    <Link
+                      href={`/lotus-bairro/${guiaDaObra.slug}`}
+                      target="_top"
+                      style={{ fontSize: 16.5, color: '#15241c', fontWeight: 500, textDecoration: 'underline' }}
+                    >
+                      Guia do bairro {guiaDaObra.nome}, em {guiaDaObra.cidade}
+                    </Link>
+                  )}
+                </>
+              )}
             </div>
           </section>
         )}

@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { conteudoDaConstrutora, slugsComConteudo } from './construtoras-conteudo.ts';
 import { slugify } from './landings.ts';
+import { bairroSlugsIndexaveis } from './bairros.ts';
 
 /**
  * O conteúdo é escrito à mão, então os erros possíveis são de digitação: um
@@ -80,5 +81,18 @@ test('os textos escritos pela Lotus têm de 250 a 350 palavras', () => {
     assert.ok(c, `${slug} precisa ter texto`);
     const total = palavras([...c.paragrafos, ...(c.paragrafosFinais ?? [])]);
     assert.ok(total >= 250 && total <= 350, `${slug}: ${total} palavras`);
+  }
+});
+
+test('o "em Jundiaí" fala de Jundiaí, tem data e leva a um guia que o Google pode mostrar', () => {
+  const comBloco = slugsComConteudo().filter((slug) => conteudoDaConstrutora(slug)!.emJundiai);
+  for (const slug of ['emccamp', 'grupo-zarin', 'vic-engenharia']) assert.ok(comBloco.includes(slug), slug);
+  for (const slug of comBloco) {
+    const { paragrafos, guia } = conteudoDaConstrutora(slug)!.emJundiai!;
+    const texto = paragrafos.join(' ');
+    assert.match(texto, /Jundiaí/, slug);
+    assert.match(texto, /\b20\d{2}\b/, `${slug}: a situação da obra muda; diga de quando é`);
+    assert.doesNotMatch(texto, /R\$/, `${slug}: preço não entra`);
+    assert.ok(bairroSlugsIndexaveis().includes(guia), `${slug}: guia "${guia}" não existe ou está fora do Google`);
   }
 });

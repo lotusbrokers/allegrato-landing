@@ -1828,7 +1828,9 @@ export const POSTS: Post[] = [
    *  - a tabela de valores, que ficou só com a compra, virou uma frase: o blog
    *    não desenha tabela;
    *  - links internos: "oportunidades imobiliárias disponíveis na região" leva
-   *    ao guia do Medeiros, e "Ermida" ao guia do Jardim Ermida;
+   *    ao guia do Medeiros, e "Ermida" ao guia do Jardim Ermida. Em 22/12/2026
+   *    a abertura ganhou também um link para o guia do Medeiros: o post responde
+   *    "vale a pena morar?" e o guia fica com "morar em Medeiros";
    *  - a lista de lançamentos do fim sai de lancamentosNosBairros (Medeiros,
    *    Jundiaí), e acompanha a vitrine sozinha;
    *  - a meta description sugerida virou `excerpt`. O título SEO sugerido não
@@ -1847,6 +1849,7 @@ export const POSTS: Post[] = [
       'Escolher onde morar vai muito além de encontrar um imóvel. É também escolher o estilo de vida que você deseja ter, a rotina que pretende construir e a praticidade que espera encontrar no dia a dia. Em Jundiaí, o bairro Medeiros reúne características que tornam essa escolha cada vez mais interessante.',
       'Localizado próximo à Serra do Japi e com acesso facilitado por importantes rodovias, Medeiros vem passando por um processo de expansão urbana, recebendo novos empreendimentos residenciais e atraindo pessoas que procuram um ambiente mais tranquilo, sem abrir mão da conexão com outros pontos da cidade.',
       'Com ruas predominantemente residenciais, condomínios fechados, casas térreas e sobrados, o bairro apresenta uma atmosfera acolhedora, cercada por áreas verdes e com boas perspectivas de desenvolvimento.',
+      'Já decidiu pelo bairro e quer ver o que está à venda? Vá direto ao [guia do bairro Medeiros, em Jundiaí](/lotus-bairro/medeiros), com os imóveis, os lançamentos e os condomínios de lá.',
       { titulo: 'Onde fica o bairro Medeiros em Jundiaí?' },
       'O Medeiros está localizado na região oeste de Jundiaí, às margens da Rodovia Dom Gabriel Paulino Bueno Couto e próximo à Rodovia Vice-Prefeito Hermenegildo Tonoli.',
       'Essa localização favorece o deslocamento para diferentes regiões da cidade e também para municípios vizinhos, como Itupeva.',
@@ -2032,6 +2035,9 @@ export const POSTS: Post[] = [
    *    R$ 2.912 por mês e soma R$ 1,22 milhão. Confere.
    *  - Sem fonte primária: "até quatro participantes" na composição de renda.
    *    Ficou como veio, com o "na maioria dos bancos" do próprio texto.
+   *  - Em 22/12/2026 entrou o aviso dos tetos e juros aprovados em 17/12, com
+   *    link para o post deles. Os números daqui seguem os de outubro até a
+   *    regulamentação sair, como no simulador (lib/simulador-financiamento.ts).
    *
    * Ajustes de forma:
    *  - os destaques em negrito no início de parágrafo viraram subtítulos;
@@ -2056,6 +2062,7 @@ export const POSTS: Post[] = [
       'É o programa federal operado principalmente pela Caixa, com juros menores e, nas faixas de menor renda, subsídio na entrada. Desde as mudanças que entraram em vigor em abril de 2026, o programa tem quatro faixas de renda familiar bruta mensal:',
       { itens: ['Faixa 1: até R$ 3.200', 'Faixa 2: até R$ 5.000', 'Faixa 3: até R$ 9.600', 'Faixa 4: até R$ 13.000'] },
       'O subsídio, que pode chegar a R$ 55 mil (R$ 65 mil na Região Norte), vale para as faixas 1 e 2 e depende de renda, cidade e valor do imóvel. As faixas 3 e 4 não têm subsídio: a vantagem delas são os juros abaixo dos praticados no mercado. Os tetos de valor do imóvel variam por faixa e pelo porte do município; segundo divulgação do setor, ficam em torno de R$ 210 mil a R$ 275 mil nas faixas 1 e 2, até R$ 400 mil na faixa 3 e até R$ 600 mil na faixa 4. O programa pode financiar até 90% do imóvel, e os juros partem de cerca de 4% ao ano nas faixas mais baixas.',
+      'Em 17 de dezembro de 2026, o Conselho Curador do FGTS aprovou tetos maiores para as faixas 1 e 2 e juros menores para parte das faixas 3 e 4. As condições novas dependem da regulamentação: veja [os novos limites e taxas de juros do Minha Casa, Minha Vida](/lotus-blog/minha-casa-minha-vida-novos-limites-taxas-de-juros).',
       { titulo: 'Financiamento comum (SBPE)', nivel: 3 },
       'Atende qualquer renda, mas cobra juros maiores e não tem subsídio. Na Caixa, financia até 80% do valor de avaliação, para imóveis de até R$ 2,25 milhões, com prazo de até 35 anos (420 meses). Levantamentos de mercado de meados de 2026 indicam taxas de balcão a partir de aproximadamente 11,19% ao ano mais TR na Caixa, que tende a ter a menor taxa de balcão; outros bancos costumam cobrar mais, mas podem oferecer condições melhores para quem tem conta-salário ou relacionamento.',
       { titulo: 'Como escolher', nivel: 3 },
@@ -3405,6 +3412,7 @@ export const POSTS: Post[] = [
       'Neste artigo, a Lotus Brokers apresenta os diferenciais do Caxambu e explica por que o bairro continua entre as melhores opções para morar e investir em Jundiaí.',
       { titulo: 'Onde fica o bairro Caxambu?' },
       'O Caxambu está localizado na região norte de Jundiaí e possui fácil acesso ao centro da cidade e às principais rodovias que ligam o município a São Paulo, Campinas e outras cidades do interior.',
+      'Já decidiu pelo bairro e quer ver o que está à venda? Vá direto ao [guia do bairro Caxambu, em Jundiaí](/lotus-bairro/caxambu), com os imóveis e os condomínios de lá.',
       'Apesar da proximidade com áreas urbanas, o bairro mantém características residenciais e rurais, oferecendo um ambiente tranquilo e agradável para quem busca desacelerar a rotina. Essa combinação entre mobilidade e qualidade de vida é um dos principais atrativos da região.',
       { titulo: 'Um bairro marcado pela tradição' },
       'O Caxambu faz parte da história de Jundiaí. A região preserva a influência da imigração italiana por meio da gastronomia, das festas típicas, das propriedades rurais e da produção de frutas, especialmente uvas.',

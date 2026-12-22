@@ -22,6 +22,10 @@
  * construtoras que não mandaram o seu e cuja página tinha pouco texto (MRV,
  * Trend Canadá e TERRIÁ). Eles só dizem o que tem fonte: a fonte de cada fato
  * está no comentário da entrada, e o que não foi achado ficou de fora.
+ *
+ * Desde 22/12/2026, quem está sem lançamento acompanhado pela Lotus (Emccamp,
+ * Zarin e VIC) tem também `emJundiai`: o texto da empresa é geral, serve para
+ * qualquer cidade, e a página não dizia nada de Jundiaí.
  */
 
 export type NumeroDaConstrutora = { valor: string; rotulo: string };
@@ -100,6 +104,14 @@ export type ConteudoConstrutora = {
   lista?: { titulo: string; itens: string[] };
   /** Fecho, depois dos números e da lista. */
   paragrafosFinais?: string[];
+  /**
+   * O que a construtora tem em Jundiaí, escrito pela Lotus a partir do site
+   * dela: vira a seção "A {nome} em Jundiaí", com link para o guia do bairro.
+   *
+   * O texto é datado porque a situação da obra muda. Preço não entra: envelhece
+   * e só a construtora responde por ele. `guia` é o slug em lib/bairros.ts.
+   */
+  emJundiai?: { paragrafos: string[]; guia: string };
 };
 
 const CONTEUDO: Record<string, ConteudoConstrutora> = {
@@ -276,6 +288,16 @@ const CONTEUDO: Record<string, ConteudoConstrutora> = {
     paragrafosFinais: [
       'Em essência: a Emccamp combina quase cinco décadas de experiência, tecnologia e gestão profissional para desenvolver empreendimentos com qualidade, eficiência e foco nas necessidades de seus clientes.',
     ],
+    // Fonte, lida em 22/12/2026: a ficha técnica e a evolução da obra em
+    // emccamp.com.br/empreendimento/villagio-dos-eucaliptos.
+    emJundiai: {
+      paragrafos: [
+        'Em Jundiaí, a Emccamp constrói o Villagio dos Eucaliptos, um condomínio fechado com 266 casas no Medeiros, bairro da região oeste da cidade. Ele fica na Rua Primo Porcari, esquina com a Rua Alfredo Abaid, num terreno de 46,6 mil m². As casas têm de 50,73 a 58,78 m², com 2 dormitórios, um deles suíte.',
+        'A área comum tem piscina adulto e infantil, academia, salão de festas com churrasqueira e forno de pizza, quadra de esportes, playground, pet place, pomar e horta. São 280 vagas, 14 delas para visitantes. O condomínio foi lançado em abril de 2025 e, em dezembro de 2026, o site da construtora informava 90% da obra concluída.',
+        'Para quem procura casa ou apartamento no Medeiros, vale comparar a planta, o lazer, o prazo de entrega e o valor do condomínio. O guia do bairro reúne os lançamentos que a Lotus acompanha ali.',
+      ],
+      guia: 'medeiros',
+    },
   },
 
   // Texto enviado pela Lotus em 08/09/2026; logo em 08/09/2026, no segundo
@@ -330,6 +352,17 @@ const CONTEUDO: Record<string, ConteudoConstrutora> = {
     paragrafosFinais: [
       'Em essência: a Zarin une solidez, experiência e inovação para desenvolver empreendimentos que não apenas constroem imóveis, mas ajudam a construir comunidades, melhorar a vida das pessoas e criar futuros sustentáveis.',
     ],
+    // Fontes, lidas em 22/12/2026: grupozarin.com.br/empreendimentos-smart-ape-medeiros
+    // (endereço, plantas, lazer, programa) e grupozarin.com.br/por-que-a-zarin
+    // (Linha Smart em 2018). A sede e os outros empreendimentos estão nas duas.
+    emJundiai: {
+      paragrafos: [
+        'Em dezembro de 2026, a Zarin tinha em lançamento em Jundiaí o Smart Apê Medeiros, na Avenida João Gonçalves dos Reis, 999, na Vila Nova Medeiros. São apartamentos de 47,32 e 50,27 m², com 2 dormitórios, um deles suíte, varanda gourmet e 1 vaga. Segundo a construtora, o empreendimento entra no Minha Casa, Minha Vida e tem vista para a Serra do Japi.',
+        'Ele faz parte da Linha Smart, que a empresa lançou em 2018: os apartamentos têm iluminação automatizada, fechadura digital e compatibilidade com assistente de voz. O lazer reúne piscinas, solário, salão de festas, fire pit, redário, playground, espaço pet e vagas para bicicletas.',
+        'A sede da Zarin fica em Indaiatuba, onde estão também o Parque Zarah, o Itamaracá Residencial e o Spazio Itália. Para comparar o Smart Apê com outros lançamentos da região oeste de Jundiaí, comece pelo guia do Medeiros, que reúne os que a Lotus acompanha no bairro.',
+      ],
+      guia: 'medeiros',
+    },
   },
 
   // Texto e logo enviados pela Lotus em 08/09/2026. O arquivo é a versão
@@ -446,6 +479,18 @@ const CONTEUDO: Record<string, ConteudoConstrutora> = {
       'Com mais de 19 mil unidades entregues ou em construção e mais de 43 mil pessoas vivendo em empreendimentos VIC, a empresa mantém presença em cinco estados e no Distrito Federal, ampliando continuamente sua atuação pelo Brasil.',
       'Mais do que construir imóveis, a VIC Engenharia busca criar oportunidades para que milhares de famílias realizem o sonho da casa própria, unindo escala, responsabilidade, qualidade e evolução constante em cada novo empreendimento.',
     ],
+    // Fontes, lidas em 22/12/2026: a lista de São Paulo em
+    // vicengenharia.com.br/empreendimentos e as páginas do Gran VIC Pulse, do
+    // Lumen e do Nexus ("100% vendido", lazer e acesso nas fichas técnicas).
+    // Só a do Nexus dá o endereço.
+    emJundiai: {
+      paragrafos: [
+        'Em Jundiaí, a VIC tinha três condomínios em construção em dezembro de 2026, todos com as unidades já vendidas, segundo o site da empresa: Gran VIC Pulse, Gran VIC Lumen e Gran VIC Nexus. O Nexus fica na Avenida Armando Giassetti, 170, no Engordadouro, na região noroeste da cidade. No Pulse, de apartamentos de 2 dormitórios com varanda gourmet, a construtora conta que vendeu tudo em menos de 40 dias.',
+        'Os três são condomínios fechados, com acesso por biometria na portaria, vagas demarcadas e lazer entregue decorado e mobiliado: academia, espaço gourmet, playground, pet place, redário, horta e bicicletário.',
+        'Perto de Jundiaí, a VIC anunciava no mesmo mês o Gran VIC Niágara, em Vinhedo, e o Gran VIC Vereda, em Campinas, os dois com apartamentos de 2 dormitórios e opção de varanda ou garden. Quem procura um apartamento novo no Engordadouro encontra no guia do bairro os lançamentos que a Lotus acompanha ali.',
+      ],
+      guia: 'engordadouro',
+    },
   },
 
   // Texto e logo enviados pela Lotus em 08/09/2026. A marca é empilhada, daí o
