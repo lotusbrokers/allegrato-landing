@@ -337,11 +337,12 @@ export default function LotusBlog({
             </div>
           </section>
 
-          {/* destaque */}
+          {/* destaque — no celular empilha, pelo [data-destaque-grid] de styles/base.css */}
           <section style={parseStyle('max-width:1200px;margin:0 auto;padding:48px 32px 0;')}>
             <Hoverable
               as="a"
               href={featured.href}
+              data-destaque-grid=""
               baseStyle={parseStyle('display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -38px rgba(21,36,28,.5);cursor:pointer;transition:transform .3s ease;')}
               hoverStyle={parseStyle('transform:translateY(-3px)')}
             >

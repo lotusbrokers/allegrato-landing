@@ -40,6 +40,15 @@
      não pelo style inline. */
   [data-retrato-grid]{grid-template-columns:1fr !important;}
   [data-retrato-grid] > *{min-width:0 !important;}
+
+  /* Destaque do /lotus-blog (components/LotusBlog.tsx): foto e texto lado a
+     lado (1.3fr 1fr). Medido em 21/12/2026 a 375px, com o post do Minha Casa,
+     Minha Vida no destaque: a foto virava uma faixa de 117px e o título uma
+     coluna de 162px, num card de 591px de altura. Empilha, com a foto em cima
+     em 16:10. O min-height de 320px do style inline deixaria a foto quase
+     quadrada e cortaria as laterais da capa. */
+  [data-destaque-grid]{grid-template-columns:1fr !important;}
+  [data-destaque-grid] > :first-child{min-height:0 !important;aspect-ratio:16/10;}
 }
 
 /* Menu mobile (hambúrguer): escondido no desktop; aparece no mesmo breakpoint
