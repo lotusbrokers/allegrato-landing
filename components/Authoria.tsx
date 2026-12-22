@@ -976,6 +976,8 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
               >
                 <img
                   src="/authoria/midia/bf4ca2a20fe6b72e.webp"
+                  width={950}
+                  height={665}
                   alt="Planta do apartamento de 137,39 m² com 3 suítes"
                   loading="lazy"
                 />
@@ -1026,6 +1028,8 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
               >
                 <img
                   src="/authoria/midia/b5ca1886f3efaf38.webp"
+                  width={1020}
+                  height={760}
                   alt="Planta do apartamento de 211,91 m² com 4 suítes"
                   loading="lazy"
                 />

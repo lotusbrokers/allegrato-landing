@@ -759,7 +759,8 @@ section{position:relative}
 .ptab.active small{color:var(--gold-soft)}
 .plantas__panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .plantas__img{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(1.4rem,3vw,2.6rem);display:grid;place-content:center}
-.plantas__img img{max-height:480px;width:auto;margin-inline:auto}
+/* Largura fixa (480px de altura na proporção da planta): com width:auto o espaço só abria quando a foto chegava. */
+.plantas__img img{width:363px;height:auto;margin-inline:auto}
 .plantas__info .num{font-family:var(--serif);font-size:clamp(2.4rem,4vw,3.4rem);color:var(--green-700);line-height:1}
 .plantas__info h3{margin:.4rem 0 1.2rem}
 .plantas__specs{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.1rem}
@@ -776,7 +777,7 @@ section{position:relative}
 .galeria__top h2{color:var(--cream)}
 .ggrid{columns:3;column-gap:14px}
 .gitem{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;background:#0d160f}
-.gitem img{width:100%;transition:transform 1s var(--ease)}
+.gitem img{width:100%;height:auto;transition:transform 1s var(--ease)}
 .gitem::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6));opacity:0;transition:opacity .5s}
 .gitem .lbl{position:absolute;left:0;bottom:0;z-index:2;padding:1rem;font-size:.85rem;letter-spacing:.04em;
   color:var(--cream);opacity:0;transform:translateY(8px);transition:.5s var(--ease)}

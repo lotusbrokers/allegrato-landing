@@ -643,10 +643,10 @@ export default function Odeon({ outrosLancamentos }: { outrosLancamentos?: React
             <div style={parseStyle('display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center;')}>
               <figure style={parseStyle('margin: 0; background: #fff; border-radius: 3px; padding: 18px; position: relative; cursor: zoom-in;')} data-reveal="true" onClick={abrirPlantaLightbox} role="button" aria-label="Ampliar planta">
                 {planta95Ativa && (<>
-                  <img loading="lazy" style={parseStyle('width: 100%; display: block; border-radius: 2px;')} src="/odeon/midia/01f1fb876ee1b4da.webp" alt="Planta do apartamento de 95,85 m² do Odeon Residencial" />
+                  <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block; border-radius: 2px;')} src="/odeon/midia/01f1fb876ee1b4da.webp" width={2000} height={1429} alt="Planta do apartamento de 95,85 m² do Odeon Residencial" />
                 </>)}
                 {planta112Ativa && (<>
-                  <img loading="lazy" style={parseStyle('width: 100%; display: block; border-radius: 2px;')} src="/odeon/midia/04ba13230ed71b0e.webp" alt="Planta do apartamento de 112,3 m² do Odeon Residencial" />
+                  <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block; border-radius: 2px;')} src="/odeon/midia/04ba13230ed71b0e.webp" width={2000} height={1429} alt="Planta do apartamento de 112,3 m² do Odeon Residencial" />
                 </>)}
                 <span style={parseStyle('position: absolute; right: 26px; bottom: 26px; background: #2E3B4E; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;')}>
                   ⤢ Ampliar planta
@@ -821,13 +821,13 @@ export default function Odeon({ outrosLancamentos }: { outrosLancamentos?: React
               </div>
               <div style={parseStyle('display: grid; gap: 16px;')} data-reveal="true">
                 <figure style={parseStyle('margin: 0; position: relative; overflow: hidden; border-radius: 3px;')}>
-                  <Hoverable as="img" baseStyle={parseStyle('width: 100%; display: block; transition: transform .8s cubic-bezier(.2,.6,.2,1);')} hoverStyle={{ transform: 'scale(1.04)' }} src="/odeon/midia/655813f93ac93fed.webp" alt="Foto aérea da região do Odeon em Jundiaí" loading="lazy" />
+                  <Hoverable as="img" baseStyle={parseStyle('width: 100%; height: auto; display: block; transition: transform .8s cubic-bezier(.2,.6,.2,1);')} hoverStyle={{ transform: 'scale(1.04)' }} src="/odeon/midia/655813f93ac93fed.webp" width={2000} height={1125} alt="Foto aérea da região do Odeon em Jundiaí" loading="lazy" />
                   <figcaption style={parseStyle('position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 16px; background: linear-gradient(transparent, rgba(30,39,56,.7)); color: #fff; font-size: 14px; font-weight: 500;')}>
                     Foto aérea do local
                   </figcaption>
                 </figure>
                 <figure style={parseStyle('margin: 0; position: relative; overflow: hidden; border-radius: 3px;')}>
-                  <Hoverable as="img" baseStyle={parseStyle('width: 100%; display: block; transition: transform .8s cubic-bezier(.2,.6,.2,1);')} hoverStyle={{ transform: 'scale(1.04)' }} src="/odeon/a010.jpg" alt="Foto aérea de Jundiaí, com a serra ao fundo" loading="lazy" />
+                  <Hoverable as="img" baseStyle={parseStyle('width: 100%; height: auto; display: block; transition: transform .8s cubic-bezier(.2,.6,.2,1);')} hoverStyle={{ transform: 'scale(1.04)' }} src="/odeon/a010.jpg" width={1512} height={851} alt="Foto aérea de Jundiaí, com a serra ao fundo" loading="lazy" />
                   <figcaption style={parseStyle('position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 16px; background: linear-gradient(transparent, rgba(30,39,56,.7)); color: #fff; font-size: 14px; font-weight: 500;')}>
                     Jundiaí vista do alto
                   </figcaption>

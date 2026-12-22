@@ -597,14 +597,14 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
               <div className="plans__viewer">
                 <div className="plans__panel active" data-panel="terreo">
                   <button className="plan-fig" data-img="/forest-houses/midia/a12b51ef72b3873c.webp" data-cap="Planta piso térreo, Tipo 1" aria-label="Ampliar planta do piso térreo">
-                    <img src="/forest-houses/midia/a12b51ef72b3873c.webp" alt="Planta do piso térreo da casa Tipo 1 do Forest Houses" loading="lazy" />
+                    <img src="/forest-houses/midia/a12b51ef72b3873c.webp" width={1500} height={522} alt="Planta do piso térreo da casa Tipo 1 do Forest Houses" loading="lazy" />
                     <span className="plan-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M11 8v6M8 11h6" /><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg> Ampliar</span>
                   </button>
                   <div className="cap"><span>Planta piso térreo, Tipo 1</span><span>Clique para ampliar</span></div>
                 </div>
                 <div className="plans__panel" data-panel="superior">
                   <button className="plan-fig" data-img="/forest-houses/midia/32b66186b79f8a23.webp" data-cap="Planta piso superior, 3 suítes" aria-label="Ampliar planta do piso superior">
-                    <img src="/forest-houses/midia/32b66186b79f8a23.webp" alt="Planta do piso superior com 3 suítes" loading="lazy" />
+                    <img src="/forest-houses/midia/32b66186b79f8a23.webp" width={1500} height={612} alt="Planta do piso superior com 3 suítes" loading="lazy" />
                     <span className="plan-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M11 8v6M8 11h6" /><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg> Ampliar</span>
                   </button>
                   <div className="cap"><span>Planta piso superior, 3 suítes</span><span>Clique para ampliar</span></div>

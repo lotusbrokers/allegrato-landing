@@ -421,7 +421,7 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
           </div>
           <figure className="map-card reveal" data-d="1">
             <figcaption>Entorno do empreendimento · colégios, vinícolas e comércio próximos</figcaption>
-            <img loading="lazy" src="/portal-dos-lagos/a006.jpg" alt="Mapa de localização do Portal dos Lagos e pontos de interesse no entorno" />
+            <img loading="lazy" src="/portal-dos-lagos/a006.jpg" width={870} height={624} alt="Mapa de localização do Portal dos Lagos e pontos de interesse no entorno" />
           </figure>
         </div>
       </section>

@@ -758,8 +758,10 @@ export default function AltosDaAvenida({
             >
               <img loading="lazy"
                 src={activePlanta.img}
+                width={844}
+                height={1244}
                 alt={'Planta do apartamento de ' + activePlanta.m + 'm² do Altos da Avenida'}
-                style={{ ...parseStyle('max-height:660px; width:auto; max-width:100%; object-fit:contain; transition:opacity .4s, transform .6s cubic-bezier(.16,1,.3,1);'), opacity: plantaFade }}
+                style={{ ...parseStyle('width:448px; max-width:100%; height:auto; max-height:660px; object-fit:contain; transition:opacity .4s, transform .6s cubic-bezier(.16,1,.3,1);'), opacity: plantaFade }}
               />
               <span style={parseStyle("position:absolute; bottom:16px; right:16px; display:inline-flex; align-items:center; gap:7px; background:rgba(23,63,49,.92); color:#fff; font-family:'Barlow Semi Condensed',sans-serif; font-size:12px; letter-spacing:.12em; text-transform:uppercase; padding:8px 14px; border-radius:40px;")}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>Ampliar</span>
             </Hoverable>

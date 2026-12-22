@@ -50,6 +50,8 @@ type Plan = {
   area: string;
   sub: string;
   img: string;
+  width: number;
+  height: number;
   alt: string;
   feats: string[];
 };
@@ -57,25 +59,25 @@ type Plan = {
 const PLANOS: Record<PlanKey, Plan> = {
   '62': {
     label: '2 dorms. · 62 m²', dorms: '2 DORMITÓRIOS', area: '62 m²', sub: 'COM SUÍTE · 2 VAGAS COBERTAS',
-    img: IMG['p13-0.png'],
+    img: IMG['p13-0.png'], width: 1601, height: 985,
     alt: 'Planta do apartamento de 62,25 m² com 2 dormitórios, suíte, varanda, sala de estar e jantar e cozinha',
     feats: ['62,25 m² de área privativa', 'Suíte + dormitório 2', 'Varanda integrada à sala', '100 unidades desta tipologia', 'Opção Garden: 62,25 m² + 18,68 m²'],
   },
   '66': {
     label: '2 dorms. · 66 m²', dorms: '2 DORMITÓRIOS', area: '66 m²', sub: 'COM SUÍTE · 2 VAGAS COBERTAS',
-    img: IMG['p14-0.png'],
+    img: IMG['p14-0.png'], width: 1620, height: 1138,
     alt: 'Planta do apartamento de 66,25 m² com 2 dormitórios, suíte, varanda, sala de estar e jantar e cozinha',
     feats: ['66,25 m² de área privativa', 'Suíte + dormitório 2', 'Living ampliado com varanda', '24 unidades desta tipologia', 'Opção Garden: 66,25 m² + 23,15 m²'],
   },
   '78': {
     label: '3 dorms. · 78 m²', dorms: '3 DORMITÓRIOS', area: '78 m²', sub: 'COM SUÍTE · 2 VAGAS COBERTAS',
-    img: IMG['p15-0.png'],
+    img: IMG['p15-0.png'], width: 1463, height: 982,
     alt: 'Planta do apartamento de 78,15 m² com 3 dormitórios, suíte, varanda, sala de estar e jantar e cozinha',
     feats: ['78,15 m² de área privativa', 'Suíte + 2 dormitórios', 'Varanda nivelada com os ambientes', '80 unidades desta tipologia', 'Opção Garden: 78,15 m² + 31,60 m²'],
   },
   garden: {
     label: 'Garden · até 89,4 m²', dorms: '2 DORMITÓRIOS GARDEN', area: '89,4 m²', sub: 'COM SUÍTE · 2 VAGAS COBERTAS',
-    img: IMG['p16-0.png'],
+    img: IMG['p16-0.png'], width: 1615, height: 1134,
     alt: 'Planta do apartamento garden de 89,4 m² com 2 dormitórios, suíte, varanda coberta e garden privativo',
     feats: ['Garden privativo no térreo', 'Varanda coberta + área externa', 'Gardens também nas tipologias de 62, 66 e 78 m²', 'Unidades de 1 dorm. Garden: 46,75 m² + 18,65 m²'],
   },
@@ -559,7 +561,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
                   </svg>
                   {' '}AMPLIAR{' '}
                 </span>
-                <img loading="lazy" style={parseStyle('width: 100%; display: block;')} src={planImg} alt={planImgAlt} />
+                <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block;')} src={planImg} width={p.width} height={p.height} alt={planImgAlt} />
                 <figcaption style={parseStyle('margin-top: 12px; font-size: 10.5px; letter-spacing: .05em; line-height: 1.6; color: #6b5a52;')}>
                   Ilustração artística. Móveis, utensílios e itens de decoração são meramente ilustrativos e não fazem parte do Memorial Descritivo.
                 </figcaption>
@@ -744,7 +746,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
               </dl>
             </div>
             <figure style={parseStyle('margin: 0; position: sticky; top: 110px; animation: rvIn 1.2s ease both; animation-timeline: view(); animation-range: entry 0% entry 45%;')}>
-              <img loading="lazy" style={parseStyle('width: 100%; display: block; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55);')} src="/best-view-residence/a004.jpg" alt="Ilustração artística da implantação do Best View Residence: 4 torres, lazer central e acesso pela Av. Dermival Bernardes Siqueira" />
+              <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55);')} src="/best-view-residence/a004.jpg" width={1080} height={1920} alt="Ilustração artística da implantação do Best View Residence: 4 torres, lazer central e acesso pela Av. Dermival Bernardes Siqueira" />
               <figcaption style={parseStyle('margin-top: 10px; font-size: 11px; letter-spacing: .08em; color: #9b8b83;')}>
                 Ilustração artística da implantação
               </figcaption>

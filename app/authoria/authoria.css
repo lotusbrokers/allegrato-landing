@@ -662,7 +662,7 @@ body.menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
 .plan-chips .chip b { font-family: var(--serif); font-size: 22px; font-weight: 400; line-height: 1; }
 .plan-chips .chip span { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--t-faint); }
 .plan-img { position: relative; background: var(--paper); border-radius: 5px; padding: clamp(18px,2.6vw,40px); border: 1px solid var(--line-d); cursor: zoom-in; overflow: hidden; }
-.plan-img img { width: 100%; max-height: 70vh; object-fit: contain; transition: transform 1s var(--ease); }
+.plan-img img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; transition: transform 1s var(--ease); }
 .plan-img:hover img { transform: scale(1.02); }
 .plan-img .plan-zoom { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-l); background: rgba(250,247,240,.7); backdrop-filter: blur(6px); display: grid; place-items: center; color: var(--t-dark); transition: .4s var(--ease); }
 .plan-img:hover .plan-zoom { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: scale(1.06); }

@@ -1218,6 +1218,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             <div className="plan__map reveal-img">
               <img loading="lazy"
                 src={`${IMG}/midia/1db60c2ce6b8971f.webp`}
+                width={1700}
+                height={1304}
                 alt="Mapa de implantação do Gran Ville Santo Angelo"
               />
             </div>
@@ -1301,6 +1303,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/4e4280d61cf824c8.webp`}
+                width={1600}
+                height={815}
                 alt="Perspectiva ilustrada da piscina do clube privativo"
               />
               <div className="gcard__plus">
@@ -1322,6 +1326,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/df534ebfcbedf8c4.webp`}
+                width={1600}
+                height={729}
                 alt="Perspectiva da área de piscina e solário"
               />
               <div className="gcard__plus">
@@ -1343,6 +1349,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/1bfd1c742ffa3864.webp`}
+                width={1500}
+                height={843}
                 alt="Perspectiva ilustrada da academia completa"
               />
               <div className="gcard__plus">
@@ -1362,7 +1370,7 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
               data-lb-t="Spa"
               data-lb-s="Para respirar e relaxar"
             >
-              <img loading="lazy" src={`${IMG}/midia/f62f353a896a3fb9.webp`} alt="Perspectiva ilustrada do spa" />
+              <img loading="lazy" src={`${IMG}/midia/f62f353a896a3fb9.webp`} width={1600} height={954} alt="Perspectiva ilustrada do spa" />
               <div className="gcard__plus">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2}>
                   <path d="M12 5v14M5 12h14"></path>
@@ -1380,7 +1388,7 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
               data-lb-t="Saunas seca &amp; molhada"
               data-lb-s="Bem-estar"
             >
-              <img loading="lazy" src={`${IMG}/midia/279893159322fb30.webp`} alt="Perspectiva ilustrada da sauna" />
+              <img loading="lazy" src={`${IMG}/midia/279893159322fb30.webp`} width={1600} height={1155} alt="Perspectiva ilustrada da sauna" />
               <div className="gcard__plus">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2}>
                   <path d="M12 5v14M5 12h14"></path>
@@ -1400,6 +1408,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/e6758f834dda0091.webp`}
+                width={1600}
+                height={634}
                 alt="Perspectiva ilustrada do salão de festas"
               />
               <div className="gcard__plus">
@@ -1421,6 +1431,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/8b207df471b9ae14.webp`}
+                width={1600}
+                height={827}
                 alt="Perspectiva interna do salão de festas"
               />
               <div className="gcard__plus">
@@ -1442,6 +1454,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/d3f36c9cf98b1612.webp`}
+                width={1600}
+                height={810}
                 alt="Perspectiva dos quiosques com churrasqueira"
               />
               <div className="gcard__plus">
@@ -1463,6 +1477,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/fc44debcd9cde22c.webp`}
+                width={1600}
+                height={914}
                 alt="Perspectiva ilustrada do automercado"
               />
               <div className="gcard__plus">
@@ -1484,6 +1500,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/0ed41a6b54ac71ef.webp`}
+                width={1600}
+                height={801}
                 alt="Perspectiva ilustrada do playground"
               />
               <div className="gcard__plus">
@@ -1505,6 +1523,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/54dd7705b184b4e4.webp`}
+                width={1500}
+                height={935}
                 alt="Perspectiva ilustrada do pet place"
               />
               <div className="gcard__plus">
@@ -1524,7 +1544,7 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
               data-lb-t="Horta coletiva"
               data-lb-s="Plantar, regar e colher"
             >
-              <img loading="lazy" src={`${IMG}/midia/462356cbe6f383d2.webp`} alt="Horta coletiva Santo Angelo" />
+              <img loading="lazy" src={`${IMG}/midia/462356cbe6f383d2.webp`} width={1600} height={1276} alt="Horta coletiva Santo Angelo" />
               <div className="gcard__plus">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2}>
                   <path d="M12 5v14M5 12h14"></path>
@@ -1544,6 +1564,8 @@ export default function GranVilleSantoAngelo({ outrosLancamentos }: { outrosLanc
             >
               <img loading="lazy"
                 src={`${IMG}/midia/0297d8610a80a872.webp`}
+                width={1600}
+                height={734}
                 alt="Perspectiva do deck e academia ao ar livre"
               />
               <div className="gcard__plus">

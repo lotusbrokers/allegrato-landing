@@ -241,7 +241,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
               <br />
               iniciadas!
             </div>
-            <img loading="lazy" style={parseStyle('width:100%;border-radius:16px;box-shadow:0 20px 46px rgba(14,42,68,.28)')} src="/sky-videiras/midia/c295c8d4205610a2.webp" alt="Fachada do SKY Videiras ao entardecer" />
+            <img loading="lazy" style={parseStyle('width:100%;height:auto;border-radius:16px;box-shadow:0 20px 46px rgba(14,42,68,.28)')} src="/sky-videiras/midia/c295c8d4205610a2.webp" width={2000} height={1334} alt="Fachada do SKY Videiras ao entardecer" />
           </div>
         </div>
       </section>
@@ -339,7 +339,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
             </button>
           </div>
           <div className={'planta-panel' + (planta === 0 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/sky-videiras/a004.jpg" alt="Planta Tipo A 56,96 m²" />
+            <img loading="lazy" className="planta-img" src="/sky-videiras/a004.jpg" width={1200} height={675} alt="Planta Tipo A 56,96 m²" />
             <div className="planta-meta">
               <p className="tname">
                 Tipo A
@@ -367,7 +367,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
             </div>
           </div>
           <div className={'planta-panel' + (planta === 1 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/sky-videiras/a005.jpg" alt="Planta Tipo D 71,91 m²" />
+            <img loading="lazy" className="planta-img" src="/sky-videiras/a005.jpg" width={1200} height={675} alt="Planta Tipo D 71,91 m²" />
             <div className="planta-meta">
               <p className="tname">
                 Tipo D
@@ -395,7 +395,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
             </div>
           </div>
           <div className={'planta-panel' + (planta === 2 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/sky-videiras/a006.jpg" alt="Planta Tipo C 72,63 m²" />
+            <img loading="lazy" className="planta-img" src="/sky-videiras/a006.jpg" width={1200} height={675} alt="Planta Tipo C 72,63 m²" />
             <div className="planta-meta">
               <p className="tname">
                 Tipo C
@@ -423,7 +423,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
             </div>
           </div>
           <div className={'planta-panel' + (planta === 3 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/sky-videiras/a007.jpg" alt="Planta Tipo C ampliado 72,63 m²" />
+            <img loading="lazy" className="planta-img" src="/sky-videiras/a007.jpg" width={1200} height={675} alt="Planta Tipo C ampliado 72,63 m²" />
             <div className="planta-meta">
               <p className="tname">
                 Tipo C · sala ampliada
@@ -451,7 +451,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
             </div>
           </div>
           <div className={'planta-panel' + (planta === 4 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/sky-videiras/a008.jpg" alt="Planta Tipo B 83,31 m²" />
+            <img loading="lazy" className="planta-img" src="/sky-videiras/a008.jpg" width={1200} height={675} alt="Planta Tipo B 83,31 m²" />
             <div className="planta-meta">
               <p className="tname">
                 Tipo B · a maior
@@ -724,7 +724,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
                 </span>
               </div>
             </div>
-            <img loading="lazy" style={parseStyle('width:100%;border-radius:16px;margin-top:30px;box-shadow:0 16px 34px rgba(0,0,0,.3)')} src="/sky-videiras/midia/31526c597f1cc757.webp" alt="Serra do Japi ao entardecer, vista do SKY Videiras" />
+            <img loading="lazy" style={parseStyle('width:100%;height:auto;border-radius:16px;margin-top:30px;box-shadow:0 16px 34px rgba(0,0,0,.3)')} src="/sky-videiras/midia/31526c597f1cc757.webp" width={1920} height={1080} alt="Serra do Japi ao entardecer, vista do SKY Videiras" />
           </div>
         </div>
       </section>

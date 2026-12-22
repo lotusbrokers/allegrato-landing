@@ -838,6 +838,8 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
                   id="plantaImg"
                   className="fade-swap"
                   src={planta.img}
+                  width={368}
+                  height={486}
                   alt={`Planta ${planta.t}, ${planta.m} m²`}
                 />
               ) : (
@@ -922,7 +924,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
                   }
                 }}
               >
-                <img loading="lazy" src={g.src} alt={g.alt} />
+                <img loading="lazy" src={g.src} width={845} height={598} alt={g.alt} />
                 <span className="lbl">
                   {g.lbl}
                 </span>

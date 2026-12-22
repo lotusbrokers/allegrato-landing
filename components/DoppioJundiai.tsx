@@ -133,7 +133,9 @@ const PLAN_IMG_STYLE: CSSProperties = {
  * da planta de 210 m² (a primeira da aba) continuava valendo para as outras, e
  * elas também mostravam o aviso.
  */
-function PlanImg({ src, alt, style }: { src: string; alt: string; style?: CSSProperties }) {
+type PlanImgProps = { src: string; alt: string; style?: CSSProperties; width?: number; height?: number };
+
+function PlanImg({ src, alt, style, width, height }: PlanImgProps) {
   const [srcQueFalhou, setSrcQueFalhou] = useState<string | null>(null);
   if (srcQueFalhou === src) {
     return (
@@ -153,7 +155,7 @@ function PlanImg({ src, alt, style }: { src: string; alt: string; style?: CSSPro
       </div>
     );
   }
-  return <img src={src} alt={alt} loading="lazy" style={style} onError={() => setSrcQueFalhou(src)} />;
+  return <img src={src} alt={alt} loading="lazy" style={style} width={width} height={height} onError={() => setSrcQueFalhou(src)} />;
 }
 
 export default function DoppioJundiai({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
@@ -186,7 +188,7 @@ export default function DoppioJundiai({ outrosLancamentos }: { outrosLancamentos
   const floors = plan.floors.map((f) => ({
     label: f.label,
     open: () => setPlanLb(f),
-    imgEl: <PlanImg src={f.img} alt={`Planta ${f.label}, ${plan.area}`} style={PLAN_IMG_STYLE} />,
+    imgEl: <PlanImg src={f.img} alt={`Planta ${f.label}, ${plan.area}`} style={PLAN_IMG_STYLE} width={2000} height={1250} />,
   }));
 
   const lbOpen = lightbox != null;

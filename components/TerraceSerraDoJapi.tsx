@@ -1580,6 +1580,8 @@ export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancam
                   >
                     <img loading="lazy"
                       src={`${IMG}/a014.jpg`}
+                      width={930}
+                      height={831}
                       alt="Planta da Torre 1, 157 m², opção A"
                     />
                   </div>
@@ -1600,6 +1602,8 @@ export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancam
                   >
                     <img loading="lazy"
                       src={`${IMG}/a008.jpg`}
+                      width={929}
+                      height={831}
                       alt="Planta da Torre 1, 157 m², opção B"
                     />
                   </div>
@@ -1624,6 +1628,8 @@ export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancam
                   >
                     <img loading="lazy"
                       src={`${IMG}/a015.jpg`}
+                      width={936}
+                      height={815}
                       alt="Planta da Torre 2, 203 m², opção A"
                     />
                   </div>
@@ -1645,6 +1651,8 @@ export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancam
                   >
                     <img loading="lazy"
                       src={`${IMG}/a013.jpg`}
+                      width={1017}
+                      height={815}
                       alt="Planta da Torre 2, 203 m², opção B"
                     />
                   </div>
@@ -1670,6 +1678,8 @@ export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancam
                   >
                     <img loading="lazy"
                       src={`${IMG}/a009.jpg`}
+                      width={919}
+                      height={791}
                       alt="Planta da Torre 3, 173 m², opção A"
                     />
                   </div>
@@ -1690,6 +1700,8 @@ export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancam
                   >
                     <img loading="lazy"
                       src={`${IMG}/a003.jpg`}
+                      width={919}
+                      height={791}
                       alt="Planta da Torre 3, 173 m², opção B"
                     />
                   </div>

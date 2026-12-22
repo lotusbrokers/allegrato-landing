@@ -1500,8 +1500,10 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
                 <img loading="lazy"
                   id="vg-plan-img"
                   src={`${IMG}midia/aa21e8ce724143c9.webp`}
+                  width={1048}
+                  height={1120}
                   alt="Planta do apartamento de 2 dormitórios, 53,27 m², final 01"
-                  style={parseStyle('width:100%;object-fit:contain')}
+                  style={parseStyle('width:100%;height:auto;object-fit:contain')}
                 />
               </div>
               <p
@@ -1756,15 +1758,15 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
             </h2>
           </div>
           <div style={parseStyle('columns:3;column-gap:18px')}>
-            <GalleryCard lb={`${IMG}a18.jpg`} cap="Fachada ao entardecer" img={`${IMG}a18.jpg`} alt="Fachada ao entardecer" />
-            <GalleryCard lb={`${IMG}midia/ab0d1da5968eacdb.webp`} cap="Hall das torres" img={`${IMG}midia/ab0d1da5968eacdb.webp`} alt="Hall das torres" />
-            <GalleryCard lb={`${IMG}midia/d9cdebbb8863cf59.webp`} cap="Salão de festas e espaço gourmet" img={`${IMG}midia/d9cdebbb8863cf59.webp`} alt="Salão de festas e espaço gourmet" />
-            <GalleryCard lb={`${IMG}midia/9d09f3974fb0ba33.webp`} cap="Voo de pássaro" img={`${IMG}midia/9d09f3974fb0ba33.webp`} alt="Voo de pássaro" />
-            <GalleryCard lb={`${IMG}a12.jpg`} cap="Deck das piscinas" img={`${IMG}a12.jpg`} alt="Deck das piscinas" />
-            <GalleryCard lb={`${IMG}midia/cc87188c90a7c4ae.webp`} cap="Lavanderia compartilhada" img={`${IMG}midia/cc87188c90a7c4ae.webp`} alt="Lavanderia compartilhada" />
-            <GalleryCard lb={`${IMG}a19.jpg`} cap="Praça de encontros" img={`${IMG}a19.jpg`} alt="Praça de encontros" />
-            <GalleryCard lb={`${IMG}a14.jpg`} cap="Mini mercado (Torre B)" img={`${IMG}a14.jpg`} alt="Mini mercado (Torre B)" />
-            <GalleryCard lb={`${IMG}a07.jpg`} cap="Acesso e fachada" img={`${IMG}a07.jpg`} alt="Acesso e fachada" />
+            <GalleryCard lb={`${IMG}a18.jpg`} cap="Fachada ao entardecer" img={`${IMG}a18.jpg`} width={2400} height={1800} alt="Fachada ao entardecer" />
+            <GalleryCard lb={`${IMG}midia/ab0d1da5968eacdb.webp`} cap="Hall das torres" img={`${IMG}midia/ab0d1da5968eacdb.webp`} width={2000} height={1763} alt="Hall das torres" />
+            <GalleryCard lb={`${IMG}midia/d9cdebbb8863cf59.webp`} cap="Salão de festas e espaço gourmet" img={`${IMG}midia/d9cdebbb8863cf59.webp`} width={2000} height={1103} alt="Salão de festas e espaço gourmet" />
+            <GalleryCard lb={`${IMG}midia/9d09f3974fb0ba33.webp`} cap="Voo de pássaro" img={`${IMG}midia/9d09f3974fb0ba33.webp`} width={2000} height={1082} alt="Voo de pássaro" />
+            <GalleryCard lb={`${IMG}a12.jpg`} cap="Deck das piscinas" img={`${IMG}a12.jpg`} width={2240} height={1260} alt="Deck das piscinas" />
+            <GalleryCard lb={`${IMG}midia/cc87188c90a7c4ae.webp`} cap="Lavanderia compartilhada" img={`${IMG}midia/cc87188c90a7c4ae.webp`} width={2000} height={1779} alt="Lavanderia compartilhada" />
+            <GalleryCard lb={`${IMG}a19.jpg`} cap="Praça de encontros" img={`${IMG}a19.jpg`} width={2240} height={1260} alt="Praça de encontros" />
+            <GalleryCard lb={`${IMG}a14.jpg`} cap="Mini mercado (Torre B)" img={`${IMG}a14.jpg`} width={2240} height={1680} alt="Mini mercado (Torre B)" />
+            <GalleryCard lb={`${IMG}a07.jpg`} cap="Acesso e fachada" img={`${IMG}a07.jpg`} width={2254} height={1382} alt="Acesso e fachada" />
           </div>
         </div>
       </section>
@@ -2177,11 +2179,15 @@ function GalleryCard({
   lb,
   cap,
   img,
+  width,
+  height,
   alt,
 }: {
   lb: string;
   cap: string;
   img: string;
+  width: number;
+  height: number;
   alt: string;
 }) {
   return (
@@ -2196,9 +2202,11 @@ function GalleryCard({
       <img loading="lazy"
         className="vg-zoom"
         src={img}
+        width={width}
+        height={height}
         alt={alt}
         style={parseStyle(
-          'width:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,.84,.44,1)'
+          'width:100%;height:auto;object-fit:cover;transition:transform .9s cubic-bezier(.16,.84,.44,1)'
         )}
       />
       <div

@@ -356,7 +356,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
             </button>
           </div>
           <div className={'planta-panel' + (planta === 0 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/avalon/midia/fb1027e136536a26.webp" alt="Planta 78,5 m² · 2 dormitórios" />
+            <img loading="lazy" className="planta-img" src="/avalon/midia/fb1027e136536a26.webp" width={1150} height={2045} alt="Planta 78,5 m² · 2 dormitórios" />
             <div className="planta-meta">
               <p className="tname">
                 Opção de unidade
@@ -384,7 +384,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
             </div>
           </div>
           <div className={'planta-panel' + (planta === 1 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/avalon/midia/7cbb250e48c1f73d.webp" alt="Planta 108 m² · 2 suítes" />
+            <img loading="lazy" className="planta-img" src="/avalon/midia/7cbb250e48c1f73d.webp" width={1150} height={2045} alt="Planta 108 m² · 2 suítes" />
             <div className="planta-meta">
               <p className="tname">
                 Opção de unidade · 105 m²
@@ -412,7 +412,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
             </div>
           </div>
           <div className={'planta-panel' + (planta === 2 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/avalon/midia/9729b5185ea08b79.webp" alt="Planta 108 m² · 3 suítes" />
+            <img loading="lazy" className="planta-img" src="/avalon/midia/9729b5185ea08b79.webp" width={1150} height={2045} alt="Planta 108 m² · 3 suítes" />
             <div className="planta-meta">
               <p className="tname">
                 Opção de unidade · 105 m²
@@ -440,7 +440,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
             </div>
           </div>
           <div className={'planta-panel' + (planta === 3 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/avalon/midia/39c9c684f6e6fef8.webp" alt="Unidade Garden 106 m²" />
+            <img loading="lazy" className="planta-img" src="/avalon/midia/39c9c684f6e6fef8.webp" width={1150} height={2045} alt="Unidade Garden 106 m²" />
             <div className="planta-meta">
               <p className="tname">
                 Unidade Garden · Blocos 2 e 3
@@ -468,7 +468,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
             </div>
           </div>
           <div className={'planta-panel' + (planta === 4 ? ' active' : '')}>
-            <img loading="lazy" className="planta-img" src="/avalon/midia/ea639f7c09c3a1b0.webp" alt="Unidade Garden 146 m²" />
+            <img loading="lazy" className="planta-img" src="/avalon/midia/ea639f7c09c3a1b0.webp" width={1150} height={2045} alt="Unidade Garden 146 m²" />
             <div className="planta-meta">
               <p className="tname">
                 Unidade Garden · Bloco 1
@@ -662,7 +662,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
               </a>
             </div>
             <div data-reveal>
-              <img loading="lazy" style={parseStyle('width:100%;border-radius:16px;box-shadow:0 16px 34px rgba(43,38,34,.22)')} src="/avalon/a018.jpg" alt="Vista aérea de Jundiaí, região do Avalon Residencial" />
+              <img loading="lazy" style={parseStyle('width:100%;height:auto;border-radius:16px;box-shadow:0 16px 34px rgba(43,38,34,.22)')} src="/avalon/a018.jpg" width={1810} height={1358} alt="Vista aérea de Jundiaí, região do Avalon Residencial" />
             </div>
           </div>
         </div>
@@ -714,7 +714,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
                 </span>
               </div>
             </div>
-            <img loading="lazy" style={parseStyle('width:100%;border-radius:16px;margin-top:30px;box-shadow:0 16px 34px rgba(43,38,34,.18)')} src="/avalon/a018.jpg" alt="Vista aérea da região do Avalon Residencial, da F A Oliva" />
+            <img loading="lazy" style={parseStyle('width:100%;height:auto;border-radius:16px;margin-top:30px;box-shadow:0 16px 34px rgba(43,38,34,.18)')} src="/avalon/a018.jpg" width={1810} height={1358} alt="Vista aérea da região do Avalon Residencial, da F A Oliva" />
           </div>
         </div>
       </section>

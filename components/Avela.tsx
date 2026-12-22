@@ -203,8 +203,13 @@ const amenities: Array<{ img: string; cap: string }> = [
   { img: 'midia/7223b47a170b7baf.webp', cap: 'Portaria' },
 ];
 
-// Plantas: imagem por índice de plano (ordem exata do markup sc-if).
-const planImgs = ['midia/cca31b38a2f19b70.webp', 'midia/96efad9f12a7124f.webp', 'midia/656fab8edc9b82a0.webp', 'midia/41de2d9c78775aa8.webp'];
+// Plantas: imagem por índice de plano (ordem exata do markup sc-if), com as medidas do arquivo.
+const planImgs = [
+  { src: '/avela/midia/cca31b38a2f19b70.webp', width: 1250, height: 1285 },
+  { src: '/avela/midia/96efad9f12a7124f.webp', width: 1390, height: 1370 },
+  { src: '/avela/midia/656fab8edc9b82a0.webp', width: 1440, height: 1370 },
+  { src: '/avela/midia/41de2d9c78775aa8.webp', width: 1460, height: 1380 },
+];
 
 /* Strings de estilo literais reusadas (do renderVals). */
 const S = {
@@ -669,7 +674,7 @@ export default function Avela({
                   <img loading="lazy"
                     key={i}
                     onClick={openPlanImg}
-                    src={`/avela/${planImgs[i]}`}
+                    {...planImgs[i]}
                     alt={p.alt}
                     style={parseStyle('width:100%;height:auto;border-radius:10px;cursor:zoom-in;display:block;animation:avFade .35s ease;')}
                   />
@@ -722,7 +727,7 @@ export default function Avela({
 
           <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(34px,5vw,64px);align-items:start;')}>
             <div data-reveal="left" style={parseStyle('border-radius:18px;overflow:hidden;box-shadow:0 34px 60px -30px rgba(0,0,0,.7);background:#cfcdbe;')}>
-              <img loading="lazy" src="/avela/midia/120e84c153266513.webp" alt="Mapa de localização do Avelã em Itupeva" style={parseStyle('width:100%;height:auto;')} />
+              <img loading="lazy" src="/avela/midia/120e84c153266513.webp" width={842} height={1055} alt="Mapa de localização do Avelã em Itupeva" style={parseStyle('width:100%;height:auto;')} />
             </div>
             <div data-reveal="right">
               <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 28px;')}>

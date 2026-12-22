@@ -569,7 +569,7 @@ export default function JardinsDoHorto({
 
           <div data-panel="72" data-reveal="" style={parseStyle('opacity:0; transform:translateY(30px); transition:opacity .9s ease, transform .9s ease; display:grid; grid-template-columns:1.25fr .75fr; gap:clamp(28px,4vw,56px); align-items:center; margin-top:46px;')} data-planta-grid="">
             <div style={parseStyle('background:#FBF7F0; border:1px solid rgba(32,29,25,.08); border-radius:20px; padding:26px; box-shadow:0 30px 60px -40px rgba(32,29,25,.4);')}>
-              <img src={IMG + 'midia/4f176eaae1532bef.webp'} alt="Planta humanizada do apartamento de 72m² (2 dormitórios), Jardins do Horto" loading="lazy" style={parseStyle('width:100%; display:block;')} />
+              <img src={IMG + 'midia/4f176eaae1532bef.webp'} width={1980} height={1600} alt="Planta humanizada do apartamento de 72m² (2 dormitórios), Jardins do Horto" loading="lazy" style={parseStyle('width:100%; height:auto; display:block;')} />
             </div>
             <div>
               <div style={parseStyle("font-family:'Cormorant Garamond',serif; font-size:clamp(44px,6vw,72px); line-height:1; color:#201D19;")}>72<span style={parseStyle('font-size:.42em; vertical-align:super; color:#C75D40;')}>m²</span></div>
@@ -588,7 +588,7 @@ export default function JardinsDoHorto({
 
           <div data-panel="95" data-reveal="" style={parseStyle('opacity:0; transform:translateY(30px); transition:opacity .9s ease, transform .9s ease; display:none; grid-template-columns:1.25fr .75fr; gap:clamp(28px,4vw,56px); align-items:center; margin-top:46px;')}>
             <div style={parseStyle('background:#FBF7F0; border:1px solid rgba(32,29,25,.08); border-radius:20px; padding:26px; box-shadow:0 30px 60px -40px rgba(32,29,25,.4);')}>
-              <img src={IMG + 'midia/8df072a5ca3e08e0.webp'} alt="Planta humanizada do apartamento de 95m² (3 dormitórios), Jardins do Horto" loading="lazy" style={parseStyle('width:100%; display:block;')} />
+              <img src={IMG + 'midia/8df072a5ca3e08e0.webp'} width={1888} height={1600} alt="Planta humanizada do apartamento de 95m² (3 dormitórios), Jardins do Horto" loading="lazy" style={parseStyle('width:100%; height:auto; display:block;')} />
             </div>
             <div>
               <div style={parseStyle("font-family:'Cormorant Garamond',serif; font-size:clamp(44px,6vw,72px); line-height:1; color:#201D19;")}>95<span style={parseStyle('font-size:.42em; vertical-align:super; color:#C75D40;')}>m²</span></div>
