@@ -89,6 +89,16 @@ const sujo = buildLeadPayload({
 });
 assert.equal(sujo.data.name, 'MariaSouza', 'caracteres de controle removidos');
 
+// quebra de linha do campo de mensagem vira espaço, para as palavras não grudarem
+const emVariasLinhas = buildLeadPayload({
+  name: 'Ana',
+  phone: '11999998888',
+  message: 'Quero visitar no sábado.\r\nTenho 2 filhos.\n',
+  source: 'landing_auten-serrah',
+  interest: 'Auten Serrah',
+});
+assert.equal(emVariasLinhas.data.message, 'Quero visitar no sábado. Tenho 2 filhos.');
+
 // consentimento LGPD entra em `message`, em texto, datado
 const comConsentimento = buildLeadPayload({
   name: 'Ana',

@@ -37,11 +37,19 @@ const LIMITS = {
   message: 1000,
 } as const;
 
-/** Remove caracteres de controle, trimming de espaços e corta no limite do campo. */
+/**
+ * Remove caracteres de controle, trimming de espaços e corta no limite do campo.
+ * Quebra de linha vira espaço em vez de sumir: num campo de mensagem ela separa
+ * palavras, e sem o espaço "no sábado" + "Tenho 2 filhos" chegava grudado.
+ */
 function clean(raw: string | undefined, max: number): string {
   if (!raw) return '';
-  // eslint-disable-next-line no-control-regex
-  return raw.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, max);
+  return raw
+    .replace(/[\t\n\r]+/g, ' ')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, max);
 }
 
 /**
