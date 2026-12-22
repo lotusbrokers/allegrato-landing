@@ -29,6 +29,7 @@ export const ROTAS_FIXAS: {
   { rota: '/lotus-faq', prioridade: 0.5, frequencia: 'monthly' },
   { rota: '/construtoras', prioridade: 0.6, frequencia: 'weekly' },
   { rota: '/lotus-anunciar', prioridade: 0.6, frequencia: 'monthly' },
+  { rota: '/por-que-meu-imovel-nao-vende', prioridade: 0.6, frequencia: 'monthly' },
   { rota: '/lotus-simuladores', prioridade: 0.5, frequencia: 'monthly' },
   { rota: '/lotus-simuladores/simulador-de-financiamento', prioridade: 0.6, frequencia: 'monthly' },
   { rota: '/lotus-recrutamento', prioridade: 0.4, frequencia: 'monthly' },

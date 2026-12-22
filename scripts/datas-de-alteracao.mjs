@@ -44,6 +44,7 @@ const ROTAS_FIXAS = [
   '/lotus-faq',
   '/construtoras',
   '/lotus-anunciar',
+  '/por-que-meu-imovel-nao-vende',
   '/lotus-simuladores',
   '/lotus-simuladores/simulador-de-financiamento',
   '/lotus-recrutamento',
@@ -76,7 +77,7 @@ const LANDINGS_HTML = [
 const MOLDURA = /^(RodapeLotus|AtalhosLanding|LightboxPlantas|LotusHeader|MobileMenu|CookieConsent|Analytics|PreloadHints|RodapeVoltarLancamentos|CtaSimulacao|ConsentimentoLgpd|RodapeDoPortal|OutrosLancamentos)$/;
 
 // Mesma regra de lib/landings.ts (PORTAL_ROUTE): ao mexer em uma, mexer na outra.
-const PORTAL_ROUTE = /^(lotus-|construtoras$|api$|meus-dados$|area-do-corretor$|area-do-gestor$|links-uteis$)/;
+const PORTAL_ROUTE = /^(lotus-|construtoras$|api$|meus-dados$|area-do-corretor$|area-do-gestor$|links-uteis$|por-que-meu-imovel-nao-vende$)/;
 
 function existe(p) {
   return existsSync(join(RAIZ, p));

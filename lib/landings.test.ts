@@ -33,6 +33,7 @@ for (const slug of [
 for (const slug of [
   'lotus-busca', 'lotus-home', 'meus-dados', 'api', 'area-do-corretor',
   'lotus-imovel', 'lotus-condominio', 'lotus-lancamentos', 'lotus-corretores',
+  'por-que-meu-imovel-nao-vende',
 ]) {
   assert.equal(hrefForSlug(slug), null, `${slug} não é landing`);
 }

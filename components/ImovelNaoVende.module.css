@@ -1,0 +1,608 @@
+/* /por-que-meu-imovel-nao-vende. Cores e medidas do arquivo
+   "por-que-meu-imovel-nao-vende.html". Ele não tinha box-sizing: border-box e o
+   site tem: onde uma largura do arquivo aparece aqui maior, é a mesma largura já
+   com o espaçamento de dentro. */
+
+.pagina {
+  --verde: #0f3d26;
+  --verde-medio: #174c31;
+  --ouro: #d9b36a;
+  --ouro-escuro: #a77a2e;
+  --bege: #e4e0cf;
+  --creme: #f4f1e6;
+  --linha: #8e9a88;
+  --texto: #45564a;
+  --texto-no-verde: #d3ded5;
+  background: var(--bege);
+  color: var(--texto);
+}
+
+.pagina h1,
+.pagina h2,
+.pagina h3 {
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+  color: var(--verde);
+}
+
+.pagina p {
+  margin: 0;
+}
+
+.pagina ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A largura do conteúdo: 1184 px e 32 px de cada lado. */
+.dentro {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 104px 32px;
+}
+
+.escura {
+  background: var(--verde);
+}
+
+.escura h2,
+.escura h3 {
+  color: var(--creme);
+}
+
+/* ---------- textos que se repetem ---------- */
+
+.rotulo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ouro-escuro);
+}
+
+.escura .rotulo {
+  color: var(--ouro);
+}
+
+.pagina h2 {
+  font-size: 48px;
+  line-height: 1.08;
+}
+
+.apoio {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.escura .apoio {
+  color: var(--texto-no-verde);
+}
+
+.cabeca {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ---------- botões ---------- */
+
+.botao,
+.botaoVazado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.botao {
+  min-height: 52px;
+  padding: 0 28px;
+  background: var(--ouro);
+  color: var(--verde);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.botao:hover {
+  background: #c9a35a;
+}
+
+.botaoVazado {
+  min-height: 47px;
+  padding: 0 22px;
+  border: 1.5px solid var(--verde);
+  background: transparent;
+  color: var(--verde);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.botaoVazado:hover {
+  background: var(--verde-medio);
+  color: var(--creme);
+}
+
+.pagina a:focus-visible,
+.pagina button:focus-visible {
+  outline: 2px solid var(--ouro-escuro);
+  outline-offset: 3px;
+}
+
+.escura a:focus-visible {
+  outline-color: var(--ouro);
+}
+
+/* ---------- cabeçalho ---------- */
+
+.pagina > header {
+  border-bottom: 1.5px solid var(--linha);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.marca {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+.marca span {
+  margin-left: 3px;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+/* ---------- abertura ---------- */
+
+.abertura {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  align-items: center;
+  padding-top: 96px;
+}
+
+.chamada {
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.chamada h1 {
+  font-size: 76px;
+  line-height: 1.05;
+  color: var(--creme);
+}
+
+.chamada h1 strong {
+  font-weight: 700;
+}
+
+.chamada .apoio {
+  max-width: 600px;
+  font-size: 21px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.linkDaAbertura {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 8px;
+  color: var(--creme);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.sinais {
+  flex: 1 1 404px;
+  min-width: 0;
+  padding: 32px;
+  border-top: 4.5px solid var(--ouro);
+  background: var(--verde-medio);
+}
+
+.sinais > p {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--creme);
+}
+
+.sinais li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1.5px solid #2f6346;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--texto-no-verde);
+}
+
+.sinais li span {
+  flex: none;
+  width: 26px;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 20px;
+  color: var(--ouro);
+}
+
+/* ---------- cartões ---------- */
+
+.erros,
+.diferenciais,
+.passos {
+  display: grid;
+  gap: 28px;
+}
+
+/* O min() deixa a coluna encolher quando a tela é mais estreita que o cartão. */
+.erros {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+.diferenciais,
+.passos {
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+}
+
+.erros article,
+.diferenciais article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+}
+
+.erros article {
+  border-top: 4.5px solid var(--ouro-escuro);
+  background: var(--creme);
+}
+
+.diferenciais article {
+  border-top: 4.5px solid var(--ouro);
+  background: var(--verde-medio);
+}
+
+.erros span {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 18px;
+  color: var(--ouro-escuro);
+}
+
+.erros h3,
+.passos h3 {
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.diferenciais h3 {
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.erros article p,
+.diferenciais article p,
+.passos li p,
+.motivosLista p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.diferenciais article p,
+.motivosLista p {
+  color: var(--texto-no-verde);
+}
+
+/* ---------- motivos ---------- */
+
+.motivos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+}
+
+.motivosCabeca {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.motivosLista {
+  display: grid;
+  flex: 999 1 560px;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 0 40px;
+  min-width: 0;
+}
+
+.motivosLista > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 0 28px;
+  border-top: 1.5px solid var(--linha);
+}
+
+.motivosLista h3 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* ---------- passos ---------- */
+
+.passos li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1.5px solid var(--linha);
+}
+
+.passos li .passo {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+
+.convite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 40px;
+  background: var(--verde);
+}
+
+.convite p {
+  flex: 1 1 420px;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 27px;
+  line-height: 1.3;
+  color: var(--creme);
+}
+
+/* ---------- formulário da Lia ---------- */
+
+.lia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  align-items: flex-start;
+  padding-bottom: 112px;
+}
+
+.liaCabeca {
+  display: flex;
+  flex: 1 1 380px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.liaCabeca h2 {
+  font-size: 52px;
+  line-height: 1.07;
+}
+
+.liaCabeca strong,
+.enviado strong {
+  color: var(--verde);
+}
+
+.semCompromisso {
+  padding: 20px 24px;
+  border-left: 3px solid var(--ouro-escuro);
+  background: var(--creme);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.cartao {
+  flex: 1 1 512px;
+  min-width: 0;
+  padding: 36px;
+  border-top: 4.5px solid var(--verde);
+  background: var(--creme);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--linha);
+  border-radius: 0;
+  background: #fff;
+  color: var(--verde);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: 2px solid var(--ouro-escuro);
+  outline-offset: 1px;
+}
+
+.lado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 18px;
+}
+
+.aceite {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.aceite input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--verde);
+}
+
+.aceite a {
+  color: var(--verde);
+  text-decoration: underline;
+}
+
+.form .botao {
+  min-height: 56px;
+}
+
+.enviado {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 24px 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.enviado .pronto {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 34px;
+  line-height: normal;
+  color: var(--verde);
+}
+
+/* ---------- rodapé ---------- */
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  border-top: 1.5px solid var(--linha);
+  color: var(--texto-no-verde);
+  font-size: 15px;
+}
+
+.rodapeMarca {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 22px;
+  color: var(--creme);
+}
+
+.rodape nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+}
+
+.rodape nav a {
+  padding: 4px 0;
+}
+
+.rodape nav a:hover {
+  color: var(--ouro);
+}
+
+.rodape > p {
+  width: 100%;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ---------- celular ---------- */
+
+/* O styles/base.css já põe 20 px de cada lado em toda <section> nesta faixa. */
+@media (max-width: 760px) {
+  .pagina section > .dentro {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .topo,
+  .rodape {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .topo .botaoVazado {
+    padding: 0 16px;
+  }
+
+  .cartao,
+  .convite {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chamada h1 {
+    font-size: 48px;
+  }
+
+  .pagina h2,
+  .liaCabeca h2 {
+    font-size: 36px;
+  }
+}

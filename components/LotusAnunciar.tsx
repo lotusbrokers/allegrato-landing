@@ -542,6 +542,10 @@ export default function LotusAnunciar({
               </div>
             ))}
           </div>
+          <p style={parseStyle('font-size:16px;color:#3f6249;font-weight:300;line-height:1.65;margin:-28px 0 64px;')}>
+            Já anunciou e o comprador não aparece? Veja{' '}
+            <Link href="/por-que-meu-imovel-nao-vende" style={parseStyle('color:#1d3a2c;font-weight:600;text-decoration:underline;')}>por que um imóvel não vende e o que fazer</Link>.
+          </p>
           <div style={parseStyle('background:#f7f2e8;border-radius:18px;padding:30px 30px;')}>
             <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:clamp(20px,2.4vw,26px);color:#15241c;line-height:1.15;margin:0 0 12px;")}>Avaliação da Lotus, avaliação do banco e laudo técnico</h2>
             <p style={parseStyle('font-size:15.5px;color:#3f6249;font-weight:300;line-height:1.65;margin:0 0 18px;')}>A avaliação da Lotus serve para definir o preço de venda. No financiamento, o banco faz a própria avaliação, que limita quanto ele empresta ao comprador. Inventário, partilha e processos judiciais podem exigir laudo técnico de avaliação, feito segundo a norma ABNT NBR 14653.</p>

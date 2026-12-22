@@ -2965,6 +2965,8 @@ export const POSTS: Post[] = [
       'Vender um imóvel pode parecer simples: anunciar, receber visitas e esperar uma proposta. Na prática, porém, existem diversos fatores que determinam quanto tempo uma propriedade ficará disponível no mercado e, principalmente, quanto o proprietário conseguirá receber por ela.',
       'Em Jundiaí, onde diferentes bairros apresentam perfis, infraestrutura e níveis de procura distintos, acertar a estratégia de venda é fundamental. Dados recentes do mercado imobiliário da região mostram que o comportamento dos compradores varia conforme tipo, localização, metragem e faixa de preço do imóvel.',
       'Por isso, se você está pensando em vender um imóvel em Jundiaí, não basta simplesmente definir um preço e publicar um anúncio. É preciso preparar o imóvel, entender o mercado e apresentar a propriedade de forma estratégica.',
+      // Desde 22/12/2026: quem já anunciou tem uma página própria.
+      'Já anunciou e o comprador não aparece? Veja [por que um imóvel não vende e o que fazer](/por-que-meu-imovel-nao-vende).',
       { titulo: '1. Comece pelo preço certo' },
       'Um dos maiores erros de quem quer vender um imóvel é definir o preço baseado apenas no quanto pagou pela propriedade ou no valor que gostaria de receber.',
       'O preço precisa estar alinhado ao mercado atual de Jundiaí, considerando imóveis semelhantes, localização, estado de conservação, metragem, número de dormitórios, vagas, condomínio e diferenciais.',
@@ -3410,9 +3412,9 @@ export const POSTS: Post[] = [
       'O Caxambu é um dos bairros mais tradicionais de Jundiaí e se destaca por oferecer um estilo de vida que combina tranquilidade, contato com a natureza e excelente infraestrutura. Conhecido por sua forte influência da imigração italiana e pela produção de uvas e vinhos, o bairro preserva seu charme histórico ao mesmo tempo em que acompanha o crescimento imobiliário da cidade.',
       'Nos últimos anos, a região passou a atrair cada vez mais famílias e investidores interessados em morar em um ambiente mais calmo, sem abrir mão da praticidade de estar próximo ao centro e às principais vias de acesso.',
       'Neste artigo, a Lotus Brokers apresenta os diferenciais do Caxambu e explica por que o bairro continua entre as melhores opções para morar e investir em Jundiaí.',
+      'Já decidiu pelo bairro e quer ver o que está à venda? Vá direto ao [guia do bairro Caxambu, em Jundiaí](/lotus-bairro/caxambu), com os imóveis e os condomínios de lá.',
       { titulo: 'Onde fica o bairro Caxambu?' },
       'O Caxambu está localizado na região norte de Jundiaí e possui fácil acesso ao centro da cidade e às principais rodovias que ligam o município a São Paulo, Campinas e outras cidades do interior.',
-      'Já decidiu pelo bairro e quer ver o que está à venda? Vá direto ao [guia do bairro Caxambu, em Jundiaí](/lotus-bairro/caxambu), com os imóveis e os condomínios de lá.',
       'Apesar da proximidade com áreas urbanas, o bairro mantém características residenciais e rurais, oferecendo um ambiente tranquilo e agradável para quem busca desacelerar a rotina. Essa combinação entre mobilidade e qualidade de vida é um dos principais atrativos da região.',
       { titulo: 'Um bairro marcado pela tradição' },
       'O Caxambu faz parte da história de Jundiaí. A região preserva a influência da imigração italiana por meio da gastronomia, das festas típicas, das propriedades rurais e da produção de frutas, especialmente uvas.',
@@ -3817,6 +3819,8 @@ export const POSTS: Post[] = [
       'O primeiro e mais grave é o preço fora da realidade. Imóvel caro demais não gera visita; e sem visita, não há negociação. A avaliação com comparáveis reais do bairro resolve isso de saída.',
       'O segundo é a apresentação: fotos escuras, tortas ou de celular derrubam o interesse antes mesmo da leitura do anúncio. Fotografia profissional não é luxo, é conversão.',
       'Depois vêm o anúncio genérico (que não conta a história do imóvel), as visitas sem filtro (curiosos consomem seu tempo e desgastam o imóvel) e a documentação desorganizada, que trava a negociação na reta final.',
+      // Desde 22/12/2026: a página tem os sinais, os motivos e o diagnóstico com a Lia.
+      'Seu imóvel já está anunciado e parado? Veja [por que meu imóvel não vende](/por-que-meu-imovel-nao-vende) e peça o diagnóstico gratuito com a Lia.',
       'A boa notícia: todos os cinco têm solução, e ela começa por uma avaliação honesta. Se quiser, a Lotus faz a sua gratuitamente.',
     ],
   },
