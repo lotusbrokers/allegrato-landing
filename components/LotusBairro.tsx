@@ -1,6 +1,6 @@
 'use client';
 import { footerLegalLine } from '@/lib/site';
-import { imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
+import { SIZES_CAPA_NA_COLUNA, imagemOtimizada, logoLotus } from '@/lib/imagem-otimizada';
 
 /**
  * LotusBairro — porte 1:1 de lotus-bairro/index.html (mecanismo dc-runtime) para React.
@@ -136,7 +136,7 @@ function ImageSlot({
   initials?: string;
   /**
    * Quanto da tela a foto ocupa, para o navegador escolher a largura certa do
-   * otimizador (lib/imagem-otimizada). Hero ocupa a tela toda: "100vw".
+   * otimizador (lib/imagem-otimizada). A capa usa SIZES_CAPA_NA_COLUNA.
    */
   sizes?: string;
 }) {
@@ -365,7 +365,7 @@ export default function LotusBairro({
       {/* HERO */}
       <section style={parseStyle('max-width:1200px;margin:16px auto 0;padding:0 32px;')}>
         <div style={parseStyle('position:relative;border-radius:22px;overflow:hidden;height:clamp(320px,42vw,460px);background:#1d3a2c;')}>
-          <ImageSlot prioridade sizes="100vw" src={bairro.heroImg || undefined} id="bairro-hero" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={`Foto de ${nomeBairro}, ${bairro.cidade}`} />
+          <ImageSlot prioridade sizes={SIZES_CAPA_NA_COLUNA} src={bairro.heroImg || undefined} id="bairro-hero" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={`Foto de ${nomeBairro}, ${bairro.cidade}`} />
           <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,36,28,.25) 0%,rgba(21,36,28,.2) 40%,rgba(21,36,28,.88) 100%);')}></div>
           <div style={parseStyle('position:absolute;left:0;right:0;bottom:0;padding:clamp(28px,4vw,48px);')}>
             <div style={parseStyle('font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#cdab6e;margin-bottom:14px;')}>Guia do bairro · {bairro.cidade}</div>

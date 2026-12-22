@@ -44,6 +44,21 @@ export const LARGURAS_PADRAO = [640, 828, 1080, 1200, 1920];
  * ou a de 1920: com 828 ou 1200 elas perderiam nitidez.
  */
 export const LARGURAS_CAPA_EM_TELA_CHEIA = [640, 1080, 1920];
+
+/**
+ * `sizes` da capa do guia do bairro e do condomínio: caixa dentro da coluna de
+ * 1200px, com 32px de margem de cada lado (20px até 760px, regra de section
+ * em styles/base.css) e altura clamp(320px, 42vw, 460px).
+ *
+ * Até 760px fica "100vw": a caixa tem 320px de altura e a foto deitada,
+ * recortada pelo object-fit: cover, aparece mais larga que a caixa — pedir só
+ * a largura da caixa tiraria nitidez no celular. Acima disso a caixa é mais
+ * deitada que a foto e a largura dela manda. Com "100vw" em tudo, o computador
+ * de 1366 ou 1920px baixava a de 1920 para uma caixa de no máximo 1136px; com
+ * este, baixa a de 1200. No celular a escolha não muda.
+ */
+export const SIZES_CAPA_NA_COLUNA = '(max-width: 760px) 100vw, (max-width: 1200px) calc(100vw - 64px), 1136px';
+
 const QUALIDADE_PADRAO = 72;
 
 export function otimizavel(src: string | null | undefined): boolean {
