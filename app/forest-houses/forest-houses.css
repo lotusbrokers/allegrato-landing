@@ -857,7 +857,7 @@ html.js [data-reveal="clip"].in { clip-path: inset(0 0 0 0); }
 @media (max-width: 1080px) {
   .nav__menu, .nav__phone { display:none; }
   .nav__burger { display:flex; }
-  .intro__grid, .tech__head, .tech__feature, .interiors__lead, .lazer__head, .plans__grid, .loc__grid, .cta__inner { grid-template-columns: 1fr; }
+  .intro__grid, .tech__head, .tech__feature, .gal__head, .interiors__lead, .lazer__head, .plans__grid, .loc__grid, .cta__inner { grid-template-columns: 1fr; }
   .tech__grid { grid-template-columns: repeat(2,1fr); }
   .lazer__media { grid-template-columns: 1fr 1fr; }
   .footer__top { grid-template-columns: 1fr 1fr; }
