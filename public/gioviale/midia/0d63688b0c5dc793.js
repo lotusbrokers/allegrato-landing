@@ -79,7 +79,9 @@
   if (form) {
     var fone = document.getElementById('fone');
     fone.addEventListener('input', function () {
-      var v = fone.value.replace(/\D/g, '').slice(0, 11);
+      // O preenchimento automático do celular costuma trazer o número com +55. Sem tirar o
+      // código do país antes do corte, "+55 11 91234-5678" virava "(55) 11912-3456".
+      var v = fone.value.replace(/\D/g, '').replace(/^55(?=\d{10})/, '').slice(0, 11);
       if (v.length > 6) fone.value = '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
       else if (v.length > 2) fone.value = '(' + v.slice(0, 2) + ') ' + v.slice(2);
       else if (v.length > 0) fone.value = '(' + v;
@@ -89,14 +91,15 @@
       var nome = document.getElementById('nome').value.trim();
       var tel = fone.value.trim();
       var interesse = document.getElementById('interesse').value;
-      if (!nome) { document.getElementById('nome').focus(); return; }
-      if (tel.replace(/\D/g, '').length < 10) { fone.focus(); return; }
+      // stopPropagation: o que esta página recusa também não vai para o CRM
+      // (public/registrar-contato.js).
+      if (!nome) { document.getElementById('nome').focus(); e.stopPropagation(); return; }
+      if (tel.replace(/\D/g, '').length < 10) { fone.focus(); e.stopPropagation(); return; }
       var url = waUrl('Meu nome é ' + nome + '.' + (interesse ? (' Tenho interesse em: ' + interesse + '.') : ''));
       document.getElementById('formView').style.display = 'none';
       var ok = document.getElementById('successView');
       ok.style.display = 'block';
       ok.querySelectorAll('.wa-link').forEach(function (a) { a.setAttribute('href', url); });
-      try { localStorage.setItem('gioviale_lead', JSON.stringify({ nome: nome, fone: tel, interesse: interesse, ts: Date.now() })); } catch (err) {}
       window.open(url, '_blank', 'noopener');
     });
   }

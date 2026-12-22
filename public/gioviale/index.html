@@ -1139,7 +1139,7 @@ section{position:relative}
             </div>
             <div class="field">
               <label for="fone">WhatsApp</label>
-              <input type="tel" id="fone" name="fone" placeholder="(11) 90000-0000" required="">
+              <input type="tel" id="fone" name="tel" placeholder="(11) 90000-0000" required="">
             </div>
             <div class="field">
               <label for="interesse">Metragem de interesse <span class="muted" style="font-weight:400">(opcional)</span></label>
@@ -1477,7 +1477,7 @@ section{position:relative}
    estes scripts rodavam depois do DOMContentLoaded, quando a página era
    montada; continuam assim para o comportamento ficar idêntico. */
 (function () {
-  var fila = [{"src":"/gioviale/midia/b02fc28527a02b16.js","attrs":{}}];
+  var fila = [{"src":"/gioviale/midia/0d63688b0c5dc793.js","attrs":{}}];
   function proximo() {
     var item = fila.shift();
     if (!item) return;
@@ -1497,4 +1497,6 @@ section{position:relative}
   else proximo();
 })();
 </script>
+<!-- Grava no CRM o contato deixado no formulário. -->
+<script src="/registrar-contato.js" data-source="landing_gioviale" data-interest="Gioviale Residencial" defer></script>
 </body></html>

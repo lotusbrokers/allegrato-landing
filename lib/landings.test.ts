@@ -216,23 +216,33 @@ for (const arquivo of arquivosComTelefone) {
   }
 }
 
-/* ---------- formulário de landing estática leva o contato até a Lotus ---------- */
+/* ---------- formulário de landing estática grava o contato no CRM ---------- */
 // Auten Serrah, Edifício Trend e Reserva di Medeiros ficaram de 23/09 a
-// 22/12/2026 dizendo "Recebemos seus dados" sem mandar nada: o modelo vinha com
-// o envio desligado. Todo formulário abre o WhatsApp da Lotus ou grava o contato
-// pela rota /api/lead, e quem grava usa a origem da própria página, que é o que
-// liga o contato ao lançamento no CRM.
+// 22/12/2026 dizendo "Recebemos seus dados" sem mandar nada, e outras 11 só
+// abriam o WhatsApp: quem não mandava a mensagem se perdia. Todo formulário
+// grava o contato, pelo script da própria página ou pelo registrar-contato.js,
+// e com a origem da página, que é o que liga o contato ao lançamento no CRM.
 for (const slug of LANDINGS_HTML) {
   const codigo = arquivosDaEstatica(slug).map((arquivo) => readFileSync(arquivo, 'utf8')).join('\n');
-  if (/<form\b/.test(codigo)) {
-    assert.match(codigo, /window\.open\(|['"]\/api\/lead['"]/, `/${slug} tem um formulário que não manda nada`);
-  }
+  const formularios = codigo.match(/<form\b[\s\S]*?<\/form>/g) ?? [];
+  if (formularios.length === 0) continue;
+
+  const pelaPagina = /['"]\/api\/lead['"]/.test(codigo);
+  const peloCompartilhado = /<script src="\/registrar-contato\.js" data-source="[^"]+" data-interest="[^"]+" defer>/.test(codigo);
+  assert.ok(pelaPagina || peloCompartilhado, `/${slug} tem um formulário que não grava o contato no CRM`);
+  assert.ok(!(pelaPagina && peloCompartilhado), `/${slug} grava cada contato duas vezes`);
+
   const origens = [...codigo.matchAll(/['"]landing_([a-z0-9-]+)['"]/g)].map(([, origem]) => origem);
-  if (/['"]\/api\/lead['"]/.test(codigo)) {
-    assert.ok(origens.length > 0, `/${slug} grava o contato sem dizer de que página ele veio`);
-  }
-  for (const origem of origens) {
-    assert.equal(origem, slug, `/${slug} grava o contato como se viesse de /${origem}`);
+  assert.deepEqual([...new Set(origens)], [slug], `/${slug} grava o contato com a origem errada`);
+
+  // O registrar-contato.js acha os campos pelo `name`: só com id, o contato
+  // chegaria sem nome e sem telefone, e a rota recusa.
+  if (peloCompartilhado) {
+    for (const formulario of formularios) {
+      for (const campo of [/name="consentimento"/, /name="nome"/, /name="tel(efone)?"/]) {
+        assert.match(formulario, campo, `/${slug} tem um formulário sem o campo ${campo.source}`);
+      }
+    }
   }
 }
 

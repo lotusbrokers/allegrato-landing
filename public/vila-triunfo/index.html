@@ -1178,10 +1178,10 @@
 
       <form onsubmit="{{ submitLead }}" data-reveal="" style="background: #fff; padding: 36px 32px; box-shadow: 0 24px 60px rgba(4,28,38,.4); display: grid; gap: 14px;">
         <h3 style="font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #17798B; font-weight: 700; margin: 0 0 4px;">Receba mais informações</h3>
-        <input ref="{{ nomeRef }}" required="required" placeholder="Nome" aria-label="Nome" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; transition: border-color .2s ease;" style-focus="border-color: #17798B;">
-        <input ref="{{ telRef }}" required="required" type="tel" placeholder="Telefone / WhatsApp" aria-label="Telefone" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; transition: border-color .2s ease;" style-focus="border-color: #17798B;">
-        <input ref="{{ emailRef }}" type="email" placeholder="E-mail" aria-label="E-mail" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; transition: border-color .2s ease;" style-focus="border-color: #17798B;">
-        <textarea ref="{{ msgRef }}" rows="3" placeholder="O que você quer saber sobre o Vila Triunfo?" aria-label="Mensagem" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; resize: vertical; transition: border-color .2s ease;" style-focus="border-color: #17798B;"></textarea>
+        <input ref="{{ nomeRef }}" name="nome" required="required" placeholder="Nome" aria-label="Nome" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; transition: border-color .2s ease;" style-focus="border-color: #17798B;">
+        <input ref="{{ telRef }}" name="tel" required="required" type="tel" placeholder="Telefone / WhatsApp" aria-label="Telefone" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; transition: border-color .2s ease;" style-focus="border-color: #17798B;">
+        <input ref="{{ emailRef }}" name="email" type="email" placeholder="E-mail" aria-label="E-mail" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; transition: border-color .2s ease;" style-focus="border-color: #17798B;">
+        <textarea ref="{{ msgRef }}" name="mensagem" rows="3" placeholder="O que você quer saber sobre o Vila Triunfo?" aria-label="Mensagem" style="font-family: 'Montserrat', sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid #D8E4E3; background: #FBFDFC; color: #14343F; outline: none; resize: vertical; transition: border-color .2s ease;" style-focus="border-color: #17798B;"></textarea>
         <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 11px; line-height: 1.6; color: #6B8790; cursor: pointer;">
           <input type="checkbox" name="consentimento" required="required" style="margin-top: 2px; accent-color: #17798B;">
           <span>Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Residencial Vila Triunfo, conforme a <a href="/lotus-privacidade" target="_top" style="color: inherit; text-decoration: underline;">Política de Privacidade da Lotus Brokers</a>. A Lotus Brokers é imobiliária autorizada a comercializar os empreendimentos da F A Oliva. Ao enviar, você será direcionado ao WhatsApp da Lotus Brokers.</span>
@@ -1225,10 +1225,10 @@
 
 </x-dc></template>
 <!-- pre-render:inicio -->
-<div id="dc-prerender" data-origem="2075d7f70e29"><div class="sc-host" data-sc-name="vila-triunfo"><div data-dc-tpl="3" style="color: rgb(20, 52, 63); overflow-x: clip;">
+<div id="dc-prerender" data-origem="f25eab7e5a0c"><div class="sc-host" data-sc-name="vila-triunfo"><div data-dc-tpl="3" style="color: rgb(20, 52, 63); overflow-x: clip;">
 
   
-  <header data-dc-tpl="4" style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 4vw; transition: background 0.35s, box-shadow 0.35s, padding 0.35s; background: transparent;">
+  <header data-dc-tpl="4" style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 4vw; transition: background 0.35s, box-shadow 0.35s, padding 0.35s; background: none;">
     <a data-dc-tpl="5" href="#topo" style="display: flex; align-items: baseline; gap: 10px; text-decoration: none;">
       <span data-dc-tpl="6" style="font-family: Italiana, serif; font-size: 24px; letter-spacing: 0.14em; color: rgb(255, 255, 255); text-shadow: rgba(10, 40, 50, 0.4) 0px 1px 8px;">VILA TRIUNFO</span>
       <span data-dc-tpl="7" style="font-size: 10px; letter-spacing: 0.28em; color: rgb(236, 170, 65); font-weight: 600;">ITUPEVA · SP</span>
@@ -1650,10 +1650,10 @@
 
       <form data-dc-tpl="175" data-reveal="" style="background: rgb(255, 255, 255); padding: 36px 32px; box-shadow: rgba(4, 28, 38, 0.4) 0px 24px 60px; display: grid; gap: 14px;">
         <h3 data-dc-tpl="176" style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(23, 121, 139); font-weight: 700; margin: 0px 0px 4px;">Receba mais informações</h3>
-        <input data-dc-tpl="177" required="" placeholder="Nome" aria-label="Nome" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; transition: border-color 0.2s;">
-        <input data-dc-tpl="178" required="" type="tel" placeholder="Telefone / WhatsApp" aria-label="Telefone" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; transition: border-color 0.2s;">
-        <input data-dc-tpl="179" type="email" placeholder="E-mail" aria-label="E-mail" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; transition: border-color 0.2s;">
-        <textarea data-dc-tpl="180" rows="3" placeholder="O que você quer saber sobre o Vila Triunfo?" aria-label="Mensagem" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; resize: vertical; transition: border-color 0.2s;"></textarea>
+        <input data-dc-tpl="177" name="nome" required="" placeholder="Nome" aria-label="Nome" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; transition: border-color 0.2s;">
+        <input data-dc-tpl="178" name="tel" required="" type="tel" placeholder="Telefone / WhatsApp" aria-label="Telefone" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; transition: border-color 0.2s;">
+        <input data-dc-tpl="179" name="email" type="email" placeholder="E-mail" aria-label="E-mail" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; transition: border-color 0.2s;">
+        <textarea data-dc-tpl="180" name="mensagem" rows="3" placeholder="O que você quer saber sobre o Vila Triunfo?" aria-label="Mensagem" class="scpe" style="font-family: Montserrat, sans-serif; font-size: 14px; padding: 14px 16px; border: 1px solid rgb(216, 228, 227); background: rgb(251, 253, 252); color: rgb(20, 52, 63); outline: none; resize: vertical; transition: border-color 0.2s;"></textarea>
         <label data-dc-tpl="181" style="display: flex; gap: 10px; align-items: flex-start; font-size: 11px; line-height: 1.6; color: rgb(107, 135, 144); cursor: pointer;">
           <input data-dc-tpl="182" type="checkbox" name="consentimento" required="" style="margin-top: 2px; accent-color: rgb(23, 121, 139);">
           <span data-dc-tpl="183">Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Residencial Vila Triunfo, conforme a <a data-dc-tpl="184" href="/lotus-privacidade" target="_top" style="color: inherit; text-decoration: underline;">Política de Privacidade da Lotus Brokers</a>. A Lotus Brokers é imobiliária autorizada a comercializar os empreendimentos da F A Oliva. Ao enviar, você será direcionado ao WhatsApp da Lotus Brokers.</span>
@@ -1703,6 +1703,8 @@
 })();
 </script>
 <!-- pre-render:fim -->
+
+
 
 
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;whatsapp&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;5511926143393&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contato&quot;}}">
@@ -2258,4 +2260,6 @@ class Component extends DCLogic {
   else proximo();
 })();
 </script>
+<!-- Grava no CRM o contato deixado no formulário. -->
+<script src="/registrar-contato.js" data-source="landing_vila-triunfo" data-interest="Residencial Vila Triunfo" defer></script>
 </body></html>

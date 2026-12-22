@@ -484,10 +484,10 @@ footer{background:#0f271e;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
           <h3>Receba mais informações</h3>
           <p class="sm">Um consultor entra em contato com você.</p>
           <form id="leadForm">
-            <div class="field"><label>Nome</label><input type="text" id="nome" placeholder="Seu nome" required></div>
-            <div class="field"><label>WhatsApp com DDD</label><input type="tel" id="tel" placeholder="(00) 90000-0000" required></div>
+            <div class="field"><label>Nome</label><input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome" required></div>
+            <div class="field"><label>WhatsApp com DDD</label><input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="(00) 90000-0000" required></div>
             <div class="field"><label>Tenho interesse em</label>
-              <select id="interesse">
+              <select id="interesse" name="interesse">
                 <option>Tenho interesse no Oásis Residencial</option>
                 <option>Quero a planta Tipo D (75,16 m²)</option>
                 <option>Quero a planta Tipo E (112,64 m²)</option>
@@ -853,5 +853,7 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>do
 </script>
 
 
+<!-- Grava no CRM o contato deixado no formulário. -->
+<script src="/registrar-contato.js" data-source="landing_oasis" data-interest="Oásis Residencial" defer></script>
 </body>
 </html>
