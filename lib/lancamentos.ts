@@ -431,9 +431,10 @@ export async function getLancamentos(): Promise<LancamentoCard[]> {
   });
 }
 
-// Linhas cruas do banco. Só o diagnóstico (scripts/check-landings.ts) usa — ele
-// precisa enxergar landing_slug para dizer se o vínculo é explícito ou derivado
-// do nome. As páginas consomem os `to*` acima, não isto.
+// Linhas cruas do banco. O diagnóstico (scripts/check-landings.ts) precisa
+// enxergar landing_slug para dizer se o vínculo é explícito ou derivado do nome,
+// e a Página do investidor (lib/investidor-dados.ts) liga o id de cada linha ao
+// slug da vitrine. As outras páginas consomem os `to*` acima, não isto.
 export async function getLancamentosRows(): Promise<LancamentoRow[]> {
   return fetchRowsComLanding();
 }

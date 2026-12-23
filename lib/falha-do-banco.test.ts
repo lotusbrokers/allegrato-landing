@@ -49,6 +49,7 @@ function fontes(dir: string): string[] {
 const LEITURAS_QUE_LANCAM = new Set([
   'getLancamentos',
   'getLancamentosList',
+  'getLancamentosRows',
   'blocoOutrosLancamentos',
   'getCondominio',
   'getCondominioIds',

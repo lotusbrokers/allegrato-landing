@@ -13,6 +13,7 @@ import { RECORTES_DA_BUSCA } from '@/lib/recortes-busca';
 import { dataDaRota, dataDoGrupo, maisRecente } from '@/lib/datas-de-alteracao';
 import { getBrokers } from '@/lib/brokers';
 import { estaNoSite, hrefDoCorretor, slugsDosCorretores } from '@/lib/corretores-perfil';
+import { buscarEstudosDoInvestidor } from '@/lib/investidor-dados';
 
 /**
  * Sitemap dinâmico do portal.
@@ -59,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // lançam em produção (lib/falha-do-banco.ts), e o Next segue servindo o sitemap
   // anterior, inteiro. Engolindo o erro, as páginas deles e as de construtora
   // saíam do sitemap por 1 h.
-  const [codigos, condominios, lancamentos, corretores] = await Promise.all([
+  const [codigos, condominios, lancamentos, corretores, edicaoDoInvestidor] = await Promise.all([
     getImovelCodigosComData(),
     // Os MESMOS cards do índice, e não todos os cadastros: o sitemap só pode
     // anunciar condomínio que a listagem mostra. Cadastro sem foto e sem
@@ -73,6 +74,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .catch((e) => {
         console.error('[sitemap] corretores indisponíveis:', e);
         return [];
+      }),
+    // A edição atual dos estudos da Página do investidor; null antes da primeira.
+    // Com .catch: coluna ou permissão trocada só nas views dos estudos não pode
+    // parar o sitemap do site inteiro. Com o banco todo fora, as leituras acima já
+    // lançam.
+    buscarEstudosDoInvestidor()
+      .then((pagina) => pagina.edicao)
+      .catch((e) => {
+        console.error('[sitemap] estudos do investidor indisponíveis:', e);
+        return null;
       }),
   ]);
   const slugsDosCorretoresNoSite = slugsDosCorretores(corretores);
@@ -132,6 +143,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...bairros.map((slug) => entrada(`/lotus-bairro/${slug}`, dataDoBairro(slug), 'monthly', 0.6)),
     // lastmod = data de publicação do artigo.
     ...posts.map((post) => entrada(hrefDoArtigo(post.id), maisRecente(post.publicadoEm), 'monthly', 0.6)),
+    // Página do investidor: só com edição publicada; antes disso ela fica fora do
+    // Google (noindex). lastmod = dia em que a edição atual saiu.
+    ...(edicaoDoInvestidor
+      ? [entrada('/lotus-investidor', maisRecente(edicaoDoInvestidor.publicadaEm), 'monthly', 0.7)]
+      : []),
     // lastmod = updated_at do dashboard.
     ...codigos.map((im) => entrada(`/lotus-imovel/${im.codigo}`, maisRecente(im.atualizadoEm), 'weekly', 0.8)),
     // Slug, não id: as URLs com UUID continuam respondendo (redirecionam com

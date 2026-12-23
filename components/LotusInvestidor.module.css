@@ -1,0 +1,806 @@
+/*
+ * Página do investidor (/lotus-investidor), portada do modelo do Claude Design
+ * de 21/12/2026. Cores do modelo; fontes do site (Fraunces nos títulos,
+ * Hanken Grotesk no texto, que vem do body), para a página não destoar das
+ * outras nem baixar fonte a mais.
+ *
+ * Largura do conteúdo: 1080 px no centro, a mesma do RodapeDoPortal, com o
+ * recuo no próprio <section>. Até 760 px o base.css já força 20 px de lado em
+ * toda section; o max() abaixo dá o mesmo número, então não há salto.
+ */
+
+.pagina {
+  background: #e4e0cf;
+  color: #45564a;
+}
+
+.secao {
+  padding: clamp(64px, 9vw, 104px) max(20px, calc((100% - 1080px) / 2));
+}
+
+.escura {
+  background: #0f3d26;
+  color: #d3ded5;
+}
+
+.clara {
+  background: #e4e0cf;
+  color: #45564a;
+}
+
+/*
+ * As seções alternam verde e creme, mas algumas só aparecem com estudo
+ * publicado. Quando duas do mesmo tom se encostam, uma linha as separa.
+ */
+.escura + .escura {
+  border-top: 1.5px solid #2f6346;
+}
+
+.clara + .clara {
+  border-top: 1.5px solid #c9c4b0;
+}
+
+.pagina a:focus-visible,
+.pagina button:focus-visible,
+.pagina input:focus-visible {
+  outline: 2px solid #a77a2e;
+  outline-offset: 2px;
+}
+
+.escura a:focus-visible,
+.escura button:focus-visible,
+.escura input:focus-visible {
+  outline-color: #d9b36a;
+}
+
+/* Cabeça de seção: olho, título e texto. */
+
+.cabeca {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 780px;
+}
+
+/* Seções com âncora: o cabeçalho do site é fixo no topo e cobriria o título. */
+.ancora {
+  scroll-margin-top: 72px;
+}
+
+/* Texto só para leitor de tela (completa "Ver estudo" com o nome do lançamento). */
+.soParaLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.olho {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* Mais escuro que o dourado do modelo (#a77a2e), que dá contraste de 2,9 em
+     texto pequeno sobre o creme: o mesmo tom de ImovelNaoVende.module.css. */
+  color: #7d5c23;
+}
+
+.escura .olho {
+  color: #d9b36a;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #0f3d26;
+}
+
+.escura .titulo {
+  color: #f4f1e6;
+}
+
+.texto {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.5;
+}
+
+/* Topo */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(40px, 6vw, 64px);
+  align-items: center;
+}
+
+.heroTexto {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.h1 {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(36px, 5.6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #f4f1e6;
+}
+
+.h1 strong {
+  font-weight: 500;
+}
+
+.heroTexto .texto {
+  max-width: 620px;
+  font-size: clamp(18px, 1.8vw, 21px);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  background: #d9b36a;
+  color: #0f3d26;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cta:hover {
+  background: #c9a35a;
+  color: #0f3d26;
+}
+
+.ctaTexto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 8px;
+  color: #f4f1e6;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ctaTexto:hover {
+  color: #d9b36a;
+}
+
+/* Quadro verde do topo e do contato */
+
+.caixa {
+  flex: 1 1 340px;
+  min-width: 0;
+  background: #174c31;
+  border-top: 4.5px solid #d9b36a;
+  padding: clamp(24px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.caixaTitulo {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 27px;
+  line-height: 1.15;
+  color: #f4f1e6;
+}
+
+.caixaTexto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #d3ded5;
+}
+
+.linhaDaCaixa {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1.5px solid #2f6346;
+  padding-top: 14px;
+}
+
+.linhaDaCaixa > span:first-child {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #d3ded5;
+}
+
+.linhaDaCaixa > span:last-child {
+  flex: none;
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: #f4f1e6;
+}
+
+.fonte {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #a9b8ad;
+}
+
+/* Lançamentos: um cartão por estudo */
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px;
+}
+
+.cartao {
+  background: #f4f1e6;
+  border-top: 4.5px solid #a77a2e;
+  padding: clamp(24px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cartaoAtivo {
+  border-top-color: #d9b36a;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.etiqueta {
+  padding: 4px 10px;
+  background: #e4e0cf;
+  color: #0f3d26;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.etiquetaContorno {
+  padding: 4px 10px;
+  border: 1.5px solid #8e9a88;
+  color: #45564a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nome {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+  color: #0f3d26;
+}
+
+.nome a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nome a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cabecaDoCartao {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.apoio {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.numeros {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1.5px solid #8e9a88;
+  padding-top: 16px;
+}
+
+.numero {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.numero dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.numero dd {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: #0f3d26;
+}
+
+.pe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.preco {
+  font-size: 14px;
+}
+
+.botaoContorno {
+  min-height: 44px;
+  padding: 0 18px;
+  background: transparent;
+  border: 1.5px solid #0f3d26;
+  color: #0f3d26;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botaoContorno:hover {
+  background: #174c31;
+  color: #f4f1e6;
+}
+
+/* Estudo completo */
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.aba {
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1.5px solid #8e9a88;
+  color: #f4f1e6;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aba:hover {
+  border-color: #d9b36a;
+}
+
+.aba[aria-selected='true'] {
+  background: #d9b36a;
+  border-color: #d9b36a;
+  color: #0f3d26;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.5vw, 40px);
+}
+
+.painel[hidden] {
+  display: none;
+}
+
+.cenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 28px;
+}
+
+.cenario {
+  background: #174c31;
+  border-top: 4.5px solid #2f6346;
+  padding: clamp(24px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #d3ded5;
+}
+
+.cenarioDestaque {
+  background: #f4f1e6;
+  border-top-color: #d9b36a;
+  color: #45564a;
+}
+
+.cenarioNome {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #d9b36a;
+}
+
+.cenarioDestaque .cenarioNome {
+  color: #7d5c23;
+}
+
+.cenarioDescricao {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.tirRotulo {
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.tirValor {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 4vw, 44px);
+  line-height: 1.1;
+  color: #f4f1e6;
+}
+
+.cenarioDestaque .tirValor,
+.cenarioDestaque .valorDaLinha {
+  color: #0f3d26;
+}
+
+.linhas {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1.5px solid #2f6346;
+  padding: 12px 0;
+  font-size: 16px;
+}
+
+.cenarioDestaque .linha {
+  border-top-color: #c9c4b0;
+}
+
+.valorDaLinha {
+  margin: 0;
+  flex: none;
+  text-align: right;
+  font-weight: 700;
+  color: #f4f1e6;
+}
+
+.blocos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.bloco {
+  flex: 1 1 420px;
+  min-width: 0;
+  background: #174c31;
+  padding: clamp(24px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blocoTitulo {
+  margin: 0 0 10px;
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 26px;
+  color: #f4f1e6;
+}
+
+.mudou {
+  margin: 10px 0 0;
+  border-left: 3px solid #d9b36a;
+  padding: 4px 0 4px 16px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.mudou strong {
+  color: #d9b36a;
+}
+
+/* Comparativo */
+
+.tabelaCaixa {
+  overflow-x: auto;
+  border-top: 4.5px solid #0f3d26;
+}
+
+.tabela {
+  width: 100%;
+  min-width: 880px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #f4f1e6;
+  font-size: 16px;
+}
+
+.tabela th,
+.tabela td {
+  padding: 18px 20px;
+  text-align: right;
+  border-bottom: 1.5px solid #c9c4b0;
+  color: #45564a;
+}
+
+.tabela thead th {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f3d26;
+  border-bottom-color: #0f3d26;
+}
+
+.tabela tbody tr:last-child th,
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabela .esquerda {
+  text-align: left;
+}
+
+/* Larguras do modelo; número não quebra ("R$ 11.300", "14,2% a.a."), título de coluna pode quebrar. */
+.tabela thead th:first-child {
+  width: 26%;
+}
+
+.tabela thead th:nth-child(2) {
+  width: 14%;
+}
+
+.tabela td:not(.esquerda) {
+  white-space: nowrap;
+}
+
+.tabela tbody th {
+  font-weight: 400;
+}
+
+.tabelaNome {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  color: #0f3d26;
+}
+
+.tabelaNome:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tabelaApoio {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.tabela .tir {
+  font-weight: 700;
+  color: #0f3d26;
+}
+
+/* Método e histórico: texto à esquerda, lista à direita */
+
+.duasColunas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(32px, 6vw, 64px);
+}
+
+.colunaTexto {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colunaLista {
+  flex: 999 1 540px;
+  min-width: 0;
+}
+
+.passos,
+.colunaLista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0 40px;
+}
+
+.passo {
+  border-top: 1.5px solid #8e9a88;
+  padding: 24px 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.passoTitulo {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #f4f1e6;
+}
+
+.clara .passoTitulo {
+  color: #0f3d26;
+}
+
+.passo p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.edicao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+  border-top: 1.5px solid #8e9a88;
+  padding: 22px 0;
+}
+
+.edicaoMes {
+  flex: 0 0 210px;
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: #0f3d26;
+}
+
+.edicaoNota {
+  flex: 1 1 260px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Contato */
+
+.contato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(40px, 6vw, 64px);
+  align-items: center;
+}
+
+.contatoTexto {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contatoTexto .texto {
+  max-width: 620px;
+}
+
+.contatoTexto strong {
+  color: #f4f1e6;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* O quadro tem 276px úteis no computador: com os 28px de lado do .cta, o texto
+   do botão quebrava em duas linhas. */
+.formulario .cta {
+  padding: 0 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d3ded5;
+}
+
+.campo input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid #8e9a88;
+  background: #f4f1e6;
+  color: #0f3d26;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.botaoClaro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1.5px solid #d3ded5;
+  color: #f4f1e6;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botaoClaro:hover {
+  background: #0f3d26;
+  color: #f4f1e6;
+}
+
+/* Aviso final */
+
+.aviso {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.aviso p {
+  margin: 0;
+  border-left: 3px solid #a77a2e;
+  background: #f4f1e6;
+  padding: 20px 24px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.aviso strong {
+  color: #0f3d26;
+}

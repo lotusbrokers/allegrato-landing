@@ -18,8 +18,9 @@ export const runtime = 'nodejs';
 
 // Páginas que dependem dos dados de `lancamentos`. Revalidadas por padrão quando
 // o corpo não especifica `path`. Manter em sincronia com as rotas que leem o
-// Supabase (hoje: home e a listagem de lançamentos).
-const DEFAULT_PATHS = ['/', '/lotus-lancamentos'];
+// Supabase (hoje: home, a listagem de lançamentos e a Página do investidor, que
+// mostra nome e preço de cada lançamento ao lado do estudo).
+const DEFAULT_PATHS = ['/', '/lotus-lancamentos', '/lotus-investidor'];
 
 // Comparação de tamanho constante (evita timing attack no segredo).
 function safeEqual(a: string, b: string): boolean {
