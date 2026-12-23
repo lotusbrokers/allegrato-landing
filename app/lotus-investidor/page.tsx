@@ -228,7 +228,7 @@ export default async function PaginaDoInvestidor() {
               <span className={s.olho}>Como fazemos o estudo</span>
               <h2 className={s.titulo}>Número de investidor, não de folheto.</h2>
               <p className={s.texto}>
-                Cada estudo parte de dados de mercado, não da tabela de vendas. E é refeito todo mês, para você
+                Cada estudo cruza a tabela da construtora com dados de mercado. E é refeito todo mês, para você
                 acompanhar se a tese continua de pé.
               </p>
             </div>
