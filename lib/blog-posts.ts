@@ -1328,15 +1328,17 @@ export const POSTS: Post[] = [
    * Urbano e Meio Ambiente, 2021), a fonte dos números do texto:
    *  - uso do solo (Cadastro Imobiliário de 2021): 92,8% residencial e 7%
    *    comercial;
-   *  - IBGE: 8.951 moradores em 2000 e 8.064 em 2010; em 2010, 53,6% de
-   *    mulheres e 46,4% de homens;
+   *  - IBGE: a ficha traz a população de 2000 e de 2010. Desde 23/12/2026 o
+   *    texto usa a do Censo 2022 ("Agregados por bairros"): 6.996 moradores,
+   *    sendo 3.768 mulheres e 3.228 homens;
    *  - a história (ferrovias no século XIX, "Bairro das Cabras", Avenida
    *    Itatiba como estrada de boiada, Matadouro Municipal nos anos 1940,
    *    viadutos e Rodovia Constâncio Cintra) e os três destaques (Maxi
    *    Shopping, Praça Maestro João da Silva e CECE José Pedro Raymundo);
    *  - os loteamentos: os nove do texto estão na ficha, que lista também a
    *    Vila Carlos W. Muller, a Vila Savieto e o Loteamento Vistas Jundiaí.
-   *    O texto diz "entre eles", então ficou como veio.
+   *    O texto diz "entre eles", então ficou como veio. O "Jd. Banúbio" da
+   *    ficha é erro de digitação: Correios e IBGE dizem Jardim Danúbio.
    * Tudo confere.
    * Mudou:
    *  - "Grandes escolhas têm endereço" virou o slogan da Lotus, "Grandes
@@ -1354,7 +1356,7 @@ export const POSTS: Post[] = [
    * ------------------------------------------------------------------ */
   {
     id: 'vila-rio-branco-jundiai', cat: 'Região', date: 'Nov 2026', publicadoEm: '2026-11-20', read: '4 min', img: '/blog/vila-rio-branco-jundiai.jpg', slot: 'blog-vila-rio-branco-jundiai', title: 'Vila Rio Branco, em Jundiaí: história, localização e qualidade de vida em um dos bairros tradicionais da cidade', tituloSeo: 'Vale a pena morar na Vila Rio Branco, em Jundiaí?', excerpt: 'Conheça a Vila Rio Branco, em Jundiaí: um bairro com história, infraestrutura, comércio, serviços e localização estratégica para morar.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
-    tldr: 'A Vila Rio Branco fica na Região Norte de Jundiaí e nasceu com as ferrovias, no século XIX. Segundo o levantamento da Prefeitura com dados cadastrais de 2021, 92,8% do uso do solo é residencial. O bairro tinha 8.064 moradores no Censo de 2010, e entre suas referências estão o Maxi Shopping Jundiaí, a Praça Maestro João da Silva e o CECE José Pedro Raymundo.',
+    tldr: 'A Vila Rio Branco fica na Região Norte de Jundiaí e nasceu com as ferrovias, no século XIX. Segundo o levantamento da Prefeitura com dados cadastrais de 2021, 92,8% do uso do solo é residencial. O bairro tinha 6.996 moradores no Censo de 2022, e entre suas referências estão o Maxi Shopping Jundiaí, a Praça Maestro João da Silva e o CECE José Pedro Raymundo.',
     body: [
       { titulo: 'Introdução' },
       'Escolher onde morar vai muito além de encontrar um imóvel. Conhecer a história, a infraestrutura e as características de um bairro é fundamental para tomar uma boa decisão.',
@@ -1366,13 +1368,13 @@ export const POSTS: Post[] = [
       'Outro marco importante aconteceu na década de 1940, com a instalação do Matadouro Municipal. Posteriormente, a construção dos viadutos Joaquim Candelário e General Euclides de Oliveira Figueiredo, além da rodovia Constâncio Cintra, contribuiu para intensificar a urbanização da região.',
       'Essa trajetória faz da Vila Rio Branco um bairro que carrega parte importante da memória e do desenvolvimento de Jundiaí.',
       { titulo: 'Localização e características do bairro' },
-      'Localizada na Região Norte de Jundiaí, a Vila Rio Branco compreende diferentes loteamentos e vilas, entre eles Jardim Rio Branco, Jardim Carlos Gomes, Jardim Banúbio, Jardim Liberdade, Jardim Marcos Leite, Vila Rio Branco, Vila Liberdade, Vila Margarida e Vila Palma.',
+      'Localizada na Região Norte de Jundiaí, a Vila Rio Branco compreende diferentes loteamentos e vilas, entre eles Jardim Rio Branco, Jardim Carlos Gomes, Jardim Danúbio, Jardim Liberdade, Jardim Marcos Leite, Vila Rio Branco, Vila Liberdade, Vila Margarida e Vila Palma.',
       'De acordo com o levantamento da Prefeitura de Jundiaí, com dados cadastrais de 2021, o uso do solo é predominantemente residencial, representando 92,8% da ocupação legalmente permitida, enquanto o uso comercial corresponde a 7%.',
       'Essa característica reforça o perfil residencial da região.',
       { titulo: 'População e perfil dos moradores' },
-      'Os dados do IBGE apresentados no levantamento municipal mostram que a Vila Rio Branco possuía 8.951 habitantes em 2000 e 8.064 habitantes em 2010.',
-      'Em 2010, as mulheres representavam 53,6% da população, enquanto os homens correspondiam a 46,4%.',
-      'O levantamento também apresenta uma distribuição populacional diversificada entre diferentes faixas etárias, demonstrando a presença de crianças, jovens, adultos e idosos na composição do bairro.',
+      'O Censo de 2022, do IBGE, contou 6.996 habitantes na Vila Rio Branco.',
+      'As mulheres representavam 53,9% da população, enquanto os homens correspondiam a 46,1%.',
+      'O Censo também apresenta uma distribuição populacional diversificada entre diferentes faixas etárias, demonstrando a presença de crianças, jovens, adultos e idosos na composição do bairro.',
       'Essas informações ajudam a compreender a dinâmica demográfica da região e seu perfil residencial.',
       { titulo: 'Comércio, lazer e pontos de referência' },
       'A Vila Rio Branco conta com importantes referências urbanas e espaços que fazem parte da rotina de Jundiaí.',
