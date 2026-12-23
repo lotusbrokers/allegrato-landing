@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import LotusBairro from '@/components/LotusBairro';
-import { getBairro, bairroSlugs, bairrosVizinhos, guiaDoBairro, tituloDoGuia, type Bairro } from '@/lib/bairros';
+import { bairroNaFrase, getBairro, bairroSlugs, bairrosVizinhos, guiaDoBairro, tituloDoGuia, type Bairro } from '@/lib/bairros';
 import { nomesDoBairro } from '@/lib/bairros-taxonomia';
 import { getImoveisPorBairro } from '@/lib/imoveis';
 import { getLancamentosList, isListItemApresentavel } from '@/lib/lancamentos';
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       siteName: 'Lotus Brokers',
       type: 'website',
       url,
-      title: `Morar em ${bairro.nome}, ${bairro.cidade}, o guia da Lotus`,
+      title: `Morar ${bairroNaFrase(bairro).emNaCidade}, o guia da Lotus`,
       description,
       // Declarar openGraph aqui substitui o do layout inteiro, imagem inclusive:
       // sem esta linha o link do guia saía sem foto no WhatsApp.
@@ -143,10 +143,12 @@ const normalizar = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g
  * Até 3 artigos do blog para "Leituras sobre a região": primeiro os que citam
  * o bairro (ou um sub-bairro dele) no título ou no texto, depois os mais
  * recentes. Até 16/10/2026 essa lista era fixa no componente, com três títulos
- * que levavam à home, e um deles nem existia no blog.
+ * que levavam à home, e um deles nem existia no blog. "Centro" é procurado com
+ * a cidade: sozinha, a palavra aparece em quase todo artigo.
  */
 function leiturasDoBairro(bairro: Bairro) {
-  const nomes = nomesDoBairro(bairro.nome).map(normalizar);
+  const [, ...subBairros] = nomesDoBairro(bairro.nome);
+  const nomes = [bairroNaFrase(bairro).nome, ...subBairros].map(normalizar);
   const cita = (texto: string) => nomes.some((n) => new RegExp(`(^|[^a-z0-9])${n}([^a-z0-9]|$)`).test(texto));
   const textoDo = (p: (typeof POSTS)[number]) =>
     normalizar([p.title, p.excerpt, ...p.body.map((b) => (typeof b === 'string' ? b : [b.titulo, ...(b.itens ?? [])].join(' ')))].join(' '));

@@ -52,7 +52,23 @@ const PERTENCE_A: Record<string, string> = {
   // põe essa avenida "no Jardim Samambaia" (jundiai.sp.gov.br, notícia de
   // 27/09/2026 sobre o plantio de mudas). Conferido em 16/11/2026.
   'jardim das samambaias': 'Jardim Samambaia',
+  // Loteamentos que a ficha do Anhangabaú na Prefeitura ("Conheça seu Bairro",
+  // 2021) lista como parte dele. Conferido em 23/12/2026 também no mapa de
+  // bairros do IBGE (Censo 2022): os endereços dos três ficam no Anhangabaú. É
+  // onde estão o Flex I e II, o Naturale, o Alto do Anhangabaú e o Saint Marie.
+  'jardim florida': 'Anhangabaú',
+  'vila cacilda': 'Anhangabaú',
+  'vila japi ii': 'Anhangabaú',
+  // A ficha da Malota lista a Chácara Malota como um dos dois loteamentos dela.
+  'chacara malota': 'Malota',
 };
+
+/**
+ * Nomes de guia que existem em mais de uma cidade. Sem a cidade no cadastro,
+ * não dá para saber de qual é o imóvel, e ele não entra em nenhum. O teste
+ * confere esta lista contra os guias de lib/bairros.ts.
+ */
+const NOMES_EM_MAIS_DE_UMA_CIDADE = new Set(['centro']);
 
 const chave = (s: string) =>
   s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -93,8 +109,9 @@ export function nomesDoBairro(bairroDoGuiaNome: string): string[] {
  *
  * Até 13/11/2026 a comparação era só em minúsculas: "Recanto IV Centenário",
  * com acento, não casava com a chave sem acento do mapa. Também não olhava a
- * cidade, e o guia "Centro" (o de Itupeva) recebia o Centro de Jundiaí. Imóvel
- * sem cidade no cadastro ainda entra pelo bairro, como antes.
+ * cidade, e o guia "Centro" (então só o de Itupeva) recebia o Centro de
+ * Jundiaí. Imóvel sem cidade no cadastro ainda entra pelo bairro, como antes,
+ * menos nos nomes que se repetem entre cidades.
  */
 export function imovelDoGuia(
   imovel: { neighborhood: string; city: string },
@@ -102,6 +119,7 @@ export function imovelDoGuia(
 ): boolean {
   if (imovel.city && chave(imovel.city) !== chave(guia.cidade)) return false;
   const k = chave(imovel.neighborhood);
+  if (!imovel.city && NOMES_EM_MAIS_DE_UMA_CIDADE.has(k)) return false;
   return k !== '' && nomesDoBairro(guia.nome).some((n) => chave(n) === k);
 }
 
@@ -123,4 +141,9 @@ export function subBairrosConhecidos(): Record<string, string> {
  * Antes havia aqui uma constante BAIRROS_SEM_GUIA_AINDA listando os quatro.
  * Saiu quando os guias entraram: o nome passou a mentir, ninguém a importava, e
  * o fato que ela guardava está dito nestas linhas.
+ *
+ * NÃO mapeie Jardim Ana Maria antes de a Lotus decidir. As fontes discordam: a
+ * ficha da Prefeitura de 2021 lista o loteamento no Anhangabaú, mas no mapa de
+ * bairros do Censo 2022 826 dos 831 endereços dele ficam no Retiro (conferido
+ * em 23/12/2026). Por isso ele não entra em guia nenhum.
  */

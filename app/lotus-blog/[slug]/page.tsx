@@ -125,20 +125,21 @@ const paraScript = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c'
  * Guias de bairro que viram link na primeira vez que o artigo cita o bairro.
  *
  * Ficam de fora os nomes que também são palavra comum ou bairro de outra
- * cidade: o "Centro" do guia é o de Itupeva, e "Retiro", "Aeroporto" e
+ * cidade: "Centro" tem guia em Jundiaí e em Itupeva, e "Retiro", "Aeroporto" e
  * "Jardim Primavera" aparecem no texto com outro sentido. Bonfiglioli e
  * Vianelo, as duas partes do Vianelo Bonfiglioli, levam ao guia dele, e o
  * Recanto IV Centenário é o outro nome do Recanto Quarto Centenário.
  *
  * Desde 17/11/2026 (post dos melhores lugares para morar em Itupeva), o nome
- * ambíguo fica de fora, mas o guia não: "Centro de Itupeva" leva ao guia do
- * Centro, e "São Venâncio" ao do Residencial São Venâncio.
+ * ambíguo fica de fora, mas o guia não: "Centro de Itupeva" e "Centro de
+ * Jundiaí" levam cada um ao seu, e "São Venâncio" ao do Residencial São Venâncio.
  */
 const NOMES_AMBIGUOS = new Set(['Centro', 'Retiro', 'Aeroporto', 'Jardim Primavera']);
 const OUTROS_NOMES: Record<string, string[]> = {
   'vianelo-bonfiglioli': ['Bonfiglioli', 'Vianelo'],
   'recanto-quarto-centenario': ['Recanto IV Centenário'],
   'centro-itupeva': ['Centro de Itupeva'],
+  'centro-jundiai': ['Centro de Jundiaí'],
   'residencial-sao-venancio': ['São Venâncio'],
 };
 

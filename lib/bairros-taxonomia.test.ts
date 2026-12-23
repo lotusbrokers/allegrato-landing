@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bairroDoGuia, imovelDoGuia, nomesDoBairro, subBairrosConhecidos } from './bairros-taxonomia.ts';
 
-const GUIAS = ['Eloy Chaves', 'Jardim Ermida', 'Vianelo Bonfiglioli', 'Medeiros', 'Caxambu', 'Centro'];
+const GUIAS = ['Eloy Chaves', 'Jardim Ermida', 'Vianelo Bonfiglioli', 'Medeiros', 'Caxambu', 'Anhangabaú', 'Malota', 'Centro'];
 
 test('sub-bairro encontra o bairro do guia', () => {
   // Jardim Ermida I e II são do guia do Jardim Ermida desde 13/11/2026.
@@ -16,6 +16,14 @@ test('as partes do Vianelo Bonfiglioli encontram o guia dele', () => {
   assert.equal(bairroDoGuia('Bonfiglioli', GUIAS), 'Vianelo Bonfiglioli');
   assert.equal(bairroDoGuia('Jardim Bonfiglioli', GUIAS), 'Vianelo Bonfiglioli');
   assert.equal(bairroDoGuia('Vianelo', GUIAS), 'Vianelo Bonfiglioli');
+});
+
+test('os loteamentos do Anhangabaú e da Malota encontram o guia', () => {
+  // Fichas "Conheça seu Bairro" da Prefeitura e mapa de bairros do IBGE (23/12/2026).
+  for (const b of ['Jardim Flórida', 'Vila Cacilda', 'Vila Japi II']) assert.equal(bairroDoGuia(b, GUIAS), 'Anhangabaú', b);
+  assert.equal(bairroDoGuia('Chácara Malota', GUIAS), 'Malota');
+  // As fontes discordam (Anhangabaú ou Retiro): fica sem guia até a Lotus decidir.
+  assert.equal(bairroDoGuia('Jardim Ana Maria', [...GUIAS, 'Retiro']), null);
 });
 
 test('bairro que já é nível de guia responde por si mesmo', () => {
@@ -56,10 +64,13 @@ test('imóvel entra no guia pelo bairro ou sub-bairro, na mesma cidade', () => {
   assert.equal(imovelDoGuia({ neighborhood: 'Vila Sereno', city: 'Jundiaí' }, eloy), true);
   assert.equal(imovelDoGuia({ neighborhood: 'Jardim Ermida II', city: 'Jundiaí' }, eloy), false);
   assert.equal(imovelDoGuia({ neighborhood: 'Jardim Ermida II', city: 'Jundiaí' }, { nome: 'Jardim Ermida', cidade: 'Jundiaí' }), true);
-  // O "Centro" do guia é o de Itupeva: o Centro de Jundiaí não entra.
+  // Há um guia "Centro" em cada cidade: cada imóvel entra só no da cidade dele.
   const centroItupeva = { nome: 'Centro', cidade: 'Itupeva' };
+  const centroJundiai = { nome: 'Centro', cidade: 'Jundiaí' };
   assert.equal(imovelDoGuia({ neighborhood: 'Centro', city: 'Jundiaí' }, centroItupeva), false);
   assert.equal(imovelDoGuia({ neighborhood: 'Centro', city: 'Itupeva' }, centroItupeva), true);
+  assert.equal(imovelDoGuia({ neighborhood: 'Centro', city: 'Itupeva' }, centroJundiai), false);
+  assert.equal(imovelDoGuia({ neighborhood: 'Centro', city: 'Jundiaí' }, centroJundiai), true);
   // Acento e caixa não atrapalham, nem no bairro nem na cidade.
   const recanto = { nome: 'Recanto Quarto Centenário', cidade: 'Jundiaí' };
   assert.equal(imovelDoGuia({ neighborhood: 'Recanto IV Centenário', city: 'JUNDIAI' }, recanto), true);

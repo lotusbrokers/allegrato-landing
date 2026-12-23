@@ -23,7 +23,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import LotusHeader from './LotusHeader';
-import { getBairro, type Bairro } from '@/lib/bairros';
+import { bairroNaFrase, getBairro, type Bairro } from '@/lib/bairros';
 import { videoDoBairro } from '@/lib/video-bairro';
 import type { ImovelBusca } from '@/lib/imoveis';
 
@@ -278,7 +278,8 @@ export default function LotusBairro({
   // state = { openFaq: 0 }
   const [openFaq, setOpenFaq] = useState(0);
 
-  const nomeBairro = bairro.nome;
+  // nomeBairro: "Malota", "Centro de Jundiaí". emBairro: "em Malota", "no Centro de Jundiaí".
+  const { nome: nomeBairro, em: emBairro, emNaCidade } = bairroNaFrase(bairro);
   const guide = bairro.guide;
 
   // waLink montado com o bairro atual.
@@ -286,7 +287,7 @@ export default function LotusBairro({
     'https://wa.me/' +
     String(whatsapp ?? '5511926143393') +
     '?text=' +
-    encodeURIComponent(`Quero ver imóveis em ${nomeBairro}, ${bairro.cidade}.`);
+    encodeURIComponent(`Quero ver imóveis ${emNaCidade}.`);
 
   // faqs: derivados do state (open/sign/toggle) como no estático.
   const faqs = bairro.faq.map((f, i) => ({
@@ -363,17 +364,17 @@ export default function LotusBairro({
 
       {/* BREADCRUMB */}
       <div style={parseStyle('max-width:1200px;margin:0 auto;padding:18px 32px 0;font-size:13px;color:#8aa593;')}>
-        <Hoverable as="a" href="/lotus-bairro" target="_top" baseStyle={parseStyle('color:#3f6249;')} hoverStyle={parseStyle('color:#b18a4a')}>Bairros</Hoverable> › <Link href="/" style={parseStyle('color:#3f6249;')}>{bairro.cidade}</Link> › <span style={parseStyle('color:#15241c;')}>{nomeBairro}</span>
+        <Hoverable as="a" href="/lotus-bairro" target="_top" baseStyle={parseStyle('color:#3f6249;')} hoverStyle={parseStyle('color:#b18a4a')}>Bairros</Hoverable> › <Link href="/" style={parseStyle('color:#3f6249;')}>{bairro.cidade}</Link> › <span style={parseStyle('color:#15241c;')}>{bairro.nome}</span>
       </div>
 
       {/* HERO */}
       <section style={parseStyle('max-width:1200px;margin:16px auto 0;padding:0 32px;')}>
         <div style={parseStyle('position:relative;border-radius:22px;overflow:hidden;height:clamp(320px,42vw,460px);background:#1d3a2c;')}>
-          <ImageSlot prioridade sizes={SIZES_CAPA_NA_COLUNA} src={bairro.heroImg || undefined} id="bairro-hero" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={`Foto de ${nomeBairro}, ${bairro.cidade}`} />
+          <ImageSlot prioridade sizes={SIZES_CAPA_NA_COLUNA} src={bairro.heroImg || undefined} id="bairro-hero" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;')} alt={`Foto de ${bairro.nome}, ${bairro.cidade}`} />
           <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,36,28,.25) 0%,rgba(21,36,28,.2) 40%,rgba(21,36,28,.88) 100%);')}></div>
           <div style={parseStyle('position:absolute;left:0;right:0;bottom:0;padding:clamp(28px,4vw,48px);')}>
             <div style={parseStyle('font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#cdab6e;margin-bottom:14px;')}>Guia do bairro · {bairro.cidade}</div>
-            <h1 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(34px,5.2vw,64px);line-height:1.02;letter-spacing:-.02em;color:#f7f2e8;margin:0 0 14px;")}>Morar em {nomeBairro}, {bairro.cidade}</h1>
+            <h1 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(34px,5.2vw,64px);line-height:1.02;letter-spacing:-.02em;color:#f7f2e8;margin:0 0 14px;")}>Morar {emNaCidade}</h1>
             <p style={parseStyle('font-size:clamp(15px,1.6vw,19px);color:rgba(247,242,232,.82);font-weight:300;line-height:1.5;max-width:620px;margin:0;')}>{bairro.tagline}</p>
           </div>
         </div>
@@ -427,7 +428,7 @@ export default function LotusBairro({
         <div style={parseStyle('max-width:1080px;margin:0 auto;')}>
           <div style={parseStyle('text-align:center;max-width:620px;margin:0 auto 56px;')}>
             <div style={parseStyle('font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b18a4a;margin-bottom:16px;')}>O guia completo</div>
-            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.4vw,44px);color:#15241c;margin:0;")}>Como é viver em {nomeBairro}.</h2>
+            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.4vw,44px);color:#15241c;margin:0;")}>Como é viver {emBairro}.</h2>
           </div>
           <div style={parseStyle('display:flex;flex-direction:column;gap:18px;')}>
             {/* sc-for list=guide as=g (6) */}
@@ -487,7 +488,7 @@ export default function LotusBairro({
       <section style={parseStyle('background:#f7f2e8;padding:90px 32px;')}>
         <div style={parseStyle('max-width:1200px;margin:0 auto;')}>
           <div style={parseStyle('display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px;')}>
-            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(26px,3vw,40px);color:#15241c;margin:0;")}>Imóveis em {nomeBairro}</h2>
+            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(26px,3vw,40px);color:#15241c;margin:0;")}>Imóveis {emBairro}</h2>
             <div style={parseStyle('display:flex;flex-wrap:wrap;gap:12px 28px;')}>
               {buscasNaCidade.map((b) => (
                 <Link key={b.href} href={b.href} style={parseStyle('display:inline-flex;align-items:center;gap:8px;color:#1d3a2c;font-weight:600;font-size:15px;border-bottom:1.5px solid #b18a4a;padding-bottom:3px;')}>{b.titulo} <span>→</span></Link>
@@ -519,7 +520,7 @@ export default function LotusBairro({
             </div>
           ) : (
             <div style={parseStyle('background:#1d3a2c;border-radius:18px;padding:44px 40px;text-align:center;')}>
-              <div style={parseStyle("font-family:'Fraunces',serif;font-size:24px;color:#f7f2e8;margin-bottom:10px;")}>Ainda não temos imóvel anunciado em {nomeBairro}.</div>
+              <div style={parseStyle("font-family:'Fraunces',serif;font-size:24px;color:#f7f2e8;margin-bottom:10px;")}>Ainda não temos imóvel anunciado {emBairro}.</div>
               <p style={parseStyle('font-size:15px;color:rgba(247,242,232,.72);font-weight:300;max-width:460px;margin:0 auto 22px;')}>Conte pra gente o que você procura, o especialista do bairro caça o imóvel certo pra você, inclusive fora do catálogo.</p>
               <Hoverable as="a" href={waLink} target="_blank" rel="noopener" baseStyle={parseStyle('display:inline-flex;align-items:center;gap:8px;background:#b18a4a;color:#15241c;font-weight:600;font-size:14.5px;padding:12px 24px;border-radius:40px;transition:background .2s;')} hoverStyle={parseStyle('background:#cdab6e')}>Falar com o especialista <span>→</span></Hoverable>
             </div>
@@ -531,7 +532,7 @@ export default function LotusBairro({
       {lancamentos.length > 0 && (
         <section style={parseStyle('background:#f7f2e8;padding:0 32px 90px;')}>
           <div style={parseStyle('max-width:1200px;margin:0 auto;')}>
-            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(22px,2.6vw,30px);color:#15241c;margin:0 0 22px;")}>Lançamentos em {nomeBairro}</h2>
+            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(22px,2.6vw,30px);color:#15241c;margin:0 0 22px;")}>Lançamentos {emBairro}</h2>
             <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:48px;')}>
               {lancamentos.map((l) => (
                 // Dois links na linha: o empreendimento e, quando tem página, a construtora.
@@ -553,7 +554,7 @@ export default function LotusBairro({
       {condominios.length > 0 && (
         <section style={parseStyle('background:#f7f2e8;padding:0 32px 90px;')}>
           <div style={parseStyle('max-width:1200px;margin:0 auto;')}>
-            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(22px,2.6vw,30px);color:#15241c;margin:0 0 22px;")}>Condomínios em {nomeBairro}</h2>
+            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(22px,2.6vw,30px);color:#15241c;margin:0 0 22px;")}>Condomínios {emBairro}</h2>
             <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:48px;')}>
               {condominios.map((c) => (
                 <Hoverable key={c.href} as="a" href={c.href} target="_top" baseStyle={parseStyle('display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(21,36,28,.1);transition:color .2s;')} hoverStyle={parseStyle('color:#b18a4a')}>
@@ -569,7 +570,7 @@ export default function LotusBairro({
       {/* AVALIAÇÃO / CAPTAÇÃO */}
       <section style={parseStyle('background:#ece2cf;padding:80px 32px;')}>
         <div style={parseStyle('max-width:880px;margin:0 auto;text-align:center;')}>
-          <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(26px,3.4vw,42px);color:#15241c;margin:0 0 16px;line-height:1.08;")}>Tem um imóvel em {nomeBairro}? Descubra quanto vale.</h2>
+          <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(26px,3.4vw,42px);color:#15241c;margin:0 0 16px;line-height:1.08;")}>Tem um imóvel {emBairro}? Descubra quanto vale.</h2>
           <p style={parseStyle('font-size:17px;color:#3f6249;font-weight:300;line-height:1.55;max-width:560px;margin:0 auto 30px;')}>Avaliação gratuita feita por quem conhece o bairro de verdade, sem custo e sem compromisso.</p>
           <Hoverable as="a" href="/lotus-anunciar" target="_top" baseStyle={parseStyle('display:inline-flex;align-items:center;gap:8px;background:#1d3a2c;color:#f7f2e8;font-weight:600;font-size:16px;padding:15px 30px;border-radius:40px;transition:background .2s;')} hoverStyle={parseStyle('background:#15241c')}>Avaliar meu imóvel <span>→</span></Hoverable>
         </div>

@@ -60,7 +60,7 @@ export type ImovelDaBusca = {
  * especialista.
  */
 const LUGARES_FIXOS: LugaresDaBusca = {
-  bairros: ['Anhangabaú', 'Malota', 'Reserva da Serra'],
+  bairros: ['Reserva da Serra'],
   cidades: ['Jundiaí', 'Itupeva', 'Vinhedo', 'Valinhos', 'Cabreúva'],
 };
 

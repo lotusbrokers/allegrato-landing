@@ -9,13 +9,13 @@ CRECI/CNPJ enquanto forem placeholders (`00000…`). Para exibi-los, edite
 `lib/site.ts` e troque `creciPj` e `cnpj` pelos números reais — aparecem em
 todas as ~15 páginas automaticamente.
 
-## Guias de bairro (conteúdo placeholder) — `lib/bairros.ts`
-`/lotus-bairro` agora é um índice; cada bairro tem sua página `/lotus-bairro/[slug]`.
-**Eloy Chaves** está 100% preenchido (conteúdo real). Os outros 6 (Anhangabaú, Malota,
-Medeiros, Centro-Itupeva, Reserva da Serra, Horto Florestal) têm textos `TODO` — editar
-em `lib/bairros.ts` (tagline, tldr, guide, faq, dados, especialista). Enquanto `publicado:
-false`, essas páginas ficam `noindex`. Os imóveis de cada bairro vêm do banco filtrados
-por bairro — hoje só "Jardim Colonial" (CA054) tem imóvel; os demais mostram empty-state.
+## Guias de bairro: fotos — `lib/bairros.ts`
+Desde 23/12/2026 todos os guias têm texto. Falta foto:
+- **Centro de Jundiaí**: não há nenhuma. Pôr em `public/bairros/centro-jundiai.jpg` e
+  preencher o `heroImg` do registro. Sem ela, a página usa o fundo verde.
+- **Anhangabaú**: a que existe tem só 616 px de largura e aparece ampliada no computador.
+- **Jardim Messina**: a que existe tem letreiro por cima ("Av. 9 de Julho", "Terminal Rodoviário").
+- **Jardim Colonial**: confirmar se a avenida da foto é mesmo no bairro.
 
 ## Corretores (dados fictícios) — `components/LotusCorretores.tsx` e `LotusSobre.tsx`
 Nomes, CRECIs (`CRECI 000001-F`…) e fotos são **placeholders de pessoas fictícias**.
