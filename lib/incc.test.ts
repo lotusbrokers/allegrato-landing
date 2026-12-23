@@ -37,6 +37,7 @@ test('resumirIncc recusa resposta incompleta ou fora do formato', () => {
   assert.equal(resumirIncc(comDataEmOutroFormato), null);
 });
 
+const SEM_PAUSA = 0;
 const fetchOriginal = globalThis.fetch;
 afterEach(() => {
   globalThis.fetch = fetchOriginal;
@@ -47,17 +48,56 @@ test('buscarIncc devolve null com o Banco Central fora, sem derrubar a página',
   globalThis.fetch = async () => {
     throw new TypeError('fetch failed');
   };
-  assert.equal(await buscarIncc(), null);
+  assert.equal(await buscarIncc(SEM_PAUSA), null);
   globalThis.fetch = async () => new Response('erro', { status: 503 });
-  assert.equal(await buscarIncc(), null);
+  assert.equal(await buscarIncc(SEM_PAUSA), null);
+  globalThis.fetch = async () => Response.json({ erro: 'série não encontrada' });
+  assert.equal(await buscarIncc(SEM_PAUSA), null);
+});
+
+test('buscarIncc lê de novo quando o Banco Central responde sem os números', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  let leituras = 0;
+  globalThis.fetch = async () => {
+    leituras++;
+    return leituras === 1 ? new Response(null, { status: 304 }) : Response.json(DOZE_MESES);
+  };
+  assert.equal((await buscarIncc(SEM_PAUSA))?.acumulado12Meses, 6.77);
+  assert.equal(leituras, 2);
+});
+
+test('buscarIncc para na segunda leitura', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  let leituras = 0;
+  globalThis.fetch = async () => {
+    leituras++;
+    return new Response(null, { status: 304 });
+  };
+  assert.equal(await buscarIncc(SEM_PAUSA), null);
+  assert.equal(leituras, 2);
+});
+
+test('buscarIncc não lê de novo quando o prazo já acabou', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const prazo = new AbortController();
+  t.mock.method(AbortSignal, 'timeout', () => prazo.signal);
+  let leituras = 0;
+  globalThis.fetch = async () => {
+    leituras++;
+    prazo.abort();
+    throw new Error('demorou demais');
+  };
+  assert.equal(await buscarIncc(SEM_PAUSA), null);
+  assert.equal(leituras, 1);
 });
 
 test('buscarIncc resume a resposta da série 7456', async () => {
-  let pedido = '';
+  const pedidos: string[] = [];
   globalThis.fetch = async (url) => {
-    pedido = String(url);
+    pedidos.push(String(url));
     return Response.json(DOZE_MESES);
   };
   assert.equal((await buscarIncc())?.acumulado12Meses, 6.77);
-  assert.match(pedido, /bcdata\.sgs\.7456\/dados\/ultimos\/12/);
+  assert.equal(pedidos.length, 1);
+  assert.match(pedidos[0], /bcdata\.sgs\.7456\/dados\/ultimos\/12/);
 });

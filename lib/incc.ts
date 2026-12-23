@@ -43,20 +43,39 @@ export function resumirIncc(pontos: unknown): Incc | null {
   };
 }
 
+const LEITURAS = 2;
+/** Vale para as leituras juntas: Banco Central lento não dobra a espera. */
+const PRAZO_MS = 8000;
+
+/** Uma leitura da série. Lança se o Banco Central não mandar os números. */
+async function lerIncc(prazo: AbortSignal): Promise<Incc> {
+  const resposta = await fetch(URL_DO_INCC_M, { signal: prazo });
+  if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+  const incc = resumirIncc(await resposta.json());
+  if (!incc) throw new Error('resposta fora do formato esperado');
+  return incc;
+}
+
 /**
- * Busca o INCC-M. Banco Central fora do ar ou resposta estranha devolvem null,
- * e a página sai sem a linha do índice: falta de um número de contexto não
- * pode derrubar a página nem segurar a versão anterior.
+ * Busca o INCC-M, com uma segunda leitura se a primeira falhar: de vez em
+ * quando o Banco Central responde 304, sem os números, e acerta em seguida
+ * (visto em 23/12/2026). A pausa entre as duas é necessária: o Next junta
+ * pedidos iguais em andamento e devolveria a mesma falha.
+ *
+ * Se as duas falharem devolve null, e a página sai sem a linha do índice:
+ * falta de um número de contexto não pode derrubar a página nem segurar a
+ * versão anterior.
  */
-export async function buscarIncc(): Promise<Incc | null> {
-  try {
-    const resposta = await fetch(URL_DO_INCC_M, { signal: AbortSignal.timeout(8000) });
-    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
-    const incc = resumirIncc(await resposta.json());
-    if (!incc) console.warn('[incc] resposta do Banco Central fora do formato esperado');
-    return incc;
-  } catch (e) {
-    console.warn('[incc] Banco Central indisponível:', e instanceof Error ? e.message : e);
-    return null;
+export async function buscarIncc(pausaMs = 1000): Promise<Incc | null> {
+  const prazo = AbortSignal.timeout(PRAZO_MS);
+  for (let leitura = 1; leitura <= LEITURAS && !prazo.aborted; leitura++) {
+    if (leitura > 1) await new Promise((resolve) => setTimeout(resolve, pausaMs));
+    try {
+      return await lerIncc(prazo);
+    } catch (e) {
+      const motivo = e instanceof Error ? e.message : e;
+      console.warn(`[incc] Banco Central indisponível (leitura ${leitura} de ${LEITURAS}):`, motivo);
+    }
   }
+  return null;
 }
