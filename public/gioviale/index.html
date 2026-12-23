@@ -480,6 +480,7 @@ section{position:relative}
 /* ---------- header ---------- */
 .site-header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);transition:background .35s,box-shadow .35s,padding .35s}
 .site-header.solid{background:rgba(250,247,243,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-soft);padding-block:10px}
+.site-header>a{flex:none}
 .site-header .logo{height:34px;width:auto;transition:height .35s}
 .site-header.solid .logo{height:30px}
 .site-header .logo-lt{filter:drop-shadow(0 2px 10px rgba(12,18,32,.5))}
@@ -721,6 +722,14 @@ section{position:relative}
 .lb .nav-btn svg,.lb .x svg{width:22px;height:22px}
 
 /* ---------- responsive ---------- */
+/* Em notebook pequeno e tablet deitado o menu não cabia numa linha: o logo encolhia até sumir e o "Voltar" saía da tela. */
+@media (min-width:1001px) and (max-width:1340px){
+  .header-cta .btn-ghost{display:none}
+}
+@media (min-width:1001px) and (max-width:1160px){
+  .nav{gap:14px}
+  .nav a{font-size:.86rem}
+}
 @media (max-width:1000px){
   .nav{display:none}
   .nav-toggle{display:block}

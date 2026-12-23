@@ -553,6 +553,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 98px; }
   .ada-root [data-desk-nav] { flex-shrink: 0 !important; }
 }
 
+/* ---- Celular: logo e botão do menu à mostra. ----
+
+   styles/base.css esconde toda `header nav` até 760px (no portal, o menu vira
+   gaveta). Aqui a <nav> é a barra inteira, e no celular sumiam o logo e o
+   hambúrguer: sobravam só os atalhos. O nome da imobiliária, ao lado do logo,
+   não cabe nessa largura. */
+@media (max-width: 760px) {
+  .ada-root header > nav { display: flex !important; }
+  .ada-root header a[href="#topo"] > span { display: none !important; }
+}
+/* Até 1099px os atalhos ficam na linha de baixo, encostados no logo. */
+@media (max-width: 1099px) {
+  .ada-root header > [data-atalhos-linha] { margin-top: 8px; }
+}
+
 /* ---- Hero: o título não pode entrar embaixo do cabeçalho fixo. ----
 
    O recuo do topo do hero era 120px fixos, pensado para o cabeçalho de uma
@@ -564,8 +579,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 98px; }
    !important porque o padding original é estilo inline no componente. */
 .ada-root [data-hero-inner] { padding-top: 124px !important; }
 @media (max-width: 1249px) { .ada-root [data-hero-inner] { padding-top: 196px !important; } }
-@media (max-width: 899px)  { .ada-root [data-hero-inner] { padding-top: 166px !important; } }
-@media (max-width: 640px)  { .ada-root [data-hero-inner] { padding-top: 124px !important; } }
+@media (max-width: 899px)  { .ada-root [data-hero-inner] { padding-top: 174px !important; } }
 
 /* Faixa de números no celular: duas colunas, com o valor ocupando sozinho a
    linha de baixo. Em coluna única os cinco itens somavam ~450px de altura e

@@ -180,6 +180,14 @@ footer{background:#081c30;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
   .badge-round{width:88px;height:88px;font-size:.62rem;top:12px;right:12px}
 }
 @media(max-width:520px){.lazer-grid{grid-template-columns:1fr}.poi{grid-template-columns:1fr}.lz.big{grid-column:span 1}}
+@media(max-width:760px){
+  /* styles/base.css esconde toda `header nav` no celular (no portal, o menu
+     vira gaveta). Aqui a <nav> é a barra inteira: logo e botão do menu. */
+  .sky-root header nav.wrap{display:flex !important}
+}
+/* Até 1099px os atalhos "Início/Voltar" ocupam uma segunda linha e o cabeçalho
+   vai a ~117px: a folga evita que ele cubra o título da seção aberta pelo menu. */
+@media(max-width:1099px){.sky-root section[id]{scroll-margin-top:72px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
 
 /* Wrapper da rota: as variáveis de fonte do next/font vivem aqui, e não

@@ -292,6 +292,11 @@ export default function AltosDaAvenida({
       const h = headerRef.current;
       if (!h) return;
       const sc = window.scrollY > 40;
+      // O logo branco some no cabeçalho claro: aí entra a versão escura. Só troca
+      // quando muda, porque cada atribuição de `src` carrega a imagem de novo.
+      const logo = h.querySelector<HTMLImageElement>('a[href="#topo"] img');
+      const arte = A + (sc ? 'logo-escuro.webp' : 'a001.png');
+      if (logo && logo.getAttribute('src') !== arte) logo.src = arte;
       if (sc) {
         h.style.background = 'rgba(246,241,232,.96)';
         h.style.boxShadow = '0 6px 30px rgba(23,63,49,.1)';

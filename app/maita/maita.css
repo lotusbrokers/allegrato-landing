@@ -604,6 +604,9 @@ em.it{font-style:italic;color:var(--green-700)}
 .nav__logo{display:flex;align-items:center;height:54px;transition:height .5s var(--ease)}
 .nav--solid .nav__logo{height:46px}
 .nav__logo img{height:100%;width:auto}
+/* O logo branco some quando o cabeçalho fica claro: aí entra a versão escura. */
+.nav__logo-escuro,.nav--solid .nav__logo-claro{display:none}
+.nav--solid .nav__logo-escuro{display:block}
 .nav__links{display:flex;gap:2rem;align-items:center}
 .nav__links a{font:600 .86rem/1 var(--sans);letter-spacing:.04em;color:var(--cream);position:relative;padding:.3em 0;transition:color .3s;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .nav--solid .nav__links a{color:var(--ink);text-shadow:none}
@@ -887,6 +890,15 @@ section{position:relative}
 /* ===========================================================
    Responsive
    =========================================================== */
+/* Até 1099px os atalhos "Início/Voltar" descem para uma linha própria e o
+   cabeçalho passa de 76px para ~144px. O recuo de 92px do hero deixava uma
+   faixa clara no alto da página, e o logo e o menu, brancos, sumiam nela. O que
+   passar da altura do cabeçalho fica atrás da .topbar, que é opaca. */
+@media (max-width:1099px){
+  .topbar ~ .hero{margin-top:-150px;padding-top:150px}
+  /* E para ele não cobrir o título da seção aberta pelo menu. */
+  .topbar ~ section[id]{scroll-margin-top:85px}
+}
 @media (max-width:980px){
   .hero__inner{grid-template-columns:1fr}
   .hero__card{display:none}

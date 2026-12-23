@@ -325,7 +325,8 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
       {/* ============ NAV ============ */}
       <header className="nav" id="nav">
         <a href="#topo" className="nav__logo" aria-label="Maitá Residencial">
-          <img src="/maita/a013.png" alt="Maitá Residencial" id="navLogo" />
+          <img className="nav__logo-claro" src="/maita/a013.png" alt="Maitá Residencial" id="navLogo" />
+          <img className="nav__logo-escuro" src="/maita/logo-escuro.webp" alt="Maitá Residencial" />
         </a>
         <nav className="nav__links" aria-label="Navegação principal">
           <a href="#sobre">
