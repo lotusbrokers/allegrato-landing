@@ -15,7 +15,8 @@ import {
 import { publicados } from '@/lib/blog-agenda';
 import { BAIRROS } from '@/lib/bairros';
 import { getImoveisBusca } from '@/lib/imoveis';
-import { getLancamentosList } from '@/lib/lancamentos';
+import { getLancamentosList, type LancamentoListItem } from '@/lib/lancamentos';
+import { loteamentos } from '@/lib/loteamentos';
 import { prepararCorpo, type AlvoDeLink } from '@/lib/texto-com-links';
 
 /**
@@ -155,20 +156,33 @@ const posicaoNoBloco = (sel: BairrosDoBloco, bairro: string) => sel.bairros.find
 const estaNoBloco = (sel: BairrosDoBloco, bairro: string, cidade: string) =>
   normalizar(cidade) === normalizar(sel.cidade) && posicaoNoBloco(sel, bairro) >= 0;
 
+/** Cartão da vitrine para o artigo. Só para lançamento que tem página (`href`). */
+const cartaoDoLancamento = (l: LancamentoListItem): EmpreendimentoDoArtigo => ({
+  nome: l.name,
+  href: l.href as string,
+  img: l.img,
+  // Bairro e cidade, como a vitrine. O estágio fica de fora pelo mesmo motivo
+  // de lá: o cadastro grava texto livre ("Obras", "Pronto", frase de entrega
+  // prevista) e o badge saiu dos cards.
+  detalhe: [l.neighborhood, l.city].filter(Boolean).join(' · '),
+});
+
+const temAnuncio = (b: Exclude<BlocoArtigo, string>) => Boolean(b.imoveisNosBairros || b.lancamentosNosBairros || b.loteamentos);
+
 /**
- * Troca os blocos de imóveis e lançamentos pelo que está anunciado agora nos
- * bairros pedidos, na ordem em que os bairros foram escritos (o mais perto
- * primeiro): imóveis como lista de links, lançamentos como cartões com a foto
- * da vitrine (desde 04/11/2026). Sem anúncio, o bloco some. Com o banco fora
- * do ar, em produção as duas leituras lançam, e o Next segue servindo a versão
- * anterior do artigo, com os blocos (lib/falha-do-banco.ts).
+ * Troca os blocos de imóveis e lançamentos pelo que está anunciado agora. Os
+ * pedidos por bairro saem na ordem em que os bairros foram escritos (o mais
+ * perto primeiro): imóveis como lista de links, lançamentos como cartões com a
+ * foto da vitrine (desde 04/11/2026). O de loteamentos traz os lançamentos de
+ * lote de qualquer bairro (desde 23/12/2026). Sem anúncio, o bloco some. Com o
+ * banco fora do ar, em produção as duas leituras lançam, e o Next segue
+ * servindo a versão anterior do artigo, com os blocos (lib/falha-do-banco.ts).
  */
 async function comAnuncios(corpo: BlocoArtigo[]): Promise<BlocoArtigo[]> {
-  const precisa = corpo.some((b) => typeof b !== 'string' && (b.imoveisNosBairros || b.lancamentosNosBairros));
-  if (!precisa) return corpo;
+  if (!corpo.some((b) => typeof b !== 'string' && temAnuncio(b))) return corpo;
   const [imoveis, lancamentos] = await Promise.all([getImoveisBusca(), getLancamentosList()]);
   return corpo.flatMap((bloco): BlocoArtigo[] => {
-    if (typeof bloco === 'string' || !(bloco.imoveisNosBairros || bloco.lancamentosNosBairros)) return [bloco];
+    if (typeof bloco === 'string' || !temAnuncio(bloco)) return [bloco];
     const links: LinkArtigo[] = [];
     const selImoveis = bloco.imoveisNosBairros;
     if (selImoveis) {
@@ -186,16 +200,11 @@ async function comAnuncios(corpo: BlocoArtigo[]): Promise<BlocoArtigo[]> {
         ...lancamentos
           .filter((l) => l.href && estaNoBloco(selLancamentos, l.neighborhood, l.city))
           .sort((a, b) => posicaoNoBloco(selLancamentos, a.neighborhood) - posicaoNoBloco(selLancamentos, b.neighborhood))
-          .map((l) => ({
-            nome: l.name,
-            href: l.href as string,
-            img: l.img,
-            // Bairro e cidade, como a vitrine. O estágio fica de fora pelo mesmo
-            // motivo de lá: o cadastro grava texto livre ("Obras", "Pronto",
-            // frase de entrega prevista) e o badge saiu dos cards.
-            detalhe: [l.neighborhood, l.city].filter(Boolean).join(' · '),
-          })),
+          .map(cartaoDoLancamento),
       );
+    }
+    if (bloco.loteamentos) {
+      empreendimentos.push(...loteamentos(lancamentos, bloco.loteamentos.primeiro).map(cartaoDoLancamento));
     }
     if (!links.length && !empreendimentos.length) return [];
     return [

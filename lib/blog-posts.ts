@@ -36,6 +36,10 @@ export type LinkArtigo = { texto: string; href: string; detalhe?: string };
  * Os imóveis viram lista de links; os lançamentos, cartões com foto (desde
  * 04/11/2026, pedido da Lotus no artigo do Medeiros).
  *
+ * `loteamentos` traz do mesmo jeito os lançamentos de lote da vitrine, de
+ * qualquer bairro e cidade. `primeiro` são as páginas dos que o texto destaca,
+ * que abrem a lista nessa ordem (artigo dos loteamentos, 23/12/2026).
+ *
  * `imagem` é uma foto no meio do texto (ver ImagemDoArtigo).
  */
 export type BairrosDoBloco = { cidade: string; bairros: string[] };
@@ -50,8 +54,9 @@ export type BairrosDoBloco = { cidade: string; bairros: string[] };
 export type ImagemDoArtigo = { src: string; alt: string; largura: number; altura: number; credito?: string };
 
 /**
- * Cartão de lançamento de um bloco `lancamentosNosBairros` já resolvido pela
- * rota do artigo. Sai do banco na hora de gerar a página: não se escreve à mão.
+ * Cartão de lançamento de um bloco `lancamentosNosBairros` ou `loteamentos` já
+ * resolvido pela rota do artigo. Sai do banco na hora de gerar a página: não se
+ * escreve à mão.
  */
 export type EmpreendimentoDoArtigo = { nome: string; href: string; img: string | null; detalhe: string };
 
@@ -65,6 +70,7 @@ export type BlocoArtigo =
       imagem?: ImagemDoArtigo;
       imoveisNosBairros?: BairrosDoBloco;
       lancamentosNosBairros?: BairrosDoBloco;
+      loteamentos?: { primeiro: string[] };
       empreendimentos?: EmpreendimentoDoArtigo[];
     };
 
@@ -206,9 +212,119 @@ export function relacionados(posts: Post[], atual: Post, quantos = 3): Post[] {
 // mão, que envelheceu: títulos que não existiam mais no blog e nenhuma capa.
 export const POSTS: Post[] = [
   /* ------------------------------------------------------------------
+   * Enviado pela Lotus em 23/12/2026, com a foto da capa, meta description,
+   * palavras-chave e slug. Primeiro da lista, e por isso o novo destaque da
+   * capa do blog.
+   *
+   * CONFERIDO em 23/12/2026:
+   *  - Reserva Castanheira e Reserva dos Lagos: com as páginas do site
+   *    (loteamento fechado no Medeiros, da Santa Angela; condomínio fechado de
+   *    lotes no Jardim Currupira, entre lagos e mata);
+   *  - Terras da Alvorada: loteamento fechado no Medeiros, com lotes de 800 a
+   *    2.400 m² (apto.vc e anúncios);
+   *  - Villaggio Caxambu: loteamento no Caxambu, com lotes de cerca de
+   *    1.000 m² (Lopes e apto.vc);
+   *  - Bosque do Horto: condomínio fechado de lotes no Jardim Florestal, na
+   *    região do Horto (apto.vc e anúncios).
+   *    Esses três não têm página no site e ficaram sem link.
+   * Mudou:
+   *  - saiu o rótulo "Introdução", e o item da documentação leva ao guia da
+   *    documentação;
+   *  - "Grandes escolhas tem endereço" virou "Grandes histórias têm endereço",
+   *    o slogan da Lotus;
+   *  - a meta description tinha 204 caracteres e foi encurtada para caber em
+   *    160. O título, de 127, ficou no H1, e o `tituloSeo` é a versão curta,
+   *    que começa pela palavra-chave principal.
+   * "Abaixo colocar lançamentos de loteamento como sugestão": o bloco do fim
+   * traz os lançamentos de lote da vitrine no momento em que a página é gerada
+   * (lib/loteamentos.ts), com os dois que o texto destaca na frente.
+   * Capa: a foto enviada (720x1280, em pé), recortada em 16:10 sem ampliar, na
+   * faixa dos lotes. É uma perspectiva genérica: daí o aviso no fim do texto.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'investir-em-loteamentos-em-jundiai', cat: 'Mercado', date: 'Dez 2026', publicadoEm: '2026-12-23', read: '7 min', img: '/blog/investir-em-loteamentos-em-jundiai.jpg', slot: 'blog-investir-em-loteamentos-em-jundiai', title: 'Investir em loteamentos em Jundiaí: conheça as oportunidades e descubra por que comprar um terreno pode ser um excelente negócio', tituloSeo: 'Investir em loteamentos em Jundiaí: opções e o que avaliar', excerpt: 'Descubra por que investir em loteamentos em Jundiaí pode ajudar a construir patrimônio. Conheça o Reserva Castanheira, o Reserva dos Lagos e outras opções.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'Comprar um lote dá liberdade para construir no seu tempo e pode fazer parte de uma estratégia de patrimônio a médio e longo prazo, sem garantia de valorização. Entre os nomes para conhecer em Jundiaí estão o Reserva Castanheira e o Terras da Alvorada, no Medeiros, o Reserva dos Lagos, o Villaggio Caxambu e o Bosque do Horto, na região do Horto Florestal. Antes de fechar negócio, confira localização, matrícula e registro do loteamento, infraestrutura, regras de construção e condições de pagamento.',
+    body: [
+      'Investir no mercado imobiliário vai muito além da compra de apartamentos e casas prontas. Os terrenos têm conquistado espaço entre investidores que buscam construir patrimônio, aproveitar o desenvolvimento urbano e encontrar oportunidades de valorização a médio e longo prazo.',
+      'Em Jundiaí, esse movimento ganha relevância graças à localização estratégica da cidade, à infraestrutura consolidada, à qualidade de vida e à expansão de diferentes regiões.',
+      'Os loteamentos planejados surgem como alternativas para quem deseja construir a casa própria, investir para o futuro ou adquirir um patrimônio com possibilidades de utilização diversificadas.',
+      'Mas afinal, por que investir em terrenos em Jundiaí? E quais empreendimentos merecem entrar no radar de quem acompanha o mercado imobiliário da região?',
+      { titulo: 'Por que investir em loteamentos?' },
+      'A aquisição de um terreno pode representar uma decisão estratégica para diferentes perfis de compradores. Ao contrário de um imóvel pronto, o lote oferece maior liberdade para definir o momento e a finalidade da construção.',
+      'Entre os principais motivos para considerar esse investimento estão:',
+      { titulo: '1. Potencial de valorização imobiliária', nivel: 3 },
+      'A valorização de um terreno está diretamente relacionada a fatores como localização, infraestrutura, crescimento urbano, novos empreendimentos comerciais e melhorias de mobilidade.',
+      'Regiões que recebem investimentos e passam por transformações urbanas podem apresentar oportunidades interessantes de valorização ao longo dos anos.',
+      'Por isso, observar o desenvolvimento dos bairros e os projetos previstos para determinada região é fundamental antes de escolher um lote.',
+      { titulo: '2. Liberdade para construir', nivel: 3 },
+      'Uma das principais vantagens de adquirir um terreno é a possibilidade de desenvolver um projeto de acordo com as necessidades e preferências do proprietário.',
+      'É possível planejar uma residência personalizada, respeitando as regras urbanísticas e o regulamento do loteamento, além de definir o momento mais adequado para iniciar a construção.',
+      { titulo: '3. Construção de patrimônio', nivel: 3 },
+      'O terreno pode fazer parte de uma estratégia de construção patrimonial. Dependendo da localização, das condições de aquisição e do comportamento do mercado, ele pode se tornar um ativo interessante para o futuro.',
+      'Além disso, o comprador pode optar por construir posteriormente, utilizar o imóvel para moradia ou avaliar uma eventual negociação.',
+      { titulo: '4. Infraestrutura e qualidade de vida', nivel: 3 },
+      'Os loteamentos planejados podem oferecer diferenciais importantes, como segurança, áreas verdes, espaços de convivência, lazer e organização urbanística.',
+      'Esses atributos contribuem para a experiência de moradia e podem influenciar a atratividade do empreendimento no mercado imobiliário.',
+      { titulo: 'Por que Jundiaí é uma região estratégica para investir em terrenos?' },
+      'Jundiaí reúne características que tornam seu mercado imobiliário [atrativo para quem busca oportunidades de investimento](/lotus-blog/jundiai-boa-cidade-para-investidores).',
+      'Localizada entre São Paulo e Campinas, a cidade possui acesso a importantes rodovias, infraestrutura de serviços, centros comerciais, instituições de ensino e uma economia diversificada.',
+      'Além disso, bairros como Medeiros, Caxambu e regiões próximas ao Horto Florestal apresentam diferentes propostas de desenvolvimento imobiliário.',
+      'Cada região possui características próprias, o que permite encontrar terrenos para diferentes objetivos e perfis de investimento.',
+      'O segredo está em analisar não apenas o preço de aquisição, mas também o potencial da localização, a infraestrutura disponível e a perspectiva de desenvolvimento do entorno.',
+      { titulo: 'Conheça loteamentos e oportunidades em Jundiaí' },
+      'Para quem deseja investir em terrenos, Jundiaí oferece empreendimentos com diferentes propostas, desde loteamentos fechados de alto padrão até opções voltadas a quem busca construir a primeira residência.',
+      'Entre os nomes que merecem atenção estão:',
+      { titulo: 'Reserva Castanheira – Medeiros', nivel: 3 },
+      'Um dos empreendimentos que merece destaque é o [Reserva Castanheira](/reserva-castanheira), desenvolvido pela Santa Angela, na região do Medeiros.',
+      'Com proposta de loteamento fechado, o empreendimento reúne a ideia de morar em contato com a natureza sem abrir mão de estrutura de lazer e conveniência.',
+      'Entre seus diferenciais estão o planejamento urbanístico, os espaços de convivência e a proposta de oferecer uma experiência residencial diferenciada.',
+      'Para quem procura um terreno com foco em qualidade de vida e planejamento de longo prazo, vale conhecer o projeto e suas condições comerciais.',
+      { titulo: 'Reserva dos Lagos – Jundiaí', nivel: 3 },
+      'O [Reserva dos Lagos](/reserva-dos-lagos) também merece destaque entre as opções para quem acompanha o mercado de loteamentos em Jundiaí.',
+      'Com uma proposta residencial que valoriza o planejamento, o contato com áreas verdes e a qualidade de vida, o empreendimento entra no radar de quem busca um terreno para construir ou deseja avaliar oportunidades de investimento imobiliário.',
+      'Para quem procura unir planejamento patrimonial e a possibilidade de desenvolver um projeto residencial personalizado, conhecer as características, a localização e as condições comerciais do Reserva dos Lagos é um passo importante.',
+      'Assim como em qualquer aquisição de terreno, vale analisar a infraestrutura, a documentação e as perspectivas de desenvolvimento da região.',
+      { titulo: 'Terras da Alvorada – Medeiros', nivel: 3 },
+      'O Terras da Alvorada é outra referência para quem acompanha o mercado de terrenos em Jundiaí.',
+      'Com proposta de condomínio residencial e terrenos amplos, o empreendimento atende quem busca espaço para desenvolver projetos arquitetônicos personalizados e uma experiência de moradia com mais privacidade.',
+      'Sua localização na região do Medeiros também merece atenção na análise de oportunidades imobiliárias.',
+      { titulo: 'Villaggio Caxambu – Caxambu', nivel: 3 },
+      'A região do Caxambu apresenta características que atraem compradores interessados em tranquilidade, contato com a natureza e empreendimentos residenciais diferenciados.',
+      'O Villaggio Caxambu integra esse cenário, sendo uma opção para quem busca terrenos em uma região com identidade residencial e perfil de moradia mais reservado.',
+      { titulo: 'Bosque do Horto – Região do Horto Florestal', nivel: 3 },
+      'Para quem valoriza áreas verdes e qualidade de vida, o Bosque do Horto também merece entrar no radar.',
+      'A proposta residencial associada à região do Horto Florestal atrai compradores que procuram uma experiência de moradia com maior proximidade da natureza.',
+      { titulo: 'Outras oportunidades em Jundiaí e região', nivel: 3 },
+      'Além desses empreendimentos, vale acompanhar novas oportunidades de terrenos em Jundiaí e cidades próximas, como Itupeva.',
+      'O mercado regional apresenta alternativas para diferentes faixas de investimento, e acompanhar os [lançamentos](/lotus-lancamentos) permite identificar condições comerciais e possibilidades que podem fazer sentido para cada comprador.',
+      'Importante: disponibilidade, metragem, infraestrutura e condições comerciais devem ser confirmadas diretamente com a equipe responsável por cada empreendimento.',
+      { titulo: 'O que analisar antes de comprar um terreno?' },
+      'Embora o investimento em terrenos apresente vantagens, a decisão exige planejamento e análise criteriosa.',
+      'Antes de fechar negócio, considere:',
+      { itens: ['Localização: avalie acessos, infraestrutura, serviços próximos e desenvolvimento da região.', 'Documentação: confira [matrícula, registro](/lotus-blog/guia-documentacao-compra-imovel), aprovação do loteamento e regularidade do empreendimento.', 'Infraestrutura: verifique pavimentação, rede de água, esgoto, energia elétrica, drenagem e demais serviços.', 'Regras de construção: consulte o regulamento interno, recuos, limitações construtivas e legislação municipal.', 'Condições de pagamento: compare entrada, parcelas, reajustes e custos adicionais.', 'Objetivo do investimento: defina se a intenção é construir, manter o terreno ou revendê-lo futuramente.'] },
+      'Um investimento imobiliário bem planejado começa com informação e análise.',
+      { titulo: 'Comprar terreno agora ou esperar?' },
+      'Essa é uma dúvida comum entre quem acompanha o mercado imobiliário.',
+      'Não existe uma resposta única. A decisão depende do orçamento, dos objetivos financeiros e das características da oportunidade encontrada.',
+      'Em determinadas situações, adquirir um terreno durante a fase inicial de comercialização pode oferecer condições interessantes. Entretanto, isso não significa garantia de valorização.',
+      'O ideal é comparar diferentes empreendimentos, entender o histórico da região, avaliar a documentação e considerar o prazo durante o qual o capital ficará investido.',
+      'Mais importante do que comprar por impulso é identificar uma oportunidade coerente com sua estratégia patrimonial.',
+      { titulo: 'Conclusão: grandes investimentos começam com boas escolhas' },
+      'Investir em loteamentos em Jundiaí é uma possibilidade para quem deseja diversificar sua atuação no mercado imobiliário e construir patrimônio pensando no futuro.',
+      'Com diferentes regiões em desenvolvimento e empreendimentos que oferecem propostas variadas, a cidade apresenta oportunidades para quem procura desde terrenos para construir até alternativas de investimento de longo prazo.',
+      'O Reserva Castanheira, o Reserva dos Lagos, o Terras da Alvorada, o Villaggio Caxambu e o Bosque do Horto demonstram a diversidade de propostas disponíveis para quem acompanha o mercado de terrenos na cidade.',
+      'Na hora de escolher, lembre-se: localização, documentação, infraestrutura e planejamento são fatores essenciais para uma boa decisão.',
+      'A Lotus Brokers acompanha as oportunidades do mercado imobiliário de Jundiaí para ajudar você a encontrar o terreno ideal para seus próximos projetos.',
+      '[Entre em contato com nossa equipe](https://wa.me/5511926143393?text=Ol%C3%A1!%20Li%20o%20artigo%20sobre%20loteamentos%20em%20Jundia%C3%AD%20e%20quero%20conhecer%20as%20op%C3%A7%C3%B5es.), conheça os loteamentos disponíveis e descubra qual oportunidade combina com seus objetivos.',
+      'Lotus Brokers — Grandes histórias têm endereço.',
+      'A imagem de capa é ilustrativa e não mostra nenhum dos empreendimentos citados.',
+      { titulo: 'Loteamentos em Jundiaí e região', loteamentos: { primeiro: ['/reserva-castanheira', '/reserva-dos-lagos'] } },
+    ],
+  },
+  /* ------------------------------------------------------------------
    * Enviado pela Lotus em 21/12/2026, com a foto da capa, título SEO, meta
    * description, slug, palavras-chave e categoria ("Mercado Imobiliário").
-   * Primeiro da lista, e por isso o novo destaque da capa do blog.
+   * Foi o destaque da capa do blog de 21/12 a 23/12/2026.
    *
    * CONFERIDO em 21/12/2026:
    *  - a aprovação foi na reunião extraordinária do Conselho Curador do FGTS
