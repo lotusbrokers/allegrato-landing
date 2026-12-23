@@ -68,7 +68,7 @@ const PASSOS_DO_METODO = [
   },
   {
     titulo: 'Comparáveis do Mapa Lotus',
-    texto: 'Cruzamos com o preço de imóveis prontos e vendidos no mesmo bairro e padrão.',
+    texto: 'Cruzamos com o preço de imóveis prontos à venda no mesmo bairro e padrão.',
   },
   {
     titulo: 'Renda de aluguel',
