@@ -441,11 +441,13 @@ export const POSTS: Post[] = [
    *  - links internos: "diversas regiões interessantes para morar" leva ao
    *    artigo dos melhores bairros, e "outras regiões de Jundiaí" à busca de
    *    imóveis em Jundiaí;
-   *  - a meta description virou `excerpt`, e o meta title, `tituloSeo`. O
-   *    Anhangabaú não tem guia em /lotus-bairro, então "como é morar" não
-   *    disputa a busca com nenhum guia. Se o guia sair, o tituloSeo passa a
-   *    responder "vale a pena morar", como os outros posts de bairro
-   *    (auditoria de SEO de 10/11/2026);
+   *  - a meta description virou `excerpt`, e o meta title, `tituloSeo`. Em
+   *    23/12/2026 o Anhangabaú ganhou guia em /lotus-bairro, e os dois mudaram:
+   *    o post responde "vale a pena morar?", o guia fica com "morar no
+   *    Anhangabaú", e a abertura ganhou um link para o guia, como nos posts do
+   *    Medeiros e do Caxambu (auditoria de SEO de 10/11/2026). Antes eram
+   *    "Bairro Anhangabaú em Jundiaí: como é morar na região?" e "Descubra como
+   *    é morar no Anhangabaú, em Jundiaí. Conheça a localização…";
    *  - o id saiu da palavra-chave principal, porque não veio URL sugerida.
    * Imóveis no bairro ("abaixo coloque os imóveis no bairro"): os dois blocos
    * do fim mostram os imóveis à venda e os lançamentos com página no
@@ -456,13 +458,14 @@ export const POSTS: Post[] = [
    * de céu do topo, em 1024x640, qualidade 88.
    * ------------------------------------------------------------------ */
   {
-    id: 'bairro-anhangabau-jundiai', cat: 'Região', date: 'Dez 2026', publicadoEm: '2026-12-15', read: '5 min', img: '/blog/bairro-anhangabau-jundiai.jpg', slot: 'blog-bairro-anhangabau-jundiai', title: 'Bairro Anhangabaú em Jundiaí: conheça a região, sua infraestrutura e as vantagens de morar no bairro', tituloSeo: 'Bairro Anhangabaú em Jundiaí: como é morar na região?', excerpt: 'Descubra como é morar no Anhangabaú, em Jundiaí. Conheça a localização, infraestrutura, lazer, comércio e oportunidades imobiliárias do bairro.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    id: 'bairro-anhangabau-jundiai', cat: 'Região', date: 'Dez 2026', publicadoEm: '2026-12-15', read: '5 min', img: '/blog/bairro-anhangabau-jundiai.jpg', slot: 'blog-bairro-anhangabau-jundiai', title: 'Bairro Anhangabaú em Jundiaí: conheça a região, sua infraestrutura e as vantagens de morar no bairro', tituloSeo: 'Bairro Anhangabaú, em Jundiaí: vale a pena morar?', excerpt: 'Vale a pena morar no Anhangabaú, em Jundiaí? Veja o que pesa na decisão: localização, comércio, lazer, tipos de imóvel e para quem o bairro é indicado.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
     tldr: 'O Anhangabaú fica na Região Oeste de Jundiaí, com as avenidas Jundiaí e Nove de Julho e os acessos à Rodovia Anhanguera. É um bairro tradicional, com apartamentos, casas, comércio variado e o JundiaíShopping por perto. Ali ficam o Parque da Uva, onde acontece a Festa da Uva, e o Bolão, o Complexo Esportivo Dr. Nicolino de Lucca. Atende de casais e famílias a investidores; para investir, vale comparar imóveis e preços da região, porque a valorização futura não é garantida.',
     body: [
       { titulo: 'Bairro Anhangabaú em Jundiaí: tradição, localização e qualidade de vida' },
       'Escolher onde morar é uma decisão que envolve muito mais do que encontrar um imóvel bonito. A localização, a infraestrutura do entorno, a mobilidade e a proximidade dos serviços essenciais fazem toda a diferença no dia a dia. Nesse cenário, o bairro Anhangabaú, em Jundiaí (SP), se destaca como uma das regiões tradicionais e estratégicas do município.',
       'Com uma localização privilegiada, importantes avenidas, opções de comércio, serviços, educação e lazer, o Anhangabaú oferece uma combinação interessante para quem procura praticidade sem abrir mão de uma boa estrutura urbana.',
       'Seja para morar ou investir, conhecer as características dessa região é um excelente ponto de partida para encontrar oportunidades no mercado imobiliário de Jundiaí.',
+      'Já decidiu pelo bairro e quer ver o que está à venda? Vá direto ao [guia do bairro Anhangabaú, em Jundiaí](/lotus-bairro/anhangabau), com os imóveis, os lançamentos e os condomínios de lá.',
       { titulo: 'Onde fica o bairro Anhangabaú em Jundiaí?' },
       'O Anhangabaú está localizado na região oeste de Jundiaí e possui conexão com importantes corredores viários da cidade, entre eles a Avenida Jundiaí, a Avenida Nove de Julho e os acessos à Rodovia Anhanguera.',
       'Essa localização favorece os deslocamentos para diferentes regiões do município e facilita o acesso a serviços, estabelecimentos comerciais e áreas de interesse.',
