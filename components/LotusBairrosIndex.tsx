@@ -133,7 +133,7 @@ export default function LotusBairrosIndex({
           Escolha o bairro certo, não só o imóvel certo.
         </h1>
         <p style={parseStyle('font-size:clamp(16px,1.6vw,19px);color:#3f6249;font-weight:300;line-height:1.55;max-width:620px;margin:0;')}>
-          Guias honestos de cada bairro de Jundiaí e Itupeva: como é o dia a dia, escolas, comércio, lazer e a faixa de preço, com quem conhece cada rua.
+          Guias honestos de cada bairro de Jundiaí e Itupeva: como é o dia a dia, escolas, comércio e lazer, com quem conhece cada rua.
         </p>
       </section>
 

@@ -15,7 +15,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.lotusbrokers.com.b
 export const metadata: Metadata = {
   title: 'Bairros de Jundiaí e Itupeva: guias por bairro | Lotus Brokers',
   description:
-    'Guias honestos dos bairros de Jundiaí e Itupeva: como é o dia a dia, escolas, comércio, lazer e faixa de preço, com o especialista da Lotus.',
+    'Guias honestos dos bairros de Jundiaí e Itupeva: como é o dia a dia, escolas, comércio e lazer, com o especialista da Lotus.',
   alternates: { canonical: `${SITE}/lotus-bairro` },
   openGraph: {
     siteName: 'Lotus Brokers',

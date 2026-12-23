@@ -634,7 +634,7 @@ export const FAQ: FaqItem[] = [
       'Caxambu / Ponte de São João — tradição, natureza, qualidade de vida.',
       'Fazenda Grande — bairro nobre, casas amplas.',
     ],
-    nota: 'Nossos guias por bairro em lotusbrokers.com.br/lotus-bairro trazem análise detalhada — cotidiano, escolas, comércio, faixa de preço e perfil típico.',
+    nota: 'Nossos guias por bairro em lotusbrokers.com.br/lotus-bairro trazem análise detalhada — cotidiano, escolas, comércio e perfil típico.',
   },
   {
     id: 44,
