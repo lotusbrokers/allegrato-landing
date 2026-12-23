@@ -255,7 +255,11 @@ export default function LotusBairro({
   bairro?: Bairro;
   /** Imóveis reais aprovados do bairro (vêm do servidor). */
   imoveis?: ImovelBusca[];
-  /** Bairros vizinhos (mesma cidade) para o rodapé de navegação. */
+  /**
+   * Outros guias da mesma cidade, para o rodapé de navegação: os próximos da
+   * lista, e não os que fazem divisa. Até 23/12/2026 o título era "Bairros
+   * vizinhos", e o Medeiros aparecia vizinho do Caxambu.
+   */
   vizinhos?: { name: string; note: string; slug: string }[];
   /**
    * Lançamentos do bairro com página própria (a rota filtra pelo cadastro). Vazio esconde a seção.
@@ -385,7 +389,7 @@ export default function LotusBairro({
       </section>
 
       {/* GEO / RESUMO + FAQ */}
-      <section style={parseStyle('max-width:1200px;margin:0 auto;padding:72px 32px;display:grid;grid-template-columns:' + (faqs.length > 0 ? '1fr 1.05fr' : '1fr') + ';gap:48px;align-items:start;')}>
+      <section data-resumo-grid="" style={parseStyle('max-width:1200px;margin:0 auto;padding:72px 32px;display:grid;grid-template-columns:' + (faqs.length > 0 ? '1fr 1.05fr' : '1fr') + ';gap:48px;align-items:start;')}>
         <div>
           <div style={parseStyle('font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b18a4a;margin-bottom:16px;')}>Resumo do bairro</div>
           <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(26px,3vw,38px);color:#15241c;line-height:1.08;margin:0 0 20px;")}>{nomeBairro} em poucas linhas.</h2>
@@ -575,7 +579,7 @@ export default function LotusBairro({
       <section style={parseStyle('background:#f7f2e8;padding:90px 32px;')}>
         <div style={parseStyle('max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;')}>
           <div>
-            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(22px,2.6vw,30px);color:#15241c;margin:0 0 22px;")}>Bairros vizinhos</h2>
+            <h2 style={parseStyle("font-family:'Fraunces',serif;font-weight:300;font-size:clamp(22px,2.6vw,30px);color:#15241c;margin:0 0 22px;")}>Outros bairros de {bairro.cidade}</h2>
             <div style={parseStyle('display:flex;flex-direction:column;')}>
               {/* sc-for list=vizinhos as=v (4) */}
               {vizinhos.length > 0 ? (

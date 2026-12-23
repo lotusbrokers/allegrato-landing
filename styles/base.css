@@ -21,6 +21,10 @@
   [data-escritorio-grid] > *{min-width:0 !important;}
   /* /lotus-imovel — conteúdo + sidebar "Agendar visita" (1fr 380px) */
   [data-pdp-grid]{grid-template-columns:1fr !important;}
+  /* /lotus-bairro — resumo + perguntas (1fr 1.05fr). Lado a lado, o resumo
+     ficava com 124px de texto a 375px, e uma palavra longa do bairro empurrava
+     a página para o lado (4px na Vila Rio Branco, 23/12/2026). */
+  [data-resumo-grid]{grid-template-columns:1fr !important;}
   /* /lotus-sobre — dois CTAs "Quer vender / Procurando um imóvel" lado a lado */
   div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important;}
   /* Header: o CTA dourado é redundante no mobile (já está dentro do drawer do
