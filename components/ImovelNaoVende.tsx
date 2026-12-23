@@ -25,7 +25,7 @@ const SINAIS = [
 
 const ERROS = [
   { titulo: 'Fotos escuras ou de celular', texto: 'Ambientes mal iluminados, cama desarrumada e ângulos tortos. A foto decide o clique.' },
-  { titulo: 'Preço fora do mercado', texto: 'Valor definido pelo que se pagou ou pelo que o vizinho pediu, e não pelo que foi vendido na região.' },
+  { titulo: 'Preço fora do mercado', texto: 'Valor definido pelo que se pagou ou pelo que o vizinho pediu, sem comparar com imóveis parecidos do bairro.' },
   { titulo: 'Descrição genérica', texto: '"Ótimo apartamento, bem localizado." Sem contar a planta, a vista, o sol, a vaga e o que torna o imóvel único.' },
   { titulo: 'Informação faltando', texto: 'Sem metragem, condomínio, IPTU ou número de vagas, o comprador pula para o próximo anúncio.' },
   { titulo: 'Anúncio em todo lugar, com preços diferentes', texto: 'Vários corretores, vários valores. O comprador percebe e passa a desconfiar do imóvel.' },
@@ -42,7 +42,7 @@ const MOTIVOS = [
 ];
 
 const PASSOS = [
-  { titulo: 'Ajuste o preço com dados', texto: 'Compare com o que foi vendido de verdade no bairro, e não com o que está anunciado.' },
+  { titulo: 'Ajuste o preço com dados', texto: 'Compare com imóveis parecidos à venda no bairro, ajustando por metragem, estado e vagas.' },
   { titulo: 'Refaça o anúncio', texto: 'Fotos profissionais, vídeo curto e uma descrição que conte o que o imóvel tem de melhor.' },
   { titulo: 'Prepare o imóvel', texto: 'Pequenos reparos, ambientes arejados e documentação em ordem antes da primeira visita.' },
   { titulo: 'Responda rápido e acompanhe', texto: 'Cada contato respondido no mesmo dia e um relatório de visitas para ajustar o que for preciso.' },
