@@ -1,0 +1,126 @@
+/* As plantas do Terrace: a comparação de um lado, a torre escolhida do outro. */
+.painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  margin-top: 40px;
+}
+.painel[hidden] {
+  display: none;
+}
+.dica {
+  margin: 12px 0 0;
+  color: var(--txt-soft);
+  font-size: 14px;
+}
+
+.ficha h3 {
+  color: var(--rose-deep);
+  font-size: 1.5rem;
+}
+.ficha h3 strong {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(2.8rem, 4.6vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.unidades {
+  margin: 10px 0 0;
+  color: var(--txt-soft);
+  font-weight: 400;
+}
+
+.opcoes {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+.opcoes button {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--txt-soft);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  transition: border-color .18s, background .18s, color .18s;
+}
+.opcoes button b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--rose-deep);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.opcoes button:hover {
+  border-color: var(--rose);
+}
+.opcoes button[aria-pressed='true'] {
+  border-color: var(--rose);
+  background: #fff;
+  color: var(--ink);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+.ampliar {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rose-deep);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pedido {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(20px, 4vw, 64px);
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--cream);
+  animation: abrir .42s cubic-bezier(.22, .61, .36, 1);
+}
+.pedido h4 {
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+}
+.pedido p {
+  margin: 12px 0 0;
+}
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 860px) {
+  .painel,
+  .pedido {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .acoes :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pedido {
+    animation: none;
+  }
+}

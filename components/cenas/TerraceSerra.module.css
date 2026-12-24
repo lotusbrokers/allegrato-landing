@@ -1,0 +1,147 @@
+/* A linha da serra do Terrace. --terrace-traco vai de 0 a 1: é até onde a linha
+   já foi desenhada, da esquerda para a direita. */
+@property --terrace-traco {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+.traco {
+  transition: --terrace-traco 1.6s cubic-bezier(.45, .05, .3, 1);
+}
+.esperando {
+  --terrace-traco: 0;
+  transition: none;
+}
+
+.linha,
+.perfil {
+  /* A folga em cima e embaixo é para não cortar a espessura do traço. */
+  clip-path: inset(-4px calc(100% - var(--terrace-traco) * 100%) -4px 0);
+}
+.linha {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.linha path,
+.silhueta .perfil path {
+  fill: none;
+  stroke: #e8a9a3;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- em desenho ---------- */
+.silhueta {
+  position: absolute;
+  inset: 0;
+  overflow-x: clip;
+  pointer-events: none;
+}
+.silhueta svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.silhueta .perfil {
+  overflow: visible;
+}
+.silhueta path {
+  fill: var(--slate-deep);
+}
+.abertura {
+  animation: tracar 1.6s cubic-bezier(.45, .05, .3, 1) .1s backwards;
+}
+@keyframes tracar {
+  from {
+    --terrace-traco: 0;
+  }
+}
+.divisa {
+  inset: auto 0 calc(100% - 1px);
+  height: clamp(48px, 9vw, 130px);
+}
+
+/* ---------- panorâmica ---------- */
+.paisagem {
+  margin: 0;
+}
+.quadro {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--slate-deep), #3b4653);
+}
+.passeio {
+  position: relative;
+  aspect-ratio: 1280 / 453;
+}
+.passeio img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A paisagem vem logo atrás da linha, com a borda esfumada. */
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--terrace-traco) * 136% - 34%),
+    transparent calc(var(--terrace-traco) * 136% - 4%)
+  );
+}
+.paisagem figcaption {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 16px var(--gutter) 0;
+  color: var(--txt-invert-soft);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* No celular a panorâmica é mais larga que a tela: ela passa inteira de um lado
+   ao outro conforme a pessoa rola. Sem esse recurso, fica no meio. */
+@media (max-width: 640px) {
+  .quadro {
+    height: 300px;
+    view-timeline: --terrace-panorama;
+  }
+  .passeio {
+    width: 848px;
+    height: 100%;
+    margin-left: calc(50vw - 424px);
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: --terrace-panorama) {
+    .passeio {
+      margin-left: 0;
+      animation: passar linear both;
+      animation-timeline: --terrace-panorama;
+    }
+  }
+}
+@keyframes passar {
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+/* ---------- sobre uma foto ---------- */
+.sobreAFoto {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traco {
+    transition: none;
+  }
+  .abertura {
+    animation: none;
+  }
+}
