@@ -1,0 +1,126 @@
+.mapa {
+  position: relative;
+  aspect-ratio: 1700 / 826;
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+  background: var(--forest);
+}
+.mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1700 / 826;
+}
+.foto img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.foto svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+/* Multiplicado sobre a linha branca da foto, o traço vira terracota e deixa à
+   vista o nome da estrada, que está escrito nela. */
+.foto path {
+  fill: none;
+  stroke: #e0683a;
+  stroke-width: 12;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.6s cubic-bezier(.45, .05, .3, 1);
+}
+.espera path {
+  stroke-dashoffset: 1;
+  transition: none;
+}
+
+/* Um anel abre no alfinete quando as estradas chegam. */
+.chegada {
+  position: absolute;
+  top: 33.7%;
+  left: 60.85%;
+  width: 7.6%;
+  aspect-ratio: 1;
+  border: 2px solid var(--sand);
+  border-radius: 50%;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .foto:not(.espera) .chegada {
+    animation: chega .9s 1.3s cubic-bezier(.22, .61, .36, 1);
+  }
+}
+@keyframes chega {
+  from {
+    opacity: .9;
+    transform: translate(-50%, -50%) scale(.9);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.7);
+  }
+}
+.chegada {
+  transform: translate(-50%, -50%);
+}
+
+.botoes {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.botoes button,
+.botoes a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .18s, color .18s;
+}
+.botoes button:hover,
+.botoes a:hover {
+  background: var(--terra);
+  color: var(--paper);
+}
+.botoes svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* No celular a foto inteira ficaria com uma mão de altura: aproxima do alfinete. */
+@media (max-width: 760px) {
+  .mapa {
+    aspect-ratio: 1 / 1.06;
+    margin-inline: calc(-1 * var(--gutter));
+    border-inline: 0;
+  }
+  .foto {
+    top: -30vw;
+    left: calc(50% - .612 * 270vw);
+    width: 270vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto path {
+    transition: none;
+  }
+}

@@ -1,0 +1,152 @@
+/* A foto cobre a abertura inteira e é posicionada pela flor da placa, que fica em
+   64,2% da largura dela: à direita do título no computador, no meio no celular. */
+.abertura {
+  --alto: clamp(700px, 90svh, 880px);
+  --foto: max(100vw, var(--alto) * 1.9975);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--alto);
+  padding: 0; /* outras landings deixam um section{padding} solto */
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--forest-2);
+  color: var(--paper);
+}
+.caixa {
+  position: absolute;
+  top: 50%;
+  left: clamp(100vw - var(--foto), 67vw - .642 * var(--foto), 0px);
+  width: var(--foto);
+  max-width: none;
+  aspect-ratio: 1600 / 801;
+  transform: translateY(-50%);
+}
+.foto {
+  background: center / 100% 100% no-repeat;
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+}
+/* A sombra fica por cima da flor: as pétalas apagam ao passar atrás do título.
+   A primeira camada é a do menu, que passa sobre o céu claro da foto. */
+.abertura::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(rgba(16, 15, 11, .62), rgba(16, 15, 11, .5) 80px, rgba(16, 15, 11, 0) 200px),
+    linear-gradient(100deg, rgba(16, 15, 11, .92) 0%, rgba(16, 15, 11, .78) 32%, rgba(16, 15, 11, .45) 52%, rgba(16, 15, 11, 0) 72%),
+    linear-gradient(to top, rgba(16, 15, 11, .95) 0%, rgba(16, 15, 11, .6) 22%, rgba(16, 15, 11, .12) 40%, rgba(16, 15, 11, 0) 56%);
+}
+
+.flor {
+  z-index: 1;
+  pointer-events: none;
+}
+.flor path {
+  transform-origin: 0 0;
+}
+.flor [data-parte] {
+  fill: #e6bd6d;
+}
+.passa {
+  transform: scale(1.73);
+  transform-origin: 0 0;
+}
+.flor .veu {
+  fill: var(--forest-2);
+  fill-opacity: .84;
+}
+
+/* A flor nasce do tamanho da que está na placa (62 px na foto) e cresce: primeiro
+   as pétalas se soltam, uma depois da outra; depois a flor passa por quem olha. */
+@media (prefers-reduced-motion: no-preference) {
+  .flor {
+    animation: fim 0s 1.62s forwards;
+  }
+  .flor [data-parte] {
+    animation: desabrocha .6s cubic-bezier(.3, .8, .3, 1) calc(.14s + var(--i) * 24ms) backwards;
+  }
+  .passa {
+    animation: passa .84s cubic-bezier(.6, 0, .84, .42) .76s forwards;
+  }
+  .flor .veu {
+    animation: clareia .84s ease-in .76s forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flor {
+    display: none;
+  }
+}
+@keyframes desabrocha {
+  from {
+    transform: rotate(-45deg) scale(.36);
+  }
+}
+@keyframes passa {
+  to {
+    transform: scale(58);
+  }
+}
+@keyframes clareia {
+  to {
+    fill-opacity: .5;
+  }
+}
+@keyframes fim {
+  to {
+    visibility: hidden;
+  }
+}
+
+.abertura > div:not(.caixa),
+.abertura > dl {
+  position: relative;
+  z-index: 3;
+}
+
+/* Celular e tablet em pé: a foto vira uma faixa no alto e o texto vem embaixo dela. */
+@media (max-width: 900px) {
+  .abertura {
+    --faixa: min(56svh, 470px);
+    --foto: max(100vw, var(--faixa) * 1.9975);
+    min-height: 0;
+    padding-top: calc(var(--faixa) - 56px);
+  }
+  .caixa {
+    top: 0;
+    left: clamp(100vw - var(--foto), 50vw - .642 * var(--foto), 0px);
+    transform: none;
+  }
+  .abertura::before {
+    background: linear-gradient(rgba(16, 20, 12, .58), rgba(16, 20, 12, .12) 24%, rgba(30, 42, 27, 0) 52%, var(--forest-2) 98%) top / 100% calc(var(--foto) / 1.9975 + 1px) no-repeat;
+  }
+}
+/* Portaria recortada em pé (PORTARIA_EM_PE no .tsx): o arquivo tem 65% da largura da
+   foto, e a caixa continua do tamanho dela inteira para a flor cair em cima da placa. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .abertura {
+    --foto: max(100vw / .65, var(--faixa) * 1.9975);
+  }
+  .foto img {
+    position: absolute;
+    left: 31.69%;
+    width: 65%;
+  }
+}
+/* Com a barra do navegador aberta, a tela é baixa: a faixa cede para o botão caber. */
+@media (max-width: 480px) and (orientation: portrait) and (max-height: 700px) {
+  .abertura {
+    --faixa: 48svh;
+  }
+}
+
+@media print {
+  .flor {
+    display: none;
+  }
+}

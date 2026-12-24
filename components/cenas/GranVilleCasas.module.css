@@ -1,0 +1,239 @@
+.casas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 12px 32px;
+}
+
+/* ---------- A imagem da casa ---------- */
+.palco {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--forest-2);
+  container-type: inline-size;
+}
+.imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.imagem[data-vista='planta'] {
+  background: var(--paper);
+  object-fit: contain;
+}
+
+/* A flor do logotipo com 16 pontas, no contorno do miolo dela. Cresce até passar
+   da imagem; onde o navegador não anima a medida, a imagem só aparece. */
+@property --abertura-da-flor {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.abrindo,
+.fechada {
+  --r: var(--abertura-da-flor);
+  clip-path: polygon(
+    50% calc(50% - var(--r)),
+    calc(50% + var(--r) * .48) calc(50% - var(--r) * 1.16),
+    calc(50% + var(--r) * .71) calc(50% - var(--r) * .71),
+    calc(50% + var(--r) * 1.16) calc(50% - var(--r) * .48),
+    calc(50% + var(--r)) 50%,
+    calc(50% + var(--r) * 1.16) calc(50% + var(--r) * .48),
+    calc(50% + var(--r) * .71) calc(50% + var(--r) * .71),
+    calc(50% + var(--r) * .48) calc(50% + var(--r) * 1.16),
+    50% calc(50% + var(--r)),
+    calc(50% - var(--r) * .48) calc(50% + var(--r) * 1.16),
+    calc(50% - var(--r) * .71) calc(50% + var(--r) * .71),
+    calc(50% - var(--r) * 1.16) calc(50% + var(--r) * .48),
+    calc(50% - var(--r)) 50%,
+    calc(50% - var(--r) * 1.16) calc(50% - var(--r) * .48),
+    calc(50% - var(--r) * .71) calc(50% - var(--r) * .71),
+    calc(50% - var(--r) * .48) calc(50% - var(--r) * 1.16)
+  );
+}
+.abrindo {
+  --abertura-da-flor: 66cqw;
+  animation: abrir .9s cubic-bezier(.5, 0, .3, 1);
+}
+@keyframes abrir {
+  from {
+    --abertura-da-flor: 0px;
+  }
+}
+
+.vistas {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  background: var(--paper);
+}
+.vistas button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .18s, color .18s;
+}
+.vistas button:hover {
+  color: var(--terra);
+}
+.vistas button[aria-pressed='true'] {
+  background: var(--terra);
+  color: var(--paper);
+}
+
+/* ---------- O lote e a ficha ---------- */
+.lateral {
+  display: grid;
+  grid-template-rows: minmax(180px, 1fr) auto;
+  gap: 24px;
+}
+.mapa {
+  position: relative;
+  background: var(--forest-2);
+}
+.lote {
+  fill: var(--cream);
+  fill-opacity: 0;
+  stroke: var(--cream);
+  stroke-opacity: 0;
+  stroke-width: 1.6;
+  transition: fill-opacity .42s, stroke-opacity .42s;
+}
+.lote[data-aceso='true'] {
+  fill: var(--terra-soft);
+  fill-opacity: .72;
+  stroke-opacity: 1;
+  transition-delay: .5s;
+}
+.fichas {
+  display: grid;
+}
+.ficha {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+.ficha[data-aberta='true'] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .42s;
+}
+.ficha .numero {
+  color: var(--sand-deep);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ficha h3 {
+  margin: 4px 0 12px;
+  font-size: 34px;
+  font-weight: 400;
+}
+.ficha p {
+  margin: 0;
+  color: rgba(245, 240, 231, .82);
+  font-size: 15px;
+}
+.ficha .endereco {
+  margin: 4px 0 22px;
+  color: var(--cream);
+  font-weight: 600;
+}
+
+/* ---------- As seis casas ---------- */
+.lista {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.lista button {
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: rgba(245, 240, 231, .82);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  transition: color .18s, border-color .18s;
+}
+.lista img {
+  width: 100%;
+  margin-bottom: 10px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  opacity: .72;
+  transition: opacity .18s;
+}
+.lista button:hover,
+.lista button[aria-pressed='true'] {
+  color: var(--paper);
+}
+.lista button:hover img,
+.lista button[aria-pressed='true'] img {
+  opacity: 1;
+}
+.lista button[aria-pressed='true'] {
+  border-color: var(--terra-soft);
+}
+.vistas button:focus-visible,
+.lista button:focus-visible {
+  outline: 3px solid var(--sand);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .casas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* A escolha da casa vem antes da ficha: é o que troca a imagem logo acima. */
+  .lista {
+    display: flex;
+    grid-row: 2;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 8px var(--gutter) 0;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .lista button {
+    flex: 0 0 38vw;
+    max-width: 220px;
+    scroll-snap-align: center;
+  }
+  .palco {
+    margin-inline: calc(-1 * var(--gutter));
+    aspect-ratio: 5 / 4;
+  }
+  .vistas {
+    bottom: 0;
+    left: 0;
+    max-width: 100%;
+  }
+  .vistas button {
+    padding: 0 14px;
+  }
+  .lateral {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mapa {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abrindo {
+    animation: none;
+  }
+  .lote {
+    transition: none;
+  }
+}

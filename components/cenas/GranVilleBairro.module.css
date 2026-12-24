@@ -1,0 +1,409 @@
+.bairro {
+  --cabecalho: 86px;
+  padding: 0; /* outras landings deixam um section{padding} solto */
+  background: var(--paper);
+}
+.cena {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+}
+
+/* ---------- O mapa, que fica parado ---------- */
+.mapa {
+  position: sticky;
+  top: var(--cabecalho);
+  height: calc(100svh - var(--cabecalho));
+  overflow: hidden;
+  background: var(--forest-2);
+}
+.mapa img {
+  cursor: zoom-in;
+}
+/* As folhas entram pelo canto, em primeiro plano, quando a câmera chega à mata. */
+.mapa .folhas {
+  position: absolute;
+  top: -5%;
+  left: -3%;
+  width: min(40%, 330px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-24px, -24px) scaleX(-1) rotate(-7deg);
+  transform-origin: 50% 0;
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1), opacity .42s;
+}
+.mapa .folhas[data-acesas='true'] {
+  opacity: 1;
+  transform: scaleX(-1);
+  transition-delay: .3s;
+}
+.ampliar {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(245, 240, 231, .4);
+  background: rgba(30, 42, 27, .88);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .18s, color .18s;
+}
+.ampliar:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* O lugar da vez acende: o resto escurece, e o contorno se desenha. */
+.luz {
+  opacity: 0;
+  transition: opacity .42s;
+}
+.luz[data-acesa='true'] {
+  opacity: 1;
+  transition-delay: .3s;
+}
+.veu {
+  fill: var(--forest-2);
+  fill-opacity: .64;
+}
+.contorno,
+.corrego,
+.borda {
+  fill: none;
+  stroke: #e6bd6d;
+  stroke-linejoin: round;
+}
+.contorno {
+  stroke-width: 5;
+}
+.corrego {
+  stroke: #a9dbe4;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+.contorno,
+.corrego {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.luz[data-acesa='true'] :is(.contorno, .corrego) {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s .35s cubic-bezier(.45, .05, .3, 1);
+}
+.janela {
+  transform: scale(calc(var(--raio) * .3));
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1);
+}
+.luz[data-acesa='true'] .janela {
+  transform: scale(var(--raio));
+  transition-delay: .3s;
+}
+.borda {
+  stroke-width: calc(2.6 / var(--raio));
+}
+
+.ponto {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(calc(1 / var(--zoom)));
+  transition: opacity .3s, visibility .3s;
+}
+.ponto::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--terra);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+  transition: transform .18s;
+}
+.ponto:hover::before,
+.ponto:focus-visible::before {
+  transform: scale(1.35);
+}
+.ponto[data-aceso='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: .7s;
+}
+.ponto span {
+  position: absolute;
+  top: 50%;
+  left: 38px;
+  padding: 4px 10px;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+/* ---------- As paradas ---------- */
+.parada {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 20px;
+  min-height: 92svh;
+  max-width: 600px;
+  padding: 56px var(--gutter) 56px clamp(28px, 4vw, 64px);
+}
+.parada:first-child {
+  min-height: calc(100svh - var(--cabecalho));
+}
+.parada :global(.eyebrow) {
+  margin-bottom: -8px;
+}
+.parada p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+.parada .abre {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 1.8vw, 26px);
+  line-height: 1.36;
+}
+.parada :global(.h2) {
+  font-size: clamp(36px, 3.6vw, 54px);
+}
+.titulo {
+  font-size: clamp(30px, 2.8vw, 42px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.miniatura,
+.esportes button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: zoom-in;
+}
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.miniatura span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 6px 12px;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+}
+.par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+.par img {
+  aspect-ratio: 1;
+}
+.praticas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.praticas li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.esportes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 12px;
+  width: 100%;
+}
+.esportes img {
+  width: 100%;
+  margin-bottom: 8px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.esportes strong,
+.esportes small {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.esportes small {
+  color: var(--terra-deep);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.miniatura:focus-visible,
+.esportes button:focus-visible,
+.legenda button:focus-visible,
+.ampliar:focus-visible,
+.ponto:focus-visible {
+  outline: 3px solid var(--terra);
+  outline-offset: 3px;
+}
+
+/* ---------- A legenda ---------- */
+.legenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.legenda li {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.legenda button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: color .18s;
+}
+.legenda button:hover {
+  color: var(--terra);
+}
+.legenda img,
+.legenda svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.legenda svg {
+  margin-right: 12px;
+  background: var(--cream-2);
+  fill: var(--rotulo);
+}
+
+.passador {
+  display: none;
+}
+
+/* ---------- Celular: o mapa em cima, os cartões passam de lado ---------- */
+@media (max-width: 1100px) {
+  .bairro {
+    --cabecalho: 125px;
+  }
+}
+@media (max-width: 900px) {
+  .cena {
+    display: block;
+  }
+  .mapa {
+    position: relative;
+    top: auto;
+    height: min(92vw, 52svh);
+  }
+  .ampliar {
+    bottom: 0;
+    left: 0;
+    padding: 0 14px;
+    border: 0;
+    font-size: 13px;
+  }
+  .passador {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    background: var(--paper);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .passador button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+  }
+  .passador button:disabled {
+    opacity: .3;
+  }
+  .passador button:first-child svg {
+    transform: scaleX(-1);
+  }
+  .passador svg {
+    width: 20px;
+    height: 20px;
+  }
+  .ponto span {
+    display: none;
+  }
+  .paradas {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 7vw;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .paradas .parada {
+    flex: 0 0 86vw;
+    align-content: start;
+    gap: 16px;
+    min-height: 0;
+    max-width: none;
+    padding: 28px 16px 8px 0;
+    scroll-snap-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luz,
+  .janela,
+  .ponto,
+  .mapa .folhas,
+  .luz[data-acesa='true'] :is(.contorno, .corrego) {
+    transition: none;
+  }
+}
