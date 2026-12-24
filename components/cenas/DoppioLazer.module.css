@@ -1,0 +1,74 @@
+/* Os ambientes em letra vazada, passando conforme a página rola. */
+.faixa {
+  overflow: hidden;
+  overflow: clip;
+  padding: 30px 0 40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  view-timeline: --doppio-faixa;
+}
+.faixa ul {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0 0 0 8vw;
+  list-style: none;
+}
+.faixa li {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 38px;
+  color: transparent;
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(214, 172, 112, .72);
+}
+.faixa li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 38px;
+  border-radius: 50%;
+  background: #caa067;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: --doppio-faixa) {
+    .faixa ul {
+      animation: passar linear both;
+      animation-timeline: --doppio-faixa;
+    }
+  }
+}
+@keyframes passar {
+  to {
+    transform: translateX(-46%);
+  }
+}
+
+/* Parada, a faixa mostra os nomes todos, em linhas e sem o contorno. */
+@media (prefers-reduced-motion: reduce) {
+  .faixa ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    padding-right: 8vw;
+  }
+  .faixa li {
+    padding-right: 14px;
+    color: #d6ac70;
+    font-size: 15px;
+    letter-spacing: .1em;
+    line-height: 2.2;
+    -webkit-text-stroke: 0;
+  }
+  .faixa li::before {
+    width: 5px;
+    height: 5px;
+    margin-right: 14px;
+  }
+}

@@ -1,0 +1,173 @@
+/* As plantas do Doppio, na seção creme. --bronze é o dourado que se lê no claro. */
+.rotulo {
+  margin: 30px 0 14px;
+  color: var(--bronze);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.metragens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  margin-top: 40px;
+}
+.ficha[hidden] {
+  display: none;
+}
+.nome {
+  margin: 0;
+  color: var(--bronze);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.nome span {
+  color: rgba(40, 26, 14, .72);
+}
+.area {
+  margin: 14px 0 0;
+  color: #1f140c;
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: .95;
+}
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+.texto {
+  max-width: 46ch;
+  margin: 0;
+  color: rgba(40, 26, 14, .8);
+  font-size: 1.04rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+.pedir {
+  margin-top: 28px;
+}
+
+.desenhos {
+  --compara-acento: var(--bronze);
+  --compara-linha: rgba(40, 26, 14, .14);
+  display: grid;
+  gap: 16px;
+}
+.dica {
+  margin: 0;
+  color: rgba(40, 26, 14, .74);
+  font-size: 14px;
+}
+
+.folha {
+  position: relative;
+  margin: 0;
+  padding: clamp(10px, 1.6vw, 20px);
+  border: 1px solid rgba(40, 26, 14, .14);
+  background: #fff;
+  animation: trocar .42s cubic-bezier(.22, .61, .36, 1);
+}
+.folha img {
+  width: 100%;
+  height: auto;
+}
+.folha p {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  margin: 0;
+  color: #5d4c37;
+  font-size: 15px;
+  text-align: center;
+}
+.folha figcaption {
+  display: inline-block;
+  padding: 12px 0 0;
+  color: rgba(40, 26, 14, .8);
+  font-size: 14px;
+}
+.folha button {
+  float: right;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bronze);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.pedido {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(20px, 4vw, 64px);
+  padding: clamp(22px, 4vw, 48px);
+  background: #fff;
+  animation: trocar .42s cubic-bezier(.22, .61, .36, 1);
+}
+.pedido h3 {
+  margin: 0;
+  color: #1f140c;
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 300;
+  line-height: 1.25;
+}
+.pedido h3 + p {
+  margin: 12px 0 0;
+  color: rgba(40, 26, 14, .8);
+}
+@keyframes trocar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 980px) {
+  .ficha,
+  .pedido {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  /* Duas por linha, para o desenho aparecer sem rolar tanto. */
+  .metragens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pedir {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folha,
+  .pedido {
+    animation: none;
+  }
+}
