@@ -1,0 +1,85 @@
+/* As plantas do Auten: a planta viva em cima e a ficha dela embaixo. */
+.planta {
+  margin-top: 30px;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.escolha {
+  animation: trocar .42s cubic-bezier(.22, .61, .36, 1);
+}
+.ficha:global(.tipo-info) .escolha :global(.torre) {
+  margin-bottom: 20px;
+}
+.ficha:global(.tipo-info) :global(.spec) {
+  margin-bottom: 0;
+}
+.ficha :global(.tipo-feats) {
+  align-self: center;
+}
+
+.pedido {
+  grid-column: 1 / -1;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 30px 60px -45px rgba(58, 35, 22, .7);
+  animation: trocar .42s cubic-bezier(.22, .61, .36, 1);
+}
+.pedido h4 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.pedido p {
+  margin: 6px 0 20px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+@keyframes trocar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .ficha {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ficha :global(.tipo-feats) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ficha .escolha :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+  /* O pedido abre logo abaixo do botão, e não depois da ficha inteira. */
+  .escolha {
+    order: -2;
+  }
+  .pedido {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escolha,
+  .pedido {
+    animation: none;
+  }
+}

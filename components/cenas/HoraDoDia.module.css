@@ -1,0 +1,60 @@
+/* O sol anda por este arco; a cor da linha é a do texto da seção. */
+.ceu {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 28px;
+  color: rgba(110, 68, 39, .45);
+}
+.ceu svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ceu i {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d99a4e;
+  box-shadow: 0 0 0 4px rgba(217, 154, 78, .22);
+  offset-path: path('M6 24A30 18 0 0 1 66 24');
+  offset-distance: 0%;
+  transition: offset-distance 1.6s cubic-bezier(.3, .1, .2, 1);
+}
+
+.manha.chegou i {
+  offset-distance: 24%;
+}
+.tarde {
+  color: rgba(231, 221, 205, .5);
+}
+.tarde.chegou i {
+  offset-distance: 58%;
+}
+.poente i {
+  background: #c96b3c;
+  box-shadow: 0 0 0 4px rgba(201, 107, 60, .2);
+}
+.poente.chegou i {
+  offset-distance: 90%;
+}
+.noite {
+  color: rgba(231, 221, 205, .5);
+}
+/* A lua: o mesmo ponto, claro e com a sombra comendo um lado. */
+.noite i {
+  background: transparent;
+  box-shadow: inset 4px -2px 0 0 #f1e9da;
+}
+.noite.chegou i {
+  offset-distance: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceu i {
+    transition: none;
+  }
+}
