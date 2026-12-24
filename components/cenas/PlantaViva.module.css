@@ -1,0 +1,296 @@
+/* Planta com pontos e a janela do ambiente. As cores vêm da página. */
+
+.conjunto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: 16px clamp(16px, 1.8vw, 24px);
+}
+
+.cartao {
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  padding: clamp(10px, 1.6vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.moldura {
+  position: relative;
+  overflow: hidden;
+}
+.folha {
+  position: absolute;
+}
+.folha img {
+  width: 100%;
+  height: 100%;
+}
+
+/* O alvo do toque é maior que o desenho do ponto. */
+.ponto {
+  position: absolute;
+  z-index: 0;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  display: grid;
+  place-items: center;
+  color: var(--brand-deep);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.ponto::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: -1;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px rgba(251, 248, 243, .55), 0 6px 14px rgba(28, 15, 7, .28);
+  transition: background .18s, transform .18s;
+}
+.ponto:hover::before {
+  transform: scale(1.18);
+}
+.ponto[data-aberto] {
+  z-index: 1;
+  color: var(--paper);
+}
+.ponto[data-aberto]::before {
+  background: var(--brand);
+  transform: scale(1.18);
+}
+.chamar .ponto::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: -1;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  opacity: 0;
+  animation: chamar 1.4s ease-out 2;
+}
+@keyframes chamar {
+  from {
+    opacity: .8;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rodape p {
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.cartao .rodape button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .18s;
+}
+.cartao .rodape button:hover {
+  border-color: var(--brand);
+}
+.rodape svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- a janela do ambiente ---------- */
+.janela {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: minmax(260px, 1fr) auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--brand-deep);
+  color: var(--paper);
+}
+.fotos {
+  position: relative;
+  overflow: hidden;
+}
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  /* O visor de plantas pegaria o clique e abriria esta versão, reduzida. */
+  pointer-events: none;
+}
+.anterior {
+  opacity: 1;
+}
+/* Abre pelo lado da planta, na altura do ponto tocado. */
+.atual {
+  z-index: 1;
+  opacity: 1;
+  animation: abrir .9s cubic-bezier(.22, .61, .36, 1);
+}
+@keyframes abrir {
+  from {
+    clip-path: circle(0 at 0% var(--ponto-y));
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: circle(150% at 0% var(--ponto-y));
+    transform: none;
+  }
+}
+.texto {
+  min-height: 132px;
+  padding: 20px 24px 22px;
+}
+.texto p {
+  display: grid;
+  gap: 4px;
+  animation: subir .42s cubic-bezier(.22, .61, .36, 1);
+}
+.texto strong {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.texto span {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.texto small {
+  margin-top: 4px;
+  color: #dccbb6;
+  font-size: 12px;
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- a lista ---------- */
+.conjunto .lista {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.conjunto .lista button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.conjunto .lista button:hover {
+  border-color: var(--brand);
+}
+.conjunto .lista button[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--paper);
+}
+.lista span {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: .8;
+}
+
+@media (max-width: 1024px) {
+  .conjunto {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .janela {
+    grid-column: 1;
+    grid-row: auto;
+    grid-template-rows: auto auto;
+  }
+  .fotos {
+    aspect-ratio: 3 / 2;
+  }
+  @keyframes abrir {
+    from {
+      clip-path: circle(0 at var(--ponto-x) 0%);
+      transform: scale(1.06);
+    }
+    to {
+      clip-path: circle(150% at var(--ponto-x) 0%);
+      transform: none;
+    }
+  }
+}
+@media (max-width: 640px) {
+  .ponto {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    font-size: 9px;
+  }
+  .ponto::before,
+  .chamar .ponto::after {
+    inset: 6px;
+  }
+  /* Uma linha só, que corre para o lado: a foto fica logo abaixo da planta. */
+  .conjunto .lista {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .lista::-webkit-scrollbar {
+    display: none;
+  }
+  .texto {
+    min-height: 124px;
+    padding: 16px 18px 18px;
+  }
+  .texto strong {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lista {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atual,
+  .texto p,
+  .chamar .ponto::after {
+    animation: none;
+  }
+}

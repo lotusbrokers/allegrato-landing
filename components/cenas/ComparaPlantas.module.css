@@ -1,0 +1,136 @@
+/* Duas plantas sobrepostas. --compara-corte vai de 0 (só a B) a 100 (só a A).
+   As cores vêm da página: --compara-acento e --compara-linha. */
+@property --compara-corte {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 50;
+}
+
+.palco {
+  --alca: 56px;
+  --x: calc(var(--alca) / 2 + (100% - var(--alca)) * var(--compara-corte) / 100);
+  position: relative;
+  border: 1px solid var(--compara-linha);
+  background: #fff;
+}
+.suave {
+  transition: --compara-corte .9s cubic-bezier(.45, .05, .3, 1);
+}
+
+.desenhos {
+  position: relative;
+  overflow: hidden;
+}
+.desenhos img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+.porCima {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  clip-path: inset(0 0 0 var(--x));
+}
+.porCima img {
+  position: absolute;
+}
+
+.divisor {
+  position: absolute;
+  inset: 0 auto 0 var(--x);
+  width: 0;
+  pointer-events: none;
+}
+.divisor::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: var(--compara-acento);
+}
+.divisor span {
+  position: absolute;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--compara-acento);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.divisor span:first-child {
+  right: 1px;
+}
+.divisor span:last-child {
+  left: 1px;
+}
+.divisor i {
+  position: absolute;
+  top: 50%;
+  left: -23px;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+      center / 24px no-repeat,
+    var(--compara-acento);
+  box-shadow: 0 8px 22px -6px rgba(20, 24, 30, .55);
+}
+
+/* Só a alça recebe o toque: no resto do desenho a página rola normalmente e o
+   clique amplia a planta. */
+.palco input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.palco input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: none;
+}
+.palco input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--alca);
+  height: 100%;
+  background: none;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.palco input::-moz-range-track {
+  height: 100%;
+  background: none;
+}
+.palco input::-moz-range-thumb {
+  width: var(--alca);
+  height: 100%;
+  border: 0;
+  background: none;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.palco input:focus-visible {
+  outline: 2px solid var(--compara-acento);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suave {
+    transition: none;
+  }
+}

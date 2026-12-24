@@ -1,0 +1,31 @@
+/* Textos, cartões e fotos que aparecem conforme a pessoa rola. A página chega
+   com tudo visível: quem põe e tira a classe `espera` é revelarAoRolar
+   (lib/movimento.ts), e só no que está abaixo da primeira tela. */
+[data-surge] {
+  transition: opacity .42s cubic-bezier(.22, .61, .36, 1), transform .42s cubic-bezier(.22, .61, .36, 1);
+}
+[data-surge].espera {
+  opacity: 0;
+  transform: translateY(24px);
+}
+@media (max-width: 640px) {
+  [data-surge].espera {
+    transform: translateY(12px);
+  }
+}
+
+/* Números que contam até o valor escrito (contarAoRolar). */
+[data-conta] {
+  display: inline-block;
+}
+[data-conta].espera {
+  opacity: 0;
+}
+
+@media print {
+  [data-surge].espera,
+  [data-conta].espera {
+    opacity: 1;
+    transform: none;
+  }
+}

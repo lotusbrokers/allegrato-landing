@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import ReactDOM from 'react-dom';
 
 // Resource hints globais. As fotos dos imóveis vêm do Storage do Supabase, um
@@ -20,10 +21,23 @@ import ReactDOM from 'react-dom';
 // seguem sob demanda.
 const FONTES_CRITICAS = ['/fonts/a007.woff2', '/fonts/a004.woff2', '/fonts/a011.woff2'];
 
+// Estas landings abrem com as próprias fontes (public/fonts/<slug>/). As três acima
+// só aparecem no rodapé delas, e adiantadas eram 180 KB na frente da foto da
+// abertura no celular: ali vêm sob demanda, como as demais.
+const ABREM_COM_FONTES_PROPRIAS = [
+  '/auten-jundiai',
+  '/doppio-jundiai',
+  '/gran-ville-santo-angelo',
+  '/terrace-serra-do-japi',
+];
+
 export default function PreloadHints() {
+  const pathname = usePathname();
   ReactDOM.preconnect('https://glbtwvusiaaovllxhiig.supabase.co');
-  for (const href of FONTES_CRITICAS) {
-    ReactDOM.preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  if (!ABREM_COM_FONTES_PROPRIAS.includes(pathname ?? '')) {
+    for (const href of FONTES_CRITICAS) {
+      ReactDOM.preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+    }
   }
   return null;
 }

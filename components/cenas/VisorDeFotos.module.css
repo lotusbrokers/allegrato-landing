@@ -1,0 +1,109 @@
+/* Visor das galerias. As cores vêm da página: --visor-fundo, --visor-texto e
+   --visor-acento. */
+.visor {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--visor-fundo, rgba(12, 10, 8, .95));
+  color: var(--visor-texto, #f3ece0);
+  overscroll-behavior: contain;
+}
+.visor::backdrop {
+  background: none;
+}
+:global(html):has(.visor[open]) {
+  overflow: hidden;
+}
+
+.quadro {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 16px;
+  justify-items: center;
+  height: 100%;
+  margin: 0;
+  padding: clamp(16px, 4vh, 48px) clamp(16px, 7vw, 112px) 28px;
+}
+.quadro img {
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  view-transition-name: foto-do-visor;
+}
+.quadro figcaption {
+  display: flex;
+  gap: 14px;
+  font-size: 15px;
+}
+.quadro figcaption span {
+  opacity: .72;
+}
+
+.botao {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--visor-acento, #e7cd9c) 55%, transparent);
+  border-radius: 50%;
+  background: rgba(12, 10, 8, .6);
+  color: var(--visor-acento, #e7cd9c);
+  cursor: pointer;
+  transition: background .18s;
+}
+.botao:hover {
+  background: rgba(12, 10, 8, .9);
+}
+.botao:focus-visible {
+  outline: 2px solid var(--visor-acento, #e7cd9c);
+  outline-offset: 3px;
+}
+.botao svg {
+  width: 22px;
+  height: 22px;
+}
+.fechar {
+  top: 16px;
+  right: 16px;
+}
+.anterior,
+.proxima {
+  top: calc(50% - 24px);
+}
+.anterior {
+  left: 16px;
+}
+.proxima {
+  right: 16px;
+}
+@media (max-width: 640px) {
+  .quadro {
+    padding: 76px 0 24px;
+  }
+  .anterior,
+  .proxima {
+    top: auto;
+    bottom: 14px;
+  }
+}
+
+/* A miniatura cresce até o visor, com o corte abrindo no caminho. */
+:global(html):has(.visor)::view-transition-group(foto-do-visor) {
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+}
+:global(html):has(.visor)::view-transition-old(foto-do-visor),
+:global(html):has(.visor)::view-transition-new(foto-do-visor) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

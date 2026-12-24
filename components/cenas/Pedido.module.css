@@ -1,0 +1,111 @@
+/* Formulário de contato. Tudo leva .form na frente porque o reset das páginas
+   (".raiz *{margin:0;padding:0}") tem o mesmo peso de uma classe. A página escolhe as cores e os cantos:
+   --pedido-acento, --pedido-acento-forte, --pedido-texto, --pedido-suave,
+   --pedido-linha, --pedido-canto (campos) e --pedido-canto-botao. */
+.form {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+.form .linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px 12px;
+}
+
+.form .campo {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+/* O último campo, quando sobra sozinho na linha, ocupa a linha toda. */
+.form .linha .campo:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.form .campo span {
+  color: var(--pedido-suave);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.form .campo input,
+.form .campo select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid var(--pedido-linha);
+  border-radius: var(--pedido-canto, 0);
+  background: #fff;
+  color: var(--pedido-texto);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.form .campo input:focus,
+.form .campo select:focus {
+  outline: none;
+  border-color: var(--pedido-acento);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pedido-acento) 18%, transparent);
+}
+
+.form .autorizacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--pedido-suave);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  cursor: pointer;
+}
+.form .autorizacao input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--pedido-acento);
+}
+.form .autorizacao a,
+.form .pronto a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.form .enviar {
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: var(--pedido-canto-botao, 0);
+  background: var(--pedido-acento);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+.form .enviar:hover {
+  background: var(--pedido-acento-forte);
+  transform: translateY(-1px);
+}
+.form .enviar:focus-visible {
+  outline: 2px solid var(--pedido-acento);
+  outline-offset: 3px;
+}
+
+.form .pronto {
+  max-width: none;
+  margin: 0;
+  color: var(--pedido-texto);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.form .pronto:empty {
+  display: none;
+}

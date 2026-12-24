@@ -1,0 +1,20 @@
+/* Fontes de espera das landings: a do aparelho, na largura da fonte da página. Até a
+   Cormorant ou a Jost chegar, o título já ocupa as mesmas linhas, e o texto não pula
+   quando ela entra. As proporções foram medidas com os títulos das próprias páginas. */
+@font-face {
+  font-family: 'Cormorant de espera';
+  font-style: normal;
+  src: local('Georgia'), local('Noto Serif');
+  size-adjust: 87%;
+}
+@font-face {
+  font-family: 'Cormorant de espera';
+  font-style: italic;
+  src: local('Georgia Italic'), local('Noto Serif Italic');
+  size-adjust: 76%;
+}
+@font-face {
+  font-family: 'Jost de espera';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 90%;
+}
