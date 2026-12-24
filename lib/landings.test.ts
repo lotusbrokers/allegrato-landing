@@ -200,9 +200,11 @@ const WHATSAPP_DA_LOTUS = SITE.telefone.replace(/\D/g, '');
 
 /** O HTML e os scripts de uma landing estática. */
 function arquivosDaEstatica(slug: string): string[] {
-  const midia = join('public', slug, 'midia');
-  const scripts = existsSync(midia) ? readdirSync(midia).filter((nome) => nome.endsWith('.js')) : [];
-  return [join('public', slug, 'index.html'), ...scripts.map((nome) => join(midia, nome))];
+  const pasta = join('public', slug);
+  const scripts = [pasta, join(pasta, 'midia')]
+    .filter((lugar) => existsSync(lugar))
+    .flatMap((lugar) => readdirSync(lugar).filter((nome) => nome.endsWith('.js')).map((nome) => join(lugar, nome)));
+  return [join(pasta, 'index.html'), ...scripts];
 }
 
 const arquivosComTelefone = [

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <!-- Desempacotada do bundle dc-runtime por scripts/desempacotar-landing.mjs. Fotos, fontes e scripts em ./midia. -->
 <html lang="pt-BR"><head>
-<script>window.__resources = {};</script>
 <script async src="/medicao.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELYJJMHD5N"></script>
 <meta charset="UTF-8">
@@ -237,27 +236,33 @@
 }
 </style>
 <style>/* Vinhas da Invernada — Lotus Brokers */
-:root{--n:#0e1b3a;--n2:#132449;--n3:#1a2e5a;--gold:#c9a35f;--gold2:#e2c48a;--goldD:#8a6a33;--cream:#f4ecdc;--paper:#faf6ee;--tx:#231d14;--tx2:#4d4434;--mut:#857a66;--line:rgba(35,29,20,.14);--lineD:rgba(226,196,138,.22);--onD:#e9e1cf;--disp:'Cormorant Garamond',Georgia,serif;--body:'Jost',system-ui,sans-serif;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.22,.61,.36,1)}
+@property --fundo{syntax:'<color>';inherits:true;initial-value:#0e1b3a}
+@property --abre{syntax:'<percentage>';inherits:false;initial-value:150%}
+:root{--n:#0e1b3a;--n2:#132449;--n3:#1a2e5a;--gold:#c9a35f;--gold2:#e2c48a;--goldD:#7d5f2c;--vinho:#8e2038;--cream:#f4ecdc;--mapa:#fdf2e1;--paper:#faf6ee;--tx:#231d14;--tx2:#4d4434;--mut:#6d6350;--line:rgba(35,29,20,.14);--lineD:rgba(226,196,138,.22);--onD:#e9e1cf;--disp:'Cormorant Garamond',Georgia,serif;--body:'Jost',system-ui,sans-serif;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.22,.61,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--body);font-size:17px;line-height:1.65;color:var(--tx);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--body);font-size:17px;line-height:1.65;font-variant-numeric:lining-nums;color:var(--tx);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:var(--goldD);text-decoration:none}a:hover{color:var(--gold)}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
+/* mapas e desenhos: a coluna mais larga da página */
+.wrap-l{max-width:1520px}
 .over{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--goldD);display:flex;align-items:center;gap:14px}
 .over::before{content:'';width:38px;height:1px;background:currentColor;opacity:.7}
 .dk .over{color:var(--gold)}
-.h2{font-family:var(--disp);font-weight:400;font-size:clamp(32px,4.6vw,58px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase;margin-top:20px;text-wrap:balance}
-.h2 em{font-style:italic;text-transform:none;color:var(--goldD)}
-.dk .h2{color:var(--cream)}.dk .h2 em{color:var(--gold2)}
+.h2{font-family:var(--disp);font-weight:500;font-size:clamp(32px,4.8vw,62px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;margin-top:20px;text-wrap:balance}
+.h2 em,.h3 em{font-style:italic;text-transform:none;color:var(--goldD)}
+.h3{font-family:var(--disp);font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.12;margin-top:16px;text-wrap:balance}
+.dk .h2,.dk .h3{color:var(--cream)}.dk .h2 em,.dk .h3 em{color:var(--gold2)}
 .lede{font-size:clamp(17px,1.6vw,19px);color:var(--tx2);max-width:60ch;margin-top:22px;text-wrap:pretty}
 .dk .lede,.dk p{color:#cfc6b3}
-.sec{padding-block:clamp(72px,10vw,140px);position:relative}
+.sec{padding-block:clamp(60px,6.9vw,100px);position:relative}
 .dk{background:var(--n);color:var(--onD)}
 .cr{background:var(--cream)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 28px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:1px solid transparent;transition:background .3s,color .3s,border-color .3s,transform .25s var(--ease);white-space:nowrap}
-.btn svg{width:17px;height:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 28px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-align:center;border:1px solid transparent;transition:background .18s,color .18s,border-color .18s,transform .18s var(--ease)}
+.btn svg{width:17px;height:17px;flex-shrink:0}
 .btn-g{background:var(--gold);color:var(--n)}.btn-g:hover{background:var(--gold2);color:var(--n);transform:translateY(-2px)}
 .btn-o{border-color:rgba(226,196,138,.6);color:var(--cream)}.btn-o:hover{background:rgba(226,196,138,.12);color:var(--cream)}
 .btn-n{background:var(--n);color:var(--cream)}.btn-n:hover{background:var(--n3);color:var(--cream)}
@@ -270,271 +275,456 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .nav-l{display:flex;gap:24px}
 .nav-l a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--onD);white-space:nowrap}
 .nav-l a:hover{color:var(--gold2)}
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;background:var(--n)}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,19,42,.92) 0%,rgba(10,19,42,.35) 45%,rgba(10,19,42,.55) 100%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,8vw,96px);padding-top:140px}
-.hero-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
-.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(40px,6.4vw,88px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
-.hero h1 em{display:block;font-style:italic;text-transform:none;color:var(--gold2);font-size:.62em;margin-top:14px;letter-spacing:0}
-.hero .sub{margin-top:24px;max-width:52ch;color:#ddd3bf;font-size:clamp(16px,1.5vw,18px)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--lineD);border-left:1px solid var(--lineD)}
-.hero-f div{padding:18px 20px;border-right:1px solid var(--lineD);border-bottom:1px solid var(--lineD);background:rgba(10,19,42,.35);backdrop-filter:blur(4px)}
-.hero-f b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(24px,2.4vw,32px);color:var(--gold2);line-height:1.1}
-.hero-f span{font-size:12.5px;letter-spacing:.06em;color:#cfc6b3}
-.snd{position:absolute;z-index:3;right:var(--pad);top:110px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);padding:10px 16px;border:1px solid var(--lineD);background:rgba(10,19,42,.4);backdrop-filter:blur(6px);min-height:44px}
-.snd svg{width:16px;height:16px}
-/* manifesto */
-.mani{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
-.mani blockquote{font-family:var(--disp);font-style:italic;font-size:clamp(24px,2.6vw,34px);line-height:1.3;color:var(--n);margin-top:26px;text-wrap:pretty}
-.mani .sig{margin-top:26px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.18em;font-size:14px;color:var(--goldD);display:flex;flex-wrap:wrap;gap:6px 18px}
-.ph{position:relative;overflow:hidden;cursor:zoom-in;background:#ddd2bd}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.ph:hover img{transform:scale(1.04)}
-.mani .ph{aspect-ratio:4/5}
-.mani .ph::before{content:'';position:absolute;inset:14px;border:1px solid rgba(226,196,138,.7);z-index:2;pointer-events:none}
-.cap-s{font-size:11.5px;color:var(--mut);margin-top:10px;letter-spacing:.04em}
-/* pilares */
-.band{position:relative;min-height:78vh;display:flex;align-items:center;color:var(--cream);overflow:hidden}
-.band>.ph{position:absolute;inset:0}
-.band::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,19,42,.86),rgba(10,19,42,.2) 70%);pointer-events:none}
-.band .wrap{position:relative;z-index:2;width:100%;pointer-events:none}
-.band .wrap *{pointer-events:auto}
-.band .h2{color:var(--cream);max-width:16ch}
-.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--lineD);max-width:1000px}
-.pil div{padding:20px 22px 4px 0;border-right:1px solid var(--lineD);margin-right:22px}
-.pil div:last-child{border-right:0}
-.pil b{display:block;font-family:var(--disp);font-weight:400;font-size:21px;color:var(--gold2);line-height:1.2}
-.pil span{display:block;font-size:14.5px;color:#d9d0bd;margin-top:6px}
-/* localização */
-.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,5vw,80px);align-items:center}
-.km{font-family:var(--disp);font-size:clamp(70px,10vw,140px);line-height:.9;color:var(--n);margin-top:18px}
-.km small{font-size:.32em;letter-spacing:.1em;text-transform:uppercase;color:var(--goldD);margin-left:10px}
-.dist{margin-top:30px;border-top:1px solid var(--line)}
-.dist li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.dist li b{font-weight:500;color:var(--n);white-space:nowrap}
-.dist h4{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--goldD);font-weight:500;padding:22px 0 6px}
-.loc .ph{aspect-ratio:16/9;background:#efe5cf}
-.loc .ph img{object-fit:contain}
-/* terroir */
-.ter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--lineD);border:1px solid var(--lineD);margin-top:52px}
-.ter div{background:var(--n);padding:30px 28px 34px}
-.ter b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(22px,2vw,27px);color:var(--gold2);line-height:1.2}
-.ter span{display:block;font-size:14.5px;color:#cfc6b3;margin-top:8px}
-.ter-img{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
-.ter-img .ph{aspect-ratio:16/9}
-.ter-img .ph:last-child{aspect-ratio:auto}
-/* masterplan */
-.mp-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(30px,4vw,60px);align-items:start;margin-top:44px}
-.mp-f{border-top:1px solid var(--line)}
-.mp-f div{padding:18px 0;border-bottom:1px solid var(--line)}
-.mp-f b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(28px,3vw,40px);color:var(--n);line-height:1}
-.mp-f span{font-size:14px;color:var(--tx2)}
-.mp .ph{background:#f1e6cc;box-shadow:0 40px 80px -50px rgba(14,27,58,.6)}
-.mp .ph img{object-fit:contain}
-.zh{position:absolute;right:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(14,27,58,.9);color:var(--cream);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px}
-.zh svg{width:15px;height:15px}
-/* fazenda 1860 */
-.faz{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:52px}
-.faz .ph{aspect-ratio:4/3}
-.faz .a{grid-column:span 7;aspect-ratio:auto;min-height:100%}
-.faz .b{grid-column:span 5}
-.faz figure{margin:0}
-.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px;margin-top:54px}
-.uses div{border-top:1px solid var(--gold);padding-top:18px}
-.uses b{display:block;font-family:var(--disp);font-weight:400;font-size:22px;color:var(--n);text-transform:uppercase;letter-spacing:.04em}
-.uses p{font-size:15px;color:var(--tx2);margin-top:8px}
-/* estrutura */
-.est{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:52px}
-.est figure{margin:0}
-.est .ph{aspect-ratio:4/5}
-.est h3{font-family:var(--disp);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.04em;color:var(--cream);margin-top:16px;line-height:1.25}
-.est p{font-size:14.5px;margin-top:6px}
-/* arquitetura */
-.arq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start;margin-top:10px}
-.arq p{margin-top:18px;color:var(--tx2)}
-.names{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--disp);font-size:clamp(20px,2vw,26px);color:var(--n);display:flex;flex-direction:column;gap:6px}
-.casas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:56px}
-.casas .ph{aspect-ratio:16/10}
-.casas .c1{grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
-.casas .c2,.casas .c3{grid-column:span 2}
-.casas .c4,.casas .c5{grid-column:span 3}
-.credit{font-size:12px;color:var(--mut);margin-top:14px;letter-spacing:.06em}
-/* vinho */
-.vin-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
-.mod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:52px}
-.mod article{background:var(--n2);border:1px solid var(--lineD);display:flex;flex-direction:column}
-.mod .ph{aspect-ratio:16/9}
-.mod .tx{padding:28px 30px 32px}
-.mod .k{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
-.mod h3{font-family:var(--disp);font-weight:400;font-size:clamp(22px,2.2vw,28px);color:var(--cream);text-transform:uppercase;line-height:1.2;margin-top:10px}
-.mod p{font-size:15px;margin-top:12px}
-.dest-t{font-family:var(--disp);font-size:clamp(22px,2.4vw,30px);color:var(--cream);margin-top:70px;font-style:italic}
-.dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--lineD);border:1px solid var(--lineD);margin-top:24px}
-.dest div{background:var(--n);padding:30px 28px 34px}
-.dest .num{font-family:var(--disp);font-size:44px;color:var(--gold);line-height:1}
-.dest h4{font-family:var(--disp);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.04em;color:var(--cream);margin-top:14px;line-height:1.3}
-.dest p{font-size:14.5px;margin-top:10px}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.strip .ph{aspect-ratio:1/1}
-/* experiências */
-.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(36px,5vw,80px);align-items:center}
-.exp ul{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
-.exp li{font-family:var(--disp);font-size:clamp(19px,1.9vw,24px);color:var(--n);padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
-.exp li span{font-family:var(--body);font-size:12px;color:var(--goldD);letter-spacing:.1em}
-.exp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.exp-g .ph{aspect-ratio:4/5}
-.exp-g .ph:first-child{grid-column:span 2;aspect-ratio:16/9}
-/* água */
-.agua{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:46px;border-top:1px solid var(--lineD);border-bottom:1px solid var(--lineD)}
-.agua div{padding:26px 20px;text-align:center;border-right:1px solid var(--lineD)}
-.agua div:last-child{border-right:0}
-.agua b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(44px,5vw,68px);color:var(--gold2);line-height:1}
-.agua span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfc6b3}
-.agua-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:20px}
-.agua-g .ph{aspect-ratio:3/4}
-.agua-g .ph:nth-child(2){aspect-ratio:auto}
-/* ficha */
-.fic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
-.fic div{background:var(--paper);padding:28px 26px}
-.fic .l{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldD)}
-.fic .v{font-family:var(--disp);font-size:clamp(22px,2.2vw,28px);color:var(--n);margin-top:8px;line-height:1.15}
-.fic .d{font-size:14px;color:var(--tx2);margin-top:6px}
-/* contato */
-.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start}
-.ct .lotus{height:46px;width:auto;margin-top:34px}
-.form{background:var(--paper);color:var(--tx);padding:clamp(26px,3.4vw,44px);border-top:3px solid var(--gold)}
-.form h3{font-family:var(--disp);font-weight:400;font-size:28px;text-transform:uppercase;color:var(--n)}
-.form .s{font-size:14px;color:var(--mut);margin:6px 0 22px}
-.fl{margin-bottom:14px}
-.fl label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-weight:500}
-.fl input,.fl select{width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--tx);background:#fff;border:1px solid var(--line);border-radius:0}
-.fl input:focus,.fl select:focus{outline:0;border-color:var(--goldD);box-shadow:0 0 0 3px rgba(201,163,95,.2)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ck{display:flex;gap:10px;font-size:13px;color:var(--tx2);margin:6px 0 18px;align-items:flex-start}
-.ck input{margin-top:4px;width:18px;height:18px;accent-color:var(--n);flex-shrink:0}
-.form .btn{width:100%}
-.ok{display:none;font-size:14px;color:var(--n);margin-top:14px}
-.by{font-size:12px;color:var(--mut);margin-top:16px;line-height:1.5}
-/* footer */
-.ft{background:#0a1430;color:#a99f8b;padding-block:56px 34px;font-size:13.5px}
-.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;padding-bottom:30px;border-bottom:1px solid var(--lineD)}
-.ft-top .logos{display:flex;align-items:center;gap:28px}
-.ft-top .logos img:first-child{height:70px;width:auto}
-.ft-top .logos img:last-child{height:38px;width:auto}
-.ft-c{display:flex;flex-direction:column;gap:6px;text-align:right}
-.ft-c span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.ft a{color:var(--onD)}.ft a:hover{color:var(--gold2)}
-.ft .legal{font-size:11.5px;line-height:1.7;color:#7d7462;margin-top:24px}
-.ft .cp{font-size:12px;color:#7d7462;margin-top:14px}
-.fab{position:fixed;right:18px;bottom:18px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
-.fab svg{width:30px;height:30px}
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(8,15,34,.95);backdrop-filter:blur(8px);padding:clamp(14px,4vw,60px)}
-.lb.open{display:flex}
-.lb-in{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(1300px,94vw)}
-.lb-in img{max-width:100%;max-height:82vh;object-fit:contain}
-.lb-in figcaption{color:var(--onD);font-size:13.5px;letter-spacing:.04em;text-align:center}
-.lb-b{position:fixed;width:52px;height:52px;border-radius:50%;background:rgba(244,236,220,.12);color:var(--cream);display:flex;align-items:center;justify-content:center;transition:background .25s}
-.lb-b:hover{background:rgba(244,236,220,.26)}
-.lb-b svg{width:24px;height:24px}
-.lb-b[hidden]{display:none}
-#lb-x{top:18px;right:20px}#lb-p{left:clamp(10px,2.5vw,36px);top:50%;transform:translateY(-50%)}#lb-n{right:clamp(10px,2.5vw,36px);top:50%;transform:translateY(-50%)}
-[data-rv]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-[data-rv].in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){[data-rv]{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
-@media (max-width:1180px){.nav-l{display:none}}
-@media (max-width:980px){
-  .hero-g,.mani,.loc,.mp-g,.arq,.vin-hd,.exp,.ct{grid-template-columns:1fr}
-  .pil{grid-template-columns:repeat(2,minmax(0,1fr))}.pil div:nth-child(2){border-right:0}
-  .ter,.uses,.dest{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .est{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .faz .a,.faz .b{grid-column:span 12}.faz .a{aspect-ratio:16/10}
-  .fic{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mani .ph{aspect-ratio:16/11}
-  .ft-c{text-align:left}
-}
-@media (max-width:640px){
-  body{font-size:16px}
-  .hd .brand img{height:38px}.hd.on .brand img{height:32px}
-  .hd .btn{padding:10px 14px;font-size:11px;letter-spacing:.1em;min-height:44px}
-  .hd .btn span{display:none}
-  .snd{top:auto;bottom:18px;left:var(--pad);right:auto}
-  .hero .wrap{padding-bottom:84px}
-  .hero-cta .btn{flex:1 1 100%}
-  .pil,.ter,.uses,.dest,.mod,.fic,.agua{grid-template-columns:1fr}
-  .pil div{border-right:0;margin-right:0;border-bottom:1px solid var(--lineD);padding-bottom:16px}
-  .agua{grid-template-columns:repeat(2,minmax(0,1fr))}.agua div:nth-child(2){border-right:0}.agua div:nth-child(-n+2){border-bottom:1px solid var(--lineD)}
-  .ter-img,.strip{grid-template-columns:1fr 1fr}.ter-img .ph:first-child{grid-column:span 2}.ter-img .ph:last-child{display:none}
-  .est{grid-template-columns:1fr 1fr;gap:22px 12px}.est h3{font-size:16px}.est p{font-size:13.5px}
-  .casas{grid-template-columns:1fr 1fr}.casas .c1{grid-column:span 2;grid-row:auto;aspect-ratio:16/11}.casas .c2,.casas .c3,.casas .c4,.casas .c5{grid-column:span 1;aspect-ratio:1/1}
-  .agua-g{grid-template-columns:1fr 1fr}.agua-g .ph:nth-child(2){grid-column:span 2;grid-row:1;aspect-ratio:16/10}
-  .row{grid-template-columns:1fr}
-  .band{min-height:auto;padding-block:120px 60px}
-  .band::after{background:linear-gradient(0deg,rgba(10,19,42,.92),rgba(10,19,42,.4))}
-  .fab{display:flex}
-  .lb-b{width:46px;height:46px}#lb-p,#lb-n{top:auto;bottom:18px;transform:none}
-}
-
-/* ajustes: fonte, capa sem vídeo, localização maior */
-.h2{font-weight:500;letter-spacing:.02em;font-size:clamp(34px,4.8vw,62px)}
-.hero h1{font-weight:500;letter-spacing:.02em;font-size:clamp(44px,6.8vw,94px)}
-.hero h1 em{font-weight:500}
-.hero::after{background:linear-gradient(90deg,rgba(10,19,42,.9) 0%,rgba(10,19,42,.72) 42%,rgba(10,19,42,.25) 75%),linear-gradient(0deg,rgba(10,19,42,.85) 0%,transparent 40%)}
-.hero .sub{color:#e9e1cf}
-.pil b,.ter b,.mp-f b,.uses b,.est h3,.mod h3,.dest h4,.fic .v,.names,.exp li,.form h3,.hero-f b{font-weight:500}
-.mani blockquote{font-weight:500}
-.vid-f{margin-top:40px;background:#000;box-shadow:0 40px 90px -50px rgba(0,0,0,.8)}
-.vid-f video{width:100%;aspect-ratio:16/9}
-.loc-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
-.loc-hd .km{margin-top:0}
-.loc-map{margin-top:40px;aspect-ratio:16/9;background:#efe5cf;box-shadow:0 40px 80px -50px rgba(14,27,58,.5)}
-.loc-map img{object-fit:contain}
-.dist2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
-.dist2 div{background:var(--cream);padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
-.dist2 span{grid-column:1/-1;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--goldD)}
-.dist2 b{font-family:var(--disp);font-weight:500;font-size:clamp(34px,3.4vw,46px);color:var(--n);line-height:1}
-.dist2 i{font-style:normal;font-size:15px;color:var(--tx2)}
-@media (max-width:980px){.dist2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.dist2{grid-template-columns:1fr}.loc-map{aspect-ratio:4/3}.hero::after{background:linear-gradient(0deg,rgba(10,19,42,.94) 0%,rgba(10,19,42,.6) 55%,rgba(10,19,42,.45) 100%)}}
-.hero .over{color:var(--gold2);margin-bottom:22px}
-.hero h1 em{font-size:.42em;letter-spacing:.01em;margin-top:20px;max-width:24ch}
-
-/* hero: zoom na casa, deslocada à direita */
-.hero .poster{transform:scale(1.22);transform-origin:8% 30%}
-@media (max-width:640px){.hero .poster{transform:scale(1.1);transform-origin:40% 25%}}
-/* ficha técnica + mapa */
-.fic-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:48px;align-items:stretch}
-.fic-wrap .fic{display:flex;flex-direction:column;margin-top:0;background:transparent;border:0;border-top:1px solid var(--n);gap:0}
-.fic-wrap .fic>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:24px;align-items:baseline;background:transparent;border:0;border-bottom:1px solid var(--line);padding:20px 0}
-.fic-wrap .fic .l{grid-row:1/3;font-size:11px;letter-spacing:.2em;padding-top:4px}
-.fic-wrap .fic .v{margin:0;font-size:clamp(21px,1.9vw,26px);line-height:1.2}
-.fic-wrap .fic .d{margin:6px 0 0;padding:0;border:0;font-size:13.5px;line-height:1.5}
-.fic-map{position:relative;min-height:420px;border:1px solid var(--line);background:#e9e2d2;overflow:hidden}
-.fic-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) sepia(.12)}
-.fic-maplink{position:absolute;left:16px;bottom:16px;background:var(--n);color:var(--cream);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px}
-.fic-maplink:hover{background:var(--goldD);color:var(--cream)}
-@media (max-width:980px){.fic-wrap{grid-template-columns:1fr}.fic-map{min-height:360px}}
-@media (max-width:640px){.fic-wrap .fic>div{grid-template-columns:1fr}.fic-wrap .fic .l{grid-row:auto;margin-bottom:6px}}
-.fic-wrap .fic>div>div{background:transparent;padding:0;border:0}
-.fic-wrap .fic .d{padding-top:0;margin-top:6px}
 /* Logo da Lotus no cabeçalho (06/11/2026, no lugar do logo do empreendimento):
    é horizontal e não pode encolher, senão o flex o espreme. Com ele, os links
    de seção e os atalhos da Lotus, o cabeçalho só cabe inteiro a partir de
    1361px; abaixo disso os links de seção saem (o botão e os atalhos ficam). */
 .hd .brand{flex-shrink:0}
+.hd .btn{white-space:nowrap}
+
+/* ---------- movimento ----------
+   A página chega inteira e visível. Quem acrescenta `espera` e `entrou` é o
+   vinhas.js, só no que está abaixo da primeira tela; sem ele, ou para quem pediu
+   menos movimento no aparelho, tudo aparece pronto. */
+[data-rv]{transition:opacity .42s var(--ease),transform .42s var(--ease)}
+[data-rv].espera{opacity:0;transform:translateY(24px)}
+
+/* ---------- abertura: o vinhedo ao entardecer ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--cream);overflow:hidden;background:var(--n);text-align:center;isolation:isolate}
+/* A câmera avança pelo corredor do vinhedo e para sozinha. */
+.hero .poster{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform-origin:50% 56%;animation:avanca 4.6s cubic-bezier(.2,.6,.2,1) both}
+@keyframes avanca{from{transform:none}to{transform:scale(1.1)}}
+.hero::before,.hero::after{content:'';position:absolute;inset:0;z-index:-1}
+.hero::before{background:linear-gradient(180deg,#2a3a6c 0%,#5f6590 26%,#b9a7a4 50%,#cdbfb0 100%);mix-blend-mode:multiply}
+.hero::after{background:radial-gradient(46% 62% at 50% 56%,rgba(10,19,42,.72),rgba(10,19,42,.5) 55%,transparent),linear-gradient(0deg,rgba(10,19,42,.9) 0%,rgba(10,19,42,.4) 20%,transparent 40%)}
+.rotulo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-block:96px 28px}
+/* O desenho do logo se abre da capela para fora, pelas fileiras. */
+.rotulo-logo{width:clamp(132px,24svh,230px);height:auto;margin-bottom:18px;-webkit-mask-image:radial-gradient(circle at 49.4% 26%,#000 calc(var(--abre) - 26%),transparent var(--abre));mask-image:radial-gradient(circle at 49.4% 26%,#000 calc(var(--abre) - 26%),transparent var(--abre));animation:abre 1.6s cubic-bezier(.5,0,.3,1) both}
+@keyframes abre{from{--abre:0%}to{--abre:150%}}
+.hero .over{color:var(--gold2);justify-content:center}
+.hero .over::after{content:'';width:38px;height:1px;background:currentColor;opacity:.7}
+.hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(40px,min(6.2vw,10.5svh),92px);line-height:1;text-transform:uppercase;letter-spacing:.02em;max-width:15ch;margin-top:16px;text-wrap:balance}
+.hero .sub{margin-top:18px;max-width:58ch;color:#f1e9d9;font-size:clamp(16px,1.4vw,18px);text-wrap:balance}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.hero .btn-o{background:rgba(10,19,42,.4)}
+.hero-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;border-top:1px solid var(--lineD);background:rgba(10,19,42,.42)}
+.hero-f div{padding:18px 16px 20px}
+.hero-f div+div{border-left:1px solid var(--lineD)}
+.hero-f b{display:block;font-family:var(--disp);font-weight:500;font-size:clamp(22px,2.2vw,30px);color:var(--gold2);line-height:1.1}
+.hero-f span{font-size:13px;letter-spacing:.04em;color:#ddd3bf}
+
+/* ---------- manifesto ---------- */
+.mani{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.mani blockquote{font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(24px,2.6vw,34px);line-height:1.3;color:var(--n);margin-top:26px;text-wrap:pretty}
+.mani .sig{margin-top:26px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.18em;font-size:14px;color:var(--goldD);display:flex;flex-wrap:wrap;gap:6px 18px}
+.ph{position:relative;overflow:hidden;background:#ddd2bd}
+.js-zoom{cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ph:hover img{transform:scale(1.04)}
+.mani .ph{aspect-ratio:5/6}
+.mani .ph::before{content:'';position:absolute;inset:14px;border:1px solid rgba(226,196,138,.7);z-index:2;pointer-events:none}
+.cap-s{font-size:13px;color:var(--mut);margin-top:12px;letter-spacing:.02em}
+
+/* ---------- o lugar: o olhar atravessa a paisagem ---------- */
+.band{position:relative;min-height:78vh;display:flex;align-items:center;color:var(--cream);overflow:hidden;background:var(--n)}
+.band>.ph{position:absolute;inset:0}
+.band::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,19,42,.4),transparent 45%),linear-gradient(90deg,rgba(10,19,42,.86),rgba(10,19,42,.42) 66%,rgba(10,19,42,.12));pointer-events:none}
+.band .wrap{position:relative;z-index:2;width:100%;pointer-events:none}
+.band .wrap *{pointer-events:auto}
+.band .over{color:var(--gold2)}
+.band .h2{color:var(--cream);max-width:16ch}
+.band .lede{color:#ddd3bf}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--lineD);max-width:1000px}
+.pil div{padding:20px 22px 4px 0;border-right:1px solid var(--lineD);margin-right:22px}
+.pil div:last-child{border-right:0}
+.pil b{display:block;font-family:var(--disp);font-weight:500;font-size:21px;color:var(--gold2);line-height:1.2}
+.pil span{display:block;font-size:14.5px;color:#d9d0bd;margin-top:6px}
+
+/* ---------- da terra à taça ----------
+   No celular, uma foto e um texto por etapa. No computador a foto fica parada
+   e os textos passam por cima; a foto da etapa seguinte sobe como vinho
+   enchendo a taça. `display:contents` põe fotos e textos na mesma grade. */
+.caminho{--fundo:var(--n);--nivel:0;background:var(--fundo);transition:--fundo .9s linear;position:relative}
+.caminho[data-etapa="cultivo"]{--fundo:#101a35;--nivel:.24}
+.caminho[data-etapa="colheita"]{--fundo:#151431;--nivel:.44}
+.caminho[data-etapa="vinificacao"]{--fundo:#10192c;--nivel:.62}
+.caminho[data-etapa="barricas"]{--fundo:#180f12;--nivel:.8}
+.caminho[data-etapa="taca"]{--fundo:#130a0d;--nivel:1}
+.passo-tx{padding:36px var(--pad) 52px}
+.passo-abre{padding-block:72px 40px}
+.passo figure{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--fundo)}
+.sobe{position:absolute;inset:0;overflow:hidden;transition:transform .9s var(--ease)}
+.sobe img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.sobe::before{content:'';position:absolute;inset:0 0 auto;height:2px;z-index:2;background:var(--gold2)}
+.cena .passo:not(.subiu) .sobe{transform:translateY(100%)}
+.cena .passo:not(.subiu) .sobe img{transform:translateY(-100%)}
+.terra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:26px}
+.terra div{padding:16px 0 18px;border-top:1px solid var(--lineD)}
+.terra b,.opcao h4,.dest h4{display:block;font-family:var(--disp);font-weight:500;color:var(--gold2);line-height:1.2}
+.terra b{font-size:clamp(20px,1.7vw,23px)}
+.terra span{display:block;font-size:14.5px;color:#cfc6b3;margin-top:6px;line-height:1.5}
+.passo-tx p{font-size:16.5px;margin-top:16px}
+.opcao{border-left:2px solid var(--gold);padding-left:22px;margin-top:28px}
+.opcao .k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.opcao h4{font-size:clamp(22px,2vw,28px);color:var(--cream);margin-top:8px}
+.opcao p{font-size:15.5px;margin-top:10px}
+.dest{margin-top:26px}
+.dest>div{display:grid;grid-template-columns:52px minmax(0,1fr);padding:20px 0 22px;border-top:1px solid var(--lineD)}
+.dest .num{font-family:var(--disp);font-size:34px;color:var(--gold);line-height:1;grid-row:1/3}
+.dest h4{font-size:22px;color:var(--cream)}
+.dest p{font-size:15px;margin-top:6px}
+.passo-tx .btn{margin-top:28px}
+.lado{display:flex;justify-content:center;padding:0 0 48px}
+.lado.espera .vinho{transform:translateY(74px)}
+.etapas{display:none}
+.taca{width:64px;height:auto;overflow:visible}
+.taca path,.taca ellipse{fill:none;stroke:var(--gold2);stroke-width:1.5}
+.taca .vinho{fill:var(--vinho);stroke:none;transform:translateY(calc((1 - var(--nivel)) * 74px));transition:transform .9s var(--ease)}
+@media (min-width:981px){
+  .caminho{--coluna:min(520px,36vw);--margem:max(var(--pad),calc((100vw - 1376px) / 2))}
+  .passos{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(8,auto)}
+  .passo{display:contents}
+  .passo-tx{grid-column:1;grid-row:var(--linha);z-index:3;width:var(--coluna);margin-left:var(--margem);padding:62px 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;scroll-margin-top:22svh}
+  .passo-abre{min-height:80svh}
+  .passo-abre .h2{font-size:clamp(36px,3.9vw,58px)}
+  .curto{min-height:46svh}
+  .junto{padding-top:0}
+  .passo figure,.lado{grid-column:1;grid-row:1/-1;position:sticky;top:0;height:100svh;align-self:start;justify-self:end}
+  .passo figure{width:70%;aspect-ratio:auto;background:none}
+  /* A foto que ainda não subiu fica por cima da que aparece: o clique passa por ela. */
+  .cena .passo:not(.subiu) figure{pointer-events:none}
+  .sobe::before{background:linear-gradient(90deg,transparent,var(--gold2) 26%)}
+  .sobe::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--fundo),transparent 30%),linear-gradient(90deg,var(--fundo),transparent 50%)}
+  .lado{z-index:3;width:300px;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:22px;padding:0 var(--pad) 34px 0;background:linear-gradient(270deg,rgba(8,12,24,.8),rgba(8,12,24,.68) 50%,transparent);pointer-events:none}
+  .etapas{display:block;pointer-events:auto;text-align:right}
+  .etapas a{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:32px;font-size:13.5px;letter-spacing:.06em;color:var(--cream);transition:color .18s}
+  .etapas a::after{content:'';width:12px;height:1px;background:currentColor;opacity:.6;transition:width .42s var(--ease)}
+  .etapas a:hover,.etapas a[aria-current]{color:var(--gold2)}
+  .etapas a[aria-current]::after{width:30px;opacity:1}
+  .taca{height:min(23svh,200px);width:auto}
+}
+
+/* ---------- a estrada ---------- */
+.rota{background:var(--mapa)}
+.rota-g{display:grid;grid-template:"titulo mapa" auto "saidas mapa" 1fr / minmax(300px,400px) minmax(0,1fr);column-gap:clamp(28px,4vw,64px)}
+.rota-t{grid-area:titulo}
+.rota-m{grid-area:mapa;align-self:center;min-width:0}
+.rota-s{grid-area:saidas;margin-top:34px}
+.rota .h2{font-size:clamp(32px,3.9vw,54px)}
+.km{display:flex;align-items:baseline;gap:12px;font-family:var(--disp);color:var(--n);margin-top:20px;line-height:.9}
+.km b{font-weight:500;font-size:clamp(68px,7vw,104px);min-width:1.02em;font-variant-numeric:lining-nums tabular-nums}
+.km small{font-size:22px;color:var(--goldD);line-height:1.1}
+.saidas+.saidas{margin-top:18px}
+.saidas-t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--goldD);font-weight:500;padding-bottom:8px}
+.saida{display:grid;grid-template-columns:minmax(0,1fr) 60px 60px;gap:12px;align-items:center;min-height:46px;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px;position:relative}
+.saida b{font-weight:500;color:var(--n);text-align:right;white-space:nowrap}
+.saida i{font-style:normal;color:var(--tx2);text-align:right;white-space:nowrap}
+label.saida{cursor:pointer;padding-left:26px}
+label.saida::before{content:'';position:absolute;left:2px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;border:1px solid var(--goldD);box-shadow:inset 0 0 0 2px var(--mapa);transition:background .18s}
+label.saida:has(:checked)::before{background:var(--vinho);border-color:var(--vinho)}
+label.saida:has(:checked) span{color:var(--vinho);font-weight:500}
+label.saida:has(:focus-visible),.vinha:has(:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.saida input,.vinha input{position:absolute;opacity:0;width:1px;height:1px}
+.saidas .saida:last-child{border-bottom:1px solid var(--line)}
+.rota .btn{margin-top:24px}
+.mapa{position:relative;overflow:hidden}
+.mapa-cena{position:relative;aspect-ratio:1800/1014}
+.mapa-cena img{width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mapa svg.tracado{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tracado path{fill:none;stroke:var(--vinho);stroke-width:7;stroke-linecap:round;stroke-dasharray:1 1;visibility:hidden}
+.tracado path.atual{visibility:visible}
+.carro circle{fill:var(--n);stroke:var(--gold2);stroke-width:4}
+.selo{fill:none;stroke:var(--gold);stroke-width:4;opacity:0;transform-origin:571px 437px}
+.chegou .selo{animation:selo 1.4s var(--ease)}
+@keyframes selo{0%{opacity:0;transform:scale(.9)}25%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+.volante{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 22px;align-items:center;margin-top:10px;font-size:14.5px;color:var(--tx2)}
+.volante label{font-weight:500;color:var(--n)}
+.volante output{grid-column:1/-1}
+.volante input{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:linear-gradient(var(--goldD),var(--goldD)) center/100% 1px no-repeat;cursor:grab}
+.volante input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--n);border:3px solid var(--gold2);box-shadow:0 4px 14px -4px rgba(14,27,58,.7)}
+.volante input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--n);border:3px solid var(--gold2)}
+.zh{position:absolute;right:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;background:rgba(14,27,58,.9);color:var(--cream);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;transition:background .18s}
+.zh:hover{background:var(--n3)}
+.zh svg{width:15px;height:15px}
+
+/* ---------- o filme ---------- */
+.vid-f{margin-top:36px;background:#000;box-shadow:0 40px 90px -50px rgba(0,0,0,.8)}
+.vid-f video{width:100%;aspect-ratio:16/9;max-height:78svh}
+
+/* ---------- fazenda 1860 ---------- */
+.faz-hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 60px;align-items:end}
+.sede{margin-top:40px;aspect-ratio:1800/682}
+.faz{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:clamp(24px,3vw,40px);align-items:start}
+.faz .ph{aspect-ratio:521/640}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px}
+.uses .antes{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-style:italic;font-weight:500;font-size:17px;line-height:1.2;color:var(--goldD);min-height:41px;padding-bottom:12px;position:relative}
+/* do uso antigo ao novo: a linha se estende e o nome de agora assume */
+.uses .antes::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform-origin:0 50%;transition:transform .9s var(--ease)}
+.uses .espera .antes::after,.uses.espera .antes::after{transform:scaleX(0)}
+.uses b{display:block;font-family:var(--disp);font-weight:500;font-size:22px;color:var(--n);text-transform:uppercase;letter-spacing:.04em;line-height:1.2;margin-top:14px}
+.uses p{font-size:15px;color:var(--tx2);margin-top:8px}
+
+/* ---------- master plan ---------- */
+.mp-g{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:24px clamp(28px,4vw,60px);align-items:center}
+.mp-g .cap-s{grid-column:1/-1;margin:-12px 0 0}
+.mp .h2{font-size:clamp(32px,3.7vw,52px)}
+.mp-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:28px}
+.mp-f div{padding:16px 0;border-top:1px solid var(--line)}
+.mp-f b{display:block;font-family:var(--disp);font-weight:500;font-size:clamp(23px,1.75vw,25px);color:var(--n);line-height:1.1}
+.mp-f span{display:block;font-size:14px;color:var(--tx2);line-height:1.45;margin-top:4px}
+.plano{grid-area:1/2;position:relative;align-self:end;overflow:hidden;background:#f1e6cc;box-shadow:0 40px 80px -50px rgba(14,27,58,.6);aspect-ratio:1461/1076}
+.plano-janela{position:absolute;inset:0;overflow:hidden}
+.plano-cena{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s var(--ease)}
+.plano-cena img{width:100%;height:100%}
+.pino{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;box-shadow:0 0 0 2px transparent;transition:box-shadow .18s,background .18s}
+.pino:hover{box-shadow:0 0 0 2px var(--gold),0 0 0 7px rgba(201,163,95,.3)}
+.pino.escolhido{box-shadow:0 0 0 2px var(--vinho),0 0 0 8px rgba(142,32,56,.22)}
+/* as 40 vinhas acendem, uma atrás da outra, quando o desenho entra na tela */
+.entrou .pino{animation:acende .8s ease-out calc(var(--i) * 26ms)}
+@keyframes acende{0%{box-shadow:0 0 0 0 rgba(201,163,95,0)}30%{box-shadow:0 0 0 3px var(--gold),0 0 0 9px rgba(201,163,95,.4)}100%{box-shadow:0 0 0 3px transparent,0 0 0 16px transparent}}
+/* No HTML a ficha vem depois da lista, onde se escolhe. Em tela grande ela pousa
+   no canto do desenho (mesma célula da grade); nas outras fica embaixo da lista,
+   para não cobrir a vinha nem empurrar a lista na hora do toque. */
+.plano-ficha{grid-area:1/2;align-self:end;margin:0 0 14px 14px;z-index:3;width:310px;background:rgba(14,27,58,.95);color:var(--onD);padding:20px 22px 22px}
+.plano-ficha[hidden]{display:none}
+.plano-ficha b{display:block;font-family:var(--disp);font-weight:500;font-size:27px;line-height:1.1;color:var(--gold2)}
+.plano-ficha span{display:block;font-size:14.5px;margin-top:4px}
+.plano-ficha .btn{width:100%;margin-top:16px;padding-inline:14px;font-size:12px;letter-spacing:.1em}
+.plano-ficha .inteiro{display:block;min-height:44px;width:100%;margin:4px 0 -14px;font-size:14px;color:var(--onD);text-decoration:underline;text-underline-offset:4px}
+.escolha{grid-column:1/-1;min-width:0}
+.escolha-t{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.escolha-t p{font-size:15px;color:var(--tx2)}
+.escolha-t p b{font-weight:500;color:var(--n)}
+.setas{display:flex;gap:6px;flex-shrink:0}
+.setas button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--n);transition:background .18s}
+.setas button:hover{background:var(--cream)}
+.setas svg{width:18px;height:18px}
+.vinhas{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:10px 2px 14px;margin-inline:-2px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.vinha{position:relative;flex:0 0 184px;scroll-snap-align:start;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-content:start;padding:12px 14px 13px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:background .18s,border-color .18s}
+.vinha:hover{border-color:var(--gold)}
+.vinha b{grid-row:1/3;font-family:var(--disp);font-weight:500;font-size:28px;line-height:1;color:var(--goldD);min-width:26px}
+.vinha span{font-size:14.5px;line-height:1.25;color:var(--n);min-height:36px}
+.vinha i{font-style:normal;font-size:13.5px;color:var(--mut)}
+.vinha:has(:checked){background:var(--n);border-color:var(--n)}
+.vinha:has(:checked) b,.vinha:has(:checked) i{color:var(--gold2)}
+.vinha:has(:checked) span{color:var(--cream)}
+
+/* ---------- estrutura ---------- */
+.est{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px;margin-top:44px}
+.est .ph{aspect-ratio:5/4}
+.est h3{font-family:var(--disp);font-weight:500;font-size:20px;color:var(--cream);margin-top:16px;line-height:1.25}
+.est p{font-size:14.5px;margin-top:6px}
+/* ---------- arquitetura ---------- */
+.arq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.arq p{color:var(--tx2)}.arq p+p{margin-top:16px}
+.names{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--disp);font-weight:500;font-size:clamp(20px,2vw,25px);line-height:1.4;color:var(--n);display:flex;flex-wrap:wrap;gap:4px 30px}
+.casas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:44px}
+.casas .ph{aspect-ratio:16/10}
+.casas .c1{grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
+.casas .c2,.casas .c3{grid-column:span 2}
+.casas .c4,.casas .c5{grid-column:span 3;aspect-ratio:2/1}
+.credit{font-size:13px;color:var(--mut);margin-top:14px;letter-spacing:.04em}
+/* ---------- água: cada número chega como uma gota no lago ---------- */
+.agua{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:42px;border-top:1px solid var(--lineD);border-bottom:1px solid var(--lineD)}
+.agua div{padding:24px 20px;text-align:center;border-right:1px solid var(--lineD);overflow:hidden}
+.agua div:last-child{border-right:0}
+.agua b{position:relative;display:block;width:fit-content;margin-inline:auto;font-family:var(--disp);font-weight:500;font-size:clamp(44px,5vw,68px);color:var(--gold2);line-height:1}
+.agua b::before,.agua b::after{content:'';position:absolute;left:50%;top:50%;width:190px;height:64px;margin:-32px 0 0 -95px;border:1px solid #8fb4d8;border-radius:50%;opacity:0}
+.agua.entrou b::before,.agua.entrou b::after{animation:onda 1.6s ease-out calc(var(--i) * 140ms)}
+.agua.entrou b::after{animation-delay:calc(var(--i) * 140ms + 260ms)}
+@keyframes onda{0%{transform:scale(.12);opacity:0}20%{opacity:.8}100%{transform:none;opacity:0}}
+.agua span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#cfc6b3}
+.agua-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.agua-g .ph{aspect-ratio:5/6}
+.agua-g .ph:nth-child(2){aspect-ratio:auto}
+/* no computador, as duas paisagens dividem a última coluna, deitadas como são */
+@media (min-width:641px){
+  .agua-g .ph:nth-child(-n+2){grid-row:span 2}
+  .agua-g .ph:nth-child(n+3){aspect-ratio:auto}
+  .agua-g .ph:nth-child(n+3) img{position:absolute;inset:0}
+}
+/* ---------- experiências ---------- */
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(36px,5vw,80px);align-items:center}
+.exp ul{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.exp li{font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.9vw,24px);color:var(--n);padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
+.exp li span{font-family:var(--body);font-size:12px;color:var(--goldD);letter-spacing:.1em}
+.exp .h2{font-size:clamp(32px,4vw,54px)}
+.exp-g{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.exp-g .ph:first-child{grid-column:span 2;aspect-ratio:4/3}
+.exp-g .ph:first-child img{object-position:50% 100%}
+/* o caixote inteiro, com o nome gravado; a placa acompanha a altura dele */
+.exp-g .ph:nth-child(2){aspect-ratio:841/474}
+.exp-g .ph:nth-child(3) img{position:absolute;inset:0}
+/* ---------- ficha técnica + mapa ---------- */
+.fic-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:40px;align-items:stretch}
+.fic{border-top:1px solid var(--n)}
+.fic>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:24px;align-items:baseline;border-bottom:1px solid var(--line);padding:16px 0}
+.fic .l{grid-row:1/3;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--goldD)}
+.fic .v{font-family:var(--disp);font-weight:500;font-size:clamp(21px,1.9vw,26px);color:var(--n);line-height:1.2}
+.fic .d{font-size:14px;color:var(--tx2);margin-top:4px;line-height:1.5}
+.fic-map{position:relative;min-height:420px;border:1px solid var(--line);background:#e9e2d2;overflow:hidden}
+.fic-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) sepia(.12)}
+.fic-maplink{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;min-height:44px;background:var(--n);color:var(--cream);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px}
+.fic-maplink:hover{background:var(--goldD);color:var(--cream)}
+/* ---------- contato ---------- */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start}
+.ct .lotus{height:46px;width:auto;margin-top:34px}
+.form{background:var(--paper);color:var(--tx);padding:clamp(26px,3.4vw,44px);border-top:3px solid var(--gold)}
+.dk .form p{color:var(--mut)}
+.form h3{font-family:var(--disp);font-weight:500;font-size:28px;text-transform:uppercase;color:var(--n)}
+.form .s{font-size:14px;margin:6px 0 22px}
+.dk .pedido{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--cream);border-left:3px solid var(--vinho);padding:6px 6px 6px 16px;margin-bottom:18px;font-size:15px;line-height:1.4;color:var(--tx)}
+.dk .pedido[hidden]{display:none}
+.pedido b{display:block;font-weight:500;color:var(--n)}
+.pedido button{flex-shrink:0;min-height:44px;padding:0 12px;font-size:14px;color:var(--goldD);text-decoration:underline;text-underline-offset:3px}
+.fl{margin-bottom:14px}
+.fl label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-weight:500}
+.fl input,.fl select{width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--tx);background:#fff;border:1px solid #a79c85;border-radius:0}
+.fl input:focus,.fl select:focus{outline:0;border-color:var(--goldD);box-shadow:0 0 0 3px rgba(201,163,95,.35)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck{display:flex;gap:10px;font-size:13px;color:var(--tx2);margin:6px 0 18px;align-items:flex-start}
+.ck input{margin-top:2px;width:20px;height:20px;accent-color:var(--n);flex-shrink:0}
+.ck a{text-decoration:underline;text-underline-offset:2px}
+.form .btn{width:100%}
+.dk .form .ok{display:none;font-size:14.5px;color:var(--n);margin-top:14px}
+.by{font-size:12.5px;margin-top:16px;line-height:1.5}
+/* ---------- rodapé ---------- */
+.ft{background:#0a1430;color:#b3a994;padding-block:56px 34px;font-size:13.5px}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;padding-bottom:30px;border-bottom:1px solid var(--lineD)}
+.ft-top .logos{display:flex;align-items:center;gap:28px}
+.ft-top .logos img:first-child{height:70px;width:auto}
+.ft-top .logos img:last-child{height:38px;width:auto}
+.ft-c{display:flex;flex-direction:column;gap:6px;text-align:right}
+.ft-c span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ft a{color:var(--onD)}.ft a:hover{color:var(--gold2)}
+.ft .legal{font-size:12px;line-height:1.7;color:#9a907b;margin-top:24px}
+.ft .cp{font-size:12px;color:#9a907b;margin-top:14px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.fab svg{width:30px;height:30px}
+/* ---------- imagem ampliada ---------- */
+.lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(8,15,34,.95);backdrop-filter:blur(8px);padding:clamp(14px,4vw,60px)}
+.lb.open{display:flex}
+.lb-in{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(1300px,94vw)}
+.lb-in img{max-width:100%;max-height:82vh;object-fit:contain}
+.lb-in figcaption{color:var(--onD);font-size:14px;letter-spacing:.04em;text-align:center}
+.lb-b{position:fixed;width:52px;height:52px;border-radius:50%;background:rgba(244,236,220,.12);color:var(--cream);display:flex;align-items:center;justify-content:center;transition:background .18s}
+.lb-b:hover{background:rgba(244,236,220,.26)}
+.lb-b svg{width:24px;height:24px}
+.lb-b[hidden]{display:none}
+#lb-x{top:18px;right:20px}#lb-p{left:clamp(10px,2.5vw,36px);top:50%;transform:translateY(-50%)}#lb-n{right:clamp(10px,2.5vw,36px);top:50%;transform:translateY(-50%)}
+
+/* notebook baixo: título em duas linhas, para o botão caber na primeira tela */
+@media (min-width:1101px) and (max-height:780px){
+  .rotulo{padding-block:78px 20px}
+  .rotulo-logo{width:clamp(110px,20svh,160px);margin-bottom:12px}
+  .hero h1{max-width:26ch}
+}
 @media (max-width:1360px){.nav-l{display:none}}
+@media (max-width:1180px){
+  .plano-ficha{grid-area:auto/1/auto/-1;width:auto;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;padding:22px 26px}
+  .plano-ficha>div{flex:1 1 200px}
+  .plano-ficha .btn,.plano-ficha .inteiro{width:auto;margin:0}
+}
 /* Atalhos da Lotus ("Início" e "Voltar", do script padrão no fim da página).
    Abaixo de 1100px o script os põe no fim do cabeçalho, e aqui um caía na linha
    do logo e o outro sozinho embaixo. Ganham uma linha própria, um em cada ponta;
-   o ::after de altura zero é a quebra de linha. Igual ao Terriá. */
+   o ::after de altura zero é a quebra de linha. Igual ao Terriá. O cabeçalho
+   fica mais alto, e a âncora de cada seção desce junto. */
 @media (max-width:1100px){
   .hd{flex-wrap:wrap;row-gap:0}
   .hd::after{content:"";order:2;flex-basis:100%;height:0}
   .hd>.lt-atalhos{order:3;margin:10px 0 0 !important}
+  .rotulo{padding-top:136px}
+  section[id]{scroll-margin-top:52px}
 }
+@media (max-width:980px){
+  .mani,.arq,.exp,.ct,.mp-g,.faz-hd,.fic-wrap{grid-template-columns:minmax(0,1fr)}
+  .plano{grid-area:auto}
+  .rota-g{grid-template:"titulo" "mapa" "saidas" / minmax(0,1fr);row-gap:26px}
+  .rota-s{margin-top:0}
+  .faz-hd{row-gap:0}
+  .pil{grid-template-columns:repeat(2,minmax(0,1fr))}.pil div:nth-child(2){border-right:0}
+  .faz{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+  .uses,.est{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mani .ph{aspect-ratio:16/11}
+  .mp-f{max-width:560px}
+  .fic-map{min-height:360px}
+  .ft-c{text-align:left}
+  .passo figure{aspect-ratio:16/10}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  [data-rv].espera{transform:translateY(12px)}
+  .hd .brand img{height:38px}.hd.on .brand img{height:32px}
+  .hd .btn{padding:10px 14px;font-size:11px;letter-spacing:.1em;min-height:44px}
+  .hd .btn span{display:none}
+  .hero .poster{object-position:50% 40%}
+  .hero::after{background:linear-gradient(0deg,rgba(10,19,42,.95) 0%,rgba(10,19,42,.5) 40%,rgba(10,19,42,.42) 100%)}
+  .rotulo{padding:124px var(--pad) 24px}
+  .rotulo-logo{width:clamp(96px,15svh,132px);margin-bottom:12px}
+  .over{letter-spacing:.22em}
+  .hero .over{letter-spacing:.16em}
+  .hero .over::before,.hero .over::after{width:clamp(10px,50vw - 148px,22px)}
+  .hero-cta{align-self:stretch}
+  .hero-cta .btn{flex:1 1 100%;padding-inline:12px;letter-spacing:.09em}
+  .hero-f{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* à esquerda: o botão verde do WhatsApp fica no canto direito */
+  .hero-f div{padding:12px 10px 14px 14px;text-align:left}
+  .hero-f div:nth-child(3){border-left:0}
+  .hero-f div:nth-child(n+3){border-top:1px solid var(--lineD)}
+  .pil{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:30px;border-top:0}
+  .pil div{margin:0;padding:14px 0 16px;border-right:0;border-top:1px solid var(--lineD)}
+  .band{min-height:auto;padding-block:150px 60px}
+  .band::after{background:linear-gradient(0deg,rgba(10,19,42,.92),rgba(10,19,42,.4))}
+  .passo figure{aspect-ratio:4/3}
+  .terra{gap:0 18px}
+  .dest>div{grid-template-columns:44px minmax(0,1fr)}
+  /* a câmera segue o carro: o mapa é maior que a tela e anda com ele */
+  .mapa{height:min(56svh,400px);margin-inline:calc(var(--pad) * -1)}
+  .mapa-cena{width:780px;will-change:transform}
+  .volante{grid-template-columns:minmax(0,1fr)}
+  .rota .btn{width:100%}
+  .sede{aspect-ratio:auto;height:300px;margin-inline:calc(var(--pad) * -1)}
+  .faz{grid-template-columns:minmax(0,1fr)}
+  .faz .ph{aspect-ratio:4/3}
+  .uses{gap:26px 18px}
+  .uses b{font-size:clamp(17px,5.4vw,22px)}
+  .plano{margin-inline:calc(var(--pad) * -1);box-shadow:none}
+  .plano-ficha{padding:18px 20px 12px}
+  .plano-ficha .btn,.plano-ficha .inteiro{width:100%}
+  /* os números ficam pequenos demais para o dedo: a escolha é pela lista, e o
+     desenho marca só a vinha escolhida (em escala, porque a câmera se aproxima) */
+  .pino:not(.escolhido){display:none}
+  .pino{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+  .pino.escolhido{box-shadow:0 0 0 .8px var(--vinho),0 0 0 3px rgba(142,32,56,.24)}
+  .entrou .pino{animation:none}
+  /* só a lupa; o texto continua para o leitor de tela */
+  .zh{width:44px;padding:0;justify-content:center;font-size:0;right:10px;bottom:10px}
+  .zh svg{width:19px;height:19px}
+  .setas,.so-pc{display:none}
+  .vinhas{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .est{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(66vw,280px);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  .est figure{scroll-snap-align:start}
+  .casas{grid-template-columns:1fr 1fr}.casas .c1{grid-column:span 2;grid-row:auto;aspect-ratio:16/11}.casas .c2,.casas .c3,.casas .c4,.casas .c5{grid-column:span 1;aspect-ratio:1/1}
+  .agua{grid-template-columns:repeat(2,minmax(0,1fr))}.agua div:nth-child(2){border-right:0}.agua div:nth-child(-n+2){border-bottom:1px solid var(--lineD)}
+  .agua-g{grid-template-columns:1fr 1fr}.agua-g .ph:nth-child(2n){grid-column:span 2;aspect-ratio:16/10}.agua-g .ph:nth-child(2){grid-row:1}
+  .fic>div{grid-template-columns:minmax(0,1fr)}.fic .l{grid-row:auto;margin-bottom:4px}
+  .row{grid-template-columns:1fr}
+  .fab{display:flex}
+  .lb-b{width:46px;height:46px}#lb-p,#lb-n{top:auto;bottom:18px;transform:none}
+}
+/* Fotos panorâmicas: o olhar atravessa a paisagem conforme a página anda. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .pano img{animation:atravessa linear both;animation-timeline:view()}
+    @keyframes atravessa{from{object-position:0% 50%}to{object-position:100% 50%}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+@media print{[data-rv].espera{opacity:1;transform:none}.cena .passo .sobe,.cena .passo .sobe img{transform:none !important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Residence","name":"Vinhas da Invernada","url":"https://www.lotusbrokers.com.br/vinhas-da-invernada","description":"Condomínio com vinhas privativas de 20.000 a 35.000 m² na Fazenda São Simão, de 1860, entre Cabreúva, Itupeva e Indaiatuba/SP.","address":{"@type":"PostalAddress","addressRegion":"SP","addressCountry":"BR"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Wine Club","value":true},{"@type":"LocationFeatureSpecification","name":"Vinícola própria","value":true},{"@type":"LocationFeatureSpecification","name":"Hospedaria","value":true},{"@type":"LocationFeatureSpecification","name":"Quadras de tênis","value":true},{"@type":"LocationFeatureSpecification","name":"Portaria 24h","value":true}]}</script>
 </head>
@@ -545,10 +735,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <a href="#topo" class="brand" aria-label="Lotus Brokers"><img src="/vinhas-da-invernada/midia/3df101c0cd4c384b.webp" alt="Lotus Brokers" width="400" height="151"></a>
   <nav class="nav" aria-label="Navegação">
     <div class="nav-l">
-      <a href="#fazenda">A fazenda</a>
-      <a href="#masterplan">Master plan</a>
       <a href="#vinho">Seu vinho</a>
       <a href="#localizacao">Localização</a>
+      <a href="#fazenda">A fazenda</a>
+      <a href="#masterplan">Master plan</a>
       <a href="#ficha">Ficha técnica</a>
     </div>
     <a class="btn btn-g js-wpp" href="#" data-msg="Olá! Quero conhecer o Vinhas da Invernada."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.042zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"></path></svg><span>Fale com a Lotus</span></a>
@@ -557,48 +747,47 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 <main id="topo">
 <section class="hero" aria-label="Vinhas da Invernada">
-  <img class="poster" src="/vinhas-da-invernada/midia/6fa4e326bb914696.webp" alt="Casa entre vinhedos nas Vinhas da Invernada, vista aérea" fetchpriority="high">
-
-  <div class="wrap">
-    <div class="hero-g">
-      <div data-rv="">
-        <div class="over">Fazenda São Simão · 1860</div>
-        <h1>O luxo de cultivar um legado.</h1>
-        <p class="sub">Vinhas privativas, natureza e a liberdade de viver no seu próprio ritmo. Um lugar para construir memórias que atravessam gerações.</p>
-        <div class="hero-cta">
-          <a class="btn btn-g" href="#contato">Conheça o Vinhas da Invernada</a>
-          <a class="btn btn-o" href="#masterplan">Ver o master plan</a>
-        </div>
-      </div>
-      <div class="hero-f" data-rv="">
-        <div><b>1.100.000 m²</b><span>área do master plan</span></div>
-        <div><b>20 a 35 mil m²</b><span>por lote com vinha privativa</span></div>
-        <div><b>830 m</b><span>altitude média</span></div>
-        <div><b>79 km</b><span>de São Paulo</span></div>
-      </div>
+  <picture>
+    <source media="(max-width:640px)" srcset="/vinhas-da-invernada/midia/entardecer-retrato.webp" width="780" height="1502">
+    <img class="poster" src="/vinhas-da-invernada/midia/cd3c3e097c4eb139.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=1920&amp;q=72 1739w" sizes="100vw" width="1739" height="1502" alt="Vinhedo ao entardecer, com as fileiras levando ao horizonte" fetchpriority="high">
+  </picture>
+  <div class="wrap rotulo">
+    <img class="rotulo-logo" src="/vinhas-da-invernada/midia/19af6d00f4eb4462.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F19af6d00f4eb4462.webp&amp;w=256&amp;q=72 256w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F19af6d00f4eb4462.webp&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F19af6d00f4eb4462.webp&amp;w=640&amp;q=72 540w" sizes="230px" width="540" height="470" alt="Vinhas da Invernada">
+    <div class="over">Fazenda São Simão · 1860</div>
+    <h1>O luxo de cultivar um legado.</h1>
+    <p class="sub">Vinhas privativas, natureza e a liberdade de viver no seu próprio ritmo. Um lugar para construir memórias que atravessam gerações.</p>
+    <div class="hero-cta">
+      <a class="btn btn-g" href="#contato">Conheça o Vinhas da Invernada</a>
+      <a class="btn btn-o" href="#masterplan">Ver o master plan</a>
     </div>
+  </div>
+  <div class="hero-f">
+    <div><b>1.100.000 m²</b><span>área do master plan</span></div>
+    <div><b>20 a 35 mil m²</b><span>por lote com vinha privativa</span></div>
+    <div><b>830 m</b><span>altitude média</span></div>
+    <div><b>79 km</b><span>de São Paulo</span></div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap mani">
-    <div data-rv="">
+    <div data-rv>
       <div class="over">Manifesto</div>
       <h2 class="h2">Um convite ao tempo <em>que desacelera.</em></h2>
       <blockquote>“Convidamos você a ser um curador do seu próprio tempo, um artista da sua própria safra, um construtor de memórias que transcendem gerações.”</blockquote>
       <p class="lede">Nascemos da terra, da paciência e da sabedoria dos ciclos. Não oferecemos apenas um lugar, mas um refúgio para a reconexão, onde o luxo reside na simplicidade sofisticada e na liberdade de ser.</p>
       <div class="sig"><span>Seu terroir</span><span>Sua vinha</span><span>Seu legado</span></div>
     </div>
-    <figure class="ph js-zoom" data-group="g-faz" data-rv=""><img src="/vinhas-da-invernada/midia/a561ce419118dbf9.webp" alt="Casa sede histórica da Fazenda São Simão com escadaria e varanda" loading="lazy"><figcaption hidden="">Casa sede da Fazenda São Simão</figcaption></figure>
+    <figure class="ph js-zoom" data-group="g-faz" data-rv><img src="/vinhas-da-invernada/midia/a561ce419118dbf9.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fa561ce419118dbf9.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fa561ce419118dbf9.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fa561ce419118dbf9.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fa561ce419118dbf9.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fa561ce419118dbf9.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:980px) 100vw, 900px" width="1800" height="1055" alt="Casa sede histórica da Fazenda São Simão com escadaria e varanda" loading="lazy"><figcaption hidden>Casa sede da Fazenda São Simão</figcaption></figure>
   </div>
 </section>
 
 <section class="band">
-  <figure class="ph js-zoom" data-group="g-pais"><img src="/vinhas-da-invernada/midia/025f99a7bcf2b072.webp" alt="Fileiras de vinhedo ao nascer do sol na Fazenda São Simão" loading="lazy"><figcaption hidden="">Paisagem da Fazenda São Simão</figcaption></figure>
-  <div class="wrap" data-rv="">
+  <figure class="ph pano js-zoom" data-group="g-pais"><img src="/vinhas-da-invernada/midia/2b89920cf52c41fe.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F2b89920cf52c41fe.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F2b89920cf52c41fe.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F2b89920cf52c41fe.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:640px) 300vw, 150vw" width="1800" height="589" alt="Fileiras de vinhedo ao pôr do sol nas colinas da região" loading="lazy"><figcaption hidden>Vinhedo ao pôr do sol</figcaption></figure>
+  <div class="wrap" data-rv>
     <div class="over">O lugar</div>
     <h2 class="h2">Onde a natureza, o vinho e o tempo se encontram.</h2>
-    <p class="lede" style="color:#ddd3bf">Uma comunidade unida por origem, prazer e legado.</p>
+    <p class="lede">Uma comunidade unida por origem, prazer e legado.</p>
     <div class="pil">
       <div><b>Sua casa de campo</b><span>Arquitetura inspirada no interior da França, com alma brasileira.</span></div>
       <div><b>Seu vinhedo</b><span>Vinhas privativas de 20.000 a 35.000 m².</span></div>
@@ -608,115 +797,282 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   </div>
 </section>
 
+<!-- Da terra à taça: uma foto por etapa. O vinhas.js marca a etapa que está na tela. -->
+<section class="caminho dk" id="vinho" aria-labelledby="vinho-t">
+  <div class="passos">
+    <div class="passo-tx passo-abre" style="--linha:1">
+      <div class="over">Como funcionam as vinhas privativas</div>
+      <h2 class="h2" id="vinho-t">Da terra à sua taça. <em>Uma safra com sua assinatura.</em></h2>
+      <p class="lede">Cultive seu próprio vinhedo e participe de todo o processo, do plantio à vinificação, com suporte técnico completo. Cada membro tem duas formas de viver a experiência, e pode combinar as duas.</p>
+    </div>
+
+    <div class="passo" data-etapa="terra">
+      <figure class="js-zoom" data-group="g-vin"><div class="sobe"><img src="/vinhas-da-invernada/midia/6455c300162ab595.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6455c300162ab595.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6455c300162ab595.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6455c300162ab595.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6455c300162ab595.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6455c300162ab595.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:980px) 100vw, 112vw" width="1800" height="1013" alt="Fileiras de vinhedo vistas de cima" loading="lazy"></div><figcaption hidden>Fileiras do vinhedo</figcaption></figure>
+      <div class="passo-tx" id="terra" style="--linha:2">
+        <div class="over">Microrregião e terroir</div>
+        <h3 class="h3">Uma terra que <em>sabe esperar.</em></h3>
+        <p>Fazenda analisada e aprovada por conceituados agrônomos e enólogos especializados em vitivinicultura.</p>
+        <div class="terra">
+          <div><b>830 m de altitude média</b><span>Condição ideal para uvas finas.</span></div>
+          <div><b>Amplitude térmica</b><span>Diferença marcada entre o dia e a noite.</span></div>
+          <div><b>Solo granítico</b><span>Rico em minerais.</span></div>
+          <div><b>Proteção da Serra do Japi</b><span>Barreira climática sobre a umidade vinda do Oceano Atlântico.</span></div>
+          <div><b>Tradição cafeeira</b><span>Região de fazendas centenárias.</span></div>
+          <div><b>Acesso pela Bandeirantes</b><span>Acesso direto pela Rodovia dos Bandeirantes.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="passo" data-etapa="cultivo">
+      <figure class="js-zoom" data-group="g-vin"><div class="sobe"><img src="/vinhas-da-invernada/midia/031419b551420c54.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F031419b551420c54.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F031419b551420c54.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F031419b551420c54.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F031419b551420c54.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F031419b551420c54.webp&amp;w=1920&amp;q=72 1487w" sizes="(max-width:980px) 100vw, 112vw" width="1487" height="837" alt="Família colhendo uvas no vinhedo" loading="lazy" style="object-position:62% 50%"></div><figcaption hidden>Cultivar, cuidar e colher</figcaption></figure>
+      <div class="passo-tx" id="cultivo" style="--linha:3">
+        <div class="over">Cultivo</div>
+        <h3 class="h3">Duas formas de viver <em>a experiência.</em></h3>
+        <div class="opcao"><div class="k">Opção 1</div><h4>Cultivar, cuidar e colher suas próprias uvas</h4><p>Você realiza o plantio, acompanha o crescimento, zela pelo vigor e saúde das videiras, cuida da poda e colhe. Ideal para quem quer conexão íntima com o terroir.</p></div>
+      </div>
+    </div>
+
+    <div class="passo" data-etapa="cultivo">
+      <figure class="js-zoom" data-group="g-vin"><div class="sobe"><img src="/vinhas-da-invernada/midia/fdd9f99b07c2e454.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Ffdd9f99b07c2e454.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Ffdd9f99b07c2e454.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Ffdd9f99b07c2e454.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Ffdd9f99b07c2e454.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Ffdd9f99b07c2e454.webp&amp;w=1920&amp;q=72 1363w" sizes="(max-width:980px) 100vw, 70vw" width="1363" height="1500" alt="Equipe agrícola cuidando das videiras" loading="lazy" style="object-position:50% 40%"></div><figcaption hidden>Cultivo pela vinícola do condomínio</figcaption></figure>
+      <div class="passo-tx junto" style="--linha:4">
+        <div class="opcao"><div class="k">Opção 2</div><h4>Terceirizar o cultivo para a vinícola do condomínio</h4><p>A equipe agrícola e vitivinícola assume irrigação, nutrientes, poda, controle fitossanitário, colheita e preparo das uvas, em sistema “pay per use”: preço por m², por safra ou por lote.</p></div>
+      </div>
+    </div>
+
+    <div class="passo" data-etapa="colheita">
+      <figure class="js-zoom" data-group="g-vin"><div class="sobe"><img src="/vinhas-da-invernada/midia/00690f8996e28897.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F00690f8996e28897.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F00690f8996e28897.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F00690f8996e28897.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F00690f8996e28897.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:980px) 200vw, 166vw" width="1800" height="679" alt="Cachos de uva nas mãos" loading="lazy" style="object-position:66% 50%"></div><figcaption hidden>Colheita</figcaption></figure>
+      <div class="passo-tx" id="colheita" style="--linha:5">
+        <div class="over">Colheita</div>
+        <h3 class="h3">Depois da colheita, três caminhos <em>para as suas uvas.</em></h3>
+        <div class="dest">
+          <div><div class="num">I</div><h4>Vinhos próprios</h4><p>O enólogo chefe cuida de fermentação, maturação, estabilização, assemblage, engarrafamento e rotulagem. Cobrança por garrafa produzida, para quem quer seu rótulo pessoal.</p></div>
+          <div><div class="num">II</div><h4>Venda da uva para a vinícola</h4><p>A vinícola pode comprar sua produção a preço de mercado: leva, vinifica e comercializa, e você recebe por kg.</p></div>
+          <div><div class="num">III</div><h4>Modelo híbrido</h4><p>Parte da produção vinificada para você e parte vendida à vinícola: seu vinho com renda imediata.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="passo" data-etapa="vinificacao">
+      <figure class="js-zoom" data-group="g-vin"><div class="sobe"><img src="/vinhas-da-invernada/midia/8412a17730bbd95a.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F8412a17730bbd95a.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F8412a17730bbd95a.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F8412a17730bbd95a.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F8412a17730bbd95a.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F8412a17730bbd95a.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:980px) 100vw, 112vw" width="1800" height="1013" alt="Tanques de inox da vinícola" loading="lazy" style="object-position:40% 50%"></div><figcaption hidden>Vinificação</figcaption></figure>
+      <div class="passo-tx curto" id="vinificacao" style="--linha:6">
+        <div class="over">Vinificação</div>
+        <h3 class="h3">Vinícola própria <em>para a sua safra.</em></h3>
+        <p>Estrutura completa para produção e vinificação dos vinhos, com o enólogo chefe da fermentação à rotulagem.</p>
+      </div>
+    </div>
+
+    <div class="passo" data-etapa="barricas">
+      <figure class="js-zoom" data-group="g-vin"><div class="sobe"><img src="/vinhas-da-invernada/midia/59295f69aa1314a4.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F59295f69aa1314a4.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F59295f69aa1314a4.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F59295f69aa1314a4.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F59295f69aa1314a4.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F59295f69aa1314a4.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:980px) 100vw, 112vw" width="1800" height="1013" alt="Túnel de barricas Vinhas da Invernada" loading="lazy"></div><figcaption hidden>Envelhecimento em barricas</figcaption></figure>
+      <div class="passo-tx curto" id="barricas" style="--linha:7">
+        <div class="over">Envelhecimento em barricas</div>
+        <h3 class="h3">A tulha de café <em>vira adega.</em></h3>
+        <p>Ela abrigará as barricas de carvalho para envelhecimento dos vinhos.</p>
+      </div>
+    </div>
+
+    <div class="passo" data-etapa="taca">
+      <figure class="js-zoom" data-group="g-vin"><div class="sobe"><img src="/vinhas-da-invernada/midia/11b187d6dcafecd8.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F11b187d6dcafecd8.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F11b187d6dcafecd8.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F11b187d6dcafecd8.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F11b187d6dcafecd8.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F11b187d6dcafecd8.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:980px) 100vw, 112vw" width="1800" height="1014" alt="Taça de vinho tinto sobre barrica" loading="lazy" style="object-position:58% 50%"></div><figcaption hidden>Degustações</figcaption></figure>
+      <div class="passo-tx curto" id="taca" style="--linha:8">
+        <div class="over">Na taça</div>
+        <h3 class="h3">Seu vinho, <em>com seu rótulo pessoal.</em></h3>
+        <p>Um consultor da Lotus explica as duas formas de cultivo e combina com você uma visita à Fazenda São Simão.</p>
+        <a class="btn btn-g" href="#contato" data-pedido="saber como produzir o meu próprio vinho">Quero produzir meu vinho</a>
+      </div>
+    </div>
+
+    <div class="lado" data-rv>
+      <nav class="etapas" aria-label="Etapas do vinho">
+        <a href="#terra">Terra</a>
+        <a href="#cultivo">Cultivo</a>
+        <a href="#colheita">Colheita</a>
+        <a href="#vinificacao">Vinificação</a>
+        <a href="#barricas">Barricas</a>
+        <a href="#taca">Taça</a>
+      </nav>
+      <svg class="taca" viewBox="0 0 120 252" width="76" height="160" aria-hidden="true">
+        <defs><clipPath id="bojo"><path d="M23 9C17 58 13 94 34 121C44 133 53 137 60 137C67 137 76 133 86 121C107 94 103 58 97 9Z"/></clipPath></defs>
+        <g clip-path="url(#bojo)"><path class="vinho" d="M-10 72Q25 66 60 72T130 72V146H-10Z"/></g>
+        <path d="M23 9C17 58 13 94 34 121C44 133 53 137 60 137C67 137 76 133 86 121C107 94 103 58 97 9M60 137V232M27 243C40 236 53 236 60 230C67 236 80 236 93 243"/>
+        <ellipse cx="60" cy="9" rx="37" ry="4.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- A estrada até a fazenda: os traçados seguem as estradas do mapa ilustrado (1800 x 1014). -->
+<section class="sec rota" id="localizacao">
+  <div class="wrap wrap-l rota-g">
+    <div class="rota-t">
+      <div class="over">Localização</div>
+      <h2 class="h2">Um refúgio entre <em>cidade e natureza.</em></h2>
+      <p class="km"><b>79</b><small>km de <span>São Paulo</span></small></p>
+    </div>
+    <div class="rota-m">
+      <figure class="mapa">
+        <div class="mapa-cena">
+          <img src="/vinhas-da-invernada/midia/82f782e3911b2abe.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F82f782e3911b2abe.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F82f782e3911b2abe.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F82f782e3911b2abe.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:640px) 780px, (max-width:980px) 100vw, 65vw" width="1800" height="1014" alt="Mapa ilustrado da região entre Cabreúva, Itupeva, Indaiatuba e Jundiaí com a localização das Vinhas da Invernada" loading="lazy">
+          <svg class="tracado" viewBox="0 0 1800 1014" aria-hidden="true">
+            <path id="estrada-sp" class="atual" data-jundiai="0.596" pathLength="1" d="M1272 765C1271.5 762.2 1269 753.5 1269 748C1269 742.5 1269.7 737.2 1272 732C1274.3 726.8 1278.2 722 1283 717C1287.8 712 1295 706.3 1301 702C1307 697.7 1314 695 1319 691C1324 687 1328 683.2 1331 678C1334 672.8 1335.8 666.5 1337 660C1338.2 653.5 1338.5 645.8 1338 639C1337.5 632.2 1336.2 625 1334 619C1331.8 613 1328.7 609.2 1325 603C1321.3 596.8 1316.7 588.8 1312 582C1307.3 575.2 1302.3 568.5 1297 562C1291.7 555.5 1286.5 549 1280 543C1273.5 537 1266.3 531.5 1258 526C1249.7 520.5 1239.8 515.7 1230 510C1220.2 504.3 1208.8 496.5 1199 492C1189.2 487.5 1179.7 485.8 1171 483C1162.3 480.2 1156 477.8 1147 475C1138 472.2 1126.5 469.2 1117 466C1107.5 462.8 1098.3 459 1090 456C1081.7 453 1074.2 451.2 1067 448C1059.8 444.8 1053.3 441 1047 437C1040.7 433 1034.7 428.3 1029 424C1023.3 419.7 1018.3 415.7 1013 411C1007.7 406.3 1003.8 399.5 997 396C990.2 392.5 980.7 391.2 972 390C963.3 388.8 954.8 389 945 389C935.2 389 923.7 389.2 913 390C902.3 390.8 891.5 392.5 881 394C870.5 395.5 859 396.8 850 399C841 401.2 835 403.3 827 407C819 410.7 810.7 416.3 802 421C793.3 425.7 783.7 430.8 775 435C766.3 439.2 758.7 442.3 750 446C741.3 449.7 731.3 454 723 457C714.7 460 707.7 462.7 700 464C692.3 465.3 684.2 465.7 677 465C669.8 464.3 663.7 462.3 657 460C650.3 457.7 643.7 454.5 637 451C630.3 447.5 620.3 441 617 439"/>
+            <path id="estrada-jundiai" pathLength="1" d="M997 396C992.8 395 980.7 391.2 972 390C963.3 388.8 954.8 389 945 389C935.2 389 923.7 389.2 913 390C902.3 390.8 891.5 392.5 881 394C870.5 395.5 859 396.8 850 399C841 401.2 835 403.3 827 407C819 410.7 810.7 416.3 802 421C793.3 425.7 783.7 430.8 775 435C766.3 439.2 758.7 442.3 750 446C741.3 449.7 731.3 454 723 457C714.7 460 707.7 462.7 700 464C692.3 465.3 684.2 465.7 677 465C669.8 464.3 663.7 462.3 657 460C650.3 457.7 643.7 454.5 637 451C630.3 447.5 620.3 441 617 439"/>
+            <path id="estrada-itu" pathLength="1" d="M307 512C310.8 512.7 321.2 514.8 330 516C338.8 517.2 350 517.8 360 519C370 520.2 381.2 521.5 390 523C398.8 524.5 405.5 527.2 413 528C420.5 528.8 427.7 528.5 435 528C442.3 527.5 450.8 526.5 457 525C463.2 523.5 466.2 521.7 472 519C477.8 516.3 485.2 512.2 492 509C498.8 505.8 506.2 502.7 513 500C519.8 497.3 527.2 495.2 533 493C538.8 490.8 545.5 488 548 487"/>
+            <path id="estrada-indaiatuba" pathLength="1" d="M492 344C495.5 343.2 507.3 339.3 513 339C518.7 338.7 522.8 339.7 526 342C529.2 344.3 529.7 349.8 532 353C534.3 356.2 535.8 358.7 540 361C544.2 363.3 551.5 364.8 557 367C562.5 369.2 567.5 371.5 573 374C578.5 376.5 585 379.3 590 382C595 384.7 599.8 386.8 603 390C606.2 393.2 607.5 397 609 401C610.5 405 611.5 411.8 612 414"/>
+            <circle class="selo" cx="571" cy="437" r="47"/>
+            <g class="carro"><circle r="13"/></g>
+          </svg>
+        </div>
+        <button class="zh" type="button" data-ampliar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar mapa</button>
+        <figcaption hidden>Mapa da região</figcaption>
+      </figure>
+      <div class="volante" hidden>
+        <label for="volante">Percorra a estrada</label>
+        <input type="range" id="volante" min="0" max="79" value="79" step="1">
+        <output for="volante">Chegada à Fazenda São Simão</output>
+      </div>
+    </div>
+    <div class="rota-s">
+      <div class="saidas" role="radiogroup" aria-labelledby="saidas-t">
+        <p class="saidas-t" id="saidas-t">De onde você sai?</p>
+        <label class="saida"><input type="radio" name="saida" value="sp" data-de="São Paulo" checked><span>Av. Brig. Faria Lima</span><b>79 km</b><i>55 min</i></label>
+        <label class="saida"><input type="radio" name="saida" value="jundiai" data-de="Jundiaí"><span>Jundiaí</span><b>26 km</b><i>25 min</i></label>
+        <label class="saida"><input type="radio" name="saida" value="itu" data-de="Itu"><span>Itu</span><b>24 km</b><i>25 min</i></label>
+        <label class="saida"><input type="radio" name="saida" value="indaiatuba" data-de="Indaiatuba"><span>Indaiatuba</span><b>17 km</b><i>15 min</i></label>
+      </div>
+      <div class="saidas">
+        <p class="saida"><span>Aeroporto de Viracopos</span><b>31 km</b><i>25 min</i></p>
+        <p class="saida"><span>Aeroporto privado de Jundiaí</span><b>22 km</b><i>18 min</i></p>
+      </div>
+      <a class="btn btn-n" href="#contato">Agendar uma visita</a>
+    </div>
+  </div>
+</section>
+
 <section class="sec dk vid">
   <div class="wrap">
-    <div data-rv="">
+    <div data-rv>
       <div class="over">O filme</div>
       <h2 class="h2">Conheça a fazenda <em>em movimento.</em></h2>
     </div>
-    <div class="vid-f" data-rv=""><video src="/vinhas-da-invernada/midia/37ccec5b93e649ae.mp4" poster="/vinhas-da-invernada/midia/b660889538898b8d.webp" controls="" playsinline="" preload="none" aria-label="Vídeo do Vinhas da Invernada"></video></div>
-  </div>
-</section>
-
-<section class="sec cr" id="localizacao">
-  <div class="wrap">
-    <div class="loc-hd" data-rv="">
-      <div>
-        <div class="over">Localização</div>
-        <h2 class="h2">Um refúgio entre <em>cidade e natureza.</em></h2>
-      </div>
-      <div class="km">79<small>km de São Paulo</small></div>
-    </div>
-    <figure class="ph loc-map js-zoom" data-rv=""><img src="/vinhas-da-invernada/midia/82f782e3911b2abe.webp" alt="Mapa ilustrado da região entre Cabreúva, Itupeva, Indaiatuba e Jundiaí com a localização das Vinhas da Invernada" loading="lazy"><span class="zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"></path></svg>Ampliar mapa</span><figcaption hidden="">Mapa da região</figcaption></figure>
-    <div class="dist2" data-rv="">
-      <div><span>Av. Brig. Faria Lima</span><b>79 km</b><i>55 min</i></div>
-      <div><span>Jundiaí</span><b>26 km</b><i>25 min</i></div>
-      <div><span>Itu</span><b>24 km</b><i>25 min</i></div>
-      <div><span>Indaiatuba</span><b>17 km</b><i>15 min</i></div>
-      <div><span>Aeroporto de Viracopos</span><b>31 km</b><i>25 min</i></div>
-      <div><span>Aeroporto privado de Jundiaí</span><b>22 km</b><i>18 min</i></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec dk">
-  <div class="wrap">
-    <div data-rv="">
-      <div class="over">Microrregião e terroir</div>
-      <h2 class="h2">Uma terra que <em>sabe esperar.</em></h2>
-      <p class="lede">Fazenda analisada e aprovada por conceituados agrônomos e enólogos especializados em vitivinicultura.</p>
-    </div>
-    <div class="ter" data-rv="">
-      <div><b>830 m de altitude média</b><span>Condição ideal para uvas finas.</span></div>
-      <div><b>Amplitude térmica</b><span>Diferença marcada entre o dia e a noite.</span></div>
-      <div><b>Solo granítico</b><span>Rico em minerais.</span></div>
-      <div><b>Proteção da Serra do Japi</b><span>Barreira climática sobre a umidade vinda do Oceano Atlântico.</span></div>
-      <div><b>Tradição cafeeira</b><span>Região de fazendas centenárias.</span></div>
-      <div><b>Acesso pela Bandeirantes</b><span>Acesso direto pela Rodovia dos Bandeirantes.</span></div>
-    </div>
-    <div class="ter-img">
-      <figure class="ph js-zoom" data-group="g-pais" data-rv=""><img src="/vinhas-da-invernada/midia/2b89920cf52c41fe.webp" alt="Vinhedo ao pôr do sol nas colinas da região" loading="lazy"><figcaption hidden="">Vinhedo ao pôr do sol</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-pais" data-rv=""><img src="/vinhas-da-invernada/midia/6455c300162ab595.webp" alt="Fileiras de vinhedo vistas de cima" loading="lazy"><figcaption hidden="">Fileiras do vinhedo</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec mp" id="masterplan">
-  <div class="wrap">
-    <div data-rv="">
-      <div class="over">Master plan</div>
-      <h2 class="h2">Um urbanismo que <em>respeita a topografia.</em></h2>
-      <p class="lede">Vias internas, praças, lagos e áreas verdes desenhados em torno das águas, das vistas e da natureza original do local, com máximo de conforto, privacidade e integração com o meio ambiente.</p>
-    </div>
-    <div class="mp-g">
-      <div class="mp-f" data-rv="">
-        <div><b>40</b><span>vinhas privativas no master plan</span></div>
-        <div><b>20.022 a 33.471 m²</b><span>área de cada vinha</span></div>
-        <div><b>1.100.000 m²</b><span>área total do master plan</span></div>
-        <div><b>4 lagos</b><span>2 córregos e 2 nascentes de água mineral</span></div>
-      </div>
-      <figure class="ph js-zoom" data-rv=""><img src="/vinhas-da-invernada/midia/b7391a57a8fd949f.webp" alt="Master plan das Vinhas da Invernada com as 40 vinhas numeradas, lagos, Wine Club, hospedaria, capela, academia, quadras de tênis, heliponto e portaria" loading="lazy" width="1461" height="1076"><span class="zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"></path></svg>Ampliar master plan</span><figcaption hidden="">Master plan · Vinhas da Invernada</figcaption></figure>
-    </div>
+    <div class="vid-f" data-rv><video src="/vinhas-da-invernada/midia/37ccec5b93e649ae.mp4" poster="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fb660889538898b8d.webp&amp;w=1200&amp;q=72" controls playsinline preload="none" aria-label="Vídeo do Vinhas da Invernada"></video></div>
   </div>
 </section>
 
 <section class="sec cr" id="fazenda">
   <div class="wrap">
-    <div data-rv="">
-      <div class="over">Fazenda São Simão · 1860</div>
-      <h2 class="h2">Uma história de 1860 <em>terá um novo capítulo.</em></h2>
+    <div class="faz-hd" data-rv>
+      <div>
+        <div class="over">Fazenda São Simão · 1860</div>
+        <h2 class="h2">Uma história de 1860 <em>terá um novo capítulo.</em></h2>
+      </div>
       <p class="lede">O complexo da sede foi totalmente restaurado, respeitando os padrões originais do século XIX, com os interiores atualizados.</p>
     </div>
+    <figure class="ph pano sede js-zoom" data-group="g-faz" data-rv><img src="/vinhas-da-invernada/midia/53b25c971f18651c.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F53b25c971f18651c.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F53b25c971f18651c.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F53b25c971f18651c.webp&amp;w=1920&amp;q=72 1800w" sizes="(max-width:640px) 800px, (max-width:1280px) 100vw, 1136px" width="1800" height="682" alt="As casas sede centenárias da Fazenda São Simão, com a capela entre elas" loading="lazy"><figcaption hidden>Casas sede da fazenda</figcaption></figure>
     <div class="faz">
-      <figure class="ph a js-zoom" data-group="g-faz" data-rv=""><img src="/vinhas-da-invernada/midia/53b25c971f18651c.webp" alt="As casas sede centenárias da Fazenda São Simão" loading="lazy"><figcaption hidden="">Casas sede da fazenda</figcaption></figure>
-      <figure class="ph b js-zoom" data-group="g-faz" data-rv=""><img src="/vinhas-da-invernada/midia/c6a3b1215b36744e.jpg" alt="Capela da Videira Verdadeira, original de 1860" loading="lazy"><figcaption hidden="">Capela da Videira Verdadeira</figcaption></figure>
+      <figure class="ph js-zoom" data-group="g-faz" data-rv><img src="/vinhas-da-invernada/midia/c6a3b1215b36744e.jpg" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fc6a3b1215b36744e.jpg&amp;w=640&amp;q=72 521w" sizes="(max-width:640px) 100vw, 300px" width="521" height="640" alt="Capela da Videira Verdadeira, original de 1860" loading="lazy"><figcaption hidden>Capela da Videira Verdadeira</figcaption></figure>
+      <div class="uses">
+        <div data-rv><span class="antes">A centenária casa sede</span><b>Wine Club</b><p>A centenária casa sede, fechada exclusivamente aos membros, com wine bar, salas de jogos, espaços de trabalho e reuniões, salas de provas e aulas.</p></div>
+        <div data-rv><span class="antes">A segunda casa sede</span><b>Hospedarias</b><p>A segunda casa sede se transforma em duas hospedarias, exclusivas aos proprietários enquanto acompanham suas obras e seus vinhedos.</p></div>
+        <div data-rv><span class="antes">Original de 1860</span><b>Capela</b><p>Entre as duas sedes, a Capela da Videira Verdadeira, para orar, meditar e celebrar batizados e casamentos.</p></div>
+        <div data-rv><span class="antes">A antiga cocheira</span><b>Academia</b><p>A antiga cocheira agora abriga uma academia de ginástica.</p></div>
+        <div data-rv><span class="antes">O terreiro de café</span><b>Quadras de tênis</b><p>O terreiro de café se converte em duas quadras de tênis.</p></div>
+        <div data-rv><span class="antes">A tulha de café</span><b>Adega das barricas</b><p>A tulha de café abrigará as barricas de carvalho para envelhecimento dos vinhos.</p></div>
+      </div>
     </div>
-    <div class="uses" data-rv="">
-      <div><b>Wine Club</b><p>A centenária casa sede, fechada exclusivamente aos membros, com wine bar, salas de jogos, espaços de trabalho e reuniões, salas de provas e aulas.</p></div>
-      <div><b>Hospedarias</b><p>A segunda casa sede se transforma em duas hospedarias, exclusivas aos proprietários enquanto acompanham suas obras e seus vinhedos.</p></div>
-      <div><b>Capela</b><p>Entre as duas sedes, a Capela da Videira Verdadeira, para orar, meditar e celebrar batizados e casamentos.</p></div>
-      <div><b>Academia</b><p>A antiga cocheira agora abriga uma academia de ginástica.</p></div>
-      <div><b>Quadras de tênis</b><p>O terreiro de café se converte em duas quadras de tênis.</p></div>
-      <div><b>Adega das barricas</b><p>A tulha de café abrigará as barricas de carvalho para envelhecimento dos vinhos.</p></div>
+  </div>
+</section>
+
+<!-- Master plan: nomes, áreas e posições lidos da tabela e dos números do próprio desenho (1461 x 1076). -->
+<section class="sec mp" id="masterplan">
+  <div class="wrap wrap-l mp-g">
+    <div data-rv>
+      <div class="over">Master plan</div>
+      <h2 class="h2">Um urbanismo que <em>respeita a topografia.</em></h2>
+      <p class="lede">Vias internas, praças, lagos e áreas verdes desenhados em torno das águas, das vistas e da natureza original do local, com máximo de conforto, privacidade e integração com o meio ambiente.</p>
+      <div class="mp-f">
+        <div><b>40</b><span>vinhas privativas no master plan</span></div>
+        <div><b>20.022 a 33.471 m²</b><span>área de cada vinha</span></div>
+        <div><b>1.100.000 m²</b><span>área total do master plan</span></div>
+        <div><b>4 lagos</b><span>2 córregos e 2 nascentes de água mineral</span></div>
+      </div>
     </div>
+    <figure class="plano">
+      <div class="plano-janela">
+        <div class="plano-cena"><img src="/vinhas-da-invernada/midia/b7391a57a8fd949f.webp" alt="Master plan das Vinhas da Invernada com as 40 vinhas numeradas, lagos, Wine Club, hospedaria, capela, academia, quadras de tênis, heliponto e portaria" loading="lazy" width="1461" height="1076"></div>
+        <button class="zh" type="button" data-ampliar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar master plan</button>
+      </div>
+      <figcaption hidden>Master plan · Vinhas da Invernada</figcaption>
+    </figure>
+    <div class="escolha">
+      <div class="escolha-t">
+        <p id="vinhas-t"><b>Escolha uma das 40 vinhas</b> na lista<span class="so-pc"> ou no desenho</span>.</p>
+        <div class="setas"><button type="button" aria-label="Vinhas anteriores" data-lado="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Próximas vinhas" data-lado="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <div class="vinhas" role="radiogroup" aria-labelledby="vinhas-t">
+        <label class="vinha"><input type="radio" name="vinha" value="1" data-x="87" data-y="25.84"><b>1</b><span>Vinha do Refúgio</span><i>26.030 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="2" data-x="85.83" data-y="34.39"><b>2</b><span>Vinha da Planura</span><i>22.376 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="3" data-x="82.55" data-y="43.4"><b>3</b><span>Vinha da Esplanada</span><i>20.716 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="4" data-x="77.96" data-y="24.07"><b>4</b><span>Vinha do Horizonte</span><i>26.780 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="5" data-x="77.89" data-y="32.16"><b>5</b><span>Vinha da Encosta</span><i>22.353 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="6" data-x="77.75" data-y="39.87"><b>6</b><span>Vinha da Ferradura</span><i>20.075 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="7" data-x="71.8" data-y="39.87"><b>7</b><span>Vinha do Guardião</span><i>21.889 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="8" data-x="70.5" data-y="31.23"><b>8</b><span>Vinha dos Três Lagos</span><i>25.797 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="9" data-x="69.75" data-y="23.79"><b>9</b><span>Vinha da Quietude</span><i>27.144 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="10" data-x="60.51" data-y="23.42"><b>10</b><span>Vinha do Resguardo</span><i>26.939 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="11" data-x="54" data-y="23.42"><b>11</b><span>Vinha da Figueira</span><i>33.471 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="12" data-x="45.65" data-y="22.4"><b>12</b><span>Vinha da Confluência</span><i>27.949 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="13" data-x="43.94" data-y="12.17"><b>13</b><span>Vinha do Abrigo</span><i>26.162 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="14" data-x="37.17" data-y="20.91"><b>14</b><span>Vinha das Entrematas</span><i>31.801 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="15" data-x="32.44" data-y="28.16"><b>15</b><span>Vinha da Fonte</span><i>23.819 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="16" data-x="27.04" data-y="31.97"><b>16</b><span>Vinha do Campestre</span><i>20.148 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="17" data-x="23.2" data-y="36.25"><b>17</b><span>Vinha das Brisas</span><i>20.199 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="18" data-x="14.03" data-y="46.38"><b>18</b><span>Vinha do Mirante</span><i>21.484 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="19" data-x="18.82" data-y="49.91"><b>19</b><span>Vinha do Japi</span><i>26.274 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="20" data-x="26.01" data-y="45.26"><b>20</b><span>Vinha do Alto</span><i>21.094 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="21" data-x="54" data-y="34.94"><b>21</b><span>Vinha da Tulha</span><i>20.472 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="22" data-x="46.89" data-y="36.62"><b>22</b><span>Vinha das Veredas</span><i>20.222 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="23" data-x="42.51" data-y="35.87"><b>23</b><span>Vinha do Poente</span><i>20.669 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="24" data-x="37.99" data-y="35.69"><b>24</b><span>Vinha da Brandura</span><i>20.056 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="25" data-x="33.61" data-y="37.73"><b>25</b><span>Vinha das Grandes Pedras</span><i>20.055 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="26" data-x="37.71" data-y="42.38"><b>26</b><span>Vinha do Entreluar</span><i>20.546 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="27" data-x="35.52" data-y="51.86"><b>27</b><span>Vinha do Alvorada</span><i>22.387 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="28" data-x="40.25" data-y="49.91"><b>28</b><span>Vinha da Aurora</span><i>23.555 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="29" data-x="44.7" data-y="47.96"><b>29</b><span>Vinha do Eternar</span><i>20.071 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="30" data-x="49.35" data-y="45.45"><b>30</b><span>Vinha da Brumália</span><i>20.334 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="31" data-x="55.03" data-y="41.64"><b>31</b><span>Vinha do Arvoredo</span><i>20.660 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="32" data-x="54.55" data-y="52.14"><b>32</b><span>Vinha dos Prados</span><i>20.469 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="33" data-x="50.31" data-y="57.16"><b>33</b><span>Vinha do Meranso</span><i>20.071 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="34" data-x="45.86" data-y="61.15"><b>34</b><span>Vinha do Sereno</span><i>20.022 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="35" data-x="40.38" data-y="63.85"><b>35</b><span>Vinha da Concórdia</span><i>20.124 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="36" data-x="45.24" data-y="69.52"><b>36</b><span>Vinha das Nascentes</span><i>20.578 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="37" data-x="52.36" data-y="66.54"><b>37</b><span>Vinha da Lagoa</span><i>20.109 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="38" data-x="58.8" data-y="58.46"><b>38</b><span>Vinha da Colônia</span><i>20.033 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="39" data-x="64.61" data-y="58.27"><b>39</b><span>Vinha do Borgo</span><i>30.951 m²</i></label>
+        <label class="vinha"><input type="radio" name="vinha" value="40" data-x="48.39" data-y="74.91"><b>40</b><span>Vinha do Enclave</span><i>33.348 m²</i></label>
+      </div>
+    </div>
+    <div class="plano-ficha" hidden>
+      <div role="status"><b></b><span></span></div>
+      <a class="btn btn-g" href="#contato">Quero a ficha desta vinha</a>
+      <button class="inteiro" type="button">Ver o plano inteiro</button>
+    </div>
+    <p class="cap-s">Nomes e áreas conforme a tabela do master plan. A Lotus confirma no atendimento quais vinhas estão disponíveis.</p>
   </div>
 </section>
 
 <section class="sec dk">
   <div class="wrap">
-    <div data-rv="">
+    <div data-rv>
       <div class="over">Estrutura</div>
       <h2 class="h2">Tudo o que a vida no campo <em>pede, e um pouco mais.</em></h2>
     </div>
     <div class="est">
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/e557fce10b29a9f6.webp" alt="Membro degustando vinho entre os vinhedos" loading="lazy"></div><h3>Produção de uvas e vinhos próprios</h3><p>Cada membro cultiva suas uvas e produz seus vinhos, com apoio da vinícola do condomínio.</p></figure>
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/ad439318ce72ac8d.webp" alt="Vinho sendo servido em taça no wine bar" loading="lazy"></div><h3>Lazer e convivência</h3><p>Encontros e contemplação no Wine Club, com wine bar, salas de jogos, salas de provas e espaço para reuniões.</p></figure>
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/b6947a81adbdc713.webp" alt="Adega com barricas de carvalho" loading="lazy"></div><h3>Vinícola e restaurante</h3><p>Vinícola às margens das Vinhas da Invernada, com acesso pela estrada externa, integrada a um restaurante a ser definido.</p></figure>
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/a55bf6ae73b73ae7.webp" alt="Jogadora sacando em quadra de tênis" loading="lazy"></div><h3>Esportes</h3><p>Tênis, beach tênis, pickleball, academia 24h e esportes náuticos não motorizados.</p></figure>
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/06cc073ce9948c05.webp" alt="Interior da hospedaria com parede de pedra" loading="lazy"></div><h3>Hospedaria</h3><p>Uma das sedes originais, preparada para hospedar os proprietários enquanto constroem suas casas.</p></figure>
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/6e0c9f2ad3345417.webp" alt="Folha de videira ao sol" loading="lazy"></div><h3>Sustentabilidade</h3><p>Preservação ambiental, uso consciente dos recursos naturais e incentivo à agricultura orgânica.</p></figure>
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/12747bcda5f26d53.jpg" alt="Casa de pedra com telhado colonial" loading="lazy"></div><h3>Segurança e privacidade</h3><p>Condomínio fechado, portaria 24h e monitoramento.</p></figure>
-      <figure class="js-zoom" data-group="g-est" data-rv=""><div class="ph"><img src="/vinhas-da-invernada/midia/c6a3b1215b36744e.jpg" alt="Fachada da Capela da Videira Verdadeira" loading="lazy"></div><h3>Capela da Videira Verdadeira</h3><p>Capela original de 1860 para oração, meditação e celebrações religiosas.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/e557fce10b29a9f6.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fe557fce10b29a9f6.webp&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fe557fce10b29a9f6.webp&amp;w=640&amp;q=72 521w" sizes="(max-width:640px) 66vw, 300px" width="521" height="640" alt="Membro degustando vinho entre os vinhedos" loading="lazy"></div><h3>Produção de uvas e vinhos próprios</h3><p>Cada membro cultiva suas uvas e produz seus vinhos, com apoio da vinícola do condomínio.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/ad439318ce72ac8d.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fad439318ce72ac8d.webp&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fad439318ce72ac8d.webp&amp;w=640&amp;q=72 521w" sizes="(max-width:640px) 66vw, 300px" width="521" height="640" alt="Vinho sendo servido em taça no wine bar" loading="lazy"></div><h3>Lazer e convivência</h3><p>Encontros e contemplação no Wine Club, com wine bar, salas de jogos, salas de provas e espaço para reuniões.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/b6947a81adbdc713.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fb6947a81adbdc713.webp&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fb6947a81adbdc713.webp&amp;w=640&amp;q=72 521w" sizes="(max-width:640px) 66vw, 300px" width="521" height="640" alt="Adega com barricas de carvalho" loading="lazy"></div><h3>Vinícola e restaurante</h3><p>Vinícola às margens das Vinhas da Invernada, com acesso pela estrada externa, integrada a um restaurante a ser definido.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/a55bf6ae73b73ae7.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fa55bf6ae73b73ae7.webp&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fa55bf6ae73b73ae7.webp&amp;w=640&amp;q=72 527w" sizes="(max-width:640px) 66vw, 300px" width="527" height="645" alt="Jogadora sacando em quadra de tênis" loading="lazy"></div><h3>Esportes</h3><p>Tênis, beach tênis, pickleball, academia 24h e esportes náuticos não motorizados.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/06cc073ce9948c05.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F06cc073ce9948c05.webp&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F06cc073ce9948c05.webp&amp;w=640&amp;q=72 521w" sizes="(max-width:640px) 66vw, 300px" width="521" height="640" alt="Interior da hospedaria com parede de pedra" loading="lazy"></div><h3>Hospedaria</h3><p>Uma das sedes originais, preparada para hospedar os proprietários enquanto constroem suas casas.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/6e0c9f2ad3345417.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6e0c9f2ad3345417.webp&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6e0c9f2ad3345417.webp&amp;w=640&amp;q=72 521w" sizes="(max-width:640px) 66vw, 300px" width="521" height="640" alt="Folha de videira ao sol" loading="lazy"></div><h3>Sustentabilidade</h3><p>Preservação ambiental, uso consciente dos recursos naturais e incentivo à agricultura orgânica.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/12747bcda5f26d53.jpg" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F12747bcda5f26d53.jpg&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F12747bcda5f26d53.jpg&amp;w=640&amp;q=72 520w" sizes="(max-width:640px) 66vw, 300px" width="520" height="640" alt="Casa de pedra com telhado colonial" loading="lazy"></div><h3>Segurança e privacidade</h3><p>Condomínio fechado, portaria 24h e monitoramento.</p></figure>
+      <figure class="js-zoom" data-group="g-est" data-rv><div class="ph"><img src="/vinhas-da-invernada/midia/c6a3b1215b36744e.jpg" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fc6a3b1215b36744e.jpg&amp;w=384&amp;q=72 384w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fc6a3b1215b36744e.jpg&amp;w=640&amp;q=72 521w" sizes="(max-width:640px) 66vw, 300px" width="521" height="640" alt="Fachada da Capela da Videira Verdadeira" loading="lazy"></div><h3>Capela da Videira Verdadeira</h3><p>Capela original de 1860 para oração, meditação e celebrações religiosas.</p></figure>
     </div>
   </div>
 </section>
@@ -724,64 +1080,51 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="sec">
   <div class="wrap">
     <div class="arq">
-      <div data-rv="">
+      <div data-rv>
         <div class="over">Arquitetura e paisagismo</div>
         <h2 class="h2">Casas que parecem <em>nascer da própria terra.</em></h2>
       </div>
-      <div data-rv="">
+      <div data-rv>
         <p>Inspiradas no interior da França e com alma brasileira, as casas apresentam uma arquitetura harmônica que preserva a personalidade de cada projeto: únicas em sua essência, sempre em sintonia.</p>
         <p>Vias, praças, lagos e áreas verdes receberam arborização com carvalhos franceses e americanos, oliveiras, ciprestes itálicos, álamos, plátanos e pinheiros.</p>
         <div class="names"><span>Sérgio Santana</span><span>Marina Linhares</span><span>Marcos Tomanik e Sylvia Chaves</span></div>
       </div>
     </div>
     <div class="casas">
-      <figure class="ph c1 js-zoom" data-group="g-casa" data-rv=""><img src="/vinhas-da-invernada/midia/be9244c936742e53.jpg" alt="Casa de campo com piscina e jardim, vista aérea" loading="lazy"><figcaption hidden="">Projeto arquitetônico: Lucas Vieira</figcaption></figure>
-      <figure class="ph c2 js-zoom" data-group="g-casa" data-rv=""><img src="/vinhas-da-invernada/midia/25ea7d8d30adcd94.webp" alt="Casa entre ciprestes com piscina" loading="lazy"><figcaption hidden="">Projeto arquitetônico: Lucas Vieira</figcaption></figure>
-      <figure class="ph c3 js-zoom" data-group="g-casa" data-rv=""><img src="/vinhas-da-invernada/midia/0a07df922ba91184.jpg" alt="Casa em meio aos vinhedos com quadra de tênis" loading="lazy"><figcaption hidden="">Projeto arquitetônico: Lucas Vieira</figcaption></figure>
-      <figure class="ph c4 js-zoom" data-group="g-casa" data-rv=""><img src="/vinhas-da-invernada/midia/6fa4e326bb914696.webp" alt="Casa sobre a colina cercada por vinhedos" loading="lazy"><figcaption hidden="">Projeto arquitetônico: Lucas Vieira</figcaption></figure>
-      <figure class="ph c5 js-zoom" data-group="g-casa" data-rv=""><img src="/vinhas-da-invernada/midia/b660889538898b8d.webp" alt="Casa com piscina entre vinhedos e mata" loading="lazy"><figcaption hidden="">Projeto arquitetônico: Lucas Vieira</figcaption></figure>
+      <figure class="ph c1 js-zoom" data-group="g-casa" data-rv><img src="/vinhas-da-invernada/midia/be9244c936742e53.jpg" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fbe9244c936742e53.jpg&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fbe9244c936742e53.jpg&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fbe9244c936742e53.jpg&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fbe9244c936742e53.jpg&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fbe9244c936742e53.jpg&amp;w=1920&amp;q=72 1359w" sizes="(max-width:640px) 100vw, 840px" width="1359" height="765" alt="Casa de campo com piscina e jardim, vista aérea" loading="lazy"><figcaption hidden>Projeto arquitetônico: Lucas Vieira</figcaption></figure>
+      <figure class="ph c2 js-zoom" data-group="g-casa" data-rv><img src="/vinhas-da-invernada/midia/25ea7d8d30adcd94.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F25ea7d8d30adcd94.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F25ea7d8d30adcd94.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F25ea7d8d30adcd94.webp&amp;w=1080&amp;q=72 1080w" sizes="(max-width:640px) 100vw, 600px" width="1800" height="745" alt="Casa entre ciprestes com piscina" loading="lazy"><figcaption hidden>Projeto arquitetônico: Lucas Vieira</figcaption></figure>
+      <figure class="ph c3 js-zoom" data-group="g-casa" data-rv><img src="/vinhas-da-invernada/midia/0a07df922ba91184.jpg" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F0a07df922ba91184.jpg&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F0a07df922ba91184.jpg&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F0a07df922ba91184.jpg&amp;w=1080&amp;q=72 1080w" sizes="(max-width:640px) 90vw, 420px" width="1216" height="684" alt="Casa em meio aos vinhedos com quadra de tênis" loading="lazy"><figcaption hidden>Projeto arquitetônico: Lucas Vieira</figcaption></figure>
+      <figure class="ph c4 js-zoom" data-group="g-casa" data-rv><img src="/vinhas-da-invernada/midia/6fa4e326bb914696.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6fa4e326bb914696.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6fa4e326bb914696.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6fa4e326bb914696.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F6fa4e326bb914696.webp&amp;w=1200&amp;q=72 1200w" sizes="(max-width:640px) 90vw, 570px" width="1800" height="1013" alt="Casa sobre a colina cercada por vinhedos" loading="lazy"><figcaption hidden>Projeto arquitetônico: Lucas Vieira</figcaption></figure>
+      <figure class="ph c5 js-zoom" data-group="g-casa" data-rv><img src="/vinhas-da-invernada/midia/b660889538898b8d.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fb660889538898b8d.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fb660889538898b8d.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fb660889538898b8d.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fb660889538898b8d.webp&amp;w=1200&amp;q=72 1200w" sizes="(max-width:640px) 90vw, 570px" width="1800" height="1013" alt="Casa com piscina entre vinhedos e mata" loading="lazy"><figcaption hidden>Projeto arquitetônico: Lucas Vieira</figcaption></figure>
     </div>
     <p class="credit">Projeto arquitetônico das casas: Lucas Vieira. Imagens ilustrativas.</p>
   </div>
 </section>
 
-<section class="sec dk" id="vinho">
+<section class="sec dk">
   <div class="wrap">
-    <div class="vin-hd" data-rv="">
-      <div>
-        <div class="over">Como funcionam as vinhas privativas</div>
-        <h2 class="h2">Da terra à sua taça. <em>Uma safra com sua assinatura.</em></h2>
-      </div>
-      <p class="lede">Cultive seu próprio vinhedo e participe de todo o processo, do plantio à vinificação, com suporte técnico completo. Cada membro tem duas formas de viver a experiência, e pode combinar as duas.</p>
+    <div data-rv>
+      <div class="over">Água e vida em abundância</div>
+      <h2 class="h2">Natureza original, <em>mantida como legado.</em></h2>
     </div>
-    <div class="mod">
-      <article data-rv="">
-        <figure class="ph js-zoom" data-group="g-vin"><img src="/vinhas-da-invernada/midia/031419b551420c54.webp" alt="Família colhendo uvas no vinhedo" loading="lazy"><figcaption hidden="">Cultivar, cuidar e colher</figcaption></figure>
-        <div class="tx"><div class="k">Opção 1</div><h3>Cultivar, cuidar e colher suas próprias uvas</h3><p>Você realiza o plantio, acompanha o crescimento, zela pelo vigor e saúde das videiras, cuida da poda e colhe. Ideal para quem quer conexão íntima com o terroir.</p></div>
-      </article>
-      <article data-rv="">
-        <figure class="ph js-zoom" data-group="g-vin"><img src="/vinhas-da-invernada/midia/fdd9f99b07c2e454.webp" alt="Equipe agrícola cuidando das videiras" loading="lazy"><figcaption hidden="">Cultivo pela vinícola do condomínio</figcaption></figure>
-        <div class="tx"><div class="k">Opção 2</div><h3>Terceirizar o cultivo para a vinícola do condomínio</h3><p>A equipe agrícola e vitivinícola assume irrigação, nutrientes, poda, controle fitossanitário, colheita e preparo das uvas, em sistema “pay per use”: preço por m², por safra ou por lote.</p></div>
-      </article>
+    <div class="agua" data-cena>
+      <div style="--i:0"><b>4</b><span>lagos</span></div>
+      <div style="--i:1"><b>2</b><span>córregos</span></div>
+      <div style="--i:2"><b>2</b><span>nascentes de água mineral</span></div>
+      <div style="--i:3"><b>∞</b><span>bosques e matas nativas</span></div>
     </div>
-    <p class="dest-t" data-rv="">Depois da colheita, três caminhos para as suas uvas.</p>
-    <div class="dest" data-rv="">
-      <div><div class="num">I</div><h4>Vinhos próprios</h4><p>O enólogo chefe cuida de fermentação, maturação, estabilização, assemblage, engarrafamento e rotulagem. Cobrança por garrafa produzida, para quem quer seu rótulo pessoal.</p></div>
-      <div><div class="num">II</div><h4>Venda da uva para a vinícola</h4><p>A vinícola pode comprar sua produção a preço de mercado: leva, vinifica e comercializa, e você recebe por kg.</p></div>
-      <div><div class="num">III</div><h4>Modelo híbrido</h4><p>Parte da produção vinificada para você e parte vendida à vinícola: seu vinho com renda imediata.</p></div>
-    </div>
-    <div class="strip">
-      <figure class="ph js-zoom" data-group="g-vin" data-rv=""><img src="/vinhas-da-invernada/midia/00690f8996e28897.webp" alt="Cachos de uva nas mãos" loading="lazy"><figcaption hidden="">Colheita</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-vin" data-rv=""><img src="/vinhas-da-invernada/midia/1f669c7ee0b22d26.webp" alt="Caixas de madeira Vinhas da Invernada com uvas colhidas" loading="lazy"><figcaption hidden="">Uvas colhidas</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-vin" data-rv=""><img src="/vinhas-da-invernada/midia/8412a17730bbd95a.webp" alt="Tanques de inox da vinícola" loading="lazy"><figcaption hidden="">Vinificação</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-vin" data-rv=""><img src="/vinhas-da-invernada/midia/59295f69aa1314a4.webp" alt="Túnel de barricas Vinhas da Invernada" loading="lazy"><figcaption hidden="">Envelhecimento em barricas</figcaption></figure>
+    <div class="agua-g">
+      <figure class="ph js-zoom" data-group="g-agua" data-rv><img src="/vinhas-da-invernada/midia/246da848ab75ef1c.jpg" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F246da848ab75ef1c.jpg&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F246da848ab75ef1c.jpg&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F246da848ab75ef1c.jpg&amp;w=1080&amp;q=72 1080w" sizes="(max-width:640px) 60vw, 440px" width="1318" height="1501" alt="Mata nativa preservada na fazenda" loading="lazy"><figcaption hidden>Matas nativas</figcaption></figure>
+      <figure class="ph js-zoom" data-group="g-agua" data-rv><img src="/vinhas-da-invernada/midia/9aa85848861c681c.jpg" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F9aa85848861c681c.jpg&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F9aa85848861c681c.jpg&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F9aa85848861c681c.jpg&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F9aa85848861c681c.jpg&amp;w=1200&amp;q=72 1200w" sizes="(max-width:640px) 100vw, 720px" width="1358" height="764" alt="Árvore centenária na fazenda" loading="lazy"><figcaption hidden>Árvore da Vida</figcaption></figure>
+      <figure class="ph js-zoom" data-group="g-agua" data-rv><img src="/vinhas-da-invernada/midia/85e2e2d03dcfbaad.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F85e2e2d03dcfbaad.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F85e2e2d03dcfbaad.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F85e2e2d03dcfbaad.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F85e2e2d03dcfbaad.webp&amp;w=1200&amp;q=72 1200w" sizes="(max-width:640px) 100vw, 360px" width="1800" height="1014" alt="Vista panorâmica da fazenda e da serra" loading="lazy"><figcaption hidden>Vista da fazenda</figcaption></figure>
+      <figure class="ph js-zoom" data-group="g-agua" data-rv><img src="/vinhas-da-invernada/midia/025f99a7bcf2b072.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F025f99a7bcf2b072.webp&amp;w=750&amp;q=72 680w" sizes="(max-width:640px) 100vw, 360px" width="680" height="510" alt="Fileiras de vinhedo ao nascer do sol na Fazenda São Simão" loading="lazy"><figcaption hidden>Paisagem da Fazenda São Simão</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap exp">
-    <div data-rv="">
+    <div data-rv>
       <div class="over">Experiência e estilo de vida</div>
       <h2 class="h2">O calendário <em>é o da safra.</em></h2>
       <ul>
@@ -795,41 +1138,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       </ul>
     </div>
     <div class="exp-g">
-      <figure class="ph js-zoom" data-group="g-exp" data-rv=""><img src="/vinhas-da-invernada/midia/cd3c3e097c4eb139.webp" alt="Vinhedo ao entardecer" loading="lazy"><figcaption hidden="">Entardecer nos vinhedos</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-exp" data-rv=""><img src="/vinhas-da-invernada/midia/11b187d6dcafecd8.webp" alt="Taça de vinho tinto sobre barrica" loading="lazy"><figcaption hidden="">Degustações</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-exp" data-rv=""><img src="/vinhas-da-invernada/midia/e21763efa30cb302.webp" alt="Placa da variedade Chenin Blanc entre as videiras" loading="lazy"><figcaption hidden="">Seu rótulo</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec dk">
-  <div class="wrap">
-    <div data-rv="">
-      <div class="over">Água e vida em abundância</div>
-      <h2 class="h2">Natureza original, <em>mantida como legado.</em></h2>
-    </div>
-    <div class="agua" data-rv="">
-      <div><b>4</b><span>lagos</span></div>
-      <div><b>2</b><span>córregos</span></div>
-      <div><b>2</b><span>nascentes de água mineral</span></div>
-      <div><b>∞</b><span>bosques e matas nativas</span></div>
-    </div>
-    <div class="agua-g">
-      <figure class="ph js-zoom" data-group="g-agua" data-rv=""><img src="/vinhas-da-invernada/midia/246da848ab75ef1c.jpg" alt="Mata nativa preservada na fazenda" loading="lazy"><figcaption hidden="">Matas nativas</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-agua" data-rv=""><img src="/vinhas-da-invernada/midia/9aa85848861c681c.jpg" alt="Árvore centenária na fazenda" loading="lazy"><figcaption hidden="">Árvore da Vida</figcaption></figure>
-      <figure class="ph js-zoom" data-group="g-agua" data-rv=""><img src="/vinhas-da-invernada/midia/85e2e2d03dcfbaad.webp" alt="Vista panorâmica da fazenda e da serra" loading="lazy"><figcaption hidden="">Vista da fazenda</figcaption></figure>
+      <figure class="ph js-zoom" data-group="g-exp" data-rv><img src="/vinhas-da-invernada/midia/cd3c3e097c4eb139.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=1080&amp;q=72 1080w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=1200&amp;q=72 1200w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fcd3c3e097c4eb139.webp&amp;w=1920&amp;q=72 1739w" sizes="(max-width:980px) 100vw, 620px" width="1739" height="1502" alt="Piquenique entre as fileiras do vinhedo ao entardecer" loading="lazy"><figcaption hidden>Entardecer nos vinhedos</figcaption></figure>
+      <figure class="ph js-zoom" data-group="g-exp" data-rv><img src="/vinhas-da-invernada/midia/1f669c7ee0b22d26.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F1f669c7ee0b22d26.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F1f669c7ee0b22d26.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2F1f669c7ee0b22d26.webp&amp;w=1080&amp;q=72 841w" sizes="(max-width:980px) 90vw, 540px" width="841" height="474" alt="Caixas de madeira Vinhas da Invernada com uvas colhidas" loading="lazy"><figcaption hidden>Uvas colhidas</figcaption></figure>
+      <figure class="ph js-zoom" data-group="g-exp" data-rv><img src="/vinhas-da-invernada/midia/e21763efa30cb302.webp" srcset="/_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fe21763efa30cb302.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fe21763efa30cb302.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Fvinhas-da-invernada%2Fmidia%2Fe21763efa30cb302.webp&amp;w=1080&amp;q=72 974w" sizes="(max-width:980px) 50vw, 310px" width="974" height="1155" alt="Placa da variedade Chenin Blanc entre as videiras" loading="lazy"><figcaption hidden>Seu rótulo</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="sec cr" id="ficha">
   <div class="wrap">
-    <div data-rv="">
+    <div data-rv>
       <div class="over">Ficha técnica</div>
       <h2 class="h2">Um refúgio <em>a poucos minutos de tudo.</em></h2>
     </div>
-    <div class="fic-wrap" data-rv="">
-    <div class="fic">
+    <div class="fic-wrap">
+    <div class="fic" data-rv>
       <div><div class="l">Altitude</div><div class="v">830 m</div><div class="d">Média, entre Cabreúva, Itupeva e Indaiatuba. Condição ideal para uvas finas.</div></div>
       <div><div class="l">Área do master plan</div><div class="v">1.100.000 m²</div><div class="d">Primeira fase, na Fazenda São Simão.</div></div>
       <div><div class="l">Lotes</div><div class="v">20.000 a 35.000 m²</div><div class="d">Por lote, com vinha privativa.</div></div>
@@ -847,22 +1170,24 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 <section class="sec dk" id="contato">
   <div class="wrap ct">
-    <div data-rv="">
+    <div data-rv>
       <div class="over">Atendimento Lotus Brokers</div>
       <h2 class="h2">Agende sua visita <em>à Fazenda São Simão.</em></h2>
       <p class="lede">Esta página é produzida e mantida pela Lotus Brokers, imobiliária de Jundiaí. Deixe seus dados e um consultor da Lotus apresenta o master plan com as vinhas disponíveis e combina com você uma visita à Fazenda São Simão.</p>
-      <img loading="lazy" class="lotus" src="/vinhas-da-invernada/midia/dde3de0fe10de925.webp" alt="Lotus Brokers">
+      <img loading="lazy" class="lotus" src="/vinhas-da-invernada/midia/dde3de0fe10de925.webp" alt="Lotus Brokers" width="2000" height="753">
     </div>
-    <form class="form js-lead" data-rv="" novalidate="">
+    <form class="form js-lead" novalidate>
       <h3>Quero conhecer</h3>
       <p class="s">Seu contato vai direto para a equipe da Lotus Brokers.</p>
-      <div class="fl"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required=""></div>
+      <p class="pedido" hidden><span>Seu pedido: <b></b></span><button type="button">Tirar</button></p>
+      <input type="hidden" name="mensagem">
+      <div class="fl"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
       <div class="row">
-        <div class="fl"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000" required=""></div>
-        <div class="fl"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required=""></div>
+        <div class="fl"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></div>
+        <div class="fl"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="fl"><label for="f-int">Interesse</label><select id="f-int" name="interesse"><option>Agendar visita à fazenda</option><option>Saber sobre vinhas disponíveis</option></select></div>
-      <label class="ck"><input type="checkbox" name="consentimento" required=""> <span>Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Vinhas da Invernada, conforme a <a href="/lotus-privacidade">Política de Privacidade da Lotus Brokers</a>. Ao enviar, você será direcionado ao WhatsApp da Lotus Brokers.</span></label>
+      <label class="ck"><input type="checkbox" name="consentimento" required> <span>Autorizo a Imobiliária Lotus Brokers, responsável por esta página e pelo atendimento, a entrar em contato comigo por telefone, e-mail ou WhatsApp sobre o Vinhas da Invernada, conforme a <a href="/lotus-privacidade">Política de Privacidade da Lotus Brokers</a>. Ao enviar, você será direcionado ao WhatsApp da Lotus Brokers.</span></label>
       <button class="btn btn-n" type="submit">Enviar para a Lotus</button>
       <p class="ok" role="status">Obrigado. Abrimos o WhatsApp da Lotus para finalizar seu contato.</p>
       <p class="by">Página de divulgação da Lotus Brokers sobre o empreendimento Vinhas da Invernada.</p>
@@ -1104,31 +1429,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   else window.addEventListener('load', ligar);
 })();
 </script>
-<script>
-/* Desempacotada de um bundle (scripts/desempacotar-landing.mjs). No bundle,
-   estes scripts rodavam depois do DOMContentLoaded, quando a página era
-   montada; continuam assim para o comportamento ficar idêntico. */
-(function () {
-  var fila = [{"src":"/vinhas-da-invernada/midia/47059c4483aa77bf.js","attrs":{}}];
-  function proximo() {
-    var item = fila.shift();
-    if (!item) return;
-    var s = document.createElement('script');
-    for (var k in item.attrs) s.setAttribute(k, item.attrs[k]);
-    if (item.src) {
-      s.onload = s.onerror = proximo;
-      s.src = item.src;
-      document.body.appendChild(s);
-    } else {
-      s.textContent = item.inline;
-      document.body.appendChild(s);
-      proximo();
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', proximo);
-  else proximo();
-})();
-</script>
+<script src="/vinhas-da-invernada/vinhas.js" defer></script>
 <!-- Grava no CRM o contato deixado no formulário. -->
 <script src="/registrar-contato.js" data-source="landing_vinhas-da-invernada" data-interest="Vinhas da Invernada" defer></script>
 </body></html>
