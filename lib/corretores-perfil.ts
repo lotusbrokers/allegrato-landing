@@ -11,14 +11,16 @@
  * componente de cliente) e o teste importam daqui, e por isso os quatro chegam
  * ao mesmo endereço para a mesma pessoa.
  */
+import { fotoDoCorretor } from './corretores-conteudo';
 
 /**
  * Quem aparece no site: só quem tem CRECI cadastrado na Dash (regra de
- * 07/08/2026, quando todos os corretores passaram a ter número). Vale para a
+ * 07/08/2026, quando todos os corretores passaram a ter número) e foto (pedido
+ * da Lotus em 31/12/2026, para ninguém sair só com as iniciais). Vale para a
  * listagem, para a página do corretor e para o sitemap.
  */
-export function estaNoSite(corretor: { creci: string | null }): boolean {
-  return Boolean(corretor.creci?.trim());
+export function estaNoSite(corretor: { name: string; creci: string | null; photoUrl?: string | null }): boolean {
+  return Boolean(corretor.creci?.trim()) && fotoDoCorretor(corretor) !== null;
 }
 
 /** "Mariana  Mamede" vira "mariana-mamede"; "Gabriele Fávaro", "gabriele-favaro". */
@@ -61,10 +63,12 @@ export function hrefDoCorretor(slug: string): string {
  * Endereços de quem teve o nome corrigido na Dash (o slug sai do nome): o
  * antigo leva de vez (308) ao novo, porque pode estar no Google. Sem isto ele
  * caía na regra de quem saiu do site, que manda à listagem (307).
- * "Adaulto Feitosa" virou "Adauto Feitosa" no fim de 11/2026.
+ * "Adaulto Feitosa" virou "Adauto Feitosa" no fim de 11/2026, e "Celso
+ * Franciscon" virou "Antonio Celso Franciscon Rocha" até 23/12/2026.
  */
 const SLUGS_ANTIGOS: Readonly<Record<string, string>> = {
   'adaulto-feitosa': 'adauto-feitosa',
+  'celso-franciscon': 'antonio-celso-franciscon-rocha',
 };
 
 /** O slug atual de um endereço antigo de corretor, ou null se não for um. */

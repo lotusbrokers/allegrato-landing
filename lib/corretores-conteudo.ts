@@ -205,7 +205,9 @@ const CONTEUDO_REAL: Record<string, { bio?: BlocoBio[]; foto?: string }> = {
   // Foto da Dashboard (Gestão de Equipe, bucket membros-fotos), pedido da Lotus
   // em 09/11/2026: a view portal_brokers não traz as fotos da equipe, e o card
   // dele saía só com as iniciais. Recortada em 4:5 a partir do topo, como as demais.
-  'celso franciscon': {
+  // Na Dash ele era "Celso Franciscon"; com o nome completo no cadastro (mesmo id e
+  // mesmo CRECI), a foto se soltou, porque é achada pelo nome. Religada em 31/12/2026.
+  'antonio celso franciscon rocha': {
     foto: '/corretores/celso-franciscon.webp',
   },
 };
@@ -225,4 +227,13 @@ export function normalizarNome(nome: string): string {
 /** Foto e bio do corretor pelo nome, como está no banco; undefined se não houver. */
 export function conteudoRealDe(nome: string): { bio?: BlocoBio[]; foto?: string } | undefined {
   return CONTEUDO_REAL[normalizarNome(nome)];
+}
+
+/**
+ * A foto que o site mostra do corretor: a do cadastro ou, sem ela, a guardada
+ * em public/corretores. null = sem foto, e aí a pessoa fica fora do site
+ * (estaNoSite, em lib/corretores-perfil).
+ */
+export function fotoDoCorretor(corretor: { name: string; photoUrl?: string | null }): string | null {
+  return corretor.photoUrl || conteudoRealDe(corretor.name)?.foto || null;
 }

@@ -1,5 +1,5 @@
 import { supabase, TENANT_ID } from './supabase';
-import { conteudoRealDe } from './corretores-conteudo';
+import { fotoDoCorretor } from './corretores-conteudo';
 import { estaNoSite, slugsDosCorretores } from './corretores-perfil';
 import type { PessoaDoCartao } from './corretor-do-link';
 
@@ -155,7 +155,7 @@ function pessoaDoSite(row: LinhaDoCartao | null): PessoaDoCartao | null {
   // "Mariana  Mamede": o cadastro tem espaço duplo em vários nomes.
   const nome = row?.name?.trim().replace(/\s+/g, ' ');
   if (!nome || OCULTOS.has(chaveNome(nome))) return null;
-  return { nome, foto: row?.photo_url || conteudoRealDe(nome)?.foto || null, especialidades: row?.especialidades ?? null };
+  return { nome, foto: fotoDoCorretor({ name: nome, photoUrl: row?.photo_url }), especialidades: row?.especialidades ?? null };
 }
 
 /**

@@ -1,7 +1,7 @@
 'use client';
 import { footerLegalLine } from '@/lib/site';
 import { SQUADS, nomesDosSquads } from '@/lib/squads';
-import { conteudoRealDe } from '@/lib/corretores-conteudo';
+import { conteudoRealDe, fotoDoCorretor } from '@/lib/corretores-conteudo';
 import { especialidadesDoSite, especialistaEm } from '@/lib/especialidades';
 import { estaNoSite, hrefDoCorretor, slugsDosCorretores } from '@/lib/corretores-perfil';
 import type { ImovelBusca } from '@/lib/imoveis';
@@ -256,11 +256,12 @@ function formatCreci(creci: string | null): string | null {
   return /creci/i.test(c) ? c : 'CRECI ' + c;
 }
 
-// Só entra na listagem quem tem CRECI cadastrado no dashboard (estaNoSite, em
-// lib/corretores-perfil: a mesma regra decide quem tem página própria e quem
-// vai para o sitemap). Ligado em 07/08/2026, quando os nove corretores
-// passaram a ter número. Um corretor novo sem número fica fora do site até o
-// cadastro ser completado.
+// Só entra na listagem quem tem CRECI cadastrado no dashboard e foto
+// (estaNoSite, em lib/corretores-perfil: a mesma regra decide quem tem página
+// própria e quem vai para o sitemap). O CRECI é exigido desde 07/08/2026,
+// quando os nove corretores passaram a ter número; a foto, desde 31/12/2026.
+// Um corretor novo sem um dos dois fica fora do site até o cadastro ser
+// completado.
 
 // A view portal_brokers não expõe squad nem cidade: `realToBroker` preenche
 // todos com "Especialista" e "Jundiaí". O efeito era filtro que não filtra —
@@ -300,9 +301,9 @@ function realToBroker(b: {
     creci: formatCreci(b.creci),
     active: b.imoveisAtivos,
     slot: 'c-' + b.id,
-    // O banco tem prioridade: o override local só entra quando photo_url é
-    // nulo. Assim, publicar a foto no dashboard desativa o override sozinho.
-    photoUrl: b.photoUrl ?? conteudoRealDe(b.name)?.foto ?? null,
+    // O banco tem prioridade: a foto local só entra quando photo_url está
+    // vazio. Assim, publicar a foto no dashboard desativa a local sozinho.
+    photoUrl: fotoDoCorretor(b),
     especialidades: b.especialidades,
   };
 }

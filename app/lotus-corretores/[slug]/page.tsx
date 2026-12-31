@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { permanentRedirect, redirect } from 'next/navigation';
 import LotusCorretores from '@/components/LotusCorretores';
-import { getCodigosDoCaptador, getCorretoresDoSite, type Broker } from '@/lib/brokers';
-import { conteudoRealDe } from '@/lib/corretores-conteudo';
+import { getCodigosDoCaptador, getCorretoresDoSite } from '@/lib/brokers';
+import { fotoDoCorretor } from '@/lib/corretores-conteudo';
 import { creciEmTexto, descricaoDoPerfil, hrefDoCorretor, slugAtualDoCorretor, tituloDoPerfil } from '@/lib/corretores-perfil';
 import { especialistaEm } from '@/lib/especialidades';
 import { getImoveisBusca } from '@/lib/imoveis';
@@ -28,7 +28,6 @@ type Params = { params: Promise<{ slug: string }> };
 
 const nomeLimpo = (nome: string) => nome.trim().replace(/\s+/g, ' ');
 const enderecoAbsoluto = (src: string) => (src.startsWith('/') ? `${DOMINIO_OFICIAL}${src}` : src);
-const fotoDe = (c: Broker) => c.photoUrl ?? conteudoRealDe(c.name)?.foto ?? null;
 
 export async function generateStaticParams() {
   const { todos, slugs } = await getCorretoresDoSite();
@@ -50,7 +49,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     especialidade: especialistaEm(corretor.especialidades, 'Jundiaí e Itupeva'),
     temImoveis: corretor.imoveisAtivos > 0,
   });
-  const foto = fotoDe(corretor);
+  const foto = fotoDoCorretor(corretor);
   return {
     title: tituloDoPerfil(nome),
     description,
@@ -94,7 +93,7 @@ export default async function CorretorPage({ params }: Params) {
 
   const nome = nomeLimpo(corretor.name);
   const url = `${DOMINIO_OFICIAL}${hrefDoCorretor(slug)}`;
-  const foto = fotoDe(corretor);
+  const foto = fotoDoCorretor(corretor);
   const creci = creciEmTexto(corretor.creci);
   // "Especialista em imóveis" e não "corretor(a)": sem gênero, como o título.
   const pessoa = {

@@ -4,6 +4,7 @@ import { creciEmTexto, descricaoDoPerfil, estaNoSite, hrefDoCorretor, slugAtualD
 
 test('endereço antigo de quem teve o nome corrigido leva ao novo', () => {
   assert.equal(slugAtualDoCorretor('adaulto-feitosa'), 'adauto-feitosa');
+  assert.equal(slugAtualDoCorretor('celso-franciscon'), 'antonio-celso-franciscon-rocha');
   assert.equal(slugAtualDoCorretor('adauto-feitosa'), null, 'o endereço atual não é antigo');
   assert.equal(slugAtualDoCorretor('gabriele-favaro'), null, 'quem saiu do site não tem endereço novo');
 });
@@ -26,10 +27,13 @@ test('nome repetido ganha sufixo pela ordem do id, sem depender da ordem da list
   assert.deepEqual(slugsDosCorretores([c, b, a]), slugs);
 });
 
-test('só quem tem CRECI aparece no site', () => {
-  assert.equal(estaNoSite({ creci: '123.456-F' }), true);
-  assert.equal(estaNoSite({ creci: '  ' }), false);
-  assert.equal(estaNoSite({ creci: null }), false);
+test('só quem tem CRECI e foto aparece no site', () => {
+  const foto = 'https://cdn/ana.jpg';
+  assert.equal(estaNoSite({ name: 'Ana Prado', creci: '123.456-F', photoUrl: foto }), true);
+  assert.equal(estaNoSite({ name: 'Ana Prado', creci: '  ', photoUrl: foto }), false, 'sem CRECI');
+  assert.equal(estaNoSite({ name: 'Ana Prado', creci: null, photoUrl: foto }), false, 'sem CRECI');
+  assert.equal(estaNoSite({ name: 'Ana Prado', creci: '123.456-F', photoUrl: null }), false, 'sem foto');
+  assert.equal(estaNoSite({ name: 'Lara  Matos', creci: '123.456-F', photoUrl: null }), true, 'vale a foto guardada no site');
 });
 
 test('o título cabe em 70 caracteres e não marca gênero', () => {

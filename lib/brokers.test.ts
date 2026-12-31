@@ -75,20 +75,29 @@ test('getCaptadorDoImovel: a foto do banco vence a local', async () => {
   });
 });
 
-test('getCorretoresDoSite: só quem tem CRECI, com o slug da página de cada um', async () => {
+test('getCorretoresDoSite: só quem tem CRECI e foto, com o slug da página de cada um', async () => {
   cenario({
     portal_brokers: {
       status: 200,
       corpo: [
-        { id: 'id-da-ana', name: 'Ana  Lúcia Prado', photo_url: null, creci: '123456-F', imoveis_ativos: 2, especialidades: null },
-        { id: 'id-do-beto', name: 'Beto Sem Creci', photo_url: null, creci: null, imoveis_ativos: 0, especialidades: null },
+        { id: 'id-da-ana', name: 'Ana  Lúcia Prado', photo_url: 'https://cdn/ana.jpg', creci: '123456-F', imoveis_ativos: 2, especialidades: null },
+        { id: 'id-do-beto', name: 'Beto Sem Creci', photo_url: 'https://cdn/beto.jpg', creci: null, imoveis_ativos: 0, especialidades: null },
+        { id: 'id-do-caio', name: 'Caio Sem Foto', photo_url: null, creci: '654321-F', imoveis_ativos: 1, especialidades: null },
       ],
     },
   });
   const { todos, slugs } = await brokers.getCorretoresDoSite();
   assert.equal(slugs['id-da-ana'], 'ana-lucia-prado', 'o mesmo slug que /lotus-corretores/<slug> usa');
   assert.ok(!todos.some((b) => b.id === 'id-do-beto'), 'sem CRECI não tem página');
+  assert.ok(!todos.some((b) => b.id === 'id-do-caio'), 'sem foto não tem página');
   assert.equal(slugs['id-do-beto'], undefined, 'e o cartão do imóvel fica sem link');
+});
+
+test('getCorretoresDoSite: com o banco fora, a equipe guardada continua no site', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  cenario({ portal_brokers: { status: 401, corpo: { code: '42501', message: 'permission denied for view portal_brokers' } } });
+  const { todos } = await brokers.getCorretoresDoSite();
+  assert.equal(todos.length, (await brokers.getBrokers()).length, 'todos da cópia têm CRECI e foto');
 });
 
 test('getCaptadorDoImovel: o captador oculto cai no genérico', async () => {
@@ -137,7 +146,7 @@ test('getBrokers: pede especialidades e as entrega como vieram; os EXTRAS ficam 
     portal_brokers: {
       status: 200,
       corpo: [
-        { id: 'id-do-celso', name: 'Celso Franciscon', photo_url: null, creci: '123456-F', imoveis_ativos: 12, especialidades: ['Casa', 'Permuta'] },
+        { id: 'id-do-celso', name: 'Antonio Celso Franciscon Rocha', photo_url: null, creci: '123456-F', imoveis_ativos: 12, especialidades: ['Casa', 'Permuta'] },
         { id: 'id-da-lara', name: 'Lara Matos', photo_url: null, creci: '382.076 - F', imoveis_ativos: 6, especialidades: null },
       ],
     },
@@ -145,7 +154,7 @@ test('getBrokers: pede especialidades e as entrega como vieram; os EXTRAS ficam 
   const lista = await brokers.getBrokers();
   assert.equal(pedidos[0].searchParams.get('select'), 'id,name,photo_url,creci,imoveis_ativos,especialidades');
   const porNome = Object.fromEntries(lista.map((b) => [b.name, b.especialidades]));
-  assert.deepEqual(porNome['Celso Franciscon'], ['Casa', 'Permuta']);
+  assert.deepEqual(porNome['Antonio Celso Franciscon Rocha'], ['Casa', 'Permuta']);
   assert.equal(porNome['Lara Matos'], null);
   assert.equal(porNome['Mariana Mamede'], null, 'quem só está nos EXTRAS não tem especialidade');
 });
