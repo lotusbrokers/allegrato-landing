@@ -252,6 +252,178 @@ export const POSTS: Post[] = [
     ],
   },
   /* ------------------------------------------------------------------
+   * Série Tour Jundiaí: três posts que saem da página /tour-jundiai, do
+   * rascunho "Tour Jundiaí: rascunho da página e dos posts", da Lotus, de
+   * 31/12/2026. O rascunho trazia o título e o roteiro de cada um, e o texto
+   * foi escrito a partir deles.
+   *
+   * CONFERIDO em 31/12/2026, nas páginas que cada post aponta:
+   *  - Rota da Uva e Festa da Uva: Rotas Turísticas e notícias da Prefeitura
+   *    (29/11/2026 e 29/03/2026), Indicação Geográfica (04/04/2026). O rascunho
+   *    pede para não citar adega nem restaurante pelo nome: o post leva à lista
+   *    oficial;
+   *  - Serra do Japi: Fundação Serra do Japi (área, leis, reserva) e a página
+   *    da visitação monitorada, que é da Prefeitura, não da Fundação. O
+   *    tombamento cobre 191,7 dos 354 km², e o texto diz isso. "Unidades com
+   *    vista", nunca "todas": é o que as páginas dos lançamentos afirmam;
+   *  - parques: Hopi Hari (site oficial) e Wet'n Wild. Sem preço de ingresso e
+   *    sem logo nem foto deles, como o rascunho pede. As distâncias foram
+   *    medidas por estrada no OpenStreetMap, do ponto que o mapa marca em cada
+   *    bairro.
+   * Capas: ilustrações feitas para a série, as mesmas da página do tour.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'rota-da-uva-jundiai', cat: 'Cidade', date: 'Dez 2026', publicadoEm: '2026-12-31', read: '4 min', img: '/blog/rota-da-uva-jundiai.jpg', slot: 'blog-rota-da-uva-jundiai', title: 'Rota da Uva em Jundiaí: o passeio de domingo de quem mora aqui', tituloSeo: 'Rota da Uva em Jundiaí: como chegar e o que visitar', excerpt: 'Adegas de família, almoço no sítio e uva fresca a cerca de 15 minutos do Centro. Veja onde fica a Rota da Uva, como chegar e quando ir.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'A Rota da Uva passa pelos bairros do Caxambu, Toca, Roseira e Colônia, em Jundiaí, com adegas de família, restaurantes campestres, barracas de fruta e sítios. O acesso é pela Rodovia João Cereser ou pela Avenida Comendador Antonio Borin. É passeio de fim de semana, e em janeiro a cidade ainda tem a Festa da Uva: em 2027, de 14 de janeiro a 7 de fevereiro, com entrada gratuita.',
+    body: [
+      'Domingo de manhã, quem mora em Jundiaí tem um programa pronto: pegar a antiga Estrada do Caxambu, almoçar em um restaurante de sítio e voltar para casa com uma garrafa de vinho no banco de trás. Sem mala e sem perder o fim de semana na estrada.',
+      'É a Rota da Uva, uma das paradas do [Tour Jundiaí](/tour-jundiai), a nossa série para quem pensa em trocar São Paulo pela cidade.',
+      { titulo: 'Onde fica a Rota da Uva' },
+      'A rota passa pelos bairros do Caxambu, Toca, Roseira e Colônia, na bacia do rio Jundiaí-Mirim. É ali que se concentra grande parte da produção de uva e de vinho da cidade.',
+      'Essa paisagem vem da imigração italiana do fim do século 19. O vinho, que no começo era feito para o consumo da própria família, virou adega aberta a visitantes. Segundo a Prefeitura, muitos dos vinhos são feitos do jeito tradicional há mais de cem anos.',
+      { titulo: 'O que tem no caminho' },
+      { itens: [
+        'Adegas de família, com degustação e conversa direto com o produtor. A Rota do Vinho de Jundiaí reúne 21 delas.',
+        'Restaurantes campestres, dos almoços de comida italiana ao café colonial.',
+        'Barracas e sítios com fruta da época, doces, geleias, pão caseiro e massas.',
+        'Passeios de história: um espaço dedicado ao vinho, um museu do café dentro de uma fazenda e duas igrejas.',
+      ] },
+      'A Prefeitura mantém a [lista oficial da Rota da Uva](https://rotasturisticas.jundiai.sp.gov.br/uva/), separada entre o que visitar, onde comer e onde comprar. Vale ligar antes de sair, porque cada lugar tem o seu dia e o seu horário.',
+      { titulo: 'A uva que nasceu em Jundiaí' },
+      'A Niagara Rosada, aquela uva de mesa rosada e doce, foi descoberta em 1933 no bairro do Traviú, também em Jundiaí. Em abril de 2023, a uva da região ganhou Indicação Geográfica com o nome "Jundiahy", que vale para Jundiaí, Louveira, Itupeva, Jarinu e Itatiba. É o selo que liga um produto ao lugar de onde ele vem, e a [Prefeitura conta essa história](https://jundiai.sp.gov.br/noticias/2026/04/04/uva-niagara-rosada-de-jundiahy-completa-3-anos-e-valoriza-produtores-locais/).',
+      { titulo: 'Como chegar' },
+      { itens: [
+        'Pela estrada: Rodovia João Cereser.',
+        'Por dentro da cidade: Avenida Comendador Antonio Borin, a antiga Estrada do Caxambu.',
+      ] },
+      'Do Centro até o Caxambu são cerca de 15 minutos de carro. O carro também ajuda na volta, porque os lugares ficam espalhados pelos bairros. Se a ideia é provar vinho, combine antes quem dirige.',
+      { titulo: 'Quando ir' },
+      'A rota funciona melhor nos fins de semana, o ano inteiro. Se der para escolher, vá em janeiro: é tempo de colheita e de Festa da Uva.',
+      'A 42ª Festa da Uva e a 13ª Expo Vinhos vão de 14 de janeiro a 7 de fevereiro de 2027, no Parque da Uva, no [Anhangabaú](/lotus-bairro/anhangabau), com entrada gratuita. A abertura é na quinta-feira, 14 de janeiro, às 20h. Depois, a festa abre às sextas, das 18h às 22h, aos sábados, das 10h às 22h, e aos domingos, das 10h às 21h, segundo a [Prefeitura](https://jundiai.sp.gov.br/noticias/2026/11/29/festa-da-uva-2027-jundiai-se-prepara-para-celebrar-suas-tradicoes-em-janeiro/).',
+      { titulo: 'Morar perto da Rota da Uva' },
+      'Para quem procura terreno, quintal e silêncio, o Caxambu é o bairro da cidade mais próximo dessa vida: chácaras, casas e condomínios no meio do verde, com o Centro a 15 minutos. O [guia do Caxambu](/lotus-bairro/caxambu) mostra como é a rotina por lá, e o artigo sobre [morar no Caxambu](/lotus-blog/bairro-caxambu-jundiai) entra nos tipos de imóvel.',
+      { titulo: 'Imóveis à venda na região da rota', imoveisNosBairros: { cidade: 'Jundiaí', bairros: ['Caxambu', 'Roseira', 'Toca', 'Colônia', 'Jundiaí-Mirim', 'Ivoturucaia'] } },
+      { titulo: 'Lançamentos na região da rota', lancamentosNosBairros: { cidade: 'Jundiaí', bairros: ['Caxambu', 'Colônia'] } },
+      { titulo: 'Perguntas frequentes' },
+      { titulo: 'Paga para entrar na Rota da Uva?', nivel: 3 },
+      'Não existe ingresso. A rota é um conjunto de bairros com adegas, restaurantes e sítios independentes, e cada lugar tem o seu preço e o seu horário.',
+      { titulo: 'Quando é a Festa da Uva de 2027?', nivel: 3 },
+      'De 14 de janeiro a 7 de fevereiro de 2027, no Parque da Uva, com entrada gratuita.',
+      { titulo: 'Qual é a uva típica de Jundiaí?', nivel: 3 },
+      'A Niagara Rosada, descoberta no bairro do Traviú em 1933 e reconhecida com a Indicação Geográfica "Jundiahy".',
+      { titulo: 'Continue o tour' },
+      'Depois da uva, a próxima parada é a [Serra do Japi](/lotus-blog/serra-do-japi-como-visitar). Se você já está escolhendo o bairro, [conte para a Lia no WhatsApp](https://wa.me/5511926143393?text=Ol%C3%A1!%20Li%20sobre%20a%20Rota%20da%20Uva%20e%20quero%20conhecer%20im%C3%B3veis%20na%20regi%C3%A3o%20do%20Caxambu.) como é a rotina da sua família e ela indica por onde começar.',
+    ],
+  },
+  {
+    id: 'serra-do-japi-como-visitar', cat: 'Cidade', date: 'Dez 2026', publicadoEm: '2026-12-31', read: '5 min', img: '/blog/serra-do-japi-como-visitar.jpg', slot: 'blog-serra-do-japi-como-visitar', title: 'Serra do Japi: a vizinha que ninguém pode derrubar', tituloSeo: 'Serra do Japi: como visitar, trilhas e o que é protegido', excerpt: 'Quanto da Serra do Japi é protegido, como agendar a visita monitorada, quais são as trilhas e o que muda para quem mora perto.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'A Serra do Japi tem 354 km² de Mata Atlântica entre Jundiaí, Cabreúva, Pirapora do Bom Jesus e Cajamar. Desde 1983, 191,7 km² são tombados, e a parte mais protegida é a Reserva Biológica Municipal, com 2.071 hectares. A visita à reserva é monitorada, acontece nos fins de semana e feriados e se agenda direto com um educador ambiental da lista da Prefeitura.',
+    body: [
+      'Quem mora em Jundiaí se orienta pela Serra do Japi. Ela aparece no fim da avenida, na janela do trabalho e no caminho de volta para casa. É a vizinha mais famosa da cidade, e a única que ninguém pode derrubar para subir outra coisa no lugar.',
+      'Ela é também uma das paradas do [Tour Jundiaí](/tour-jundiai), a nossa série para quem pensa em trocar São Paulo pela cidade.',
+      { titulo: 'O tamanho da vizinha' },
+      'São 354 km² de Mata Atlântica entre Jundiaí, Cabreúva, Pirapora do Bom Jesus e Cajamar, com o ponto mais alto a 1.250 metros. É uma das últimas grandes áreas de floresta contínua do Estado de São Paulo.',
+      'O nome costuma ser ligado ao tupi-guarani "iapy", nascente de rios. Faz sentido: o projeto Olhos da Serra já mapeou 833 nascentes e 111 cursos d’água, que ajudam a abastecer Jundiaí e outras cidades da região.',
+      { titulo: 'O que é protegido, e por quem' },
+      { itens: [
+        '1983: o Estado tomba 191,7 km² das serras do Japi, Guaxinduva e Jaguacoara. Jundiaí fica com a maior parte, 91,4 km².',
+        '1991: a cidade cria a Reserva Biológica Municipal, com 2.071 hectares, para a preservação integral da mata e dos bichos.',
+        '1992: a UNESCO inclui a serra na Reserva da Biosfera da Mata Atlântica.',
+      ] },
+      'Isso quer dizer que nem toda a serra segue a mesma regra. O tombamento cobre pouco mais da metade dos 354 km², e a reserva fica dentro dele, com regras mais rígidas. A [Fundação Serra do Japi](https://serradojapi.jundiai.sp.gov.br/) reúne as leis e os mapas.',
+      { titulo: 'Como visitar a Serra do Japi' },
+      'A entrada na Reserva Biológica é só com visita monitorada, organizada pela Prefeitura. Ela acontece nos fins de semana e feriados, em grupos pequenos, com um educador ambiental à frente. O caminho é este:',
+      { itens: [
+        'Leia as regras e escolha a trilha.',
+        'Abra a [programação de visitas](https://jundiai.sp.gov.br/planejamento-e-meio-ambiente/visitacao-monitorada/programacao-de-visitas/), com as datas e o contato dos educadores.',
+        'Agende direto com o educador, por telefone ou e-mail. Não precisa formar grupo nem falar com a Prefeitura.',
+        'Preencha o termo de responsabilidade, um para cada visitante.',
+        'No dia, pague o acompanhamento ao educador e siga com ele a partir do ponto de encontro. A saída costuma ser às 8h.',
+      ] },
+      'Não há transporte público até a Base Ecológica, então cada visitante vai no próprio carro. O passo a passo completo está no [site da Prefeitura](https://jundiai.sp.gov.br/planejamento-e-meio-ambiente/visitacao-monitorada/quero-visitar-como-faco/).',
+      { titulo: 'As seis trilhas, da mais curta à mais longa' },
+      { itens: [
+        'Casa do Conserveiro: 4 km, ida e volta, dificuldade baixa. É a mais curta.',
+        'Marco Geodésico: 5 km, dificuldade média, com subida íngreme e vista para Jundiaí e outras serras. Grupos de até 8 pessoas.',
+        'Mirante: 7 km, dificuldade média.',
+        'Córrego dos Morcegos: 9 km, dificuldade média, em mata mais fechada e úmida. Grupos de até 10 pessoas.',
+        'Paraíso: 10 km, dificuldade média, com cachoeira.',
+        'Jabuticabeiras: 16 km, dificuldade média, com cachoeira. Pede mais fôlego pela distância.',
+      ] },
+      'A descrição de cada uma está na página das [trilhas para visitação](https://jundiai.sp.gov.br/planejamento-e-meio-ambiente/visitacao-monitorada/circuitos-visitaveis-dentro-da-reserva/).',
+      { titulo: 'O que levar e o que fica em casa' },
+      'Leve documento com foto, água, lanche leve e uma sacola para o lixo. Vá de calça comprida e calçado fechado, e com a vacina da febre amarela e da Covid em dia. Menores de 14 anos só entram com os pais ou o responsável.',
+      'Ficam em casa os animais de estimação, as bicicletas e os drones. As [regras da visita](https://jundiai.sp.gov.br/planejamento-e-meio-ambiente/visitacao-monitorada/recomendacoes-especificas/) valem para todo mundo.',
+      { titulo: 'O que muda para quem mora perto' },
+      'O tombamento e a reserva existem para manter a mata em pé. Para quem mora na cidade, isso significa um horizonte verde que continua lá, e não uma paisagem à espera da próxima obra.',
+      'Mas vale separar as duas coisas: a mata é protegida, a vista de cada apartamento não. Um prédio novo na frente pode mudar o que se vê da sua janela. Antes de comprar por causa da vista, confira a posição e o andar da unidade e pergunte o que pode ser construído em volta.',
+      'Para saber como a proximidade aparece na rotina, leia [o que ter a serra por perto muda no seu dia](/lotus-blog/serra-do-japi-morar-perto).',
+      { titulo: 'Morar perto da serra' },
+      'Os guias de [Malota](/lotus-bairro/malota), [Eloy Chaves](/lotus-bairro/eloy-chaves), [Medeiros](/lotus-bairro/medeiros) e [Jardim Ermida](/lotus-bairro/jardim-ermida) mostram os bairros desse lado da cidade.',
+      'Entre os lançamentos, o [Terrace Serra do Japi](/terrace-serra-do-japi), o [Auten Serrah](/auten-serrah) e o [Vivarte Grand Alamedas](/vivarte) têm unidades com vista para a serra, segundo o material de cada empreendimento. Peça ao corretor para mostrar quais são.',
+      { titulo: 'Lançamentos perto da serra', lancamentosNosBairros: { cidade: 'Jundiaí', bairros: ['Jardim das Samambaias', 'Jardim Samambaia', 'Jardim Ana Maria', 'Jardim Carolina', 'Malota', 'Eloy Chaves'] } },
+      { titulo: 'Perguntas frequentes' },
+      { titulo: 'Pode visitar a Serra do Japi por conta própria?', nivel: 3 },
+      'Na Reserva Biológica Municipal, não: a entrada é só com visita monitorada, agendada com um educador ambiental.',
+      { titulo: 'A visita é paga?', nivel: 3 },
+      'Sim. O acompanhamento tem um custo, pago direto ao educador no dia da trilha. Pergunte o valor quando for agendar.',
+      { titulo: 'Criança pode ir?', nivel: 3 },
+      'Pode. Menores de 14 anos precisam estar com os pais ou o responsável, e a trilha da Casa do Conserveiro é a mais curta e a única de dificuldade baixa.',
+      { titulo: 'Continue o tour' },
+      'A próxima parada são os [parques Hopi Hari e Wet’n Wild](/lotus-blog/hopi-hari-wet-n-wild-perto-de-jundiai-e-itupeva). Se a serra já entrou na sua lista, [conte para a Lia no WhatsApp](https://wa.me/5511926143393?text=Ol%C3%A1!%20Li%20sobre%20a%20Serra%20do%20Japi%20e%20quero%20conhecer%20im%C3%B3veis%20perto%20dela.) o que a sua família procura.',
+    ],
+  },
+  {
+    id: 'hopi-hari-wet-n-wild-perto-de-jundiai-e-itupeva', cat: 'Cidade', date: 'Dez 2026', publicadoEm: '2026-12-31', read: '4 min', img: '/blog/hopi-hari-wet-n-wild-perto-de-jundiai-e-itupeva.jpg', slot: 'blog-hopi-hari-wet-n-wild-perto-de-jundiai-e-itupeva', title: 'Hopi Hari e Wet’n Wild: os parques que ficam no quintal de quem mora em Jundiaí e Itupeva', tituloSeo: 'Hopi Hari e Wet’n Wild: onde ficam e como é morar perto', excerpt: 'Os dois parques ficam no km 72 da Bandeirantes, entre Vinhedo e Itupeva. Veja a distância de cada bairro e o que muda para quem mora perto.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'O Hopi Hari, parque de diversões, e o Wet’n Wild, parque aquático, ficam lado a lado no km 72 da Rodovia dos Bandeirantes, entre Vinhedo e Itupeva. São cerca de 20 km do Centro de Jundiaí e menos de 15 km do Centro de Itupeva, contra cerca de 70 km de São Paulo. Para quem mora na região, é programa de um dia, sem hotel e sem estrada longa.',
+    body: [
+      'Para quem mora em São Paulo, ir ao Hopi Hari ou ao Wet’n Wild é quase uma viagem: acordar cedo, encher o tanque e encarar a volta cansado. Para quem mora em Jundiaí ou em Itupeva, é um sábado comum.',
+      'Os parques fecham a lista de passeios do [Tour Jundiaí](/tour-jundiai), a nossa série para quem pensa em trocar a capital pela região.',
+      { titulo: 'Onde ficam os parques' },
+      'Os dois ficam lado a lado no km 72 da Rodovia dos Bandeirantes, a cerca de 70 km de São Paulo. O Hopi Hari está em Vinhedo e o Wet’n Wild, em Itupeva. O Outlet Premium fica quase em frente.',
+      'A área faz parte do Distrito Turístico Serra Azul, criado pelo Estado em 2021 com partes de Jundiaí, Itupeva, Louveira e Vinhedo, como a [Prefeitura de Jundiaí noticiou](https://jundiai.sp.gov.br/noticias/2021/11/29/distrito-turistico-e-lancado-com-a-participacao-de-jundiai-e-projeta-investimento-de-r-18-bilhao/).',
+      { titulo: 'A distância de cada bairro até os parques' },
+      { itens: [
+        '[Centro de Itupeva](/lotus-bairro/centro-itupeva): 14 km do Hopi Hari e 12 km do Wet’n Wild.',
+        '[Jardim Primavera](/lotus-bairro/jardim-primavera-itupeva), em Itupeva: 15 e 13 km.',
+        '[Nova Monte Serrat](/lotus-bairro/nova-monte-serrat), em Itupeva: 16 e 14 km.',
+        '[Engordadouro](/lotus-bairro/engordadouro): 17 km de cada um.',
+        '[Eloy Chaves](/lotus-bairro/eloy-chaves): 18 e 16 km.',
+        '[Anhangabaú](/lotus-bairro/anhangabau): 19 e 17 km.',
+        '[Centro de Jundiaí](/lotus-bairro/centro-jundiai): 20 e 18 km.',
+        '[Medeiros](/lotus-bairro/medeiros): 21 e 19 km.',
+        '[Caxambu](/lotus-bairro/caxambu): 23 e 22 km.',
+      ] },
+      'O primeiro número é a distância até o Hopi Hari e o segundo, até o Wet’n Wild. São distâncias por estrada, arredondadas, medidas no OpenStreetMap em 31 de dezembro de 2026. O caminho muda um pouco conforme a rua de onde você sai.',
+      { titulo: 'Hopi Hari: o parque de diversões' },
+      'Aberto em 1999, o Hopi Hari tem 760 mil m² divididos em cinco regiões, com mais de 40 atrações, das infantis às mais radicais. O [site oficial do Hopi Hari](https://www.hopihari.com.br/) mostra o calendário e a altura mínima dos brinquedos.',
+      { titulo: 'Wet’n Wild: o parque aquático' },
+      'Aberto em 1998, o Wet’n Wild tem 160 mil m² e mais de 25 atrações, entre toboáguas, piscinas e brinquedos infantis. Em 2026 ganhou uma montanha-russa aquática. Dias e horários mudam ao longo do ano, então confira o calendário no site oficial do parque antes de sair.',
+      { titulo: 'O que muda para quem mora perto' },
+      { itens: [
+        'Dá para decidir no café da manhã, olhando o céu.',
+        'Não tem hotel nem mala: a volta é para a própria cama.',
+        'Se a criança cansar no meio da tarde, a casa está a 15 ou 20 km.',
+        'A visita vira plano de sempre, e não o passeio único das férias.',
+      ] },
+      'Fica fácil também receber os primos de São Paulo no fim de semana. Quem mora na região costuma virar o ponto de encontro da família.',
+      { titulo: 'Morar perto dos parques' },
+      'Do lado de Itupeva, os guias do [Centro](/lotus-bairro/centro-itupeva), da [Nova Monte Serrat](/lotus-bairro/nova-monte-serrat), do [Residencial São Venâncio](/lotus-bairro/residencial-sao-venancio) e do [Jardim Primavera](/lotus-bairro/jardim-primavera-itupeva) mostram a rotina de cada bairro. Veja também as [casas à venda em Itupeva](/lotus-busca?tipo=Casa&cidade=Itupeva) e [por que morar na cidade](/lotus-blog/vantagens-de-morar-em-itupeva).',
+      'Em Jundiaí, o [Engordadouro](/lotus-bairro/engordadouro) e o [Eloy Chaves](/lotus-bairro/eloy-chaves) são os mais próximos dos parques nesta lista.',
+      { titulo: 'Lançamentos em Itupeva', lancamentosNosBairros: { cidade: 'Itupeva', bairros: ['Jardim Primavera', 'Guacuri', 'São Venâncio', 'Residencial São Venâncio', 'Nova Monte Serrat', 'Centro'] } },
+      { titulo: 'Perguntas frequentes' },
+      { titulo: 'Em que cidade fica o Hopi Hari?', nivel: 3 },
+      'Em Vinhedo, no km 72 da Rodovia dos Bandeirantes, na divisa com Itupeva.',
+      { titulo: 'O Wet’n Wild fica em Itupeva?', nivel: 3 },
+      'Sim, em Itupeva, ao lado do Hopi Hari.',
+      { titulo: 'Qual é a distância de Jundiaí até o Hopi Hari?', nivel: 3 },
+      'Cerca de 20 km por estrada, a partir do Centro de Jundiaí. O Wet’n Wild fica a 18 km.',
+      { titulo: 'Continue o tour' },
+      'Volte ao começo do [Tour Jundiaí](/tour-jundiai) ou veja o passeio de domingo na [Rota da Uva](/lotus-blog/rota-da-uva-jundiai). Se a região já entrou nos seus planos, [conte para a Lia no WhatsApp](https://wa.me/5511926143393?text=Ol%C3%A1!%20Li%20sobre%20os%20parques%20e%20quero%20conhecer%20im%C3%B3veis%20em%20Jundia%C3%AD%20e%20Itupeva.) como é a rotina da sua família.',
+      'A Lotus Brokers não tem relação com os parques citados.',
+    ],
+  },
+  /* ------------------------------------------------------------------
    * Enviado pela Lotus em 23/12/2026, com a foto da capa, meta description,
    * palavras-chave e slug. Foi o destaque da capa do blog de 23/12 a 31/12/2026.
    *
@@ -3577,7 +3749,7 @@ export const POSTS: Post[] = [
       'O Caxambu está localizado na região norte de Jundiaí e possui fácil acesso ao centro da cidade e às principais rodovias que ligam o município a São Paulo, Campinas e outras cidades do interior.',
       'Apesar da proximidade com áreas urbanas, o bairro mantém características residenciais e rurais, oferecendo um ambiente tranquilo e agradável para quem busca desacelerar a rotina. Essa combinação entre mobilidade e qualidade de vida é um dos principais atrativos da região.',
       { titulo: 'Um bairro marcado pela tradição' },
-      'O Caxambu faz parte da história de Jundiaí. A região preserva a influência da imigração italiana por meio da gastronomia, das festas típicas, das propriedades rurais e da produção de frutas, especialmente uvas.',
+      'O Caxambu faz parte da história de Jundiaí. A região preserva a influência da imigração italiana por meio da gastronomia, das festas típicas, das propriedades rurais e da produção de frutas, especialmente uvas. É por ali que passa a [Rota da Uva](/lotus-blog/rota-da-uva-jundiai), o passeio de domingo de quem mora na cidade.',
       'Esse patrimônio cultural torna o bairro um dos destinos mais conhecidos da cidade, atraindo visitantes durante todo o ano e contribuindo para sua valorização. Além do aspecto histórico, o Caxambu oferece uma atmosfera acolhedora que conquista moradores de diferentes perfis.',
       { titulo: 'Contato com a natureza' },
       'Quem escolhe morar no Caxambu geralmente busca uma rotina mais tranquila e próxima da natureza. O bairro conta com:',
@@ -3897,7 +4069,7 @@ export const POSTS: Post[] = [
       'Se você está pesquisando os melhores bairros para morar em Jundiaí, seja para viver com a família, investir ou comprar seu primeiro imóvel, conhecer as características de cada região é fundamental para tomar uma decisão segura.',
       'Neste guia, a Lotus Brokers apresenta os bairros mais valorizados da cidade, seus diferenciais e as oportunidades que fazem de Jundiaí um dos mercados imobiliários mais promissores do estado.',
       { titulo: 'Por que morar em Jundiaí?' },
-      'Antes de escolher o bairro ideal, vale entender por que tantas pessoas estão migrando para a cidade. Jundiaí reúne fatores que atraem moradores e investidores:',
+      'Antes de escolher o bairro ideal, vale entender por que tantas pessoas estão migrando para a cidade. Se você vem de São Paulo, comece pelo [Tour Jundiaí](/tour-jundiai), a cidade em seis paradas. Jundiaí reúne fatores que atraem moradores e investidores:',
       {
         itens: [
           'Fácil acesso às Rodovias Anhanguera e Bandeirantes',
@@ -3965,7 +4137,7 @@ export const POSTS: Post[] = [
     tldr: 'A Serra do Japi é uma das maiores reservas de mata atlântica do interior paulista. Morar perto dela significa clima mais ameno, trilhas e lazer de fim de semana e bairros vizinhos historicamente mais valorizados.',
     body: [
       'Quem mora em Jundiaí fala da Serra do Japi com a naturalidade de quem fala de um vizinho querido. Mas o impacto dela no dia a dia vai muito além da vista bonita.',
-      'Primeiro, o clima: as áreas próximas da serra são visivelmente mais frescas no verão. Segundo, o lazer: trilhas, cachoeiras e estradas de terra para pedalar a minutos de casa.',
+      'Primeiro, o clima: as áreas próximas da serra são visivelmente mais frescas no verão. Segundo, o lazer: trilhas, cachoeiras e estradas de terra para pedalar a minutos de casa. Dentro da reserva, a visita é monitorada: veja [como agendar e quais são as trilhas](/lotus-blog/serra-do-japi-como-visitar).',
       'E há o efeito no mercado: bairros na região da serra, como Eloy Chaves e Malota, e os condomínios de Itupeva, mantêm procura constante justamente por essa combinação de natureza com cidade.',
       'Para quem vem de fora, é o argumento que resume a mudança: qualidade de vida que não depende de viajar no fim de semana.',
       { titulo: 'Lançamentos na região da serra', lancamentosNosBairros: { cidade: 'Jundiaí', bairros: ['Malota', 'Eloy Chaves'] } },
