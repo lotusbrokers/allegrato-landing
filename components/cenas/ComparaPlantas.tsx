@@ -9,6 +9,7 @@
  */
 
 import { useState, type CSSProperties, type Ref } from 'react';
+import { fotoDaLanding } from '@/lib/imagem-otimizada';
 import s from './ComparaPlantas.module.css';
 
 export type DesenhoDaPlanta = { src: string; largura: number; altura: number; alt: string };
@@ -49,10 +50,10 @@ export default function ComparaPlantas({
       style={{ '--compara-corte': corte } as CSSProperties}
     >
       <div className={s.desenhos}>
-        <img src={a.src} width={a.largura} height={a.altura} alt={a.alt} loading="lazy" />
+        <img {...fotoDaLanding(a.src)} width={a.largura} height={a.altura} alt={a.alt} loading="lazy" />
         <div className={s.porCima}>
           <img
-            src={b.src}
+            {...fotoDaLanding(b.src)}
             width={b.largura}
             height={b.altura}
             alt={b.alt}

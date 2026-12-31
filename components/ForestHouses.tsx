@@ -11,6 +11,7 @@
 
 import React, { useEffect, useRef, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding, fotoDoTopo } from '@/lib/imagem-otimizada';
 
 export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -389,7 +390,7 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
         {/* ====================== HERO ====================== */}
         <section className="hero" data-screen-label="Hero" id="hero">
           <div className="hero__media" data-parallax="0.18">
-            <img src="/forest-houses/midia/79b77253ef627749.webp" alt="Fachada das casas do Forest Houses ao entardecer, arquitetura moderna em branco e madeira" fetchPriority="high" />
+            <img {...fotoDoTopo('/forest-houses/midia/79b77253ef627749.webp')} fetchPriority="high" alt="Fachada das casas do Forest Houses ao entardecer, arquitetura moderna em branco e madeira" />
           </div>
           <div className="container hero__inner">
             <p className="eyebrow hero__eyebrow" data-reveal="" style={{ '--d': '80ms' } as React.CSSProperties}>Casas em condomínio · Louveira / SP</p>
@@ -436,7 +437,7 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
             </div>
             <div className="intro__media">
               <div className="frame" data-reveal="">
-                <img src="/forest-houses/a003.jpg" alt="Vista das casas do Forest Houses na rua interna do condomínio ao entardecer" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/a003.jpg', 140)} alt="Vista das casas do Forest Houses na rua interna do condomínio ao entardecer" loading="lazy" />
               </div>
               <div className="intro__badge" data-reveal="" style={{ '--d': '300ms' } as React.CSSProperties}>
                 <div className="n">3</div>
@@ -500,7 +501,7 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
                 <p className="lead" style={{ marginTop: '20px' }}>A fiação subterrânea e os pontos de carga elétrica são planejados desde o projeto, preservando a vista, a segurança e a estética do condomínio.</p>
               </div>
               <div className="frame" data-reveal="" style={{ '--d': '120ms' } as React.CSSProperties}>
-                <img src="/forest-houses/a013.jpg" alt="Ilustração técnica da fiação subterrânea e ponto de carga elétrica do Forest Houses" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/a013.jpg', 87)} alt="Ilustração técnica da fiação subterrânea e ponto de carga elétrica do Forest Houses" loading="lazy" />
               </div>
             </div>
           </div>
@@ -519,32 +520,32 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
 
             <div className="mosaic">
               <button className="tile r2" data-span="8" data-reveal="" data-img="/forest-houses/a000.jpg" data-cap="Fachada frontal" aria-label="Ampliar fachada frontal">
-                <img src="/forest-houses/a000.jpg" alt="Fachada frontal das casas Forest Houses com garagem ao entardecer" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/a000.jpg', 80)} alt="Fachada frontal das casas Forest Houses com garagem ao entardecer" loading="lazy" />
                 <span className="zoom">{zoomIco}</span>
                 <span className="tile__cap"><span className="k">Tipo 1 · 147m²</span><span className="t">Fachada frontal</span></span>
               </button>
               <button className="tile" data-span="4" data-reveal="" style={{ '--d': '90ms' } as React.CSSProperties} data-img="/forest-houses/midia/79b77253ef627749.webp" data-cap="Fachada de fundo" aria-label="Ampliar fachada de fundo">
-                <img src="/forest-houses/midia/79b77253ef627749.webp" alt="Fachada de fundo com sacadas amplas" loading="lazy" />
+                <img {...fotoDoTopo('/forest-houses/midia/79b77253ef627749.webp')} alt="Fachada de fundo com sacadas amplas" loading="lazy" />
                 <span className="zoom">{zoomIco}</span>
                 <span className="tile__cap"><span className="k">Sacadas</span><span className="t">Fachada de fundo</span></span>
               </button>
               <button className="tile" data-span="4" data-reveal="" style={{ '--d': '160ms' } as React.CSSProperties} data-img="/forest-houses/midia/6555e8a4019ff592.webp" data-cap="Perspectiva do condomínio" aria-label="Ampliar perspectiva aérea">
-                <img src="/forest-houses/midia/6555e8a4019ff592.webp" alt="Perspectiva aérea do condomínio Forest Houses entre áreas verdes" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/midia/6555e8a4019ff592.webp', 80)} alt="Perspectiva aérea do condomínio Forest Houses entre áreas verdes" loading="lazy" />
                 <span className="zoom">{zoomIco}</span>
                 <span className="tile__cap"><span className="k">Vista aérea</span><span className="t">Implantação no verde</span></span>
               </button>
               <button className="tile" data-span="4" data-reveal="" data-img="/forest-houses/midia/f91af5e826fbf706.webp" data-cap="Ponto de carga elétrica na garagem" aria-label="Ampliar ponto de carga elétrica">
-                <img src="/forest-houses/midia/f91af5e826fbf706.webp" alt="Morador carregando carro elétrico no ponto de recarga da garagem do Forest Houses" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/midia/f91af5e826fbf706.webp', 82)} alt="Morador carregando carro elétrico no ponto de recarga da garagem do Forest Houses" loading="lazy" />
                 <span className="zoom">{zoomIco}</span>
                 <span className="tile__cap"><span className="k">Garagem</span><span className="t">Ponto de carga elétrica</span></span>
               </button>
               <button className="tile" data-span="4" data-reveal="" style={{ '--d': '90ms' } as React.CSSProperties} data-img="/forest-houses/a012.jpg" data-cap="Condomínio ao entardecer" aria-label="Ampliar vista aérea ao entardecer">
-                <img src="/forest-houses/a012.jpg" alt="Vista aérea do condomínio Forest Houses ao entardecer" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/a012.jpg', 75)} alt="Vista aérea do condomínio Forest Houses ao entardecer" loading="lazy" />
                 <span className="zoom">{zoomIco}</span>
                 <span className="tile__cap"><span className="k">Implantação</span><span className="t">Vista geral</span></span>
               </button>
               <button className="tile" data-span="4" data-reveal="" style={{ '--d': '160ms' } as React.CSSProperties} data-img="/forest-houses/midia/12be2d6616b60e51.webp" data-cap="Portaria" aria-label="Ampliar portaria">
-                <img src="/forest-houses/midia/12be2d6616b60e51.webp" alt="Portaria do condomínio Forest Houses ao entardecer" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/midia/12be2d6616b60e51.webp', 94)} alt="Portaria do condomínio Forest Houses ao entardecer" loading="lazy" />
                 <span className="zoom">{zoomIco}</span>
                 <span className="tile__cap"><span className="k">Acesso · Segurança</span><span className="t">Portaria</span></span>
               </button>
@@ -563,7 +564,7 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
                 <div style={{ marginTop: '30px' }}><a href="#plantas" className="textlink">Conhecer as plantas <span className="ar">→</span></a></div>
               </div>
               <div className="frame" data-reveal="" style={{ '--d': '120ms' } as React.CSSProperties}>
-                <img src="/forest-houses/midia/f58798e2561e20e6.webp" alt="Sala de estar e jantar integradas do Forest Houses, com sofá branco e iluminação linear" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/midia/f58798e2561e20e6.webp', 80)} alt="Sala de estar e jantar integradas do Forest Houses, com sofá branco e iluminação linear" loading="lazy" />
               </div>
             </div>
 
@@ -597,14 +598,14 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
               <div className="plans__viewer">
                 <div className="plans__panel active" data-panel="terreo">
                   <button className="plan-fig" data-img="/forest-houses/midia/a12b51ef72b3873c.webp" data-cap="Planta piso térreo, Tipo 1" aria-label="Ampliar planta do piso térreo">
-                    <img src="/forest-houses/midia/a12b51ef72b3873c.webp" width={1500} height={522} alt="Planta do piso térreo da casa Tipo 1 do Forest Houses" loading="lazy" />
+                    <img {...fotoDaLanding('/forest-houses/midia/a12b51ef72b3873c.webp', 69)} width={1500} height={522} alt="Planta do piso térreo da casa Tipo 1 do Forest Houses" loading="lazy" />
                     <span className="plan-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M11 8v6M8 11h6" /><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg> Ampliar</span>
                   </button>
                   <div className="cap"><span>Planta piso térreo, Tipo 1</span><span>Clique para ampliar</span></div>
                 </div>
                 <div className="plans__panel" data-panel="superior">
                   <button className="plan-fig" data-img="/forest-houses/midia/32b66186b79f8a23.webp" data-cap="Planta piso superior, 3 suítes" aria-label="Ampliar planta do piso superior">
-                    <img src="/forest-houses/midia/32b66186b79f8a23.webp" width={1500} height={612} alt="Planta do piso superior com 3 suítes" loading="lazy" />
+                    <img {...fotoDaLanding('/forest-houses/midia/32b66186b79f8a23.webp')} width={1500} height={612} alt="Planta do piso superior com 3 suítes" loading="lazy" />
                     <span className="plan-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M11 8v6M8 11h6" /><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg> Ampliar</span>
                   </button>
                   <div className="cap"><span>Planta piso superior, 3 suítes</span><span>Clique para ampliar</span></div>
@@ -644,13 +645,13 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
 
             <div className="lazer__media">
               <div className="frame wide" data-reveal="">
-                <img src="/forest-houses/midia/01a3a8f71eff9d0a.webp" alt="Piscinas e área de lazer do Forest Houses ao entardecer" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/midia/01a3a8f71eff9d0a.webp', 85)} alt="Piscinas e área de lazer do Forest Houses ao entardecer" loading="lazy" />
               </div>
               <div className="frame" data-reveal="" style={{ '--d': '120ms' } as React.CSSProperties}>
-                <img src="/forest-houses/midia/42840741fd922040.webp" alt="Brinquedoteca colorida do condomínio" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/midia/42840741fd922040.webp', 85)} alt="Brinquedoteca colorida do condomínio" loading="lazy" />
               </div>
               <div className="frame" data-reveal="" style={{ '--d': '220ms' } as React.CSSProperties}>
-                <img src="/forest-houses/midia/12be2d6616b60e51.webp" alt="Acesso e portaria do condomínio" loading="lazy" />
+                <img {...fotoDaLanding('/forest-houses/midia/12be2d6616b60e51.webp', 94)} alt="Acesso e portaria do condomínio" loading="lazy" />
               </div>
             </div>
 

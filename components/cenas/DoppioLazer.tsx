@@ -59,8 +59,8 @@ export default function DoppioLazer() {
               onClick={() => abrir(i)}
             >
               <img
-                {...imagemOtimizada(src, [640, 1080])}
-                sizes={grande || larga ? '(max-width: 980px) 100vw, 600px' : '(max-width: 980px) 50vw, 300px'}
+                {...imagemOtimizada(src, [640, 828, 1080])}
+                sizes={grande || larga ? '(max-width: 980px) 87vw, 600px' : '(max-width: 980px) 50vw, 300px'}
                 alt={alt}
                 loading="lazy"
               />

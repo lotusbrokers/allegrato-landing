@@ -22,6 +22,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding, fotoDoTopo } from '@/lib/imagem-otimizada';
 
 const WA_NUMBER = '5511926143393';
 function waLink(msg: string) {
@@ -384,7 +385,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
       <section className="hero" id="inicio">
         <div className="hero-media" data-parallax="0.12">
           <img
-            src="/vistta-castanho/midia/9fbc349b84f3229a.webp"
+            {...fotoDoTopo('/vistta-castanho/midia/9fbc349b84f3229a.webp')} fetchPriority="high"
             alt="Lago ao pôr do sol no loteamento Vistta Castanho em Jundiaí"
           />
         </div>
@@ -739,7 +740,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
           <div className="video-frame reveal d1">
             <div className="video-poster">
               <img loading="lazy"
-                src="/vistta-castanho/a006.jpg"
+                {...fotoDaLanding('/vistta-castanho/a006.jpg', 80)}
                 alt="Casal à beira do lago no Vistta Castanho ao pôr do sol"
               />
               <span className="play-btn">
@@ -770,7 +771,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
               data-cap="Piscina com terraço &amp; fitness externo"
             >
               <img loading="lazy"
-                src="/vistta-castanho/a005.jpg"
+                {...fotoDaLanding('/vistta-castanho/a005.jpg')}
                 alt="Piscina com terraço no clube do Vistta Castanho"
               />
               <span className="plus">+</span>
@@ -787,7 +788,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
               data-cap="Salão de festas decorado e equipado"
             >
               <img loading="lazy"
-                src="/vistta-castanho/a000.jpg"
+                {...fotoDaLanding('/vistta-castanho/a000.jpg', 75)}
                 alt="Salão de festas decorado e equipado do clube"
               />
               <span className="plus">+</span>
@@ -801,7 +802,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
               data-full="assets/img/brinquedoteca.jpg"
               data-cap="Brinquedoteca iluminada e lúdica"
             >
-              <img loading="lazy" src="/vistta-castanho/a001.jpg" alt="Brinquedoteca iluminada e lúdica" />
+              <img loading="lazy" {...fotoDaLanding('/vistta-castanho/a001.jpg', 75)} alt="Brinquedoteca iluminada e lúdica" />
               <span className="plus">+</span>
               <div className="cap">
                 <div className="t">Brinquedoteca</div>
@@ -814,7 +815,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
               data-cap="Deck e paisagismo multiespécies à beira d'água"
             >
               <img loading="lazy"
-                src="/vistta-castanho/midia/12295588692cf13a.webp"
+                {...fotoDaLanding('/vistta-castanho/midia/12295588692cf13a.webp', 52)}
                 alt="Deck de madeira e paisagismo florido à beira da água"
               />
               <span className="plus">+</span>
@@ -829,7 +830,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
               data-cap="Espaço pet: playground para cachorros e pracinha"
             >
               <img loading="lazy"
-                src="/vistta-castanho/a002.jpg"
+                {...fotoDaLanding('/vistta-castanho/a002.jpg', 95)}
                 alt="Espaço pet com cachorro brincando na grama"
               />
               <span className="plus">+</span>
@@ -846,7 +847,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
               data-cap="Portaria inteligente com controle de acesso"
             >
               <img loading="lazy"
-                src="/vistta-castanho/midia/d74ce58cfa611336.webp"
+                {...fotoDaLanding('/vistta-castanho/midia/d74ce58cfa611336.webp', 68)}
                 alt="Portaria inteligente do loteamento Vistta Castanho"
               />
               <span className="plus">+</span>

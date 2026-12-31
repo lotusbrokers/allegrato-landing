@@ -20,6 +20,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding } from '@/lib/imagem-otimizada';
 
 export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   useEffect(() => {
@@ -864,7 +865,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
               </div>
               <div className="man-figure" data-reveal="" style={{ '--rd': '.1s' } as React.CSSProperties}>
                 <img
-                  src="/authoria/a002.jpg"
+                  {...fotoDaLanding('/authoria/a002.jpg', 80)}
                   alt="Perspectiva ilustrada da fachada do Authoria by Tebas"
                   loading="lazy"
                 />
@@ -975,7 +976,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 data-c="Planta humanizada"
               >
                 <img
-                  src="/authoria/midia/bf4ca2a20fe6b72e.webp"
+                  {...fotoDaLanding('/authoria/midia/bf4ca2a20fe6b72e.webp', 69)}
                   width={950}
                   height={665}
                   alt="Planta do apartamento de 137,39 m² com 3 suítes"
@@ -1027,7 +1028,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 data-c="Planta humanizada"
               >
                 <img
-                  src="/authoria/midia/b5ca1886f3efaf38.webp"
+                  {...fotoDaLanding('/authoria/midia/b5ca1886f3efaf38.webp')}
                   width={1020}
                   height={760}
                   alt="Planta do apartamento de 211,91 m² com 4 suítes"
@@ -1061,7 +1062,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
               <div className="car-track" id="carTrack">
                 <figure className="car-slide" data-n="Living integrado · 4 suítes" data-c="Decorado">
                   <img
-                    src="/authoria/a001.jpg"
+                    {...fotoDaLanding('/authoria/a001.jpg', 88)}
                     alt="Perspectiva ilustrada, Living integrado · 4 suítes"
                     loading="lazy"
                   />
@@ -1077,7 +1078,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figure>
                 <figure className="car-slide" data-n="Living &amp; jantar · 3 suítes" data-c="Decorado">
                   <img
-                    src="/authoria/a011.jpg"
+                    {...fotoDaLanding('/authoria/a011.jpg', 88)}
                     alt="Perspectiva ilustrada, Living &amp; jantar · 3 suítes"
                     loading="lazy"
                   />
@@ -1093,7 +1094,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figure>
                 <figure className="car-slide" data-n="Varanda gourmet" data-c="Ambiente">
                   <img
-                    src="/authoria/a000.jpg"
+                    {...fotoDaLanding('/authoria/a000.jpg', 125)}
                     alt="Perspectiva ilustrada, Varanda gourmet"
                     loading="lazy"
                   />
@@ -1109,7 +1110,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figure>
                 <figure className="car-slide" data-n="Hall de entrada" data-c="Ambiente">
                   <img
-                    src="/authoria/a024.jpg"
+                    {...fotoDaLanding('/authoria/a024.jpg', 80)}
                     alt="Perspectiva ilustrada, Hall de entrada"
                     loading="lazy"
                   />
@@ -1125,7 +1126,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figure>
                 <figure className="car-slide" data-n="Lounge social" data-c="Ambiente">
                   <img
-                    src="/authoria/a014.jpg"
+                    {...fotoDaLanding('/authoria/a014.jpg', 80)}
                     alt="Perspectiva ilustrada, Lounge social"
                     loading="lazy"
                   />
@@ -1141,7 +1142,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figure>
                 <figure className="car-slide" data-n="Vaga box privativa" data-c="Detalhe">
                   <img
-                    src="/authoria/a027.jpg"
+                    {...fotoDaLanding('/authoria/a027.jpg', 80)}
                     alt="Perspectiva ilustrada, Vaga box privativa"
                     loading="lazy"
                   />
@@ -1198,7 +1199,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
 
             <div className="lazer-grid" id="lazerGrid">
               <figure className="tile s-6 r-2" data-cat="agua" data-n="Piscinas adulto &amp; infantil" data-c="Águas">
-                <img src="/authoria/a005.jpg" alt="Perspectiva ilustrada, Piscinas adulto &amp; infantil" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a005.jpg', 64)} alt="Perspectiva ilustrada, Piscinas adulto &amp; infantil" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1210,7 +1211,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-3 r-2" data-cat="agua" data-n="Piscina coberta" data-c="Águas">
-                <img src="/authoria/a020.jpg" alt="Perspectiva ilustrada, Piscina coberta" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a020.jpg', 66)} alt="Perspectiva ilustrada, Piscina coberta" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1222,7 +1223,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-3" data-cat="social" data-n="Gourmet" data-c="Social">
-                <img src="/authoria/a000.jpg" alt="Perspectiva ilustrada, Gourmet" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a000.jpg', 125)} alt="Perspectiva ilustrada, Gourmet" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1234,7 +1235,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-3" data-cat="esporte" data-n="Beach tennis" data-c="Esporte">
-                <img src="/authoria/a021.jpg" alt="Perspectiva ilustrada, Beach tennis" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a021.jpg', 62)} alt="Perspectiva ilustrada, Beach tennis" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1246,7 +1247,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="esporte" data-n="Fitness" data-c="Esporte">
-                <img src="/authoria/a015.jpg" alt="Perspectiva ilustrada, Fitness" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a015.jpg', 80)} alt="Perspectiva ilustrada, Fitness" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1258,7 +1259,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="bem" data-n="Yoga &amp; pilates" data-c="Bem-estar">
-                <img src="/authoria/a017.jpg" alt="Perspectiva ilustrada, Yoga &amp; pilates" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a017.jpg', 70)} alt="Perspectiva ilustrada, Yoga &amp; pilates" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1270,7 +1271,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="agua" data-n="SPA &amp; relaxamento" data-c="Águas">
-                <img src="/authoria/a018.jpg" alt="Perspectiva ilustrada, SPA &amp; relaxamento" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a018.jpg', 64)} alt="Perspectiva ilustrada, SPA &amp; relaxamento" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1282,7 +1283,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-3" data-cat="bem" data-n="Sauna" data-c="Bem-estar">
-                <img src="/authoria/a010.jpg" alt="Perspectiva ilustrada, Sauna" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a010.jpg', 62)} alt="Perspectiva ilustrada, Sauna" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1294,7 +1295,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-3" data-cat="bem" data-n="Beauty" data-c="Bem-estar">
-                <img src="/authoria/a022.jpg" alt="Perspectiva ilustrada, Beauty" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a022.jpg', 62)} alt="Perspectiva ilustrada, Beauty" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1306,7 +1307,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-6 r-2" data-cat="social" data-n="Salão de festas" data-c="Social">
-                <img src="/authoria/a012.jpg" alt="Perspectiva ilustrada, Salão de festas" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a012.jpg', 50)} alt="Perspectiva ilustrada, Salão de festas" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1318,7 +1319,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-3" data-cat="bem" data-n="Espaço massagem" data-c="Bem-estar">
-                <img src="/authoria/a008.jpg" alt="Perspectiva ilustrada, Espaço massagem" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a008.jpg', 62)} alt="Perspectiva ilustrada, Espaço massagem" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1330,7 +1331,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-3" data-cat="social" data-n="Praça zen" data-c="Social">
-                <img src="/authoria/a026.jpg" alt="Perspectiva ilustrada, Praça zen" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a026.jpg', 56)} alt="Perspectiva ilustrada, Praça zen" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1342,7 +1343,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="kids" data-n="Brinquedoteca" data-c="Família">
-                <img src="/authoria/a016.jpg" alt="Perspectiva ilustrada, Brinquedoteca" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a016.jpg', 62)} alt="Perspectiva ilustrada, Brinquedoteca" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1354,7 +1355,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="kids" data-n="Playground" data-c="Família">
-                <img src="/authoria/a019.jpg" alt="Perspectiva ilustrada, Playground" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a019.jpg', 62)} alt="Perspectiva ilustrada, Playground" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1366,7 +1367,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="kids" data-n="Lazer juvenil" data-c="Família">
-                <img src="/authoria/a006.jpg" alt="Perspectiva ilustrada, Lazer juvenil" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a006.jpg', 81)} alt="Perspectiva ilustrada, Lazer juvenil" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1378,7 +1379,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="trab" data-n="Coworking" data-c="Trabalho">
-                <img src="/authoria/a004.jpg" alt="Perspectiva ilustrada, Coworking" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a004.jpg', 62)} alt="Perspectiva ilustrada, Coworking" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1390,7 +1391,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="social" data-n="Praça central" data-c="Social">
-                <img src="/authoria/a013.jpg" alt="Perspectiva ilustrada, Praça central" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a013.jpg', 62)} alt="Perspectiva ilustrada, Praça central" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1402,7 +1403,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
                 </figcaption>
               </figure>
               <figure className="tile s-4" data-cat="trab" data-n="Mini market" data-c="Trabalho">
-                <img src="/authoria/a007.jpg" alt="Perspectiva ilustrada, Mini market" loading="lazy" />
+                <img {...fotoDaLanding('/authoria/a007.jpg', 50)} alt="Perspectiva ilustrada, Mini market" loading="lazy" />
                 <span className="plus">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" strokeWidth="1.3">
                     <path d="M6.5 1v11M1 6.5h11"></path>
@@ -1460,7 +1461,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
               </div>
               <div className="loc-figure" data-reveal="" style={{ '--rd': '.1s' } as React.CSSProperties}>
                 <img
-                  src="/authoria/a009.jpg"
+                  {...fotoDaLanding('/authoria/a009.jpg', 109)}
                   alt="Foto aérea da região de Jundiaí onde está o Authoria by Tebas"
                   loading="lazy"
                 />
@@ -1722,7 +1723,7 @@ export default function Authoria({ outrosLancamentos }: { outrosLancamentos?: Re
         <div className="wrap">
           <div className="ft-top">
             <div className="ft-logo">
-              <img loading="lazy" src="/authoria/a003.png" alt="Authoria by Tebas" className="ft-logo-img" />
+              <img loading="lazy" {...fotoDaLanding('/authoria/a003.png', 63)} alt="Authoria by Tebas" className="ft-logo-img" />
               <p>
                 Um encontro raro entre exclusividade, natureza e arquitetura. Realização e construção
                 Tebas. Vendas e atendimento exclusivos{' '}

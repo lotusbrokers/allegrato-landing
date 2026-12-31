@@ -9,6 +9,7 @@
  */
 
 import { useRef, useState } from 'react';
+import { fotoDaLanding } from '@/lib/imagem-otimizada';
 import ComparaPlantas from './ComparaPlantas';
 import Pedido, { type Empreendimento } from './Pedido';
 import s from './DoppioPlantas.module.css';
@@ -263,7 +264,7 @@ function FolhaDaPlanta({ src, alt, titulo }: { src: string; alt: string; titulo:
         <p>{titulo}: planta disponível sob consulta.</p>
       ) : (
         <>
-          <img ref={imagem} src={src} alt={alt} loading="lazy" width={2000} height={1250} onError={() => setFaltou(true)} />
+          <img ref={imagem} {...fotoDaLanding(src)} alt={alt} loading="lazy" width={2000} height={1250} onError={() => setFaltou(true)} />
           <figcaption>{titulo}</figcaption>
           <button type="button" onClick={() => imagem.current?.click()}>
             Ampliar

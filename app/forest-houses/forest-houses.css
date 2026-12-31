@@ -761,6 +761,10 @@ h1, h2, h3, h4 {
   background: url("/forest-houses/a023.jpg") center/cover no-repeat;
   filter: saturate(.7);
 }
+/* A 16% de opacidade, a menor versão basta no celular. */
+@media (max-width: 760px) {
+  .cta::before { background-image: url("/_next/image?url=%2Fforest-houses%2Fa023.jpg&w=640&q=72"); }
+}
 .cta__inner { position:relative; z-index:2; display:grid; grid-template-columns: 1fr 1fr; gap: clamp(40px,6vw,96px); align-items:center; }
 .cta h2 { font-weight:300; }
 .cta .lead { color: rgba(255,255,255,.78); margin-top: 22px; }

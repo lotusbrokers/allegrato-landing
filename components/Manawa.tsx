@@ -17,6 +17,7 @@
 
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import { digitosComDdd, sendLead } from '@/lib/lead';
+import { fotoDoTopo } from '@/lib/imagem-otimizada';
 
 /* ------------------------------------------------------------------ */
 /* Constantes (valores exatos do a006.js)                             */
@@ -365,7 +366,7 @@ export default function Manawa({ outrosLancamentos }: { outrosLancamentos?: Reac
       {/* ============ HERO ============ */}
       <section className="hero" id="topo">
         <div className="hero-bg">
-          <img src="/manawa/midia/60c382a7fd0e145e.webp" alt="Fachada do Manawa Residencial em Jundiaí, duas torres residenciais" />
+          <img {...fotoDoTopo('/manawa/midia/60c382a7fd0e145e.webp')} fetchPriority="high" alt="Fachada do Manawa Residencial em Jundiaí, duas torres residenciais" />
         </div>
         <div className="wrap hero-inner">
           <div className="hero-card">

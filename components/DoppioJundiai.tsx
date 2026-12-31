@@ -262,7 +262,7 @@ export default function DoppioJundiai({ outrosLancamentos }: { outrosLancamentos
               </div>
               <div style={parseStyle('background:#fff;border:1px solid rgba(40,26,14,.08);border-radius:10px;overflow:hidden;display:flex;flex-direction:column')} data-surge="" className="dif-card">
                 <div style={parseStyle('position:relative;height:196px;overflow:hidden')}>
-                  <img style={parseStyle('width:100%;height:100%;object-fit:cover')} {...imagemOtimizada('/doppio-jundiai/a011.jpg', [640, 1080])} sizes="(max-width: 980px) 100vw, 400px" alt="Club House com piscina do Doppio Jundiaí, perspectiva preliminar" loading="lazy" />
+                  <img style={parseStyle('width:100%;height:100%;object-fit:cover')} {...imagemOtimizada('/doppio-jundiai/a011.jpg', [640, 828, 1080])} sizes="(max-width: 980px) 87vw, 400px" alt="Club House com piscina do Doppio Jundiaí, perspectiva preliminar" loading="lazy" />
                   <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(to top,rgba(18,10,5,.9),rgba(18,10,5,.05) 62%)')}>
                   </div>
                   <div style={parseStyle("position:absolute;top:16px;left:16px;width:42px;height:42px;border-radius:50%;background:rgba(243,236,224,.94);display:grid;place-items:center;font-family:'Jost',sans-serif;color:var(--bronze);font-size:14px;letter-spacing:.05em")}>
@@ -313,7 +313,7 @@ export default function DoppioJundiai({ outrosLancamentos }: { outrosLancamentos
               </div>
               <div style={parseStyle('background:#fff;border:1px solid rgba(40,26,14,.08);border-radius:10px;overflow:hidden;display:flex;flex-direction:column')} data-surge="" className="dif-card">
                 <div style={parseStyle('position:relative;height:196px;overflow:hidden')}>
-                  <img style={parseStyle('width:100%;height:100%;object-fit:cover')} {...imagemOtimizada('/doppio-jundiai/midia/6748d6a3499b65cd.webp', [640, 1080])} sizes="(max-width: 980px) 100vw, 380px" alt="Living com pé-direito duplo de 5,60 m, perspectiva preliminar" loading="lazy" />
+                  <img style={parseStyle('width:100%;height:100%;object-fit:cover')} {...imagemOtimizada('/doppio-jundiai/midia/6748d6a3499b65cd.webp', [640, 828, 1080])} sizes="(max-width: 980px) 87vw, 380px" alt="Living com pé-direito duplo de 5,60 m, perspectiva preliminar" loading="lazy" />
                   <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(to top,rgba(18,10,5,.9),rgba(18,10,5,.05) 62%)')}>
                   </div>
                   <div style={parseStyle("position:absolute;top:16px;left:16px;width:42px;height:42px;border-radius:50%;background:rgba(243,236,224,.94);display:grid;place-items:center;font-family:'Jost',sans-serif;color:var(--bronze);font-size:14px;letter-spacing:.05em")}>

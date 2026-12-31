@@ -26,6 +26,7 @@ import Link from 'next/link';
 import { sendLead } from '@/lib/lead';
 import { SITE } from '@/lib/site';
 import CtaSimulacao from './CtaSimulacao';
+import { fotoDaLanding, fotoDoTopo, logoLotus } from '@/lib/imagem-otimizada';
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -385,7 +386,7 @@ export default function BrisasDoJapi({
 
       {/* ============ HERO ============ */}
       <section id="inicio" style={parseStyle('position:relative;min-height:680px;height:90vh;max-height:900px;display:flex;align-items:center;overflow:hidden;')}>
-        <img id="bdj-hero-bg" src="https://vvcconstrutora.com.br/images/brisas-banner/FACHADA01.jpg" alt="Fachada do Condomínio Brisas do Japi em Jundiaí" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform;')} />
+        <img id="bdj-hero-bg" {...fotoDoTopo('https://vvcconstrutora.com.br/images/brisas-banner/FACHADA01.jpg')} fetchPriority="high" alt="Fachada do Condomínio Brisas do Japi em Jundiaí" style={parseStyle('position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform;')} />
         <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,24,30,.92) 0%,rgba(11,38,28,.7) 42%,rgba(12,40,30,.28) 100%);')}></div>
         <div style={parseStyle('position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:150px clamp(20px,5vw,64px) 90px;')}>
           <div data-reveal="" style={parseStyle('display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(200,164,92,.5);border-radius:100px;padding:8px 16px;margin-bottom:26px;')}>
@@ -430,7 +431,7 @@ export default function BrisasDoJapi({
         </div>
         <div data-reveal="" data-reveal-delay="120" style={parseStyle('position:relative;')}>
           <div style={parseStyle('border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(16,52,62,.22);aspect-ratio:4/5;')}>
-            <img loading="lazy" src="https://vvcconstrutora.com.br/images/brisas-banner/fotoinsercao.jpg" alt="Vista aérea do Condomínio Brisas do Japi no Bairro Medeiros, Jundiaí" style={parseStyle('width:100%;height:100%;object-fit:cover;display:block;')} />
+            <img loading="lazy" {...fotoDaLanding('https://vvcconstrutora.com.br/images/brisas-banner/fotoinsercao.jpg', 165)} alt="Vista aérea do Condomínio Brisas do Japi no Bairro Medeiros, Jundiaí" style={parseStyle('width:100%;height:100%;object-fit:cover;display:block;')} />
           </div>
           <div style={parseStyle('position:absolute;bottom:-22px;left:-22px;background:#c8a45c;color:#152730;padding:18px 24px;border-radius:14px;box-shadow:0 16px 36px rgba(200,164,92,.4);max-width:200px;')}>
             <div style={parseStyle("font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:700;line-height:1.1;")}>Vista da Serra do Japi</div>
@@ -450,7 +451,7 @@ export default function BrisasDoJapi({
             {tipologias.map((t, i) => (
               <Hoverable key={i} data-reveal="" data-reveal-delay={String(t.delay)} baseStyle={parseStyle('border:1px solid rgba(16,52,62,.12);border-radius:16px;overflow:hidden;background:#f9faf8;display:flex;flex-direction:column;transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;')} hoverStyle={parseStyle('transform:translateY(-6px);box-shadow:0 22px 48px rgba(16,52,62,.14);border-color:rgba(200,164,92,.6);')}>
                 <button onClick={t.zoom} style={parseStyle('border:none;padding:0;cursor:zoom-in;display:block;width:100%;aspect-ratio:3/2;background:#eef1ec;border-bottom:1px solid rgba(16,52,62,.08);position:relative;overflow:hidden;')}>
-                  <img src={t.plantaSrc} alt={`Planta ${t.area}m², ${t.title}, Brisas do Japi`} loading="lazy" style={parseStyle('width:100%;height:100%;object-fit:contain;display:block;padding:14px;box-sizing:border-box;transition:transform .4s ease;')} />
+                  <img {...fotoDaLanding(t.plantaSrc)} alt={`Planta ${t.area}m², ${t.title}, Brisas do Japi`} loading="lazy" style={parseStyle('width:100%;height:100%;object-fit:contain;display:block;padding:14px;box-sizing:border-box;transition:transform .4s ease;')} />
                   <span style={parseStyle('position:absolute;bottom:11px;right:11px;background:rgba(16,52,62,.88);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:7px 13px;border-radius:100px;pointer-events:none;')}>＋ Ampliar planta</span>
                 </button>
                 <div style={parseStyle('padding:26px;display:flex;flex-direction:column;flex:1;')}>
@@ -709,7 +710,7 @@ export default function BrisasDoJapi({
               <a href={heroCta} target="_blank" rel="noopener" style={parseStyle('color:#c8a45c;text-decoration:none;font-weight:700;font-size:16px;')}>Falar no WhatsApp</a>
               <div style={parseStyle('font-size:13.5px;line-height:1.6;margin:16px 0 0;')}>
                 Anunciado por
-                <img loading="lazy" src="/logo-lotus-dourado.png" alt={agency} style={{ height: 38, width: 'auto', display: 'block', marginTop: 8 }} />
+                <img loading="lazy" {...logoLotus()} alt={agency} style={{ height: 38, width: 'auto', display: 'block', marginTop: 8 }} />
               </div>
             </div>
           </div>

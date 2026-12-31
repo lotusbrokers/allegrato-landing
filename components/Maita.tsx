@@ -12,6 +12,7 @@
 import React, { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { parseStyle, useReveal, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding } from '@/lib/imagem-otimizada';
 
 const WA = '5511926143393';
 const wa = (text: string) => waHref(WA, text);
@@ -438,7 +439,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
           </div>
           <aside className="hero__card" data-px="-30">
             <div className="frame">
-              <img src="/maita/midia/255677a95718436d.webp" alt="Fachada do Maitá Residencial, imagem ilustrativa" />
+              <img {...fotoDaLanding('/maita/midia/255677a95718436d.webp', 145)} alt="Fachada do Maitá Residencial, imagem ilustrativa" />
               <span className="tag">
                 Fachada · Imagem ilustrativa
               </span>
@@ -505,10 +506,10 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
         <div className="wrap about__grid">
           <div className="about__media" data-reveal="scale">
             <div className="main" data-px="26">
-              <img loading="lazy" src="/maita/midia/255677a95718436d.webp" alt="Fachada do Maitá Residencial" />
+              <img loading="lazy" {...fotoDaLanding('/maita/midia/255677a95718436d.webp', 145)} alt="Fachada do Maitá Residencial" />
             </div>
             <div className="float">
-              <img loading="lazy" src="/maita/a005.jpg" alt="Hall de entrada do Maitá Residencial" />
+              <img loading="lazy" {...fotoDaLanding('/maita/a005.jpg', 80)} alt="Hall de entrada do Maitá Residencial" />
             </div>
             <div className="stamp">
               <span>
@@ -630,7 +631,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
           </div>
           <div className="lazer__feature">
             <div className="tile t-lg" data-reveal="clip">
-              <img loading="lazy" src="/maita/midia/fd7091bef83696cb.webp" alt="Piscina adulto e infantil do Maitá Residencial" />
+              <img loading="lazy" {...fotoDaLanding('/maita/midia/fd7091bef83696cb.webp', 130)} alt="Piscina adulto e infantil do Maitá Residencial" />
               <div className="cap">
                 <h3>
                   Piscina adulto e infantil
@@ -641,7 +642,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
               </div>
             </div>
             <div style={parseStyle('--d:100')} className="tile t-md" data-reveal="clip" data-d="100">
-              <img loading="lazy" src="/maita/a006.jpg" alt="Espaço gourmet com piscina privativa" />
+              <img loading="lazy" {...fotoDaLanding('/maita/a006.jpg', 130)} alt="Espaço gourmet com piscina privativa" />
               <div className="cap">
                 <h3>
                   Espaço gourmet
@@ -654,7 +655,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
           </div>
           <div className="lazer__feature">
             <div className="tile t-4" data-reveal="clip">
-              <img loading="lazy" src="/maita/a008.jpg" alt="Academia do Maitá Residencial" />
+              <img loading="lazy" {...fotoDaLanding('/maita/a008.jpg', 80)} alt="Academia do Maitá Residencial" />
               <div className="cap">
                 <h3>
                   Academia
@@ -662,7 +663,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
               </div>
             </div>
             <div style={parseStyle('--d:100')} className="tile t-4" data-reveal="clip" data-d="100">
-              <img loading="lazy" src="/maita/midia/27e45024149063ec.webp" alt="Quadra recreativa demarcada" />
+              <img loading="lazy" {...fotoDaLanding('/maita/midia/27e45024149063ec.webp', 80)} alt="Quadra recreativa demarcada" />
               <div className="cap">
                 <h3>
                   Quadra recreativa
@@ -670,7 +671,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
               </div>
             </div>
             <div style={parseStyle('--d:200')} className="tile t-4" data-reveal="clip" data-d="200">
-              <img loading="lazy" src="/maita/a012.jpg" alt="Salão de festas" />
+              <img loading="lazy" {...fotoDaLanding('/maita/a012.jpg', 80)} alt="Salão de festas" />
               <div className="cap">
                 <h3>
                   Salão de festas
@@ -680,7 +681,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
           </div>
           <div className="lazer__feature">
             <div className="tile t-3" data-reveal="clip">
-              <img loading="lazy" src="/maita/midia/a0cbbc52d9c83e45.webp" alt="Playground" />
+              <img loading="lazy" {...fotoDaLanding('/maita/midia/a0cbbc52d9c83e45.webp', 80)} alt="Playground" />
               <div className="cap">
                 <h3>
                   Playground
@@ -688,7 +689,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
               </div>
             </div>
             <div style={parseStyle('--d:80')} className="tile t-3" data-reveal="clip" data-d="80">
-              <img loading="lazy" src="/maita/a015.jpg" alt="Brinquedoteca" />
+              <img loading="lazy" {...fotoDaLanding('/maita/a015.jpg', 80)} alt="Brinquedoteca" />
               <div className="cap">
                 <h3>
                   Brinquedoteca
@@ -696,7 +697,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
               </div>
             </div>
             <div style={parseStyle('--d:160')} className="tile t-3" data-reveal="clip" data-d="160">
-              <img loading="lazy" src="/maita/a002.jpg" alt="Coworking" />
+              <img loading="lazy" {...fotoDaLanding('/maita/a002.jpg', 80)} alt="Coworking" />
               <div className="cap">
                 <h3>
                   Coworking
@@ -704,7 +705,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
               </div>
             </div>
             <div style={parseStyle('--d:240')} className="tile t-3" data-reveal="clip" data-d="240">
-              <img loading="lazy" src="/maita/midia/4122df43c6c74dc7.webp" alt="Churrasqueira" />
+              <img loading="lazy" {...fotoDaLanding('/maita/midia/4122df43c6c74dc7.webp', 80)} alt="Churrasqueira" />
               <div className="cap">
                 <h3>
                   Churrasqueira
@@ -838,7 +839,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
                   key={planta.img}
                   id="plantaImg"
                   className="fade-swap"
-                  src={planta.img}
+                  {...fotoDaLanding(planta.img)}
                   width={368}
                   height={486}
                   alt={`Planta ${planta.t}, ${planta.m} m²`}
@@ -925,7 +926,7 @@ export default function Maita({ outrosLancamentos }: { outrosLancamentos?: React
                   }
                 }}
               >
-                <img loading="lazy" src={g.src} width={845} height={598} alt={g.alt} />
+                <img loading="lazy" {...fotoDaLanding(g.src, 80)} width={845} height={598} alt={g.alt} />
                 <span className="lbl">
                   {g.lbl}
                 </span>

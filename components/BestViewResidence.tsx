@@ -17,6 +17,7 @@
 import React, { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Hoverable, parseStyle, waHref } from '@/lib/dc-runtime';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding, fotoDoTopo } from '@/lib/imagem-otimizada';
 
 const WA_NUMBER = '5511926143393';
 const wa = (msg: string) => waHref(WA_NUMBER, msg);
@@ -338,7 +339,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
         </header>
         {/* ===================== HERO ===================== */}
         <section style={parseStyle('position: relative; min-height: 100vh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate;')} id="topo" data-screen-label="Hero">
-          <img style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: kenburns 16s cubic-bezier(.2,.6,.3,1) both;')} src={heroSrc} alt="Perspectiva artística aérea do Best View Residence ao pôr do sol, Swiss Park, Campinas" />
+          <img style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: kenburns 16s cubic-bezier(.2,.6,.3,1) both;')} {...fotoDoTopo(heroSrc)} fetchPriority="high" alt="Perspectiva artística aérea do Best View Residence ao pôr do sol, Swiss Park, Campinas" />
           <div style={parseStyle('position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(36,24,25,.62) 0%, rgba(36,24,25,.12) 40%, rgba(36,24,25,.55) 72%, rgba(36,24,25,.96) 100%);')} aria-hidden="true">
           </div>
           <div style={parseStyle('max-width: 1240px; margin: 0 auto; width: 100%; padding: 150px 28px 84px;')}>
@@ -474,7 +475,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
             <figure style={parseStyle('margin: 0; position: relative; animation: rvIn 1.2s ease both; animation-timeline: view(); animation-range: entry 0% entry 50%;')}>
               <div style={parseStyle('position: absolute; top: -26px; right: -26px; bottom: 26px; left: 26px; background: rgba(162,163,126,.32); z-index: 0;')} aria-hidden="true">
               </div>
-              <img loading="lazy" style={parseStyle('position: relative; z-index: 1; width: 100%; display: block; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);')} src="/best-view-residence/a002.jpg" alt="Perspectiva artística da fachada e portaria do Best View Residence ao anoitecer" />
+              <img loading="lazy" style={parseStyle('position: relative; z-index: 1; width: 100%; display: block; object-fit: cover; aspect-ratio: 4/3; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);')} {...fotoDaLanding('/best-view-residence/a002.jpg', 78)} alt="Perspectiva artística da fachada e portaria do Best View Residence ao anoitecer" />
               <figcaption style={parseStyle('position: relative; z-index: 1; margin-top: 10px; font-size: 11px; letter-spacing: .08em; color: #9b8b83;')}>
                 Perspectiva artística da fachada e portaria
               </figcaption>
@@ -505,7 +506,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
             <div style={parseStyle('display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 210px; gap: 14px;')}>
               {lazerCards.map((card, i) => (<React.Fragment key={i}>
                 <Hoverable as="figure" baseStyle={card.figStyle} hoverStyle={parseStyle('transform: translateY(-3px);')} onClick={card.open} role="button" tabIndex={0} aria-label={card.aria}>
-                  <img loading="lazy" style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1);')} src={card.src} alt={card.alt} />
+                  <img loading="lazy" style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1);')} {...fotoDaLanding(card.src)} alt={card.alt} />
                   <span style={parseStyle('position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,24,25,0) 45%, rgba(36,24,25,.88) 100%);')} aria-hidden="true">
                   </span>
                   <figcaption style={parseStyle('position: absolute; left: 18px; right: 18px; bottom: 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;')}>
@@ -561,7 +562,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
                   </svg>
                   {' '}AMPLIAR{' '}
                 </span>
-                <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block;')} src={planImg} width={p.width} height={p.height} alt={planImgAlt} />
+                <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block;')} {...fotoDaLanding(planImg)} width={p.width} height={p.height} alt={planImgAlt} />
                 <figcaption style={parseStyle('margin-top: 12px; font-size: 10.5px; letter-spacing: .05em; line-height: 1.6; color: #6b5a52;')}>
                   Ilustração artística. Móveis, utensílios e itens de decoração são meramente ilustrativos e não fazem parte do Memorial Descritivo.
                 </figcaption>
@@ -613,7 +614,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
             <div style={parseStyle('display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 60px);')}>
               <div style={parseStyle('animation: rvUp 1s cubic-bezier(.2,.7,.2,1) both; animation-timeline: view(); animation-range: entry 0% entry 45%;')}>
                 <figure style={parseStyle('position: relative; margin: 0 0 22px; overflow: hidden; height: 220px;')}>
-                  <img loading="lazy" style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;')} src="/best-view-residence/a001.jpg" alt="Perspectiva artística da fachada do Best View Residence" />
+                  <img loading="lazy" style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;')} {...fotoDaLanding('/best-view-residence/a001.jpg', 74)} alt="Perspectiva artística da fachada do Best View Residence" />
                   <span style={parseStyle('position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,24,25,.05) 40%, rgba(36,24,25,.85) 100%);')} aria-hidden="true">
                   </span>
                   <figcaption style={parseStyle('position: absolute; left: 20px; bottom: 16px; font-size: 13px; font-weight: 700; letter-spacing: .3em; color: #E9D7A8;')}>
@@ -641,7 +642,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
               </div>
               <div style={parseStyle('animation: rvUp 1s .12s cubic-bezier(.2,.7,.2,1) both; animation-timeline: view(); animation-range: entry 0% entry 45%;')}>
                 <figure style={parseStyle('position: relative; margin: 0 0 22px; overflow: hidden; height: 220px;')}>
-                  <img loading="lazy" style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 65%;')} src="/best-view-residence/a005.jpg" alt="Perspectiva artística do boulevard central do condomínio" />
+                  <img loading="lazy" style={parseStyle('position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 65%;')} {...fotoDaLanding('/best-view-residence/a005.jpg', 74)} alt="Perspectiva artística do boulevard central do condomínio" />
                   <span style={parseStyle('position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,24,25,.05) 40%, rgba(36,24,25,.85) 100%);')} aria-hidden="true">
                   </span>
                   <figcaption style={parseStyle('position: absolute; left: 20px; bottom: 16px; font-size: 13px; font-weight: 700; letter-spacing: .3em; color: #E9D7A8;')}>
@@ -746,7 +747,7 @@ export default function BestViewResidence({ outrosLancamentos }: { outrosLancame
               </dl>
             </div>
             <figure style={parseStyle('margin: 0; position: sticky; top: 110px; animation: rvIn 1.2s ease both; animation-timeline: view(); animation-range: entry 0% entry 45%;')}>
-              <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55);')} src="/best-view-residence/a004.jpg" width={1080} height={1920} alt="Ilustração artística da implantação do Best View Residence: 4 torres, lazer central e acesso pela Av. Dermival Bernardes Siqueira" />
+              <img loading="lazy" style={parseStyle('width: 100%; height: auto; display: block; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55);')} {...fotoDaLanding('/best-view-residence/a004.jpg', 74)} width={1080} height={1920} alt="Ilustração artística da implantação do Best View Residence: 4 torres, lazer central e acesso pela Av. Dermival Bernardes Siqueira" />
               <figcaption style={parseStyle('margin-top: 10px; font-size: 11px; letter-spacing: .08em; color: #9b8b83;')}>
                 Ilustração artística da implantação
               </figcaption>

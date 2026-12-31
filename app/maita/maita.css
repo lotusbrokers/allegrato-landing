@@ -903,7 +903,7 @@ section{position:relative}
   .hero__inner{grid-template-columns:1fr}
   .hero__card{display:none}
   .about__grid,.plantas__panel,.local__grid,.builder__grid,.cta__grid{grid-template-columns:1fr}
-  .about__media{max-width:520px;margin-inline:auto}
+  .about__media{width:100%;max-width:520px;margin-inline:auto}
   .facts__grid{grid-template-columns:repeat(2,1fr);gap:1.4rem}
   .fact{border-left:0;border-top:1px solid rgba(246,242,233,.14);padding:1rem 0}
   .fact:first-child{border-top:0}

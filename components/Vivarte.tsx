@@ -26,6 +26,10 @@ import React, {
 } from 'react';
 import { sendLead } from '@/lib/lead';
 import { SITE } from '@/lib/site';
+import { fotoDaLanding, fotoDoTopo, logoLotus } from '@/lib/imagem-otimizada';
+
+/** As fotos do lazer já vêm bem comprimidas: a versão de 1200 px pesaria mais que o original. */
+const LARGURAS_DO_LAZER = [640, 828];
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -393,7 +397,7 @@ export default function Vivarte({
       {/* ============ HERO ============ */}
       <section id="topo" data-screen-label="Hero" style={parseStyle('position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#0E1A13;')}>
         <div ref={heroBgRef} style={parseStyle('position:absolute;inset:-7% 0;will-change:transform;')}>
-          <img src="/vivarte/midia/3072b417a570f682.webp" alt="Perspectiva ilustrada da portaria do Vivarte Grand Alamedas em Jundiaí" style={parseStyle('width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate;')} />
+          <img {...fotoDoTopo('/vivarte/midia/3072b417a570f682.webp')} fetchPriority="high" alt="Perspectiva ilustrada da portaria do Vivarte Grand Alamedas em Jundiaí" style={parseStyle('width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate;')} />
         </div>
         <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,19,.55) 0%,rgba(14,26,19,.18) 32%,rgba(14,26,19,.62) 74%,rgba(14,26,19,.92) 100%);')}></div>
         <div style={parseStyle('position:absolute;inset:0;background:radial-gradient(120% 80% at 15% 90%,rgba(14,26,19,.7),transparent 60%);')}></div>
@@ -420,7 +424,7 @@ export default function Vivarte({
         <div style={parseStyle('max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(40px,6vw,90px);align-items:center;')}>
           <div data-reveal="" style={parseStyle('position:relative;')}>
             <div style={parseStyle('position:relative;border-radius:3px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(27,24,19,.45);')}>
-              <img loading="lazy" src="/vivarte/a004.jpg" alt="Viver cercado pela natureza no Vivarte Grand Alamedas" style={parseStyle('width:100%;height:clamp(380px,56vh,620px);object-fit:cover;object-position:20% 25%;display:block;')} />
+              <img loading="lazy" {...fotoDaLanding('/vivarte/a004.jpg', 165)} alt="Viver cercado pela natureza no Vivarte Grand Alamedas" style={parseStyle('width:100%;height:clamp(380px,56vh,620px);object-fit:cover;object-position:20% 25%;display:block;')} />
             </div>
             <div style={parseStyle('position:absolute;bottom:-34px;right:-10px;width:clamp(150px,18vw,210px);height:clamp(150px,18vw,210px);border-radius:3px;overflow:hidden;border:8px solid #F6F1E6;box-shadow:0 30px 60px -30px rgba(27,24,19,.5);animation:floaty 7s ease-in-out infinite;')}>
               <img loading="lazy" src="/vivarte/a000.jpg" alt="Natureza e paisagismo" style={parseStyle('width:100%;height:100%;object-fit:cover;')} />
@@ -486,7 +490,7 @@ export default function Vivarte({
               {amenityData.map((a, i) => (
                 <img loading="lazy"
                   key={i}
-                  src={`/vivarte/${a.src}`}
+                  {...fotoDaLanding(`/vivarte/${a.src}`, 165, LARGURAS_DO_LAZER)}
                   alt={a.alt}
                   style={{
                     position: 'absolute',
@@ -570,8 +574,8 @@ export default function Vivarte({
               hoverStyle={parseStyle('box-shadow:0 55px 95px -38px rgba(27,24,19,.55);transform:translateY(-3px);')}
             >
               <span style={parseStyle('position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:7px;background:#1B2E22;color:#F6F1E6;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:40px;pointer-events:none;')}>⤢ Ampliar planta</span>
-              <img loading="lazy" src="/vivarte/a006.jpg" alt="Planta de 2 dormitórios, 65,18m², Vivarte Grand Alamedas" style={parseStyle('position:absolute;inset:clamp(20px,3vw,42px);width:calc(100% - clamp(40px,6vw,84px));height:calc(100% - clamp(40px,6vw,84px));object-fit:contain;opacity:' + plan2Op + ';transition:opacity .7s ease;')} />
-              <img loading="lazy" src="/vivarte/a005.jpg" alt="Planta de 3 dormitórios, 78,35m², Vivarte Grand Alamedas" style={parseStyle('position:absolute;inset:clamp(20px,3vw,42px);width:calc(100% - clamp(40px,6vw,84px));height:calc(100% - clamp(40px,6vw,84px));object-fit:contain;opacity:' + plan3Op + ';transition:opacity .7s ease;')} />
+              <img loading="lazy" {...fotoDaLanding('/vivarte/a006.jpg', 80)} alt="Planta de 2 dormitórios, 65,18m², Vivarte Grand Alamedas" style={parseStyle('position:absolute;inset:clamp(20px,3vw,42px);width:calc(100% - clamp(40px,6vw,84px));height:calc(100% - clamp(40px,6vw,84px));object-fit:contain;opacity:' + plan2Op + ';transition:opacity .7s ease;')} />
+              <img loading="lazy" {...fotoDaLanding('/vivarte/a005.jpg', 80)} alt="Planta de 3 dormitórios, 78,35m², Vivarte Grand Alamedas" style={parseStyle('position:absolute;inset:clamp(20px,3vw,42px);width:calc(100% - clamp(40px,6vw,84px));height:calc(100% - clamp(40px,6vw,84px));object-fit:contain;opacity:' + plan3Op + ';transition:opacity .7s ease;')} />
             </Hoverable>
             <div>
               {!is3 && (
@@ -630,7 +634,7 @@ export default function Vivarte({
           </div>
           <div data-reveal="" style={parseStyle('display:flex;flex-direction:column;gap:18px;')}>
             <div style={parseStyle('border-radius:3px;overflow:hidden;box-shadow:0 40px 80px -45px rgba(0,0,0,.7);')}>
-              <img loading="lazy" src="/vivarte/a007.jpg" alt="Vista aérea do Vivarte Grand Alamedas e da Serra do Japi em Jundiaí" style={parseStyle('width:100%;height:clamp(220px,32vh,320px);object-fit:cover;display:block;')} />
+              <img loading="lazy" {...fotoDaLanding('/vivarte/a007.jpg', 145)} alt="Vista aérea do Vivarte Grand Alamedas e da Serra do Japi em Jundiaí" style={parseStyle('width:100%;height:clamp(220px,32vh,320px);object-fit:cover;display:block;')} />
             </div>
             <div style={parseStyle('border-radius:3px;overflow:hidden;height:clamp(240px,34vh,340px);box-shadow:0 40px 80px -45px rgba(0,0,0,.7);')}>
               <iframe title="Mapa do Vivarte Grand Alamedas em Jundiaí" src="https://www.google.com/maps?q=Av.%20Juvenal%20Arantes%2C%20Jundia%C3%AD%20-%20SP&output=embed" style={parseStyle('width:100%;height:100%;border:0;filter:saturate(.9);')} loading="lazy"></iframe>
@@ -811,7 +815,7 @@ export default function Vivarte({
             <div>
               <div style={parseStyle('font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#93A074;margin-bottom:18px;')}>Corretor parceiro</div>
               <div style={parseStyle('border:1px dashed rgba(246,241,230,.28);border-radius:3px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;')}>
-                <img loading="lazy" src="/logo-lotus-dourado.png" alt={agencyName} style={{ height: 40, width: 'auto', display: 'block' }} />
+                <img loading="lazy" {...logoLotus()} alt={agencyName} style={{ height: 40, width: 'auto', display: 'block' }} />
                 <span style={parseStyle('font-size:.85rem;color:rgba(246,241,230,.5);')}>{creci}</span>
               </div>
             </div>

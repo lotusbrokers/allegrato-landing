@@ -21,6 +21,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding, fotoDoTopo } from '@/lib/imagem-otimizada';
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -205,10 +206,10 @@ const amenities: Array<{ img: string; cap: string }> = [
 
 // Plantas: imagem por índice de plano (ordem exata do markup sc-if), com as medidas do arquivo.
 const planImgs = [
-  { src: '/avela/midia/cca31b38a2f19b70.webp', width: 1250, height: 1285 },
-  { src: '/avela/midia/96efad9f12a7124f.webp', width: 1390, height: 1370 },
-  { src: '/avela/midia/656fab8edc9b82a0.webp', width: 1440, height: 1370 },
-  { src: '/avela/midia/41de2d9c78775aa8.webp', width: 1460, height: 1380 },
+  { ...fotoDaLanding('/avela/midia/cca31b38a2f19b70.webp', 78), width: 1250, height: 1285 },
+  { ...fotoDaLanding('/avela/midia/96efad9f12a7124f.webp'), width: 1390, height: 1370 },
+  { ...fotoDaLanding('/avela/midia/656fab8edc9b82a0.webp'), width: 1440, height: 1370 },
+  { ...fotoDaLanding('/avela/midia/41de2d9c78775aa8.webp'), width: 1460, height: 1380 },
 ];
 
 /* Strings de estilo literais reusadas (do renderVals). */
@@ -442,11 +443,11 @@ export default function Avela({
   const openAmenity = (e: React.MouseEvent<HTMLElement>) => {
     const f = e.currentTarget;
     const img = f.querySelector('img');
-    if (img) openLightbox((img as HTMLImageElement).currentSrc || (img as HTMLImageElement).src, f.getAttribute('data-cap') || '');
+    if (img) openLightbox((img as HTMLImageElement).src, f.getAttribute('data-cap') || '');
   };
   const openPlanImg = (e: React.MouseEvent<HTMLImageElement>) => {
     const img = e.currentTarget;
-    openLightbox(img.currentSrc || img.src, img.getAttribute('alt') || '');
+    openLightbox(img.src, img.getAttribute('alt') || '');
   };
 
   return (
@@ -509,7 +510,7 @@ export default function Avela({
       {/* ============ HERO ============ */}
       <section id="topo" style={parseStyle('position:relative;min-height:680px;height:90vh;max-height:900px;display:flex;align-items:flex-end;overflow:hidden;')}>
         <div style={parseStyle('position:absolute;inset:0;animation:avHeroBg 2.4s cubic-bezier(.16,.84,.3,1) both;')}>
-          <img src="/avela/midia/f7bc6f12d44a5d45.webp" alt="Fachada do Avelã Vila Residencial" style={parseStyle('width:100%;height:100%;object-fit:cover;object-position:center 38%;')} />
+          <img {...fotoDoTopo('/avela/midia/f7bc6f12d44a5d45.webp')} fetchPriority="high" alt="Fachada do Avelã Vila Residencial" style={parseStyle('width:100%;height:100%;object-fit:cover;object-position:center 38%;')} />
         </div>
         <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,38,.42) 0%,rgba(20,28,38,0) 26%,rgba(18,22,18,.12) 55%,rgba(22,20,14,.82) 100%);')}></div>
         <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(95deg,rgba(20,22,16,.55) 0%,rgba(20,22,16,.12) 42%,rgba(20,22,16,0) 70%);')}></div>
@@ -608,7 +609,7 @@ export default function Avela({
           </div>
           <div data-reveal="right" style={parseStyle('position:relative;')}>
             <div style={parseStyle('position:relative;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(43,40,32,.5);aspect-ratio:4/3.2;')}>
-              <img loading="lazy" src="/avela/midia/9e742fbb0c59ffdd.webp" alt="Casa de Campo do Avelã, cercada de natureza" style={parseStyle('width:100%;height:100%;object-fit:cover;')} />
+              <img loading="lazy" {...fotoDaLanding('/avela/midia/9e742fbb0c59ffdd.webp', 145)} alt="Casa de Campo do Avelã, cercada de natureza" style={parseStyle('width:100%;height:100%;object-fit:cover;')} />
             </div>
             <div style={parseStyle('position:absolute;bottom:-26px;left:-22px;background:#fff;border-radius:16px;padding:18px 24px;box-shadow:0 24px 44px -18px rgba(43,40,32,.4);display:flex;align-items:center;gap:14px;')}>
               <span style={parseStyle("font-family:'Playfair Display',serif;font-style:italic;font-size:34px;color:#DD8A2A;line-height:1;")}>16</span>
@@ -636,7 +637,7 @@ export default function Avela({
               <figure key={i} onClick={openAmenity} data-cap={a.cap} data-reveal="up" style={parseStyle(S.amenFig)}>
                 <Hoverable
                   as="img"
-                  src={`/avela/${a.img}`}
+                  {...fotoDaLanding(`/avela/${a.img}`, 150)}
                   alt={a.cap}
                   loading="lazy"
                   baseStyle={parseStyle(S.amenImg)}
@@ -727,7 +728,7 @@ export default function Avela({
 
           <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(34px,5vw,64px);align-items:start;')}>
             <div data-reveal="left" style={parseStyle('border-radius:18px;overflow:hidden;box-shadow:0 34px 60px -30px rgba(0,0,0,.7);background:#cfcdbe;')}>
-              <img loading="lazy" src="/avela/midia/120e84c153266513.webp" width={842} height={1055} alt="Mapa de localização do Avelã em Itupeva" style={parseStyle('width:100%;height:auto;')} />
+              <img loading="lazy" {...fotoDaLanding('/avela/midia/120e84c153266513.webp', 87)} width={842} height={1055} alt="Mapa de localização do Avelã em Itupeva" style={parseStyle('width:100%;height:auto;')} />
             </div>
             <div data-reveal="right">
               <div style={parseStyle('display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 28px;')}>
