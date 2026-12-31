@@ -906,3 +906,14 @@ html.js [data-reveal="clip"].in { clip-path: inset(0 0 0 0); }
   .fh-root .nav__cta{gap:4px}
   .fh-root .nav__cta .btn{padding-inline:10px;font-size:.8rem}
 }
+
+/* Menu do celular e do tablet. O botão vira um X para fechar. backdrop-filter e
+   height anulam as regras de Avalon e Sky Videiras para todo <header> e <nav>:
+   com elas, o menu ficava preso dentro da barra. */
+.fh-root>.nav{backdrop-filter:none}
+@media (max-width:1080px){
+  .fh-root .nav__menu.open{height:auto}
+  .fh-root .nav__burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+  .fh-root .nav__burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .fh-root .nav__burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+}

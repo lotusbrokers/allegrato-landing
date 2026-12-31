@@ -63,10 +63,12 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
 
     /* ---------- Nav scroll state ---------- */
     const nav = document.getElementById('nav');
+    const menu = document.getElementById('menu');
     const onScroll = () => {
       if (!nav) return;
-      if (window.scrollY > 40) nav.classList.add('scrolled');
-      else nav.classList.remove('scrolled');
+      // O menu aberto no celular é escuro: com ele, a barra fica com as letras claras.
+      const menuAberto = menu?.classList.contains('open') ?? false;
+      nav.classList.toggle('scrolled', window.scrollY > 40 && !menuAberto);
 
       // floating whatsapp appears after hero
       const wa = document.getElementById('waFloat');
@@ -157,25 +159,25 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
 
     /* ---------- Mobile menu ---------- */
     const burger = document.getElementById('burger');
-    const menu = document.getElementById('menu');
-    if (burger && menu) {
-      const onBurger = () => {
-        const open = menu.classList.toggle('open');
-        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        document.body.style.overflow = open ? 'hidden' : '';
+    if (nav && burger && menu) {
+      const abrirMenu = (aberto: boolean) => {
+        menu.classList.toggle('open', aberto);
+        burger.setAttribute('aria-expanded', String(aberto));
+        burger.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+        document.body.style.overflow = aberto ? 'hidden' : '';
+        onScroll();
       };
-      const onMenuClick = (e: Event) => {
-        if ((e.target as HTMLElement).tagName === 'A') {
-          menu.classList.remove('open');
-          burger.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        }
+      const onBurger = () => abrirMenu(!menu.classList.contains('open'));
+      // Vale para a barra toda: "Agendar visita" e o nome ficam à vista com o menu aberto.
+      const onNavClick = (e: Event) => {
+        if ((e.target as HTMLElement).closest('a')) abrirMenu(false);
       };
       burger.addEventListener('click', onBurger);
-      menu.addEventListener('click', onMenuClick);
+      nav.addEventListener('click', onNavClick);
       cleanups.push(() => {
         burger.removeEventListener('click', onBurger);
-        menu.removeEventListener('click', onMenuClick);
+        nav.removeEventListener('click', onNavClick);
+        abrirMenu(false); // sair com o menu aberto deixava a página seguinte sem rolar
       });
     }
 
@@ -367,7 +369,9 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
             <span className="bmark">Lotus Brokers</span>
             <span className="bsub">Lançamentos</span>
           </a>
-          <nav className="nav__menu" id="menu" aria-label="Navegação principal">
+          {/* lt-mobile-nav: styles/base.css esconde todo `header nav` abaixo de 760px,
+              e o botão de menu não abria nada no celular. */}
+          <nav className="nav__menu lt-mobile-nav" id="menu" aria-label="Navegação principal">
             <a href="#conceito">Conceito</a>
             <a href="#tecnologia">Diferenciais</a>
             <a href="#fachadas">Galeria</a>
