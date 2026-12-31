@@ -399,7 +399,7 @@ export default function TerraceSerraDoJapi({ outrosLancamentos }: { outrosLancam
         <img
           src={`${IMG}/a010.png`}
           alt="Terrace Serra do Japi"
-          style={{ height: '38px', width: 'auto', marginBottom: '30px' }}
+          style={{ height: '38px', width: 'auto', marginBottom: '30px', alignSelf: 'flex-start' }}
         />
         <a href="#localizacao">Localização</a>
         <a href="#empreendimento">Empreendimento</a>
