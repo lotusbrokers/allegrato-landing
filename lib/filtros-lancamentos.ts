@@ -9,9 +9,8 @@
  *                 não oferecia Campinas nem Louveira, que têm.
  *   - estágio   — oferecia "Pré-lançamento", que não existe no acervo, e não
  *                 oferecia "Lançamento", que é o estágio de 5 deles. Ainda por
- *                 cima o banco traz o mesmo estágio grafado de duas formas
- *                 ("Obras" e "Em obras", "Pronto" e "Pronto para morar"),
- *                 então escolher uma escondia os da outra.
+ *                 cima o banco traz o mesmo estágio escrito de várias formas
+ *                 (ver FASES, abaixo), então escolher uma escondia as outras.
  *   - tipologia — os 30 estão com `tipo_dorms` vazio: qualquer escolha
  *                 devolvia lista vazia.
  *   - preço     — os 30 estão com `preco_num` nulo, o que vira 0 no card. Como
@@ -44,34 +43,33 @@ function chave(valor: string): string {
 }
 
 /**
- * Grafias que o dashboard aceita para o mesmo estágio de obra.
+ * As três fases do seletor e o que o texto do estágio diz em cada uma, já sem
+ * acento e em minúsculas. Vale a primeira que casar.
  *
- * Campo de texto livre na origem, então "Obras" e "Em obras" chegam como
- * valores diferentes para a mesma coisa. Agrupar aqui, e não corrigir no banco,
- * é de propósito: o portal só lê o Supabase. A correção definitiva é na origem.
- *
- * O rótulo à direita é o que aparece no seletor e o que o filtro compara.
+ * O estágio é texto livre no dashboard e quase sempre traz a previsão junto
+ * ("Em obras · entrega prevista para abril de 2027"). Comparado por inteiro,
+ * cada texto virava uma opção: em 31/12/2026 eram 19. As três fases são as que
+ * o roteiro de SEO pediu (tarefa 14). A data continua no cadastro, e quem
+ * mostra o estágio (home, construtoras) segue mostrando o texto completo.
  */
-const ESTAGIOS_SINONIMOS: Record<string, string> = {
-  'lancamento': 'Lançamento',
-  'pre-lancamento': 'Pré-lançamento',
-  'pre lancamento': 'Pré-lançamento',
-  'obras': 'Em obras',
-  'em obras': 'Em obras',
-  'pronto': 'Pronto para morar',
-  'pronto para morar': 'Pronto para morar',
-};
+const FASES: readonly { fase: string; diz: RegExp }[] = [
+  { fase: 'Pronto', diz: /^(pronto|entregue)\b|obras concluidas/ },
+  // Uma etapa entregue e outra prevista: ainda há obra.
+  { fase: 'Em obras', diz: /\bobras?\b|em construcao|entrega prevista.*\bentregue\b/ },
+  // Só a data de entrega, sem falar em obra: é venda na planta.
+  { fase: 'Na planta', diz: /lancamento|na planta|entrega prevista/ },
+];
 
 /**
- * Estágio no rótulo canônico, ou string vazia se não informado.
+ * Fase em que o estágio se encaixa, ou string vazia se não informado.
  *
- * Estágio desconhecido é devolvido como veio (só aparado): um valor novo no
- * dashboard vira opção nova no seletor sozinho, em vez de sumir da listagem.
+ * Texto que não diz nenhuma das três é devolvido como veio (só aparado): vira
+ * opção nova no seletor sozinho, em vez de sumir da listagem.
  */
 export function canonizarEstagio(estagio: string | null | undefined): string {
   const bruto = estagio?.trim();
   if (!bruto) return '';
-  return ESTAGIOS_SINONIMOS[chave(bruto)] ?? bruto;
+  return FASES.find(({ diz }) => diz.test(chave(bruto)))?.fase ?? bruto;
 }
 
 /** O que um item precisa expor para as opções serem montadas. */
@@ -85,7 +83,7 @@ export type ItemFiltravel = {
 export type OpcoesDeFiltro = {
   /** Cidades com ao menos um imóvel, em ordem alfabética. */
   cidades: string[];
-  /** Estágios canônicos com ao menos um imóvel, em ordem alfabética. */
+  /** Fases da obra com ao menos um imóvel, em ordem alfabética. */
   estagios: string[];
   /** Tipologias com ao menos um imóvel, em ordem alfabética. */
   tipologias: string[];
@@ -131,8 +129,8 @@ export type FiltrosSelecionados = {
  * O item passa por todos os filtros selecionados?
  *
  * Combinação é E, não OU: dois filtros ativos devolvem só quem atende aos dois.
- * O estágio é comparado no rótulo canônico dos dois lados — sem isso, escolher
- * "Em obras" deixaria de fora quem está cadastrado como "Obras".
+ * O estágio é comparado pela fase — sem isso, escolher "Em obras" deixaria de
+ * fora quem está cadastrado como "Obras".
  */
 export function passaNosFiltros(item: ItemFiltravel & { builder?: string }, f: FiltrosSelecionados): boolean {
   if (f.cidade !== SEM_FILTRO && item.city !== f.cidade) return false;

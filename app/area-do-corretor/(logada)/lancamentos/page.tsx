@@ -6,6 +6,7 @@ import { exigirCorretor } from '@/lib/area-do-corretor/sessao';
 import { catalogo } from '@/lib/area-do-corretor/dados';
 import { ROTA_BASE } from '@/lib/area-do-corretor/acesso';
 import { filtrarLancamentos, lerFiltros, temFiltro, type FiltrosDaBusca } from '@/lib/area-do-corretor/filtros';
+import { canonizarEstagio } from '@/lib/filtros-lancamentos';
 import estilos from '@/components/area-do-corretor/area.module.css';
 
 export const metadata: Metadata = { title: 'Lançamentos' };
@@ -33,9 +34,9 @@ export default async function LancamentosDaArea({ searchParams }: { searchParams
   const filtros = lerFiltros(params);
   const { lancamentos } = await catalogo();
 
-  // As fases são as que existem no cadastro (o texto vem da Dashboard), na ordem em que aparecem.
-  const fases = [...new Set(lancamentos.map((l) => l.stage).filter(Boolean))];
-  const daFase = fase ? lancamentos.filter((l) => l.stage === fase) : lancamentos;
+  // As mesmas fases do filtro de /lotus-lancamentos, na ordem em que aparecem no cadastro.
+  const fases = [...new Set(lancamentos.map((l) => canonizarEstagio(l.stage)).filter(Boolean))];
+  const daFase = fase ? lancamentos.filter((l) => canonizarEstagio(l.stage) === fase) : lancamentos;
   const { itens: filtrados, semDado } = filtrarLancamentos(daFase, filtros);
   // Exclusivos da Lotus na frente; o resto na ordem do cadastro.
   const ordenados = [...filtrados].sort((a, b) => Number(b.exclusive) - Number(a.exclusive));

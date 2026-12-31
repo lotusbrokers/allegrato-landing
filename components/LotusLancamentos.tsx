@@ -351,10 +351,9 @@ export default function LotusLancamentos({ emps: empsProp }: { emps?: EmpItem[] 
           {/* filtros */}
           <div style={parseStyle('display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;')}>
             {/* O <select> assume a largura da opção mais longa, e os rótulos vêm
-                do Dashboard: o estágio "Entrega prevista para 1ª Fase Agosto/25
-                ENTREGUE 2ª Fase Fevereiro/26 3ª Fase Agosto/2026" deixava o
-                seletor com 649px e a página rolava de lado no celular (medido a
-                375px em 27/10/2026). Por isso max-width:100% em cada seletor do
+                do Dashboard: um estágio de 90 letras deixava o seletor com 649px
+                e a página rolava de lado no celular (medido a 375px em
+                27/10/2026). Por isso max-width:100% em cada seletor do
                 grupo e min-width:0 no grupo, que é item flex da barra e, sem
                 isso, não encolhe abaixo do seletor mais largo. Uma regra sem a
                 outra não resolve. Opção escolhida que não cabe aparece cortada

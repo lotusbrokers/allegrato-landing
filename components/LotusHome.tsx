@@ -792,7 +792,7 @@ export default function LotusHome({
                   )}
                 </div>
                 <div style={parseStyle('padding:22px 22px 26px;display:flex;flex-direction:column;flex:1;')}>
-                  <div style={parseStyle('font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3f6249;margin-bottom:8px;')}>{d.stage} · {d.builder}</div>
+                  <div style={parseStyle('font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3f6249;margin-bottom:8px;')}>{[d.stage, d.builder].filter(Boolean).join(' · ')}</div>
                   <h3 style={parseStyle("font-family:'Fraunces',serif;font-weight:400;font-size:24px;line-height:1.05;letter-spacing:-.01em;margin:0 0 8px;color:#15241c;")}>{d.name}</h3>
                   <div style={parseStyle('font-size:14.5px;color:#3f6249;margin-bottom:18px;font-weight:400;')}>{d.specs}</div>
                   <div style={parseStyle('margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;')}>

@@ -26,17 +26,33 @@ const nenhum = { cidade: SEM_FILTRO, estagio: SEM_FILTRO, tipologia: SEM_FILTRO,
 
 /* ---------- canonizarEstagio ---------- */
 
-test('as duas grafias do mesmo estágio viram um rótulo só', () => {
-  assert.equal(canonizarEstagio('Obras'), 'Em obras');
-  assert.equal(canonizarEstagio('Em obras'), 'Em obras');
-  assert.equal(canonizarEstagio('Pronto'), 'Pronto para morar');
-  assert.equal(canonizarEstagio('Pronto para morar'), 'Pronto para morar');
+// Os textos que a Dashboard trazia em 31/12/2026.
+const FASE_DE_CADA_TEXTO: Record<string, string[]> = {
+  'Na planta': [
+    'Lançamento',
+    'Pré lançamento',
+    'Lançamento · entrega prevista dez/2029',
+    'Entrega prevista para 2027',
+    'Entrega prevista para jun/2027 (infra + portaria) + 6 meses lazer/clube',
+    'Entrega prevista: mar/2028 (fase 3, torres 1 e 2) e dez/2028 (fase 4, torres 3 a 5)',
+  ],
+  'Em obras': [
+    'Obras',
+    'Em obras',
+    'Em obras · entrega prevista para abril de 2027',
+    'Entrega prevista para 1ª Fase Agosto/25 ENTREGUE 2ª Fase Fevereiro/26 3ª Fase Agosto/2026',
+  ],
+  Pronto: ['Pronto', 'Pronto para morar', 'Pronto para construir (TVO emitido)', 'Entregue', 'Obras concluídas'],
+};
+
+test('cada texto do cadastro cai em uma das três fases', () => {
+  for (const [fase, textos] of Object.entries(FASE_DE_CADA_TEXTO))
+    for (const texto of textos) assert.equal(canonizarEstagio(texto), fase, texto);
 });
 
 test('acento e caixa não criam estágio novo', () => {
-  assert.equal(canonizarEstagio('LANÇAMENTO'), 'Lançamento');
-  assert.equal(canonizarEstagio('  lancamento '), 'Lançamento');
-  assert.equal(canonizarEstagio('Pré-lançamento'), 'Pré-lançamento');
+  assert.equal(canonizarEstagio('LANÇAMENTO'), 'Na planta');
+  assert.equal(canonizarEstagio('  lancamento '), 'Na planta');
 });
 
 test('estágio não informado é vazio, e não vira opção', () => {
@@ -47,7 +63,7 @@ test('estágio não informado é vazio, e não vira opção', () => {
 });
 
 test('estágio desconhecido sobrevive — o dash pode cadastrar um novo amanhã', () => {
-  assert.equal(canonizarEstagio('Breve lançamento'), 'Breve lançamento');
+  assert.equal(canonizarEstagio('Sob consulta'), 'Sob consulta');
 });
 
 /* ---------- opcoesDeFiltro ---------- */
@@ -65,7 +81,7 @@ test('a opção existe porque existe imóvel para ela', () => {
 
 test('as duas grafias do estágio viram uma opção só', () => {
   const o = opcoesDeFiltro([item({ stage: 'Obras' }), item({ stage: 'Em obras' }), item({ stage: 'Pronto' })]);
-  assert.deepEqual(o.estagios, ['Em obras', 'Pronto para morar']);
+  assert.deepEqual(o.estagios, ['Em obras', 'Pronto']);
 });
 
 test('campo vazio em todos não vira opção nenhuma', () => {

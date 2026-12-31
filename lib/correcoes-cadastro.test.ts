@@ -23,7 +23,7 @@ test('cadastro defasado recebe o valor da tabela oficial', () => {
 
 test('cadastro atualizado no dashboard vence a correção', () => {
   // Alguém corrigiu lá: a linha deixa de casar e o banco volta a mandar.
-  const atualizado = cadastro({ preco_texto: 'a partir de R$ 470.000', preco_num: 470000 });
+  const atualizado = cadastro({ preco_texto: 'a partir de R$ 470.000', preco_num: 470000, estagio: 'Em obras' });
   assert.equal(corrigirCadastro(atualizado, 'reserva-castanheira'), atualizado);
 });
 
@@ -45,6 +45,16 @@ test('Authoria: previsão de entrega vencida vira "Pronto para morar"; outro est
   assert.equal(corrigirCadastro(cadastro({ estagio: 'Entregue' }), 'authoria').estagio, 'Entregue');
 });
 
+test('Maitá: o erro de digitação na previsão não vai ao ar', () => {
+  assert.equal(corrigirCadastro(cadastro({ estagio: 'Entrega prevista para ferveiro 2027' }), 'maita').estagio, 'Em obras · entrega prevista para fevereiro de 2027');
+});
+
+test('obra iniciada: o card diz "Em obras" e mantém a previsão da Dashboard', () => {
+  assert.equal(corrigirCadastro(cadastro({ estagio: 'Entrega prevista para outubro de 2028' }), 'vigore').estagio, 'Em obras · entrega prevista para outubro de 2028');
+  // Previsão nova na Dashboard: ela volta a mandar.
+  assert.equal(corrigirCadastro(cadastro({ estagio: 'Entrega prevista para março de 2029' }), 'vigore').estagio, 'Entrega prevista para março de 2029');
+});
+
 test('nome, bairro e metragem do Maxx', () => {
   const r = corrigirCadastro(cadastro({ nome: 'Maxx Santa Ângela', bairro: 'Horto Florestal', specs: '51–98 m² · 2 e 3 dorms' }), 'maxx-santa-angela');
   assert.equal(r.nome, 'Maxx Santa Angela');
@@ -59,7 +69,7 @@ test('número que chega como texto do banco ainda casa', () => {
 
 test('empreendimento sem correção e slug ausente passam intactos', () => {
   const c = cadastro({ preco_texto: 'a partir de R$ 397.896' });
-  assert.equal(corrigirCadastro(c, 'gioviale'), c);
+  assert.equal(corrigirCadastro(c, 'santorini'), c);
   assert.equal(corrigirCadastro(c, null), c);
 });
 
