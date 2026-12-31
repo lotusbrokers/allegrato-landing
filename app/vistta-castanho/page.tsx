@@ -12,7 +12,7 @@ export const revalidate = 3600;
 
 // Metadata portada do <head> do index.html original (valores EXATOS).
 export const metadata: Metadata = {
-  title: 'Vistta Castanho: loteamento fechado em Jundiaí | Lotus Brokers',
+  title: 'Vistta Castanho: loteamento em Jundiaí | Lotus Brokers',
   description:
     'Vistta Castanho, no Castanho, Jundiaí: loteamento fechado com lotes a partir de 126 m², clube completo, lago e portaria inteligente.',
   keywords:
