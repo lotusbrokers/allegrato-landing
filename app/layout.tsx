@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { CIDADES_ATENDIDAS, ICONES_DO_SITE, IMAGEM_COMPARTILHAMENTO, PERFIL_GOOGLE, REDES_SOCIAIS, SITE } from '@/lib/site';
+import { ICONES_DO_SITE, IMAGEM_COMPARTILHAMENTO } from '@/lib/site';
 import { DOMINIO_OFICIAL, siteIndexavel } from '@/lib/indexacao.mjs';
+import { JSON_LD_IMOBILIARIA } from '@/lib/json-ld-imobiliaria';
 import './globals.css';
 import CookieConsent from '@/components/CookieConsent';
 import Analytics, { AnalyticsNoScript } from '@/components/Analytics';
@@ -64,53 +65,6 @@ export const metadata: Metadata = {
   icons: ICONES_DO_SITE,
 };
 
-// JSON-LD RealEstateAgent (portado do estático).
-//
-// legalName, taxID, endereço, telefone, ponto no mapa, horário e perfis
-// (sameAs) entram porque o Google usa esses campos para casar o site com a
-// empresa no Knowledge Panel e no Perfil da Empresa. Tudo aqui tem de bater com
-// o perfil: endereço, telefone e horário saem de lib/site.ts, conferidos nele.
-// São invisíveis ao visitante: indexação, não conteúdo de página.
-//
-// O @id deixa outras marcações apontarem para esta mesma empresa (o WebSite da
-// home a cita como publisher) em vez de repetir os dados.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'RealEstateAgent',
-  '@id': `${DOMINIO_OFICIAL}/#imobiliaria`,
-  name: SITE.nome,
-  legalName: SITE.razaoSocial,
-  url: `${DOMINIO_OFICIAL}/`,
-  logo: `${DOMINIO_OFICIAL}/logo-lotus-dourado.png`,
-  image: IMAGEM_COMPARTILHAMENTO,
-  telephone: SITE.telefone,
-  // O prefixo "CNPJ " é rótulo de interface; o schema quer só o número.
-  taxID: SITE.cnpj.replace(/\D/g, ''),
-  description:
-    'Imobiliária moderna de Jundiaí e Itupeva, voltada para um atendimento de excelência, com equipe de corretores segmentada por especialidade e por bairro.',
-  // As 16 cidades que a Lotus atende, as mesmas da lista da home (lib/site,
-  // decisão de 02/12/2026). De 13/11 a 02/12 eram só Jundiaí e Itupeva (D026).
-  areaServed: [...CIDADES_ATENDIDAS],
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: `${SITE.logradouro}, ${SITE.bairro}`,
-    addressLocality: 'Jundiaí',
-    addressRegion: 'SP',
-    postalCode: SITE.cep,
-    addressCountry: 'BR',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: PERFIL_GOOGLE.latitude, longitude: PERFIL_GOOGLE.longitude },
-  hasMap: PERFIL_GOOGLE.url,
-  openingHoursSpecification: PERFIL_GOOGLE.horario.map((h) => ({
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: h.dias,
-    opens: h.abre,
-    closes: h.fecha,
-  })),
-  sameAs: [PERFIL_GOOGLE.url, ...REDES_SOCIAIS],
-  slogan: 'Grandes histórias têm endereço.',
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: o script abaixo pode pôr uma classe no <html>
@@ -125,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_IMOBILIARIA) }}
         />
         {children}
         {/* Banner de consentimento global (aparece em todas as páginas, como no

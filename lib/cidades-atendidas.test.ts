@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CIDADES_ATENDIDAS, listaEmTexto } from './site.ts';
 import { FAQ } from './faq.ts';
+import { JSON_LD_IMOBILIARIA } from './json-ld-imobiliaria.ts';
+import { LANDINGS_HTML } from './landings.ts';
 
 // Decisão da Lotus de 02/12/2026: as 16 cidades da home são também as do
 // areaServed e da resposta do FAQ. Estes testes impedem que uma das fontes
@@ -20,13 +22,11 @@ test('a resposta "Em quais cidades a Lotus atua?" cita as 16', () => {
   for (const cidade of CIDADES_ATENDIDAS) assert.ok(resposta?.a.includes(cidade), `falta ${cidade}`);
 });
 
-test('as landings em HTML declaram as mesmas 16 no areaServed do corretor', () => {
-  for (const arq of ['public/lago-samambaia/index.html', 'public/villaggio-engordadouro/index.html']) {
-    const html = readFileSync(new URL(`../${arq}`, import.meta.url), 'utf8');
-    const blocos = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-    const areas = blocos.map((b) => b?.broker?.areaServed).filter(Boolean);
-    assert.ok(areas.length > 0, `${arq} sem areaServed`);
-    for (const area of areas) assert.deepEqual(area, [...CIDADES_ATENDIDAS], arq);
+test('o areaServed traz as mesmas 16, e nenhuma landing em HTML tem uma lista própria', () => {
+  assert.deepEqual(JSON_LD_IMOBILIARIA.areaServed, [...CIDADES_ATENDIDAS]);
+  for (const slug of LANDINGS_HTML) {
+    const html = readFileSync(new URL(`../public/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.ok(!html.includes('areaServed'), `${slug}: a lista vem de lib/json-ld-imobiliaria.ts`);
   }
 });
 
