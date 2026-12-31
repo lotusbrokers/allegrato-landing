@@ -414,7 +414,7 @@ export default function JardinsDoHorto({
   /* Render                                                           */
   /* ================================================================ */
   return (
-    <div style={parseStyle("font-family:'Manrope',system-ui,sans-serif; color:#201D19; overflow-x:hidden; position:relative;")}>
+    <div className="jh-root" style={parseStyle("font-family:'Manrope',system-ui,sans-serif; color:#201D19; overflow-x:hidden; position:relative;")}>
       {/* ============ HEADER ============ */}
       <header data-header="" style={parseStyle('position:fixed; top:0; left:0; right:0; z-index:90; transition:background .4s ease, box-shadow .4s ease; background:transparent;')}>
         <div style={parseStyle('max-width:1340px; margin:0 auto; padding:18px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px;')}>

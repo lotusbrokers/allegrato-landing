@@ -569,3 +569,10 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   @media (max-width:560px){
     [data-gallery-grid]{ grid-auto-rows:200px !important; }
   }
+
+/* Botões "Início" e "Voltar" no celular e no tablet (components/AtalhosLanding.tsx).
+   Eles ganham uma linha na barra. O título começa abaixo dela, e o topo cresce com
+   o texto em vez de deixá-lo subir para baixo da barra. */
+@media (max-width:1099px){
+  .jh-root>#topo{height:auto!important;min-height:clamp(680px,90vh,900px)!important;max-height:none!important;padding-top:20px}
+}

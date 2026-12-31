@@ -359,7 +359,7 @@ export default function ForestHouses({ outrosLancamentos }: { outrosLancamentos?
   );
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} className="fh-root">
       {/* ====================== NAV ====================== */}
       <header className="nav" id="nav" data-screen-label="Navegação">
         <div className="container nav__inner">

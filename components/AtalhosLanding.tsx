@@ -31,6 +31,9 @@ const LARGURA_MENU_VISIVEL = 1100;
 /** Acima disto o elemento é uma capa, não uma barra de menu. */
 const ALTURA_MAXIMA_DE_BARRA = 200;
 
+/** Como o navegador devolve a cor de quem não tem nenhuma. */
+const TRANSPARENTE = 'rgba(0, 0, 0, 0)';
+
 /**
  * A barra do topo da landing, procurada por COMPORTAMENTO e não por tag.
  *
@@ -216,7 +219,10 @@ export default function AtalhosLanding() {
         return;
       }
 
-      const linha = ancorar(barra, 'fim', 'data-atalhos-linha');
+      // No Brisas do Japi a barra é uma faixa de aviso com o <header> embaixo.
+      // A linha entra no <header>, que é quem tem o fundo: solta na barra, ela
+      // ficava abaixo dele, por cima do conteúdo da página.
+      const linha = ancorar(barra.querySelector('header') ?? barra, 'fim', 'data-atalhos-linha');
       // Aqui a âncora É a linha e precisa de caixa própria: como `span` inline
       // ela ignorava a largura e o padding não empurrava o conteúdo, e os
       // botões continuavam colados na borda mesmo com o recuo calculado.
@@ -350,6 +356,8 @@ const linhaPropria: CSSProperties = {
  * que foi pedido: a mesma cor dos outros botões, inclusive na transição.
  *
  * A referência é um link do menu, não a marca: o logo costuma ter cor própria.
+ * Sem link nenhum (o Avelã só monta o menu no computador), vale o traço do
+ * botão de menu, que também troca de cor com a barra.
  */
 function corDeVizinho(barra: HTMLElement): string | null {
   const menu = menuVisivelDentro(barra) ?? barra;
@@ -358,9 +366,11 @@ function corDeVizinho(barra: HTMLElement): string | null {
     if (a === marca || a.hasAttribute('data-atalho-pilula')) continue;
     if ((a.textContent ?? '').trim().length < 2) continue;
     const cor = getComputedStyle(a).color;
-    if (cor && cor !== 'rgba(0, 0, 0, 0)') return cor;
+    if (cor && cor !== TRANSPARENTE) return cor;
   }
-  return null;
+  const traco = barra.querySelector('button span');
+  const corDoTraco = traco && getComputedStyle(traco).backgroundColor;
+  return corDoTraco && corDoTraco !== TRANSPARENTE ? corDoTraco : null;
 }
 
 /** A mesma cor com outra opacidade, para o fundo e a borda da pílula. */

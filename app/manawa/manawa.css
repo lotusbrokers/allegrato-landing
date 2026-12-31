@@ -564,28 +564,28 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.04;letter-spacin
 .btn-wa:hover{background:#1fbb59}
 
 /* ======= HEADER ======= */
-header{
+.manawa-header{
   position:fixed;top:0;left:0;right:0;z-index:60;
   transition:background .35s ease,box-shadow .35s ease,padding .35s ease;
   padding:18px 0;
 }
-header.solid{background:rgba(251,246,238,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
-header:not(.solid)::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,6,.55),rgba(20,13,6,0));pointer-events:none;z-index:-1}
-header:not(.solid) .navlinks a,header:not(.solid) .brand .pname{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.manawa-header.solid{background:rgba(251,246,238,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.manawa-header:not(.solid)::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,6,.55),rgba(20,13,6,0));pointer-events:none;z-index:-1}
+.manawa-header:not(.solid) .navlinks a,.manawa-header:not(.solid) .brand .pname{text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand .pname{font-family:var(--serif);font-size:22px;font-weight:600;color:#fff;letter-spacing:.02em;line-height:1}
 .brand .pname small{display:block;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.24em;color:var(--gold-soft);text-transform:uppercase;margin-top:3px}
-header.solid .brand .pname{color:var(--navy-deep)}
+.manawa-header.solid .brand .pname{color:var(--navy-deep)}
 .navlinks{display:flex;align-items:center;gap:30px}
 .navlinks a{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.02em;position:relative;transition:color .2s}
 .navlinks a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1.5px;background:var(--gold);transition:width .3s}
 .navlinks a:hover::after{width:100%}
-header.solid .navlinks a{color:var(--ink)}
+.manawa-header.solid .navlinks a{color:var(--ink)}
 .nav-cta{display:flex;align-items:center;gap:12px}
 .menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
 .menu-btn span{width:24px;height:2px;background:#fff;transition:.3s}
-header.solid .menu-btn span{background:var(--navy-deep)}
+.manawa-header.solid .menu-btn span{background:var(--navy-deep)}
 
 /* ======= HERO ======= */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-start;color:#fff;overflow:hidden}
@@ -826,4 +826,15 @@ footer{background:#241a0e;color:rgba(255,255,255,.7);padding:70px 0 30px}
   .foot-top{grid-template-columns:1fr 1fr;gap:32px}
   .plan-cta-actions{flex-direction:column;align-self:stretch;width:100%}
   .plan-cta-actions .btn{width:100%;text-align:center}
+}
+
+/* Botões "Início" e "Voltar" no celular e no tablet (components/AtalhosLanding.tsx).
+   Eles ganham uma linha na barra, e o cartão do topo começa abaixo dela.
+   .nav e .hero também são de outras landings, e a folha de uma continua valendo
+   quando se navega para a outra: o nome e o menu sumiam para quem chegava de lá. */
+.manawa-header>.nav{display:flex;position:static;padding-block:0}
+@media (max-width:1099px){
+  .manawa-header [data-atalhos-linha]{margin-top:10px}
+  .hero.manawa-hero{height:auto;max-height:none;margin-top:0;padding-top:0}
+  .manawa-hero .hero-inner{padding-top:142px}
 }

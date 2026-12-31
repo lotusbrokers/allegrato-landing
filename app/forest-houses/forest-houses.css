@@ -883,3 +883,26 @@ html.js [data-reveal="clip"].in { clip-path: inset(0 0 0 0); }
   .hero__scroll { display:none; }
   .section { padding-block: 74px; }
 }
+
+/* Botões "Início" e "Voltar" no celular e no tablet (components/AtalhosLanding.tsx).
+   Eles ganham uma linha na barra. O texto do topo começa abaixo dela, e o topo
+   cresce com o texto em vez de deixá-lo subir para baixo da barra.
+   .nav e .hero também são de outras landings, e a folha de uma continua valendo
+   quando se navega para a outra: algumas escondem .nav no celular, e a barra
+   inteira sumia para quem chegava de lá. */
+.fh-root>.nav{display:block;padding-inline:0}
+@media (max-width:1099px){
+  .fh-root .nav [data-atalhos-linha]{margin-top:8px}
+  .fh-root .hero{height:auto;min-height:clamp(680px,90vh,880px);max-height:none;margin-top:0;padding-top:0}
+  .fh-root .hero__inner{padding-top:164px}
+}
+@media (max-width:680px){
+  .fh-root .nav__inner{gap:14px}
+  .fh-root .nav__cta{gap:12px}
+  .fh-root .nav__cta .btn{padding-inline:18px}
+}
+@media (max-width:359px){
+  .fh-root .nav__inner{gap:10px}
+  .fh-root .nav__cta{gap:4px}
+  .fh-root .nav__cta .btn{padding-inline:10px;font-size:.8rem}
+}

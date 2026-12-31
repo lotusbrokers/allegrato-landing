@@ -314,7 +314,7 @@ export default function Manawa({ outrosLancamentos }: { outrosLancamentos?: Reac
   return (
     <>
       {/* ============ HEADER ============ */}
-      <header id="header" className={solid ? 'solid' : undefined}>
+      <header id="header" className={'manawa-header' + (solid ? ' solid' : '')}>
         <div className="wrap nav">
           <a href="#topo" className="brand" aria-label="Manawa Residencial">
             <span className="pname">
@@ -364,7 +364,7 @@ export default function Manawa({ outrosLancamentos }: { outrosLancamentos?: Reac
       </div>
 
       {/* ============ HERO ============ */}
-      <section className="hero" id="topo">
+      <section className="hero manawa-hero" id="topo">
         <div className="hero-bg">
           <img {...fotoDoTopo('/manawa/midia/60c382a7fd0e145e.webp')} fetchPriority="high" alt="Fachada do Manawa Residencial em Jundiaí, duas torres residenciais" />
         </div>

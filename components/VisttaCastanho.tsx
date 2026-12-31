@@ -340,7 +340,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
   return (
     <>
       {/* ===================== HEADER ===================== */}
-      <header className="header">
+      <header className="header vistta-header">
         <div className="wrap nav">
           <a href="#inicio" className="brand" aria-label="Vistta Castanho">
             <span className="dev-name">
@@ -382,7 +382,7 @@ export default function VisttaCastanho({ outrosLancamentos }: { outrosLancamento
       </div>
 
       {/* ===================== HERO ===================== */}
-      <section className="hero" id="inicio">
+      <section className="hero vistta-hero" id="inicio">
         <div className="hero-media" data-parallax="0.12">
           <img
             {...fotoDoTopo('/vistta-castanho/midia/9fbc349b84f3229a.webp')} fetchPriority="high"

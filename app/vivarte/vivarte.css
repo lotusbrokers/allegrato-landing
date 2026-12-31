@@ -396,3 +396,24 @@
 @keyframes shimmer{0%{background-position:-120% 0}100%{background-position:220% 0}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes zoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+/* Botões "Início" e "Voltar" no celular e no tablet (components/AtalhosLanding.tsx).
+   Eles ganham uma linha na barra, e o texto do topo começa abaixo dela.
+   No celular a barra fica com duas linhas: o nome e os botões, depois os links da
+   página. "Agende uma visita" sai da barra só ali, onde aparecia cortado na borda
+   da tela: o mesmo botão está logo abaixo, no topo da página. */
+@media (max-width:1099px){
+  .vv-root>nav{height:auto;row-gap:8px} /* Avalon e Sky Videiras dão 72px a todo <nav> */
+  .vv-root>#topo{padding-top:60px}
+}
+@media (max-width:760px){
+  .vv-root>nav{flex-wrap:wrap;row-gap:14px;padding-top:18px!important;padding-bottom:14px!important}
+  .vv-root>nav [data-atalhos-linha]{order:1;width:auto!important;padding-left:0!important}
+  .vv-root>nav [data-atalhos-landing]{padding-bottom:0!important}
+  .vv-root>nav>div{order:2;flex:1 0 100%;justify-content:space-between;gap:6px!important}
+  .vv-root>nav>div>a:last-child{display:none!important}
+  .vv-root>#topo{padding-top:36px}
+}
+@media (max-width:359px){
+  .vv-root>nav>div>a{font-size:12px!important;letter-spacing:.02em!important}
+}

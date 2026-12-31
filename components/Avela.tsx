@@ -459,7 +459,7 @@ export default function Avela({
       )}
     >
       {/* ============ HEADER ============ */}
-      <header style={parseStyle(headerStyle)}>
+      <header data-menu-aberto={menuOpen ? '' : undefined} style={parseStyle(headerStyle)}>
         <div style={parseStyle('max-width:1240px;margin:0 auto;padding:0 26px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;')}>
           <a href="#topo" style={parseStyle('display:flex;align-items:center;gap:0;text-decoration:none;flex-shrink:0;')}>
             <img src="/avela/midia/073ce0aa39ed1522.webp" alt="Avelã Vila Residencial" style={parseStyle(logoStyle)} />
@@ -496,7 +496,7 @@ export default function Avela({
       {/* mobile slide menu */}
       {menuOpen && (
         <div onClick={closeMenu} style={parseStyle('position:fixed;inset:0;z-index:90;background:rgba(20,18,14,.55);backdrop-filter:blur(3px);animation:avFade .3s ease;')}>
-          <div style={parseStyle('position:absolute;top:0;right:0;height:100%;width:min(82vw,330px);background:#FBF8F1;box-shadow:-20px 0 60px rgba(0,0,0,.3);padding:88px 30px 30px;display:flex;flex-direction:column;gap:6px;')}>
+          <div style={parseStyle('position:absolute;top:0;right:0;height:100%;width:min(82vw,330px);background:#FBF8F1;box-shadow:-20px 0 60px rgba(0,0,0,.3);padding:128px 30px 30px;display:flex;flex-direction:column;gap:6px;')}>
             <a href="#empreendimento" onClick={closeMenu} style={parseStyle("padding:14px 4px;font-family:'Zilla Slab',serif;font-size:20px;font-weight:600;color:#2b2820;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08);")}>O Avelã</a>
             <a href="#lazer" onClick={closeMenu} style={parseStyle("padding:14px 4px;font-family:'Zilla Slab',serif;font-size:20px;font-weight:600;color:#2b2820;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08);")}>Lazer</a>
             <a href="#plantas" onClick={closeMenu} style={parseStyle("padding:14px 4px;font-family:'Zilla Slab',serif;font-size:20px;font-weight:600;color:#2b2820;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08);")}>Plantas</a>

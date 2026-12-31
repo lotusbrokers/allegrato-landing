@@ -871,3 +871,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   .gal{grid-template-columns:repeat(6,1fr)}
   .lightbox .lb-nav{display:none}
 }
+
+/* Botões "Início" e "Voltar" no celular e no tablet (components/AtalhosLanding.tsx).
+   Eles ganham uma linha na barra. O texto do topo começa abaixo dela, e o topo
+   cresce com o conteúdo em vez de deixá-lo subir para baixo da barra. Com isso o
+   formulário, que ficava cortado, aparece inteiro. O aviso "Explore" sai porque
+   cairia em cima do botão dele.
+   .nav e .hero também são de outras landings, e a folha de uma continua valendo
+   quando se navega para a outra: o nome e o menu sumiam para quem chegava de lá. */
+.vistta-header>.nav{display:flex;position:static;padding-block:0}
+@media (max-width:1099px){
+  .hero.vistta-hero{height:auto;min-height:clamp(680px,90vh,880px);max-height:none;margin-top:0;padding:0 0 40px}
+  .vistta-hero .hero-copy{padding-top:142px}
+  .vistta-hero .scroll-cue{display:none}
+}

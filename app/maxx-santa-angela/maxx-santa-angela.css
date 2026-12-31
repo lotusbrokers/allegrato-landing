@@ -734,3 +734,15 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
   src: url("/fonts/maxx-santa-angela/pjs-a024.woff2") format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Botões "Início" e "Voltar" (components/AtalhosLanding.tsx). O fundo da barra é uma
+   camada solta que ficava por cima deles e recebia o toque no lugar deles. No
+   celular e no tablet esse fundo claro vale desde o começo da página: o nome, o
+   menu e os botões são escuros, e a foto do topo também.
+   A barra é um <nav>, e a altura que o Avalon e o Sky Videiras dão a essa tag
+   continua valendo para quem chega de lá: aqui ela é do tamanho do conteúdo. */
+.maxx-root>[data-nav]{display:block;height:auto}
+.maxx-root [data-atalhos-linha]{position:relative}
+@media (max-width:1099px){
+  .maxx-root [data-navbg]{opacity:1!important}
+}

@@ -145,7 +145,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
   return (
     <>
       {/* ============ HEADER ============ */}
-      <header className="site-header on-dark" id="header">
+      <header className="site-header allegrato-header on-dark" id="header">
         <a href="#top" aria-label="Allegrato Residencial">
           <img className="logo" src="/allegrato/midia/37d90750a2548708.webp" alt="Allegrato Residencial" />
         </a>
@@ -195,7 +195,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
       <a id="top">
       </a>
       {/* ============ HERO ============ */}
-      <section className="hero" id="hero">
+      <section className="hero allegrato-hero" id="hero">
         <div className="hero-bg">
           <img id="heroImg" {...fotoDoTopo('/allegrato/midia/b53059be91accbb1.webp')} fetchPriority="high" alt="Lazer do Allegrato Residencial ao entardecer" />
         </div>

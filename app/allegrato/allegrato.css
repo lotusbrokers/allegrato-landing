@@ -752,3 +752,23 @@ section{position:relative}
   .price-pill .dot{display:none}
   .price-pill span:last-child{flex-basis:100%;font-size:.84rem;opacity:.85}
 }
+
+/* Botões "Início" e "Voltar" no celular e no tablet (components/AtalhosLanding.tsx).
+   Eles ganham uma linha na barra, e o texto do topo começa abaixo dela. No celular
+   dividem essa linha com o botão de menu; antes a barra tinha três linhas.
+   As classes allegrato-* existem porque .site-header e .hero também são de outras
+   landings, e a folha de uma continua valendo quando se navega para a outra. */
+@media (max-width:1099px){
+  .hero.allegrato-hero{height:auto;max-height:none;margin-top:0;padding-top:132px}
+  .allegrato-header .nav-toggle{color:inherit}
+}
+@media (max-width:620px){
+  .site-header.allegrato-header{gap:8px}
+  .allegrato-header .header-cta .btn{padding:.8em clamp(.7em,3vw,1.15em);font-size:clamp(.74rem,3.6vw,.88rem)}
+  .allegrato-header .nav-toggle{order:2}
+  .allegrato-header [data-atalhos-linha]{order:1;flex:1;width:auto!important}
+  .allegrato-header [data-atalhos-landing]{padding-bottom:0!important}
+}
+@media (max-width:359px){
+  .site-header.allegrato-header .logo{height:32px}
+}
