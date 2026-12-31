@@ -212,9 +212,48 @@ export function relacionados(posts: Post[], atual: Post, quantos = 3): Post[] {
 // mão, que envelheceu: títulos que não existiam mais no blog e nenhuma capa.
 export const POSTS: Post[] = [
   /* ------------------------------------------------------------------
+   * Mensagem de fim de ano enviada pela Lotus em 31/12/2026, com a arte da
+   * capa e a meta description. Primeiro da lista, e por isso o novo destaque
+   * da capa do blog.
+   *
+   * Não traz número, lei nem data a conferir. Mudou:
+   *  - saíram os rótulos "Introdução", "Desenvolvimento" e "Conclusão". A arte
+   *    inteira separa o texto da mensagem final;
+   *  - "Grandes escolhas têm endereço" virou "Grandes histórias têm endereço",
+   *    o slogan da Lotus;
+   *  - o título, de 88 caracteres, ficou no H1 sem o ponto final, como os
+   *    outros, e o `tituloSeo` é a versão curta dele.
+   * A Lotus não informou categoria nem slug.
+   * Capa: a arte enviada (1080x1350, em pé), recortada em 16:10 sem ampliar. O
+   * "feliz 2027" do alto e a frase do pé não cabem na capa deitada: por isso a
+   * arte aparece inteira no meio do artigo.
+   * ------------------------------------------------------------------ */
+  {
+    id: 'boas-festas-2027', cat: 'Mercado', date: 'Dez 2026', publicadoEm: '2026-12-31', read: '2 min', img: '/blog/boas-festas-2027.jpg', slot: 'blog-boas-festas-2027', title: 'Boas Festas! Que 2027 seja o ano de novas conquistas, grandes escolhas e novos endereços', tituloSeo: 'Boas Festas! Que 2027 seja o ano de novos endereços', excerpt: 'Celebre a chegada de 2027 com novos planos, oportunidades e sonhos. Descubra como o mercado imobiliário pode fazer parte das suas conquistas neste novo ano.', author: 'Equipe Lotus', role: 'Squad de conteúdo',
+    tldr: 'A Lotus Brokers agradece a clientes, parceiros, amigos e profissionais e deseja um excelente 2027. Para quem pensa em comprar o primeiro imóvel, mudar para um espaço maior, conquistar um terreno ou investir, o novo ano pode ser o momento de dar o próximo passo, com planejamento, informação e boas escolhas.',
+    body: [
+      'O fim de um ano é sempre um convite para olhar para trás, reconhecer as conquistas e renovar os planos para o futuro. É tempo de agradecer pelas oportunidades, celebrar os momentos especiais e abrir espaço para novos sonhos.',
+      'Na chegada de 2027, queremos desejar que cada projeto encontre seu caminho, que novas oportunidades apareçam e que não faltem motivos para acreditar no futuro.',
+      'E se existe algo que combina com um novo começo, é a possibilidade de conquistar um novo endereço.',
+      { titulo: '2027: um novo ano para transformar planos em realidade' },
+      'Para muitas pessoas, o início de um novo ano representa a oportunidade de tirar projetos do papel. Comprar o primeiro imóvel, mudar para um espaço maior, investir em um apartamento, conquistar um terreno ou encontrar o lugar ideal para a família são sonhos que podem ganhar novos caminhos em 2027.',
+      'O mercado imobiliário continua sendo uma alternativa importante para quem busca construir patrimônio, diversificar investimentos e encontrar oportunidades alinhadas aos seus objetivos.',
+      'Mais do que escolher um imóvel, é importante escolher um lugar que acompanhe seus planos, ofereça qualidade de vida e faça sentido para o seu momento.',
+      { titulo: 'Novos endereços, novas histórias' },
+      'Cada imóvel representa muito mais do que paredes e metros quadrados. Representa encontros, conquistas, planos compartilhados e histórias que ainda serão construídas.',
+      'Seja para morar ou investir, 2027 pode ser o momento ideal para dar o próximo passo, com planejamento, informação e boas escolhas.',
+      'E para quem deseja encontrar oportunidades no mercado imobiliário de Jundiaí e região, contar com profissionais que conhecem o mercado faz toda a diferença.',
+      { imagem: { src: '/blog/boas-festas-2027/feliz-2027.jpg', alt: 'Arte de fim de ano da Lotus Brokers: um brinde com espumante diante de uma casa iluminada, com fogos no céu e as frases "Feliz 2027" e "A Lotus Brokers deseja um novo ano cheio de conquistas!"', largura: 1080, altura: 1350 } },
+      'Que 2027 seja um ano de portas abertas, caminhos prósperos e sonhos realizados.',
+      'Agradecemos a todos os clientes, parceiros, amigos e profissionais que fizeram parte da nossa história ao longo deste ano. Cada confiança depositada em nosso trabalho nos motiva a continuar conectando pessoas a grandes oportunidades.',
+      'Que o novo ano traga prosperidade, saúde, realizações e muitos motivos para celebrar.',
+      'Boas Festas e um excelente 2027!',
+      'Lotus Brokers — Grandes histórias têm endereço.',
+    ],
+  },
+  /* ------------------------------------------------------------------
    * Enviado pela Lotus em 23/12/2026, com a foto da capa, meta description,
-   * palavras-chave e slug. Primeiro da lista, e por isso o novo destaque da
-   * capa do blog.
+   * palavras-chave e slug. Foi o destaque da capa do blog de 23/12 a 31/12/2026.
    *
    * CONFERIDO em 23/12/2026:
    *  - Reserva Castanheira e Reserva dos Lagos: com as páginas do site
