@@ -196,6 +196,8 @@ footer{background:#0f271e;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
 @media(max-width:920px){
   .grid2,.planta-panel.active,.loc-grid,.contato-grid{grid-template-columns:1fr;gap:34px}
   .lazer-grid{grid-template-columns:repeat(2,1fr)}
+  /* Sozinha na linha, a foto larga não tem vizinha que lhe dê altura (31/12/2026). */
+  .lz.big{aspect-ratio:8/5}
   .dif-grid{grid-template-columns:1fr}
   .stats .wrap{grid-template-columns:1fr 1fr;gap:34px}
   .stat:nth-child(2){border-right:none}
@@ -204,7 +206,7 @@ footer{background:#0f271e;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
   .navlinks.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--green);padding:24px;gap:18px}
   section{padding:70px 0}
 }
-@media(max-width:520px){.lazer-grid{grid-template-columns:1fr}.poi{grid-template-columns:1fr}.lz.big{grid-column:span 1}
+@media(max-width:520px){.lazer-grid{grid-template-columns:1fr}.poi{grid-template-columns:1fr}.lz.big{grid-column:span 1;aspect-ratio:4/5}
 /* A faixa de numeros seguia em 4 colunas ate 320px: cada uma ficava com 55px
    e o conteudo empurrava a pagina para fora da tela. Em duas colunas cabe. */
 .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -392,7 +394,7 @@ footer{background:#0f271e;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
       <p class="lead">Do mergulho na piscina da cobertura ao happy hour ao entardecer: o Oásis reúne lazer no térreo e no topo do edifício, para toda a família.</p>
     </div>
     <div class="lazer-grid">
-      <div class="lz big"><img loading="lazy" src="/oasis/midia/81b0ba64dbb83d6e.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F81b0ba64dbb83d6e.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F81b0ba64dbb83d6e.webp&amp;w=828&amp;q=72 828w, /oasis/midia/81b0ba64dbb83d6e.webp 1024w" sizes="(max-width: 760px) 85vw, 100vw" alt=""><span>Piscina adulto · cobertura</span></div>
+      <div class="lz big"><img loading="lazy" src="/oasis/midia/81b0ba64dbb83d6e.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F81b0ba64dbb83d6e.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F81b0ba64dbb83d6e.webp&amp;w=828&amp;q=72 828w, /oasis/midia/81b0ba64dbb83d6e.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Piscina adulto · cobertura</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/70a2f043717ec58e.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F70a2f043717ec58e.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F70a2f043717ec58e.webp&amp;w=828&amp;q=72 828w, /oasis/midia/70a2f043717ec58e.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Piscina infantil</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/25c52c0cc9b767de.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F25c52c0cc9b767de.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F25c52c0cc9b767de.webp&amp;w=828&amp;q=72 828w, /oasis/midia/25c52c0cc9b767de.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Fire place</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/b4d1d7af63532496.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2Fb4d1d7af63532496.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2Fb4d1d7af63532496.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Foasis%2Fmidia%2Fb4d1d7af63532496.webp&amp;w=1200&amp;q=72 1200w, /oasis/midia/b4d1d7af63532496.webp 1600w" sizes="(max-width: 760px) 165vw, 100vw" alt=""><span>Redário</span></div>
@@ -403,7 +405,7 @@ footer{background:#0f271e;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
       <div class="lz"><img loading="lazy" src="/oasis/midia/6feaa761c7b14b21.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F6feaa761c7b14b21.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F6feaa761c7b14b21.webp&amp;w=828&amp;q=72 828w, /_next/image?url=%2Foasis%2Fmidia%2F6feaa761c7b14b21.webp&amp;w=1200&amp;q=72 1200w, /oasis/midia/6feaa761c7b14b21.webp 1600w" sizes="(max-width: 760px) 165vw, 100vw" alt=""><span>Brinquedoteca</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/efeb453f6e025346.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2Fefeb453f6e025346.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2Fefeb453f6e025346.webp&amp;w=828&amp;q=72 828w, /oasis/midia/efeb453f6e025346.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Espaço gourmet</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/15f26482e3868d3d.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F15f26482e3868d3d.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F15f26482e3868d3d.webp&amp;w=828&amp;q=72 828w, /oasis/midia/15f26482e3868d3d.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Salão de festas</span></div>
-      <div class="lz big"><img loading="lazy" src="/oasis/midia/7fb24b8490228e12.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F7fb24b8490228e12.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F7fb24b8490228e12.webp&amp;w=828&amp;q=72 828w, /oasis/midia/7fb24b8490228e12.webp 1024w" sizes="(max-width: 760px) 85vw, 100vw" alt=""><span>Praça central</span></div>
+      <div class="lz big"><img loading="lazy" src="/oasis/midia/7fb24b8490228e12.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F7fb24b8490228e12.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F7fb24b8490228e12.webp&amp;w=828&amp;q=72 828w, /oasis/midia/7fb24b8490228e12.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Praça central</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/d2f9081877311ebf.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2Fd2f9081877311ebf.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2Fd2f9081877311ebf.webp&amp;w=828&amp;q=72 828w, /oasis/midia/d2f9081877311ebf.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Hall de entrada</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/5b4662246f82a8f2.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2F5b4662246f82a8f2.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2F5b4662246f82a8f2.webp&amp;w=828&amp;q=72 828w, /oasis/midia/5b4662246f82a8f2.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Office / Study</span></div>
       <div class="lz"><img loading="lazy" src="/oasis/midia/c34ae7bb0a239783.webp" srcset="/_next/image?url=%2Foasis%2Fmidia%2Fc34ae7bb0a239783.webp&amp;w=640&amp;q=72 640w, /_next/image?url=%2Foasis%2Fmidia%2Fc34ae7bb0a239783.webp&amp;w=828&amp;q=72 828w, /oasis/midia/c34ae7bb0a239783.webp 1024w" sizes="(max-width: 760px) 110vw, 100vw" alt=""><span>Delivery space</span></div>
