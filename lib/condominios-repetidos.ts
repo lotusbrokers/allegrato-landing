@@ -6,12 +6,14 @@
  * estiver publicada. As outras saem do índice, do sitemap, dos guias de bairro
  * e do "Perto do", e o endereço delas leva à que ficou.
  *
- * Ordem de cada grupo, conferida em 10/11/2026:
+ * Ordem de cada grupo, conferida em 10/11/2026 (Tulipas, em 31/12/2026):
  *  - Fatto: a portaria 2 é a que o Google indexou. A rua dela tinha vírgula
  *    sobrando ("Tavarnaro, , 1431"), consertada em lib/endereco.ts.
- *  - Tulipas: a portaria 2 tem o endereço que o próprio texto cita (Av.
- *    Rosiclair Torres Batista, 861). O "Tulipas Garden" está com rua, CEP e
- *    bairro do CA0064 (Av. Cezar Brunholi), provável erro de cadastro.
+ *  - Tulipas: fica o "Tulipas Garden", que tem o endereço certo (Av. Cezar
+ *    Brunholi, 861: 232 apartamentos nesse número no Censo 2022). A portaria 2
+ *    traz a Av. Rosiclair Torres Batista, 861, número que essa rua não tem; o
+ *    texto dos dois cadastros também cita essa rua e precisa de acerto na
+ *    Dashboard.
  *  - Vista Park: as duas estão no Google; fica a portaria I.
  *
  * Redirecionamento TEMPORÁRIO (307): quem fica depende do que está publicado.
@@ -27,7 +29,7 @@
  */
 export const GRUPOS_DE_REPETIDOS: readonly (readonly string[])[] = [
   ['fatto-torres-de-sao-jose-portaria-2', 'fatto-torres-de-sao-jose-portaria-1'],
-  ['tulipas-garden-portaria-2', 'tulipas-garden'],
+  ['tulipas-garden', 'tulipas-garden-portaria-2'],
   ['vista-park-portaria-i', 'vista-park-portaria-ii'],
 ];
 

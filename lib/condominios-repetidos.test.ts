@@ -5,7 +5,7 @@ import { GRUPOS_DE_REPETIDOS, principalDoRepetido } from './condominios-repetido
 const TODOS = new Set(GRUPOS_DE_REPETIDOS.flat());
 
 test('com os dois cadastros publicados, o segundo do grupo leva ao primeiro', () => {
-  assert.equal(principalDoRepetido('tulipas-garden', TODOS), 'tulipas-garden-portaria-2');
+  assert.equal(principalDoRepetido('tulipas-garden-portaria-2', TODOS), 'tulipas-garden');
   assert.equal(principalDoRepetido('vista-park-portaria-ii', TODOS), 'vista-park-portaria-i');
   assert.equal(principalDoRepetido('fatto-torres-de-sao-jose-portaria-1', TODOS), 'fatto-torres-de-sao-jose-portaria-2');
   assert.equal(principalDoRepetido('vista-park-portaria-i', TODOS), null, 'o que fica não redireciona');
