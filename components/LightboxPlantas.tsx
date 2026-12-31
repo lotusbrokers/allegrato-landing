@@ -2,6 +2,7 @@
 
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { maiorVersao } from '@/lib/imagem-otimizada';
 
 /**
  * Lightbox único das PLANTAS, compartilhado por todas as landings.
@@ -73,7 +74,7 @@ export default function LightboxPlantas() {
       e.preventDefault();
       e.stopPropagation();
       setTamanhoReal(false);
-      setAberta({ src: img.currentSrc || img.src, alt: img.alt || 'Planta do empreendimento' });
+      setAberta({ src: maiorVersao(img), alt: img.alt || 'Planta do empreendimento' });
     }
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);

@@ -19,6 +19,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState, type ReactNod
 import { parseStyle, useReveal, waHref } from '@/lib/dc-runtime';
 import { digitosComDdd, sendLead } from '@/lib/lead';
 import CtaSimulacao from './CtaSimulacao';
+import { fotoDaLanding, fotoDoTopo } from '@/lib/imagem-otimizada';
 
 // TODO(Lotus): número de vendas real — o fonte marcava este como PLACEHOLDER.
 const WA_NUMBER = '5511926143393';
@@ -196,7 +197,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
       {/* ============ HERO ============ */}
       <section className="hero" id="hero">
         <div className="hero-bg">
-          <img id="heroImg" src="/allegrato/midia/b53059be91accbb1.webp" alt="Lazer do Allegrato Residencial ao entardecer" />
+          <img id="heroImg" {...fotoDoTopo('/allegrato/midia/b53059be91accbb1.webp')} fetchPriority="high" alt="Lazer do Allegrato Residencial ao entardecer" />
         </div>
         <div className="hero-inner">
           <span className="eyebrow">
@@ -344,7 +345,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
           </div>
           <div className="gal">
             <div className="tile big c-8 reveal" data-img="assets/piscinas-aerea.jpg" data-cap="Piscinas adulto e infantil">
-              <img loading="lazy" src="/allegrato/midia/99f2d7719bd9b105.webp" alt="Piscinas adulto e infantil" />
+              <img loading="lazy" {...fotoDaLanding('/allegrato/midia/99f2d7719bd9b105.webp', 80)} alt="Piscinas adulto e infantil" />
               <div className="cap">
                 <div>
                   <div className="t">
@@ -363,7 +364,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
               </div>
             </div>
             <div className="tile big c-4 reveal d1" data-img="assets/espaco-pet.jpg" data-cap="Espaço Pet">
-              <img loading="lazy" src="/allegrato/midia/06937ed2fb7814dd.webp" alt="Espaço Pet" />
+              <img loading="lazy" {...fotoDaLanding('/allegrato/midia/06937ed2fb7814dd.webp', 80)} alt="Espaço Pet" />
               <div className="cap">
                 <div>
                   <div className="t">
@@ -382,7 +383,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
               </div>
             </div>
             <div className="tile med c-4 reveal" data-img="assets/quadra-playground.jpg" data-cap="Playground & Quadra">
-              <img loading="lazy" src="/allegrato/midia/fce41032c7f80fee.webp" alt="Playground e quadra" />
+              <img loading="lazy" {...fotoDaLanding('/allegrato/midia/fce41032c7f80fee.webp', 80)} alt="Playground e quadra" />
               <div className="cap">
                 <div>
                   <div className="t">
@@ -401,7 +402,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
               </div>
             </div>
             <div className="tile med c-4 reveal d1" data-img="assets/pista-caminhada.jpg" data-cap="Pista de caminhada">
-              <img loading="lazy" src="/allegrato/midia/91bb587999f33d31.webp" alt="Pista de caminhada" />
+              <img loading="lazy" {...fotoDaLanding('/allegrato/midia/91bb587999f33d31.webp', 80)} alt="Pista de caminhada" />
               <div className="cap">
                 <div>
                   <div className="t">
@@ -420,7 +421,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
               </div>
             </div>
             <div className="tile med c-4 reveal d2" data-img="assets/piscina-por-do-sol.jpg" data-cap="Piscina ao entardecer">
-              <img loading="lazy" src="/allegrato/midia/2132ba1d46aa4be7.webp" alt="Piscina ao entardecer" />
+              <img loading="lazy" {...fotoDaLanding('/allegrato/midia/2132ba1d46aa4be7.webp', 80)} alt="Piscina ao entardecer" />
               <div className="cap">
                 <div>
                   <div className="t">
@@ -439,7 +440,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
               </div>
             </div>
             <div className="tile med c-7 reveal" data-img="assets/gourmet-salao.jpg" data-cap="Salão de Festas & Espaço Gourmet">
-              <img loading="lazy" src="/allegrato/midia/2adbb93c56f2d44c.webp" alt="Salão de festas e espaço gourmet" />
+              <img loading="lazy" {...fotoDaLanding('/allegrato/midia/2adbb93c56f2d44c.webp', 80)} alt="Salão de festas e espaço gourmet" />
               <div className="cap">
                 <div>
                   <div className="t">
@@ -458,7 +459,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
               </div>
             </div>
             <div className="tile med c-5 reveal d1" data-img="assets/quadra.jpg" data-cap="Quadra recreativa">
-              <img loading="lazy" src="/allegrato/midia/c2a076cb21cd165e.webp" alt="Quadra recreativa" />
+              <img loading="lazy" {...fotoDaLanding('/allegrato/midia/c2a076cb21cd165e.webp', 80)} alt="Quadra recreativa" />
               <div className="cap">
                 <div>
                   <div className="t">
@@ -735,7 +736,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
           <div className="plan-grid">
             <div className="plan reveal">
               <div className="pv plan-open" data-img="/allegrato/planta-ta-5512-final01.webp" data-cap="55,12 m² · Torre A · Final 01">
-                <img className="planimg" src="/allegrato/planta-ta-5512-final01.webp" alt="Planta do apartamento de 2 dormitórios, 55,12 m², Torre A, final 01" loading="lazy" />
+                <img className="planimg" {...fotoDaLanding('/allegrato/planta-ta-5512-final01.webp', 80)} alt="Planta do apartamento de 2 dormitórios, 55,12 m², Torre A, final 01" loading="lazy" />
                 <span className="zoom">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="7">
@@ -782,7 +783,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
             </div>
             <div className="plan reveal d1">
               <div className="pv plan-open" data-img="/allegrato/planta-ta-6305-final08.webp" data-cap="63,05 m² · Torre A · Final 08">
-                <img className="planimg" src="/allegrato/planta-ta-6305-final08.webp" alt="Planta do apartamento de 2 dormitórios, 63,05 m², Torre A, final 08" loading="lazy" />
+                <img className="planimg" {...fotoDaLanding('/allegrato/planta-ta-6305-final08.webp', 80)} alt="Planta do apartamento de 2 dormitórios, 63,05 m², Torre A, final 08" loading="lazy" />
                 <span className="zoom">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="7">
@@ -829,7 +830,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
             </div>
             <div className="plan reveal d2">
               <div className="pv plan-open" data-img="/allegrato/planta-tbcd-5512-final01.webp" data-cap="55,12 m² · Torre B/C/D · Final 01">
-                <img className="planimg" src="/allegrato/planta-tbcd-5512-final01.webp" alt="Planta do apartamento de 2 dormitórios, 55,12 m², Torre B/C/D, final 01" loading="lazy" />
+                <img className="planimg" {...fotoDaLanding('/allegrato/planta-tbcd-5512-final01.webp', 80)} alt="Planta do apartamento de 2 dormitórios, 55,12 m², Torre B/C/D, final 01" loading="lazy" />
                 <span className="zoom">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="7">
@@ -876,7 +877,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
             </div>
             <div className="plan reveal d3">
               <div className="pv plan-open" data-img="/allegrato/planta-tbcd-5611-final03.webp" data-cap="56,11 m² · Torre B/C/D · Final 03">
-                <img className="planimg" src="/allegrato/planta-tbcd-5611-final03.webp" alt="Planta do apartamento de 2 dormitórios, 56,11 m², Torre B/C/D, final 03" loading="lazy" />
+                <img className="planimg" {...fotoDaLanding('/allegrato/planta-tbcd-5611-final03.webp', 80)} alt="Planta do apartamento de 2 dormitórios, 56,11 m², Torre B/C/D, final 03" loading="lazy" />
                 <span className="zoom">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="7">
@@ -923,7 +924,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
             </div>
             <div className="plan reveal d3">
               <div className="pv plan-open" data-img="/allegrato/planta-tbcd-5722-final08.webp" data-cap="57,22 m² · Torre B/C/D · Final 08">
-                <img className="planimg" src="/allegrato/planta-tbcd-5722-final08.webp" alt="Planta do apartamento de 2 dormitórios, 57,22 m², Torre B/C/D, final 08" loading="lazy" />
+                <img className="planimg" {...fotoDaLanding('/allegrato/planta-tbcd-5722-final08.webp', 80)} alt="Planta do apartamento de 2 dormitórios, 57,22 m², Torre B/C/D, final 08" loading="lazy" />
                 <span className="zoom">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="7">
@@ -970,7 +971,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
             </div>
             <div className="plan reveal d3">
               <div className="pv plan-open" data-img="/allegrato/planta-tbcd-5896-final07.webp" data-cap="58,96 m² · Torre B/C/D · Final 07">
-                <img className="planimg" src="/allegrato/planta-tbcd-5896-final07.webp" alt="Planta do apartamento de 2 dormitórios, 58,96 m², Torre B/C/D, final 07" loading="lazy" />
+                <img className="planimg" {...fotoDaLanding('/allegrato/planta-tbcd-5896-final07.webp', 80)} alt="Planta do apartamento de 2 dormitórios, 58,96 m², Torre B/C/D, final 07" loading="lazy" />
                 <span className="zoom">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <circle cx="11" cy="11" r="7">
@@ -1172,7 +1173,7 @@ export default function Allegrato({ outrosLancamentos }: { outrosLancamentos?: R
       {/* ============ LEAD CTA ============ */}
       <section className="lead-cta block" id="contato">
         <div className="bg">
-          <img loading="lazy" src="/allegrato/midia/ec80a67efac5d823.webp" alt="" />
+          <img loading="lazy" {...fotoDaLanding('/allegrato/midia/ec80a67efac5d823.webp')} alt="" />
         </div>
         <div className="wrap">
           <div className="col-l reveal">

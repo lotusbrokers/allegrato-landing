@@ -23,6 +23,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding, fotoDoTopo } from '@/lib/imagem-otimizada';
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -448,7 +449,7 @@ export default function MaxxSantaAngela({
       {/* ============ HERO ============ */}
       <header id="topo" style={parseStyle('position:relative;min-height:680px;height:90vh;max-height:900px;display:flex;align-items:flex-end;overflow:hidden;background:#1c1813')}>
         <div style={parseStyle('position:absolute;inset:0;overflow:hidden')}>
-          <img src="/maxx-santa-angela/midia/6b77b37773185412.webp" alt="Perspectiva das torres do Maxx Santa Angela" style={parseStyle('width:100%;height:100%;object-fit:cover;animation:mxKen 18s ease-out forwards')} />
+          <img {...fotoDoTopo('/maxx-santa-angela/midia/6b77b37773185412.webp')} fetchPriority="high" alt="Perspectiva das torres do Maxx Santa Angela" style={parseStyle('width:100%;height:100%;object-fit:cover;animation:mxKen 18s ease-out forwards')} />
         </div>
         <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,13,.42) 0%,rgba(20,17,13,0) 26%,rgba(20,17,13,.12) 58%,rgba(20,17,13,.74) 100%)')}></div>
         <div style={parseStyle('position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 32px 76px;color:#fff')}>
@@ -512,7 +513,7 @@ export default function MaxxSantaAngela({
           </div>
           <div data-reveal="" style={parseStyle('opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1) .15s,transform .9s cubic-bezier(.16,1,.3,1) .15s;position:relative')}>
             <div style={parseStyle('position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(43,37,33,.22);aspect-ratio:4/5')}>
-              <img src="/maxx-santa-angela/midia/8d7b3fc05f173560.webp" alt="Áreas comuns do Maxx Santa Angela" style={parseStyle('width:100%;height:100%;object-fit:cover')} />
+              <img loading="lazy" {...fotoDaLanding('/maxx-santa-angela/midia/8d7b3fc05f173560.webp', 165)} alt="Áreas comuns do Maxx Santa Angela" style={parseStyle('width:100%;height:100%;object-fit:cover')} />
             </div>
             <div style={parseStyle('position:absolute;left:-26px;bottom:-26px;background:#3FA39C;color:#fff;padding:22px 26px;border-radius:16px;box-shadow:0 18px 44px rgba(63,163,156,.35);max-width:200px')}>
               <div style={parseStyle("font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:700;line-height:1")}>3 torres</div>
@@ -571,7 +572,7 @@ export default function MaxxSantaAngela({
               >
                 <Hoverable
                   as="img"
-                  src={g.src}
+                  {...fotoDaLanding(g.src)}
                   alt="Área comum do Maxx Santa Angela"
                   loading="lazy"
                   baseStyle={parseStyle('width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)')}
@@ -649,7 +650,8 @@ export default function MaxxSantaAngela({
               <button onClick={openPlanta} aria-label="Ampliar planta" style={parseStyle('border:none;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;min-height:300px;position:relative;cursor:zoom-in;width:100%')}>
                 <Hoverable
                   as="img"
-                  src={activePlanta.img}
+                  {...fotoDaLanding(activePlanta.img)}
+                  loading="lazy"
                   alt={'Planta do apartamento de ' + activePlanta.label}
                   baseStyle={parseStyle('max-height:440px;width:auto;object-fit:contain;transition:transform .5s cubic-bezier(.16,1,.3,1)')}
                   hoverStyle={parseStyle('transform:scale(1.04)')}

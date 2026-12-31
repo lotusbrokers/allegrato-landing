@@ -23,7 +23,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import { sendLead } from '@/lib/lead';
-import { LARGURAS_CAPA_EM_TELA_CHEIA, imagemOtimizada } from '@/lib/imagem-otimizada';
+import { LARGURAS_CAPA_EM_TELA_CHEIA, fotoDaLanding, imagemOtimizada } from '@/lib/imagem-otimizada';
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -762,7 +762,7 @@ export default function AltosDaAvenida({
               hoverStyle={{}}
             >
               <img loading="lazy"
-                src={activePlanta.img}
+                {...fotoDaLanding(activePlanta.img)}
                 width={844}
                 height={1244}
                 alt={'Planta do apartamento de ' + activePlanta.m + 'm² do Altos da Avenida'}
@@ -830,7 +830,7 @@ export default function AltosDaAvenida({
         <div style={parseStyle('max-width:1340px; margin:0 auto; display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(40px,6vw,80px); align-items:center;')} data-grid-2="">
           <div data-reveal="" style={parseStyle('position:relative;')}>
             <div style={parseStyle('border-radius:6px; overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.4);')}>
-              <img loading="lazy" src={A + 'midia/889249603a17bbb4.webp'} alt="Família realizando o sonho da casa própria" style={parseStyle('width:100%; height:520px; object-fit:contain; object-position:bottom; background:linear-gradient(160deg,#1f5240,#15281e);')} />
+              <img loading="lazy" {...fotoDaLanding(A + 'midia/889249603a17bbb4.webp', 87)} alt="Família realizando o sonho da casa própria" style={parseStyle('width:100%; height:520px; object-fit:contain; object-position:bottom; background:linear-gradient(160deg,#1f5240,#15281e);')} />
             </div>
           </div>
           <div>
@@ -923,7 +923,7 @@ export default function AltosDaAvenida({
 
       {/* ============ FINAL CTA ============ */}
       <section data-screen-label="CTA Final" style={parseStyle('position:relative; padding:clamp(70px,11vh,130px) clamp(20px,4vw,64px); overflow:hidden; background:#173f31;')}>
-        <div style={parseStyle('position:absolute; inset:0; z-index:0; opacity:.22;')}><img loading="lazy" src={A + 'midia/af13a855f6f9a8bf.webp'} alt="" style={parseStyle('width:100%; height:100%; object-fit:cover;')} /></div>
+        <div style={parseStyle('position:absolute; inset:0; z-index:0; opacity:.22;')}><img loading="lazy" {...fotoDaLanding(A + 'midia/af13a855f6f9a8bf.webp')} alt="" style={parseStyle('width:100%; height:100%; object-fit:cover;')} /></div>
         <div style={parseStyle('position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(21,40,30,.85),rgba(21,40,30,.92));')}></div>
         <div style={parseStyle('position:relative; z-index:2; max-width:760px; margin:0 auto; text-align:center;')}>
           <img loading="lazy" data-reveal="" src={A + 'a001.png'} alt="Altos da Avenida" style={parseStyle('height:60px; margin:0 auto 30px;')} />
@@ -966,7 +966,7 @@ export default function AltosDaAvenida({
               <div style={parseStyle('margin-top:18px; background:#fff; border-radius:6px; padding:10px 14px; display:inline-block;')}>
                 {/* Era A + 'a000.jpg', que é o logo da Japi Lançamentos — sobrou
                     do material antigo e estava rotulado como Lotus. */}
-                <img loading="lazy" src="/logo-lotus-verde.png" alt="Imobiliária Lotus Brokers" style={parseStyle('height:38px;')} />
+                <img loading="lazy" {...imagemOtimizada('/logo-lotus-verde.png', [256, 384], 90)} sizes="101px" alt="Imobiliária Lotus Brokers" style={parseStyle('height:38px;')} />
               </div>
             </div>
           </div>
@@ -1017,7 +1017,7 @@ function GalleryImg({ src, alt }: { src: string; alt: string }) {
   const [hover, setHover] = useState(false);
   return (
     <img loading="lazy"
-      src={src}
+      {...fotoDaLanding(src, 87)}
       alt={alt}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}

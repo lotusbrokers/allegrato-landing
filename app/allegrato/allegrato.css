@@ -405,7 +405,10 @@
   --shadow-sm:0 1px 2px rgba(6,48,61,.06),0 4px 16px rgba(6,48,61,.05);
   --shadow-md:0 10px 40px rgba(6,48,61,.10);
   --shadow-lg:0 30px 80px rgba(6,48,61,.18);
+  /* foto de fundo de .diff, .invest e .foot; o celular baixa a versão do tamanho dele */
+  --foto-fundo:url("/allegrato/midia/28f5a4143ea905bc.webp");
 }
+@media(max-width:760px){:root{--foto-fundo:url("/_next/image?url=%2Fallegrato%2Fmidia%2F28f5a4143ea905bc.webp&w=828&q=72")}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -547,7 +550,7 @@ section{position:relative}
 .amen-note{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:28px;font-size:.86rem;color:var(--muted)}
 
 /* ---------- differentials ---------- */
-.diff{background:linear-gradient(rgba(11,74,82,.5),rgba(9,64,72,.58)),url("/allegrato/midia/28f5a4143ea905bc.webp") center/cover var(--teal-deep);color:#eef6f6}
+.diff{background:linear-gradient(rgba(11,74,82,.5),rgba(9,64,72,.58)),var(--foto-fundo) center/cover var(--teal-deep);color:#eef6f6}
 .diff .eyebrow{color:var(--coral-soft)}
 .diff .eyebrow::before{background:var(--coral)}
 .diff h2{color:#fff;font-size:clamp(2rem,4.2vw,3.2rem)}
@@ -590,9 +593,10 @@ section{position:relative}
 .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .plan{background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
 .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.plan .pv{position:relative;aspect-ratio:16/12;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line-soft);overflow:hidden}
+/* A linha com minimo zero impede a planta em pe de passar da moldura e sair cortada (31/12/2026). */
+.plan .pv{position:relative;aspect-ratio:16/12;background:#fff;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;border-bottom:1px solid var(--line-soft);overflow:hidden}
 .plan .pv.plan-open{cursor:zoom-in}
-.plan .planimg{width:100%;height:100%;object-fit:contain;padding:10px 12px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.plan .planimg{width:100%;height:100%;min-height:0;object-fit:contain;padding:10px 12px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .plan .pv.plan-open:hover .planimg{transform:scale(1.04)}
 .plan .pv .zoom{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;color:#fff;background:var(--ink);border-radius:999px;padding:.5em .9em;box-shadow:var(--shadow-sm);opacity:.92;transition:background .3s,opacity .3s,transform .3s}
 .plan .pv .zoom svg{width:15px;height:15px}
@@ -613,7 +617,7 @@ section{position:relative}
 .plan .pfoot a svg{width:14px;height:14px}
 
 /* ---------- simulator + valorização ---------- */
-.invest{background:linear-gradient(rgba(11,74,82,.52),rgba(9,62,70,.6)),url("/allegrato/midia/28f5a4143ea905bc.webp") center/cover var(--teal-deep);color:#eef6f6}
+.invest{background:linear-gradient(rgba(11,74,82,.52),rgba(9,62,70,.6)),var(--foto-fundo) center/cover var(--teal-deep);color:#eef6f6}
 .invest .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,68px);align-items:center}
 .invest .eyebrow{color:var(--coral-soft)}
 .invest .eyebrow::before{background:var(--coral)}
@@ -683,7 +687,7 @@ section{position:relative}
 .form-success h3{margin-bottom:.4em}
 
 /* ---------- footer ---------- */
-.foot{background:linear-gradient(rgba(9,60,68,.72),rgba(7,50,57,.82)),url("/allegrato/midia/28f5a4143ea905bc.webp") center/cover var(--teal-deep);color:rgba(255,255,255,.74);padding-block:clamp(48px,6vw,72px) 32px}
+.foot{background:linear-gradient(rgba(9,60,68,.72),rgba(7,50,57,.82)),var(--foto-fundo) center/cover var(--teal-deep);color:rgba(255,255,255,.74);padding-block:clamp(48px,6vw,72px) 32px}
 .foot-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.12)}
 .foot .alle{height:40px;filter:brightness(0) invert(1);opacity:.95;margin-bottom:18px}
 .foot p{font-size:.88rem;line-height:1.6;margin:0 0 14px}

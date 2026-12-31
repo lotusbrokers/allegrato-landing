@@ -31,6 +31,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding, fotoDoTopo, imagemOtimizada } from '@/lib/imagem-otimizada';
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -379,7 +380,10 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
         if (planArea) planArea.textContent = btn.getAttribute('data-area');
         const arq = btn.getAttribute('data-img');
         if (planImg && arq) {
-          planImg.src = IMG + arq;
+          // Com o srcset da planta anterior no lugar, o navegador não trocaria a foto.
+          const foto = fotoDaLanding(IMG + arq, 80);
+          planImg.srcset = foto.srcSet ?? '';
+          planImg.src = foto.src;
           planImg.alt = `Planta do apartamento de 2 dormitórios, ${btn.getAttribute('data-area')}, ${(btn.getAttribute('data-name') ?? '').toLowerCase()}`;
         }
       };
@@ -775,12 +779,15 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
           id="vg-hero-wrap"
           style={parseStyle('position:absolute;inset:-6% 0;z-index:0;will-change:transform')}
         >
-          <div
+          <img
             id="vg-hero-bg"
+            {...fotoDoTopo(`${IMG}midia/b0bf30dff84fb3e4.webp`)}
+            fetchPriority="high"
+            alt=""
             style={parseStyle(
-              `position:absolute;inset:0;background:url("${IMG}midia/b0bf30dff84fb3e4.webp") center 38%/cover no-repeat;animation:vgKen 18s ease-out forwards`
+              'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;animation:vgKen 18s ease-out forwards'
             )}
-          ></div>
+          />
         </div>
         <div
           style={parseStyle(
@@ -1105,7 +1112,7 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
               )}
             >
               <img loading="lazy"
-                src={`${IMG}a18.jpg`}
+                {...fotoDaLanding(`${IMG}a18.jpg`, 135)}
                 alt="Fachada do Residencial Vigóre"
                 style={parseStyle(
                   'width:100%;height:clamp(420px,58vw,640px);object-fit:cover'
@@ -1197,7 +1204,7 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
           >
             <img loading="lazy"
               className="vg-zoom"
-              src={`${IMG}a11.jpg`}
+              {...fotoDaLanding(`${IMG}a11.jpg`, 120)}
               alt="Vista aérea da área de lazer do Residencial Vigóre"
               style={parseStyle(
                 'width:100%;height:clamp(280px,42vw,520px);object-fit:cover;transition:transform 1s cubic-bezier(.16,.84,.44,1)'
@@ -1507,7 +1514,7 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
               >
                 <img loading="lazy"
                   id="vg-plan-img"
-                  src={`${IMG}midia/aa21e8ce724143c9.webp`}
+                  {...fotoDaLanding(`${IMG}midia/aa21e8ce724143c9.webp`, 80)}
                   width={1048}
                   height={1120}
                   alt="Planta do apartamento de 2 dormitórios, 53,27 m², final 01"
@@ -1633,7 +1640,7 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
             >
               <img loading="lazy"
                 className="vg-zoom"
-                src={`${IMG}a02.jpg`}
+                {...fotoDaLanding(`${IMG}a02.jpg`, 125)}
                 alt="Mapa da localização do Residencial Vigóre no bairro Colônia, Jundiaí"
                 style={parseStyle(
                   'width:100%;height:clamp(380px,46vw,560px);object-fit:cover;transition:transform .9s cubic-bezier(.16,.84,.44,1)'
@@ -1794,7 +1801,8 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
             )}
           >
             <img loading="lazy"
-              src="/construtoras/santa-angela.png"
+              {...imagemOtimizada('/construtoras/santa-angela.png', [384, 640], 90)}
+              sizes="185px"
               alt="Santa Angela Construtora"
               style={parseStyle(
                 'height:clamp(82px,11vw,122px);width:auto;max-width:90%;object-fit:contain'
@@ -1824,11 +1832,14 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
           'position:relative;background:#0e0b08;padding:clamp(80px,10vw,140px) clamp(20px,4vw,52px);overflow:hidden'
         )}
       >
-        <div
+        <img
+          loading="lazy"
+          {...fotoDaLanding(`${IMG}midia/9d09f3974fb0ba33.webp`)}
+          alt=""
           style={parseStyle(
-            `position:absolute;inset:0;z-index:0;background:url("${IMG}midia/9d09f3974fb0ba33.webp") center/cover no-repeat;opacity:.22`
+            'position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:.22'
           )}
-        ></div>
+        />
         <div
           style={parseStyle(
             'position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,11,8,.85),rgba(14,11,8,.96))'
@@ -2152,7 +2163,7 @@ function AmenityCard({
     >
       <img loading="lazy"
         className="vg-zoom"
-        src={img}
+        {...fotoDaLanding(img, 165)}
         alt={alt}
         style={parseStyle(
           'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,.84,.44,1)'
@@ -2209,7 +2220,7 @@ function GalleryCard({
     >
       <img loading="lazy"
         className="vg-zoom"
-        src={img}
+        {...fotoDaLanding(img, 87)}
         width={width}
         height={height}
         alt={alt}

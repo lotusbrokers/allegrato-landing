@@ -22,6 +22,7 @@
 
 import React, { useEffect, type ReactNode } from 'react';
 import { sendLead } from '@/lib/lead';
+import { fotoDaLanding, fotoDoTopo } from '@/lib/imagem-otimizada';
 
 export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamentos?: ReactNode } = {}) {
   useEffect(() => {
@@ -330,7 +331,9 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
 
       {/* ============ HERO ============ */}
       <section className="hero" id="hero">
-        <div className="hero__bg" id="heroBg" style={{ backgroundImage: 'url("/portal-dos-lagos/midia/697fbf7e8f50e62f.webp")' }}></div>
+        <div className="hero__bg" id="heroBg">
+          <img {...fotoDoTopo('/portal-dos-lagos/midia/697fbf7e8f50e62f.webp')} fetchPriority="high" alt="" />
+        </div>
         <div className="hero__inner">
           <div className="hero__lockup reveal in">
             <div className="lockup">
@@ -391,8 +394,8 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
             <a className="btn" href="#lazer" style={{ marginTop: '30px' }}>Conhecer a estrutura <span className="ar">→</span></a>
           </div>
           <div className="split__media frame-stack reveal" data-d="1">
-            <img loading="lazy" src="/portal-dos-lagos/midia/a1fcb865a9e73f39.webp" alt="Espaço fitness do Portal dos Lagos" />
-            <img loading="lazy" className="f2" src="/portal-dos-lagos/midia/c31100baa7a802d7.webp" alt="Salão de festas" />
+            <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/a1fcb865a9e73f39.webp', 90)} alt="Espaço fitness do Portal dos Lagos" />
+            <img loading="lazy" className="f2" {...fotoDaLanding('/portal-dos-lagos/midia/c31100baa7a802d7.webp', 80)} alt="Salão de festas" />
             <span className="tag">Obra entregue</span>
           </div>
         </div>
@@ -403,7 +406,7 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
         <div className="wrap">
           <div className="split split--rev">
             <div className="split__media reveal">
-              <img loading="lazy" src="/portal-dos-lagos/midia/17248cd1aa6e51f0.webp" alt="Portaria do Portal dos Lagos" style={{ aspectRatio: '3/3.4' }} />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/17248cd1aa6e51f0.webp', 140)} alt="Portaria do Portal dos Lagos" style={{ aspectRatio: '3/3.4' }} />
               <span className="tag">Jundiaí · SP</span>
             </div>
             <div className="copy reveal" data-d="1">
@@ -421,7 +424,7 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
           </div>
           <figure className="map-card reveal" data-d="1">
             <figcaption>Entorno do empreendimento · colégios, vinícolas e comércio próximos</figcaption>
-            <img loading="lazy" src="/portal-dos-lagos/a006.jpg" width={870} height={624} alt="Mapa de localização do Portal dos Lagos e pontos de interesse no entorno" />
+            <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/a006.jpg', 59)} width={870} height={624} alt="Mapa de localização do Portal dos Lagos e pontos de interesse no entorno" />
           </figure>
         </div>
       </section>
@@ -437,23 +440,23 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
 
           <div className="amen-gallery reveal" data-d="1">
             <figure className="g-a" data-full="midia/c7a1da0e9ac76732.webp" data-cap="Salão de Festas">
-              <img loading="lazy" src="/portal-dos-lagos/midia/c7a1da0e9ac76732.webp" alt="Salão de festas" />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/c7a1da0e9ac76732.webp', 110)} alt="Salão de festas" />
               <figcaption><span>Convívio</span>Salão de Festas</figcaption>
             </figure>
             <figure className="g-b" data-full="midia/a1fcb865a9e73f39.webp" data-cap="Espaço Fitness">
-              <img loading="lazy" src="/portal-dos-lagos/midia/a1fcb865a9e73f39.webp" alt="Espaço fitness" />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/a1fcb865a9e73f39.webp', 90)} alt="Espaço fitness" />
               <figcaption><span>Bem-estar</span>Espaço Fitness</figcaption>
             </figure>
             <figure className="g-c" data-full="midia/df5a094c71b7d118.webp" data-cap="Praças e Jardins">
-              <img loading="lazy" src="/portal-dos-lagos/midia/df5a094c71b7d118.webp" alt="Praças e jardins" />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/df5a094c71b7d118.webp', 80)} alt="Praças e jardins" />
               <figcaption><span>Natureza</span>Praças &amp; Jardins</figcaption>
             </figure>
             <figure className="g-d" data-full="midia/8c7c2dd82029e216.webp" data-cap="Áreas de Convivência">
-              <img loading="lazy" src="/portal-dos-lagos/midia/8c7c2dd82029e216.webp" alt="Áreas de convivência" />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/8c7c2dd82029e216.webp', 49)} alt="Áreas de convivência" />
               <figcaption><span>Lazer</span>Convivência</figcaption>
             </figure>
             <figure className="g-d" data-full="midia/8771f30d738e4134.webp" data-cap="Salão · Lounge">
-              <img loading="lazy" src="/portal-dos-lagos/midia/8771f30d738e4134.webp" alt="Lounge do salão de festas" />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/8771f30d738e4134.webp', 49)} alt="Lounge do salão de festas" />
               <figcaption><span>Eventos</span>Salão · Lounge</figcaption>
             </figure>
           </div>
@@ -487,7 +490,7 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
 
       {/* ============ DIFERENCIAIS ============ */}
       <section className="section diff" id="diferenciais">
-        <div className="diff__bg" style={{ backgroundImage: 'url("/portal-dos-lagos/midia/f436b89a03867e28.webp")' }}></div>
+        <img className="diff__bg" loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/f436b89a03867e28.webp')} alt="" />
         <div className="wrap">
           <div className="center reveal" style={{ maxWidth: '760px', marginInline: 'auto' }}>
             <p className="eyebrow center on-dark">Diferenciais</p>
@@ -517,7 +520,7 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
           </div>
           <div className="cred-cards">
             <article className="cred reveal" data-d="1">
-              <img loading="lazy" src="/portal-dos-lagos/midia/df5a094c71b7d118.webp" alt="Paisagismo das praças e jardins" />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/df5a094c71b7d118.webp', 80)} alt="Paisagismo das praças e jardins" />
               <div className="cred__b">
                 <p className="cred__role">Paisagismo</p>
                 <p className="cred__name">Marcelo Novaes <b>Arquitetura Paisagística</b></p>
@@ -525,7 +528,7 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
               </div>
             </article>
             <article className="cred reveal" data-d="2">
-              <img loading="lazy" src="/portal-dos-lagos/midia/c31100baa7a802d7.webp" alt="Decoração das áreas comuns" />
+              <img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/c31100baa7a802d7.webp', 80)} alt="Decoração das áreas comuns" />
               <div className="cred__b">
                 <p className="cred__role">Decoração · Linha Paralela</p>
                 <p className="cred__name">Caroline Barreto</p>
@@ -545,12 +548,12 @@ export default function PortalDosLagos({ outrosLancamentos }: { outrosLancamento
             <p className="lede mx-auto" style={{ marginTop: '14px' }}>Imagens ilustrativas do empreendimento e de suas áreas de lazer.</p>
           </div>
           <div className="amen-gallery reveal" data-d="1" id="galGrid">
-            <figure className="g-a" data-full="midia/8a7f8fe37e7274c6.webp" data-cap="Portaria principal"><img loading="lazy" src="/portal-dos-lagos/midia/8a7f8fe37e7274c6.webp" alt="Portaria" /><figcaption><span>Acesso</span>Portaria principal</figcaption></figure>
-            <figure className="g-c" data-full="midia/a1fcb865a9e73f39.webp" data-cap="Espaço Fitness"><img loading="lazy" src="/portal-dos-lagos/midia/a1fcb865a9e73f39.webp" alt="Espaço fitness" /><figcaption><span>Bem-estar</span>Espaço Fitness</figcaption></figure>
-            <figure className="g-c" data-full="midia/c31100baa7a802d7.webp" data-cap="Salão de Festas"><img loading="lazy" src="/portal-dos-lagos/midia/c31100baa7a802d7.webp" alt="Salão de festas" /><figcaption><span>Convívio</span>Salão de Festas</figcaption></figure>
-            <figure className="g-d" data-full="midia/8c7c2dd82029e216.webp" data-cap="Convivência"><img loading="lazy" src="/portal-dos-lagos/midia/8c7c2dd82029e216.webp" alt="Convivência" /><figcaption><span>Lazer</span>Convivência</figcaption></figure>
-            <figure className="g-d" data-full="midia/df5a094c71b7d118.webp" data-cap="Praças e jardins"><img loading="lazy" src="/portal-dos-lagos/midia/df5a094c71b7d118.webp" alt="Praças" /><figcaption><span>Natureza</span>Praças &amp; Jardins</figcaption></figure>
-            <figure className="g-d" data-full="midia/17248cd1aa6e51f0.webp" data-cap="Entrada do condomínio"><img loading="lazy" src="/portal-dos-lagos/midia/17248cd1aa6e51f0.webp" alt="Entrada" /><figcaption><span>Chegada</span>Entrada do condomínio</figcaption></figure>
+            <figure className="g-a" data-full="midia/8a7f8fe37e7274c6.webp" data-cap="Portaria principal"><img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/8a7f8fe37e7274c6.webp', 110)} alt="Portaria" /><figcaption><span>Acesso</span>Portaria principal</figcaption></figure>
+            <figure className="g-c" data-full="midia/a1fcb865a9e73f39.webp" data-cap="Espaço Fitness"><img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/a1fcb865a9e73f39.webp', 90)} alt="Espaço fitness" /><figcaption><span>Bem-estar</span>Espaço Fitness</figcaption></figure>
+            <figure className="g-c" data-full="midia/c31100baa7a802d7.webp" data-cap="Salão de Festas"><img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/c31100baa7a802d7.webp', 80)} alt="Salão de festas" /><figcaption><span>Convívio</span>Salão de Festas</figcaption></figure>
+            <figure className="g-d" data-full="midia/8c7c2dd82029e216.webp" data-cap="Convivência"><img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/8c7c2dd82029e216.webp', 49)} alt="Convivência" /><figcaption><span>Lazer</span>Convivência</figcaption></figure>
+            <figure className="g-d" data-full="midia/df5a094c71b7d118.webp" data-cap="Praças e jardins"><img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/df5a094c71b7d118.webp', 80)} alt="Praças" /><figcaption><span>Natureza</span>Praças &amp; Jardins</figcaption></figure>
+            <figure className="g-d" data-full="midia/17248cd1aa6e51f0.webp" data-cap="Entrada do condomínio"><img loading="lazy" {...fotoDaLanding('/portal-dos-lagos/midia/17248cd1aa6e51f0.webp', 140)} alt="Entrada" /><figcaption><span>Chegada</span>Entrada do condomínio</figcaption></figure>
           </div>
         </div>
       </section>

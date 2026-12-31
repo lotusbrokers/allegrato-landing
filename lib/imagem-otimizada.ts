@@ -95,3 +95,67 @@ export function imagemOtimizada(
   const padrao = larguras.includes(1080) ? 1080 : larguras[larguras.length - 1];
   return { src: url(padrao), srcSet: larguras.map((w) => `${url(w)} ${w}w`).join(', ') };
 }
+
+/** Versões que o celular pode baixar; acima delas vem o arquivo original. */
+const LARGURAS_NO_CELULAR = [640, 828, 1200];
+/**
+ * Largura declarada do original no srcset: o teto das fotos das landings (os
+ * scripts otimizar-fotos-landing). Serve só para o navegador escolher; quem
+ * manda no tamanho da foto na tela é o CSS dela.
+ */
+const LARGURA_DO_ORIGINAL = 2000;
+
+/**
+ * Foto de landing: o celular baixa uma versão do tamanho em que ela aparece, e
+ * o computador continua com o arquivo original.
+ *
+ * Em 31/12/2026, no celular do PageSpeed, mais da metade do que as 39 landings
+ * baixavam era tamanho que a tela não usava: quase tudo foto de 2000 px aberta
+ * numa caixa de 400 a 700.
+ *
+ * `noCelular` é a largura da foto na tela, em % da largura do celular. Foto
+ * recortada numa caixa alta (object-fit: cover) passa de 100: conta a largura
+ * da foto inteira, não a da caixa. Na dúvida, 100.
+ *
+ * O navegador baixa a primeira versão igual ou maior que o pedido, e passar 1 px
+ * já leva à seguinte, com o dobro do peso. Por isso os valores são a medida
+ * menos 3%: foto com a margem da página dos dois lados ocupa 90%, e aqui é 87.
+ *
+ * O `src` é sempre o original: é ele que as janelas de ampliar abrem. Quem troca
+ * a foto por código (`imagem.src = …`) troca o `srcset` junto, senão o navegador
+ * continua mostrando a anterior.
+ */
+export function fotoDaLanding(
+  src: string,
+  noCelular = 100,
+  larguras: number[] = LARGURAS_NO_CELULAR,
+): { src: string; srcSet?: string; sizes?: string } {
+  if (!otimizavel(src)) return { src };
+  const { srcSet } = imagemOtimizada(src, larguras);
+  return {
+    src,
+    srcSet: `${srcSet}, ${src} ${LARGURA_DO_ORIGINAL}w`,
+    sizes: noCelular === 100 ? '100vw' : `(max-width: 760px) ${noCelular}vw, 100vw`,
+  };
+}
+
+/**
+ * A foto do topo, que no celular ocupa a altura da tela: deitada, ela aparece
+ * de 3 a 5 vezes mais larga que a tela. Com 145vw, as telas densas (iPhone,
+ * Galaxy) baixam a versão de 1920 e as outras, a de 1080; com a de 1080 em todas,
+ * os prédios perdiam nitidez. No computador vai sempre o original.
+ */
+export function fotoDoTopo(src: string): { src: string; srcSet?: string; sizes?: string } {
+  if (!otimizavel(src)) return { src };
+  return { ...fotoDaLanding(src, 100, [1080, 1920]), sizes: `(max-width: 760px) 145vw, ${LARGURA_DO_ORIGINAL}px` };
+}
+
+/**
+ * O maior arquivo de uma foto com srcset, para a janela de ampliar: o
+ * `currentSrc` é a versão do tamanho da tela, e nela as cotas da planta não se
+ * leem. As listas do site vão sempre da menor para a maior.
+ */
+export function maiorVersao(foto: { src: string; srcset: string }): string {
+  const ultima = foto.srcset.split(/,\s+/).pop()?.trim().split(/\s+/)[0];
+  return ultima || foto.src;
+}
