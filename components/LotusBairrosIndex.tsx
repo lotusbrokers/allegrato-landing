@@ -135,6 +135,10 @@ export default function LotusBairrosIndex({
         <p style={parseStyle('font-size:clamp(16px,1.6vw,19px);color:#3f6249;font-weight:300;line-height:1.55;max-width:620px;margin:0;')}>
           Guias honestos de cada bairro de Jundiaí e Itupeva: como é o dia a dia, escolas, comércio e lazer, com quem conhece cada rua.
         </p>
+        <p style={parseStyle('font-size:15.5px;color:#3f6249;line-height:1.55;max-width:620px;margin:16px 0 0;')}>
+          Vem de São Paulo e ainda não conhece a cidade?{' '}
+          <Link href="/tour-jundiai" style={parseStyle('color:#1d3a2c;font-weight:600;text-decoration:underline;')}>Comece pelo Tour Jundiaí</Link>.
+        </p>
       </section>
 
       {/* GRIDS POR CIDADE */}
