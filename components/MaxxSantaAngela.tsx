@@ -453,11 +453,15 @@ export default function MaxxSantaAngela({
         <div style={parseStyle('position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,13,.42) 0%,rgba(20,17,13,0) 26%,rgba(20,17,13,.12) 58%,rgba(20,17,13,.74) 100%)')}></div>
         <div style={parseStyle('position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 32px 76px;color:#fff')}>
           <div data-reveal="" style={parseStyle('opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);max-width:760px')}>
-            <div style={parseStyle('display:flex;align-items:center;gap:14px;margin-bottom:26px')}>
-              <span style={parseStyle('width:38px;height:1px;background:#D9B877')}></span>
-              <span style={parseStyle('font-size:12px;letter-spacing:.34em;font-weight:700;color:#E7D2A6')}>EMPREENDIMENTO SANTA ANGELA · JUNDIAÍ/SP</span>
-            </div>
-            <h1 style={parseStyle("font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.01em;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.35)")}>{heroTitle}</h1>
+            {/* O nome do empreendimento abre o título principal (31/12/2026): só com
+                a frase, o Google e o leitor de tela não sabiam de qual era a página. */}
+            <h1 style={parseStyle('margin:0;font-size:inherit;font-weight:inherit')}>
+              <span style={parseStyle('display:flex;align-items:center;gap:14px;margin-bottom:26px')}>
+                <span style={parseStyle('width:38px;height:1px;background:#D9B877')}></span>
+                <span style={parseStyle('font-size:12px;letter-spacing:.34em;font-weight:700;color:#E7D2A6;text-transform:uppercase')}>Maxx Santa Angela · Jundiaí/SP</span>
+              </span>{' '}
+              <span style={parseStyle("display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.35)")}>{heroTitle}</span>
+            </h1>
             <p style={parseStyle('font-size:clamp(16px,1.5vw,20px);line-height:1.6;max-width:560px;margin:26px 0 0;color:#F3ECE0;font-weight:400')}>{heroSub}</p>
             <div style={parseStyle('display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:38px')}>
               <Hoverable as="a" href="#contato" baseStyle={parseStyle('display:inline-flex;align-items:center;gap:10px;background:#8f6a2c;color:#fff;font-weight:700;font-size:15px;padding:17px 34px;border-radius:46px;letter-spacing:.02em;box-shadow:0 14px 40px rgba(176,137,78,.4);transition:transform .3s,box-shadow .3s')} hoverStyle={parseStyle('transform:translateY(-3px);box-shadow:0 20px 50px rgba(176,137,78,.55)')}>Quero saber mais</Hoverable>

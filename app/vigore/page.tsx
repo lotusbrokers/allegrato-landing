@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title:
     'Vigóre: 2 dorms no Colônia, Jundiaí | Lotus Brokers',
   description:
-    'Residencial Vigóre, no Colônia, Jundiaí: apartamentos de 2 dorms, de 53 a 54 m², em 3 torres. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
+    'Vigóre, no Colônia, Jundiaí: 2 dorms, 53 a 54 m². Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   keywords: [
     'Residencial Vigóre',
     'apartamento Jundiaí',

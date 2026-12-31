@@ -592,6 +592,9 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
  [data-pricecard]{display:none!important}
  [data-priceinline]{display:block!important}
  [data-plantagrid] img{max-height:320px!important}
+ /* No celular o texto do topo é mais alto que a tela: a seção cresce com ele e
+    começa abaixo do menu, que é fixo e cobria o nome do empreendimento. */
+ .maxx-root #topo{height:auto!important;min-height:90vh!important;max-height:none!important;padding-top:124px}
 }
 @media(max-width:560px){
  [data-gallery],[data-lazergrid]{grid-template-columns:1fr!important}

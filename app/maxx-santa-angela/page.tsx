@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title:
     'Maxx Santa Angela: ao lado do Maxi Shopping | Lotus Brokers',
   description:
-    'Maxx Santa Angela: apartamentos de 71 a 98 m², 2 e 3 dorms, ao lado do Maxi Shopping Jundiaí. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
+    'Maxx Santa Angela: 71 a 98 m² junto ao Maxi Shopping. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   openGraph: {
     type: 'website',
     url: 'https://www.lotusbrokers.com.br/maxx-santa-angela',

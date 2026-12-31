@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title:
     'Altos da Avenida: Jardim do Lago, Jundiaí | Lotus Brokers',
   description:
-    'Altos da Avenida, no Jardim do Lago, Jundiaí: apartamentos de 58 a 105 m², com 2 ou 3 dorms. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
+    'Altos da Avenida: 58 a 105 m² no Jardim do Lago. Atendimento pela Imobiliária Lotus Brokers, autorizada a comercializar os empreendimentos da Santa Angela.',
   keywords:
     'Altos da Avenida, apartamento Jundiaí, lançamento Jundiaí, Jardim do Lago, Avenida Samuel Martins, apartamento 2 dormitórios Jundiaí, apartamento 3 dormitórios, Santa Angela',
   // Sem canonical próprio a página herdava o da home (app/layout.tsx) e o Google

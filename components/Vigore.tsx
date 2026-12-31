@@ -805,22 +805,30 @@ export default function Vigore({ outrosLancamentos }: { outrosLancamentos?: Reac
             )}
           >
           </div>
-          <img
-            data-reveal=""
-            src={LOGO_WEBP}
-            alt="Residencial Vigóre"
-            style={parseStyle(
-              'width:clamp(280px,42vw,620px);height:auto;margin-bottom:14px;opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.16,.84,.44,1) .08s,transform 1s cubic-bezier(.16,.84,.44,1) .08s'
-            )}
-          />
-          <h1
-            data-reveal=""
-            style={parseStyle(
-              "font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:clamp(30px,5.2vw,64px);line-height:1.0;color:#fff;letter-spacing:-.01em;max-width:16ch;margin-bottom:24px;opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.16,.84,.44,1) .16s,transform 1s cubic-bezier(.16,.84,.44,1) .16s"
-            )}
-          >
-            Tradição e modernidade{' '}
-            <span style={parseStyle('color:#F2581E')}>brilham juntas.</span>
+          {/* O nome do empreendimento abre o título principal (31/12/2026). Na tela
+              ele é o logo; em texto, o mesmo nome vai para o Google e para o leitor
+              de tela, que só com a frase não sabiam de qual era a página. */}
+          <h1 style={parseStyle('margin-bottom:24px;font-size:inherit;font-weight:inherit')}>
+            <span style={parseStyle('position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap')}>
+              Residencial Vigóre:
+            </span>{' '}
+            <img
+              data-reveal=""
+              src={LOGO_WEBP}
+              alt=""
+              style={parseStyle(
+                'width:clamp(280px,42vw,620px);height:auto;margin-bottom:14px;opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.16,.84,.44,1) .08s,transform 1s cubic-bezier(.16,.84,.44,1) .08s'
+              )}
+            />
+            <span
+              data-reveal=""
+              style={parseStyle(
+                "display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:clamp(30px,5.2vw,64px);line-height:1.0;color:#fff;letter-spacing:-.01em;max-width:16ch;opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.16,.84,.44,1) .16s,transform 1s cubic-bezier(.16,.84,.44,1) .16s"
+              )}
+            >
+              Tradição e modernidade{' '}
+              <span style={parseStyle('color:#F2581E')}>brilham juntas.</span>
+            </span>
           </h1>
           <p
             data-reveal=""
