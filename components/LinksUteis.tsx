@@ -1,15 +1,17 @@
 /**
  * /links-uteis: os links oficiais da Lotus numa página só, para a bio do
  * Instagram. Veio do arquivo "Lotus Links.html" (Claude Design), publicado a
- * pedido da Lotus em 08/12/2026: textos, ordem e desenho são os dele.
+ * pedido da Lotus em 08/12/2026: textos, ordem e desenho são os dele. A lista
+ * de lançamentos, um a um, entrou em 31/12/2026, também a pedido da Lotus.
  *
  * Página do site abre na mesma aba, para o "voltar" trazer de volta para cá; o
  * que é de fora (WhatsApp, redes, Google) abre em outra. É <a>, e não o Link do
- * Next, que baixaria de antemão as sete páginas do site no 4G de quem veio
- * abrir uma.
+ * Next, que baixaria de antemão as páginas do site (são mais de quarenta com os
+ * lançamentos) no 4G de quem veio abrir uma.
  */
 import { NOTA_NO_GOOGLE, notaComVirgula } from '@/lib/depoimentos';
 import { LARGURAS_CAPA_EM_TELA_CHEIA, imagemOtimizada } from '@/lib/imagem-otimizada';
+import type { LancamentoNosLinks } from '@/lib/links-uteis';
 import { PERFIL_GOOGLE, SITE } from '@/lib/site';
 import { falarComALotus } from './favoritos/whatsapp';
 import s from './LinksUteis.module.css';
@@ -88,7 +90,7 @@ function Rede({ href, nome, desenho, tamanho }: { href: string; nome: string; de
   );
 }
 
-export default function LinksUteis() {
+export default function LinksUteis({ lancamentos }: { lancamentos: LancamentoNosLinks[] }) {
   return (
     <main className={s.pagina}>
       <div className={s.topo}>
@@ -125,6 +127,21 @@ export default function LinksUteis() {
           <Quadro href={falarComALotus('Oi! Vim pelo Instagram da Lotus e quero investir em imóveis.')} titulo="Investir" nota="Renda e valor" />
         </div>
         <Linha href="/lotus-anunciar" titulo="Anuncie conosco" nota="avaliação grátis" />
+
+        {lancamentos.length > 0 && (
+          <>
+            <h2>Todos os lançamentos</h2>
+            <ul className={s.lancamentos}>
+              {lancamentos.map(({ nome, lugar, href }) => (
+                <li key={href}>
+                  <a {...abre(href)} className={s.vidro}>
+                    <strong>{nome}</strong> <span>{lugar}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <h2>Atendimento</h2>
         <Linha href={falarComALotus('Oi Lia! Vim pelo Instagram da Lotus.')} titulo="Falar com a Lia" nota="WhatsApp" desenho="balao" />

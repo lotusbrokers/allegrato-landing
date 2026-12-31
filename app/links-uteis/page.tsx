@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import LinksUteis from '@/components/LinksUteis';
+import { getLancamentosList, isListItemApresentavel } from '@/lib/lancamentos';
+import { lancamentosNosLinks } from '@/lib/links-uteis';
 import { IMAGEM_COMPARTILHAMENTO } from '@/lib/site';
+
+// ISR: a lista de lançamentos acompanha a vitrine, como em /lotus-lancamentos.
+export const revalidate = 3600;
 
 // Fora do sitemap (lib/sitemap-rotas): é o link da bio, e nenhuma página do
 // site aponta para ela. O Google pode indexar se a encontrar.
@@ -23,6 +28,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export default function LinksUteisPage() {
-  return <LinksUteis />;
+export default async function LinksUteisPage() {
+  const vitrine = await getLancamentosList();
+  return <LinksUteis lancamentos={lancamentosNosLinks(vitrine.filter(isListItemApresentavel))} />;
 }
