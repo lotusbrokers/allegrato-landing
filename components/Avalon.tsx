@@ -517,7 +517,7 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
           </div>
           <div className="lazer-grid">
             <div className="lz big">
-              <img loading="lazy" {...fotoDaLanding('/avalon/midia/9e0d8be61ec0b356.webp', 76)} alt="" />
+              <img loading="lazy" {...fotoDaLanding('/avalon/midia/9e0d8be61ec0b356.webp', 141)} alt="" />
               <span>
                 Piscina coberta e aquecida
               </span>
@@ -571,7 +571,8 @@ export default function Avalon({ outrosLancamentos }: { outrosLancamentos?: Reac
               </span>
             </div>
             <div className="lz big">
-              <img loading="lazy" {...fotoDaLanding('/avalon/midia/0ac42f32c85d0029.webp', 76)} alt="" />
+              {/* Em pé, no celular, o recorte vai para a esquerda: no centro ele corta o cachorro. */}
+              <img loading="lazy" {...fotoDaLanding('/avalon/midia/0ac42f32c85d0029.webp', 141)} alt="" style={{ objectPosition: '20% center' }} />
               <span>
                 Espaço Pet
               </span>

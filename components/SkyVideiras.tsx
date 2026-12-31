@@ -503,7 +503,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
           </div>
           <div className="lazer-grid">
             <div className="lz big">
-              <img loading="lazy" {...fotoDaLanding('/sky-videiras/midia/9335a80b945f229e.webp', 76)} alt="" />
+              <img loading="lazy" {...fotoDaLanding('/sky-videiras/midia/9335a80b945f229e.webp', 165)} alt="" />
               <span>
                 Piscina adulto & infantil
               </span>
@@ -545,7 +545,7 @@ export default function SkyVideiras({ outrosLancamentos }: { outrosLancamentos?:
               </span>
             </div>
             <div className="lz big">
-              <img loading="lazy" {...fotoDaLanding('/sky-videiras/midia/3810034a11a108cc.webp', 76)} alt="" />
+              <img loading="lazy" {...fotoDaLanding('/sky-videiras/midia/3810034a11a108cc.webp', 165)} alt="" />
               <span>
                 Ambientes decorados
               </span>

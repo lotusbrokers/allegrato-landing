@@ -112,6 +112,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .lz span{position:relative;z-index:2;padding:18px;font-weight:600;font-size:1rem;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .lz::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,25,42,.75))}
 .lz.big{grid-column:span 2;aspect-ratio:auto}
+/* No computador, a última foto sobra numa linha só dela: ocupa a linha inteira. */
+@media(min-width:921px){.sky-root .lz.big:last-child{grid-column:1/-1;aspect-ratio:10/3}}
 
 /* LOCALIZACAO */
 .loc{background:var(--white)}
@@ -174,6 +176,8 @@ footer{background:#081c30;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
 @media(max-width:920px){
   .grid2,.planta-panel.active,.loc-grid,.contato-grid{grid-template-columns:1fr;gap:34px}
   .lazer-grid{grid-template-columns:repeat(2,1fr)}
+  /* Sozinha na linha, a foto larga não tem vizinha que lhe dê altura (31/12/2026). */
+  .sky-root .lz.big{aspect-ratio:8/5}
   .dif-grid{grid-template-columns:1fr}
   .stats .wrap{grid-template-columns:1fr 1fr;gap:34px}
   .stat:nth-child(2){border-right:none}
@@ -183,7 +187,7 @@ footer{background:#081c30;color:rgba(255,255,255,.6);padding:56px 0 40px;font-si
   section{padding:70px 0}
   .badge-round{width:88px;height:88px;font-size:.62rem;top:12px;right:12px}
 }
-@media(max-width:520px){.lazer-grid{grid-template-columns:1fr}.poi{grid-template-columns:1fr}.lz.big{grid-column:span 1}}
+@media(max-width:520px){.lazer-grid{grid-template-columns:1fr}.poi{grid-template-columns:1fr}.sky-root .lz.big{grid-column:span 1;aspect-ratio:4/5}}
 @media(max-width:760px){
   /* styles/base.css esconde toda `header nav` no celular (no portal, o menu
      vira gaveta). Aqui a <nav> é a barra inteira: logo e botão do menu. */
