@@ -48,7 +48,7 @@
     current = (i + lbList.length) % lbList.length;
     var t = lbList[current];
     var inner = t.querySelector('img');
-    lbImg.src = (inner && inner.currentSrc) || (inner && inner.src) || t.getAttribute('data-img');
+    lbImg.src = (inner && inner.src) || t.getAttribute('data-img');
     lbCap.textContent = t.getAttribute('data-cap') || '';
   }
   function openLb(list, i) {

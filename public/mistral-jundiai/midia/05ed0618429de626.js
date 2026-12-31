@@ -134,7 +134,7 @@ function capFromFigure(fig){
 function buildGroup(sel){
   return Array.prototype.map.call(document.querySelectorAll(sel), function(box){
     var img = box.querySelector('img');
-    return { src: (img.currentSrc || img.src), alt: img.alt, cap: capFromFigure(box) || img.alt };
+    return { src: (img.src), alt: img.alt, cap: capFromFigure(box) || img.alt };
   });
 }
 ['.gal .lz', '.int-grid .int'].forEach(function(sel){
@@ -147,7 +147,7 @@ function buildGroup(sel){
 var aboutImg = document.querySelector('.about-img img');
 if (aboutImg){
   aboutImg.addEventListener('click', function(){
-    openLightboxSrc(aboutImg.currentSrc || aboutImg.src, aboutImg.alt, aboutImg.dataset.cap || aboutImg.alt);
+    openLightboxSrc(aboutImg.src, aboutImg.alt, aboutImg.dataset.cap || aboutImg.alt);
   });
 }
 
@@ -210,6 +210,10 @@ function renderTipo(i){
     '<div class="rooms">' + t.rooms.map(function(r){ return '<span>'+r+'</span>'; }).join('') + '</div>' +
     '<p class="tipo-note">' + t.note + '</p>';
   if (tipoImg){
+    // A mesma foto está na galeria com as versões menores (srcset). Trocar só o
+    // src não basta: o navegador continuaria mostrando a foto do srcset anterior.
+    var naGaleria = document.querySelector('img[srcset][src="' + t.img + '"]');
+    tipoImg.srcset = naGaleria ? naGaleria.srcset : '';
     tipoImg.src = t.img;
     tipoImg.alt = t.imgAlt;
   }
@@ -229,6 +233,6 @@ var tipoVisual = document.querySelector('.js-tipo-visual');
 if (tipoVisual){
   tipoVisual.addEventListener('click', function(){
     var t = TIPOS[currentTipo];
-    openLightboxSrc(tipoImg.currentSrc || tipoImg.src, t.imgAlt, t.vcap);
+    openLightboxSrc(tipoImg.src, t.imgAlt, t.vcap);
   });
 }

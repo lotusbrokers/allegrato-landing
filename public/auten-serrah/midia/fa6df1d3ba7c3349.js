@@ -212,6 +212,10 @@ const plantaImgs = (function(){
 const plantaAlts = TIPOS.map(function(t){ return 'Planta do apartamento ' + t.n.toLowerCase() + ' de ' + t.area + ' — ' + t.kicker; });
 const plantaCaps = TIPOS.map(function(t){ return 'Planta ilustrativa · ' + t.n + ' · ' + t.area; });
 
+// As versões menores (srcset) de cada planta. Trocar só o src não basta: com o
+// srcset da anterior no lugar, o navegador continua mostrando a planta anterior.
+const plantaVersoes = Array.prototype.map.call(document.querySelectorAll('#planta-src img'), function(i){ return i.srcset; });
+
 function renderTipo(i){
   var t = TIPOS[i];
   infoEl.innerHTML =
@@ -229,7 +233,9 @@ function renderTipo(i){
   if (plantaEl){
     plantaEl.style.opacity = '0';
     var src = plantaImgs[i], pre = new Image();
-    pre.onload = function(){ plantaEl.src = src; plantaEl.alt = plantaAlts[i]; plantaEl.style.opacity = '1'; };
+    pre.onload = function(){ plantaEl.srcset = pre.srcset; plantaEl.src = src; plantaEl.alt = plantaAlts[i]; plantaEl.style.opacity = '1'; };
+    pre.sizes = plantaEl.sizes;
+    pre.srcset = plantaVersoes[i] || '';
     pre.src = src;
   }
   if (plantaCapEl) plantaCapEl.textContent = plantaCaps[i];
@@ -305,7 +311,7 @@ function capOf(fig){
 function buildGroup(sel){
   return Array.prototype.map.call(document.querySelectorAll(sel), function(box){
     var img = box.querySelector('img');
-    return { src: (img.currentSrc || img.src), alt: img.alt, cap: capOf(box) || img.alt };
+    return { src: (img.src), alt: img.alt, cap: capOf(box) || img.alt };
   });
 }
 ['.gal .gi', '.apt-grid .ai'].forEach(function(sel){
@@ -316,11 +322,11 @@ function buildGroup(sel){
 document.querySelectorAll('.js-zoom').forEach(function(box){
   box.addEventListener('click', function(){
     var img = box.querySelector('img');
-    openOne(img.currentSrc || img.src, img.alt, box.dataset.cap || img.alt);
+    openOne(img.src, img.alt, box.dataset.cap || img.alt);
   });
 });
 document.querySelectorAll('.about-img img').forEach(function(img){
   img.addEventListener('click', function(){
-    openOne(img.currentSrc || img.src, img.alt, 'Perspectiva ilustrada da fachada — ' + CONFIG.empreendimento);
+    openOne(img.src, img.alt, 'Perspectiva ilustrada da fachada — ' + CONFIG.empreendimento);
   });
 });

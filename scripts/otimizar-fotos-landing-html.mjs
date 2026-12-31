@@ -25,6 +25,16 @@
  *     <script>, <template> ou comentário (bundle que monta a página em
  *     JavaScript fica só com a troca de caminho).
  *
+ *  4. toda <img> com foto de mais de 45 KB, sem `srcset`, ganha versões menores
+ *     para o celular: é o que fotoDaLanding (lib/imagem-otimizada.ts) faz nas
+ *     landings do app. O `src` continua no original, que é o que as janelas de
+ *     ampliar abrem. Script da página que troca a foto (`imagem.src = …`, como
+ *     nas abas de planta) tem de trocar o `srcset` junto, senão a foto não muda.
+ *     O `sizes` sai como 100vw, menos no topo; foto recortada
+ *     numa caixa alta (object-fit: cover) aparece mais larga que a tela e pede
+ *     ajuste à mão, por exemplo sizes="(max-width: 760px) 145vw, 100vw". Logo
+ *     fica de fora: a largura dele na tela vem do CSS de cada página.
+ *
  * Landing com versão pré-renderizada (<div id="dc-prerender">, ver
  * lib/pre-render-landing.mjs) fica de fora: trocar o template muda a impressão
  * digital, e a versão montada teria de ser gerada de novo pelo
@@ -32,9 +42,15 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import sharp from 'sharp';
 import { emWebp, nomeDoWebp } from '../lib/fotos-webp.mjs';
 
 const RAIZ = process.cwd();
+/** As mesmas de fotoDaLanding e de fotoDoTopo, em lib/imagem-otimizada.ts. */
+const LARGURAS_NO_CELULAR = [640, 828, 1200];
+const LARGURAS_DO_TOPO = [1080, 1920];
+const SIZES_DO_TOPO = '(max-width: 760px) 145vw, 2000px';
+const PESO_MINIMO = 45 * 1024;
 const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function fotosDaPasta(pasta) {
@@ -75,17 +91,20 @@ function citacoes(html, rel, slug, protegidos) {
   return achadas;
 }
 
+/** Posição do primeiro </section> do corpo, onde o topo da página acaba; -1 se não há. */
+function fimDoTopoDaPagina(html, fora) {
+  const corpo = html.search(/<body\b/i);
+  for (const m of html.matchAll(/<\/section>/gi)) {
+    if (m.index > corpo && !dentro(m.index, fora)) return m.index;
+  }
+  return -1;
+}
+
 /** Posições das <img> com src, sem `loading`, depois do primeiro </section> do corpo. */
 function imgsSobDemanda(html) {
   const fora = trechos(html, SEM_LAZY);
   const corpo = html.search(/<body\b/i);
-  let fimDoTopo = -1;
-  for (const m of html.matchAll(/<\/section>/gi)) {
-    if (m.index > corpo && !dentro(m.index, fora)) {
-      fimDoTopo = m.index;
-      break;
-    }
-  }
+  const fimDoTopo = fimDoTopoDaPagina(html, fora);
   const resultado = { alvo: [], noTopo: 0, jaDeclaram: 0 };
   if (corpo < 0 || fimDoTopo < 0) return resultado;
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
@@ -95,6 +114,28 @@ function imgsSobDemanda(html) {
     else resultado.alvo.push(m.index);
   }
   return resultado;
+}
+
+/** O html com `srcset` nas fotos que ainda não têm, e quantas ganharam. */
+async function comVersoesParaOCelular(html) {
+  const fora = trechos(html, SEM_LAZY);
+  const fimDoTopo = fimDoTopoDaPagina(html, fora);
+  const trocas = [];
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const src = /\ssrc="(\/[^"]+\.(?:webp|jpe?g|png))"/i.exec(m[0])?.[1];
+    if (!src || dentro(m.index, fora) || /\ssrcset\s*=|\sclass="[^"]*\blogo/i.test(m[0])) continue;
+    const arquivo = join(RAIZ, 'public', src);
+    if (!existsSync(arquivo) || statSync(arquivo).size < PESO_MINIMO) continue;
+    const { width: largura } = await sharp(arquivo).metadata();
+    const noTopo = m.index < fimDoTopo && !/\sloading\s*=/i.test(m[0]);
+    const menores = (noTopo ? LARGURAS_DO_TOPO : LARGURAS_NO_CELULAR).filter((l) => l < largura);
+    if (!menores.length) continue;
+    const versoes = menores.map((l) => `/_next/image?url=${encodeURIComponent(src)}&amp;w=${l}&amp;q=72 ${l}w`);
+    const srcset = [...versoes, `${src} ${largura}w`].join(', ');
+    trocas.push([m.index, m[0], m[0].replace(`src="${src}"`, `src="${src}" srcset="${srcset}" sizes="${noTopo ? SIZES_DO_TOPO : '100vw'}"`)]);
+  }
+  for (const [i, de, para] of trocas.reverse()) html = html.slice(0, i) + para + html.slice(i + de.length);
+  return { html, fotos: trocas.length };
 }
 
 async function otimizar(slug, { analisar }) {
@@ -134,13 +175,14 @@ async function otimizar(slug, { analisar }) {
   const sobDemanda = imgsSobDemanda(html);
   if (!analisar) {
     for (const i of [...sobDemanda.alvo].reverse()) html = `${html.slice(0, i)}<img loading="lazy"${html.slice(i + 4)}`;
-    writeFileSync(arquivoHtml, html);
   }
+  const celular = await comVersoesParaOCelular(html);
+  if (!analisar) writeFileSync(arquivoHtml, celular.html);
 
   const mb = (n) => (n / 1e6).toFixed(2);
   console.log(
     `${slug}: ${trocadas} fotos em WebP (${mb(antes)} → ${mb(depois)} MB, ${citacoesTrocadas} citações)` +
-      ` | lazy novo: ${sobDemanda.alvo.length} | já declaram: ${sobDemanda.jaDeclaram} | topo: ${sobDemanda.noTopo}` +
+      ` | lazy novo: ${sobDemanda.alvo.length} | já declaram: ${sobDemanda.jaDeclaram} | topo: ${sobDemanda.noTopo} | versões para o celular: ${celular.fotos}` +
       (ficaram.length ? ` | ficaram: ${ficaram.join('; ')}` : ''),
   );
   return { antes, depois };

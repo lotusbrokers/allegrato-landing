@@ -221,6 +221,10 @@ const plImgs = (function(){
   return TIPOS.map(function(t){ return 'dm/' + t.img + '.jpg'; });
 })();
 
+// As versões menores (srcset) de cada planta. Trocar só o src não basta: com o
+// srcset da anterior no lugar, o navegador continua mostrando a planta anterior.
+const plVersoes = Array.prototype.map.call(document.querySelectorAll('#pl-src img'), function(i){ return i.srcset; });
+
 function renderTipo(i){
   var t = TIPOS[i];
   infEl.innerHTML =
@@ -238,7 +242,9 @@ function renderTipo(i){
   if (plEl){
     plEl.style.opacity = '0';
     var src = plImgs[i], pre = new Image();
-    pre.onload = function(){ plEl.src = src; plEl.alt = t.alt; plEl.style.opacity = '1'; };
+    pre.onload = function(){ plEl.srcset = pre.srcset; plEl.src = src; plEl.alt = t.alt; plEl.style.opacity = '1'; };
+    pre.sizes = plEl.sizes;
+    pre.srcset = plVersoes[i] || '';
     pre.src = src;
   }
   if (pcapEl) pcapEl.textContent = t.cap;
@@ -316,7 +322,7 @@ function capOf(fig){
     box.addEventListener('click', function(){
       var group = Array.prototype.map.call(document.querySelectorAll(sel), function(b){
         var im = b.querySelector('img');
-        return { src:(im.currentSrc || im.src), alt:im.alt, cap:capOf(b) || im.alt };
+        return { src:(im.src), alt:im.alt, cap:capOf(b) || im.alt };
       });
       openGroup(group, i);
     });
@@ -327,11 +333,11 @@ function capOf(fig){
 document.querySelectorAll('.js-zoom').forEach(function(box){
   box.addEventListener('click', function(){
     var im = box.querySelector('img');
-    openOne(im.currentSrc || im.src, im.alt, box.dataset.cap || im.alt);
+    openOne(im.src, im.alt, box.dataset.cap || im.alt);
   });
 });
 document.querySelectorAll('.ab-i img').forEach(function(im){
   im.addEventListener('click', function(){
-    openOne(im.currentSrc || im.src, im.alt, 'Perspectiva ilustrada da fachada — ' + CONFIG.empreendimento);
+    openOne(im.src, im.alt, 'Perspectiva ilustrada da fachada — ' + CONFIG.empreendimento);
   });
 });

@@ -248,6 +248,17 @@ for (const slug of LANDINGS_HTML) {
   }
 }
 
+/* ---------- a janela de ampliar abre o arquivo original ---------- */
+// Os pacotes HTML chegam com `img.currentSrc || img.src` na janela de ampliar.
+// Com as versões menores no srcset (31/12/2026), o currentSrc do celular é a foto
+// de 640 px, e as cotas da planta não se leem. O src é sempre o original.
+for (const slug of LANDINGS_HTML) {
+  if (!/\ssrcset="/.test(readFileSync(join('public', slug, 'index.html'), 'utf8'))) continue;
+  for (const arquivo of arquivosDaEstatica(slug)) {
+    assert.doesNotMatch(readFileSync(arquivo, 'utf8'), /currentSrc/, `${arquivo} abre a versão do celular na janela de ampliar: use img.src`);
+  }
+}
+
 console.log(
   `ok — ${landings.length} landings em app/ + ${LANDINGS_HTML.length} estáticas, todas linkáveis`,
 );

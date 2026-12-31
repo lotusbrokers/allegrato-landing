@@ -30,7 +30,7 @@ window.addEventListener('scroll', reveal, { passive: true }); window.addEventLis
 var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
 var lbP = document.getElementById('lb-p'), lbN = document.getElementById('lb-n'), lbItems = [], lbI = 0;
 function capOf(el){ var h = el.querySelector('h3'), f = el.querySelector('figcaption'); return h ? h.textContent : (f ? f.textContent : (el.getAttribute('aria-label') || '')); }
-function showLb(){ var el = lbItems[lbI], im = el.querySelector('img'); lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; lbCap.textContent = capOf(el) + (lbItems.length > 1 ? '  ·  ' + (lbI + 1) + ' / ' + lbItems.length : ''); lbP.hidden = lbN.hidden = lbItems.length < 2; }
+function showLb(){ var el = lbItems[lbI], im = el.querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = capOf(el) + (lbItems.length > 1 ? '  ·  ' + (lbI + 1) + ' / ' + lbItems.length : ''); lbP.hidden = lbN.hidden = lbItems.length < 2; }
 function step(d){ if (lbItems.length < 2) return; lbI = (lbI + d + lbItems.length) % lbItems.length; showLb(); }
 function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
 document.querySelectorAll('.js-zoom').forEach(function(el){

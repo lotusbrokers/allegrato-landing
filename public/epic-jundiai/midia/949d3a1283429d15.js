@@ -134,7 +134,7 @@ function capFromFigure(fig){
 function buildGroup(sel){
   return Array.prototype.map.call(document.querySelectorAll(sel), function(box){
     var img = box.querySelector('img');
-    return { src: (img.currentSrc || img.src), alt: img.alt, cap: capFromFigure(box) || img.alt };
+    return { src: (img.src), alt: img.alt, cap: capFromFigure(box) || img.alt };
   });
 }
 ['.gal .lz', '.int-grid .int'].forEach(function(sel){
@@ -148,7 +148,7 @@ var plantaZoom = document.querySelector('.js-planta-zoom');
 if (plantaZoom){
   plantaZoom.addEventListener('click', function(){
     var img = document.querySelector('.js-planta');
-    openLightboxSrc(img.currentSrc || img.src, img.alt, 'Planta ilustrativa · 207 m², incluindo hall privativo e depósito');
+    openLightboxSrc(img.src, img.alt, 'Planta ilustrativa · 207 m², incluindo hall privativo e depósito');
   });
 }
 
@@ -156,6 +156,6 @@ if (plantaZoom){
 var aboutImg = document.querySelector('.about-img img');
 if (aboutImg){
   aboutImg.addEventListener('click', function(){
-    openLightboxSrc(aboutImg.currentSrc || aboutImg.src, aboutImg.alt, aboutImg.dataset.cap || aboutImg.alt);
+    openLightboxSrc(aboutImg.src, aboutImg.alt, aboutImg.dataset.cap || aboutImg.alt);
   });
 }

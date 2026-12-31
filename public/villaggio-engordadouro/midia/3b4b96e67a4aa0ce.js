@@ -130,7 +130,7 @@
       cur = i;
       var t = tiles[cur];
       var inner = t.querySelector("img");
-      lbImg.src = (inner && inner.currentSrc) || (inner && inner.src) || t.getAttribute("data-full");
+      lbImg.src = (inner && inner.src) || t.getAttribute("data-full");
       lbCap.textContent = t.getAttribute("data-cap") || "";
       lb.classList.add("open");
       document.body.style.overflow = "hidden";
