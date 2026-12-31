@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import LotusImovel from '@/components/LotusImovel';
 import { getImovelPublicado, getImoveisCards, type ImovelRow } from '@/lib/imoveis';
 import { destinoDoImovelQueSaiu } from '@/lib/imovel-que-saiu';
+import { guardarLugar, lugarGuardado } from '@/lib/lugar-dos-imoveis';
+import { guiaDoBairro } from '@/lib/bairros';
 import { juntarEndereco } from '@/lib/endereco';
 import { getCaptadorDoImovel, getCorretoresDoSite } from '@/lib/brokers';
 import { hrefDoCorretor } from '@/lib/corretores-perfil';
@@ -176,11 +178,23 @@ function buildJsonLd(imovel: ImovelRow, codigo: string) {
   return [product, breadcrumb];
 }
 
+/** O condomínio e o guia só entram se ainda tiverem página no site. */
+async function destinoDoQueSaiu(codigo: string): Promise<string> {
+  const lugar = await lugarGuardado(codigo);
+  const condominio = lugar?.condominio_id ? await getCondominio(lugar.condominio_id) : null;
+  return destinoDoImovelQueSaiu(codigo, {
+    condominio: condominioDoImovel(condominio)?.slug,
+    guia: guiaDoBairro(lugar?.bairro, lugar?.cidade)?.slug,
+  });
+}
+
 export default async function LotusImovelPage({ params }: Params) {
   const { codigo } = await params;
   const imovel = await getImovelPublicado(codigo);
-  // Vendido, retirado ou fora de aprovação: 307 para a busca do mesmo tipo.
-  if (!imovel) redirect(destinoDoImovelQueSaiu(codigo));
+  // Vendido, retirado ou fora de aprovação: 307 para o condomínio, o guia do
+  // bairro ou a busca do mesmo tipo.
+  if (!imovel) redirect(await destinoDoQueSaiu(codigo));
+  await guardarLugar(codigo, imovel);
 
   // O condomínio e o captador vêm junto dos relacionados, sem somar uma ida ao
   // banco no tempo da página. getCondominio devolve null para condomínio não

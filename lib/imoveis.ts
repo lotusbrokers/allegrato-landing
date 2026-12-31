@@ -275,7 +275,7 @@ export async function getImovel(codigo: string): Promise<ImovelRow | null> {
 /**
  * Como getImovel, mas separa "o banco não tem este código" (null) de "a
  * leitura falhou" (lança). A página pública precisa da diferença: o código que
- * saiu do ar vai para a busca (lib/imovel-que-saiu.ts), e um tropeço do banco
+ * saiu do ar vai para outra página (lib/imovel-que-saiu.ts), e um tropeço do banco
  * não pode mandar para lá um imóvel que existe. Lançando, a revalidação falha
  * e o cache segue com a versão anterior da página.
  */

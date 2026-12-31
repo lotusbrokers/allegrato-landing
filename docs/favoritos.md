@@ -63,6 +63,8 @@ cadastro for ligado, ela leva essa lista para a conta.
 
 - **Por que não o Supabase:** o site só lê o banco da Dashboard, por regra da Lotus, e o login de lá é o da equipe.
 - **Cópia de segurança:** a pasta inteira, com o arquivo `segredo`. Sem ele, ninguém entra mais na própria conta.
+- **A pasta ao lado, `/data/imoveis`:** guarda o condomínio e o bairro de cada imóvel, para o endereço dele levar a uma
+  página parecida depois que ele sai do site (`lib/lugar-dos-imoveis.ts`). Pode ser apagada: ela se refaz.
 - **O que a Dashboard não recebe:** os favoritos salvos depois do cadastro e as opiniões.
 
 ## Atendimento
