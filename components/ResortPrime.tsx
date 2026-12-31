@@ -42,8 +42,8 @@ export default function ResortPrime({ outrosLancamentos }: { outrosLancamentos?:
 
     /* ---------- Mobile menu ---------- */
     const burger = root.querySelector('.burger') as HTMLElement | null;
-    const mmenu = root.querySelector('.mobile-menu') as HTMLElement | null;
-    const mclose = root.querySelector('.mobile-menu__close') as HTMLElement | null;
+    const mmenu = root.querySelector('.rp-menu') as HTMLElement | null;
+    const mclose = root.querySelector('.rp-menu__close') as HTMLElement | null;
     function openM() {
       if (mmenu) mmenu.classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -60,10 +60,11 @@ export default function ResortPrime({ outrosLancamentos }: { outrosLancamentos?:
       mclose.addEventListener('click', closeM);
       cleanups.push(() => mclose.removeEventListener('click', closeM));
     }
-    root.querySelectorAll('.mobile-menu a').forEach((a) => {
+    root.querySelectorAll('.rp-menu a').forEach((a) => {
       a.addEventListener('click', closeM);
       cleanups.push(() => a.removeEventListener('click', closeM));
     });
+    cleanups.push(closeM); // sair com o menu aberto deixava a página seguinte sem rolar
 
     /* ---------- Reveal on scroll (robusto, sem depender de IO) ---------- */
     const reveals = Array.prototype.slice.call(
@@ -301,7 +302,7 @@ export default function ResortPrime({ outrosLancamentos }: { outrosLancamentos?:
   return (
     <div className="rp-root" ref={rootRef}>
       {/* ===================== Header ===================== */}
-      <header className="header" data-screen-label="Header">
+      <header className="header rp-header" data-screen-label="Header">
         <div className="wrap header__row">
           <a href="#topo" className="logo-img" aria-label="Resort Prime Santa Angela">
             <img className="l-white" src="/resort-prime/logo-claro.webp" alt="Resort Prime" width={1320} height={180} />
@@ -334,10 +335,10 @@ export default function ResortPrime({ outrosLancamentos }: { outrosLancamentos?:
       </header>
 
       {/* ===================== Menu mobile ===================== */}
-      <div className="mobile-menu" id="mobile-menu">
-        <div className="mobile-menu__top">
+      <div className="rp-menu" id="mobile-menu">
+        <div className="rp-menu__top">
           <span className="logo-img"><img src="/resort-prime/logo-claro.webp" alt="Resort Prime" width={1320} height={180} /></span>
-          <button className="mobile-menu__close" aria-label="Fechar">×</button>
+          <button className="rp-menu__close" aria-label="Fechar">×</button>
         </div>
         <nav>
           <a href="#localizacao">Localização</a>

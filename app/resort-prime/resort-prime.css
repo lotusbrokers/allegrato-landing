@@ -798,6 +798,9 @@
 
 /* ============================ Hero ============================ */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 130px 0 70px; isolation: isolate; }
+/* .hero também é do Vistta Castanho e do Forest Houses, com altura fixa: quem vinha
+   de uma delas pelo site via o título deste topo fora da tela. */
+.rp-root .hero { height: auto; max-height: none; }
 .hero__bg { position: absolute; inset: 0; z-index: -2; }
 .hero__bg img { width: 100%; height: 100%; object-fit: cover; }
 .hero__bg::after {
@@ -1009,13 +1012,17 @@
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
 /* ============================ Mobile menu ============================ */
-.mobile-menu { position: fixed; inset: 0; z-index: 80; background: var(--espresso); color: #fff; display: flex; flex-direction: column; padding: 30px var(--gut); transform: translateX(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.mobile-menu.open { transform: none; }
-.mobile-menu__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-.mobile-menu__close { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
-.mobile-menu nav { display: flex; flex-direction: column; gap: 6px; }
-.mobile-menu nav a { font-family: var(--ff-head); font-weight: 700; font-size: 1.8rem; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.mobile-menu .btn { margin-top: 30px; }
+/* Classe própria: .mobile-menu também é da Authoria e do Vistta Castanho, e a
+   folha delas, que continua valendo na navegação pelo site, abria este menu
+   invisível. height e align-items anulam a regra de Avalon e Sky Videiras para
+   todo <nav>. */
+.rp-menu { position: fixed; inset: 0; z-index: 80; background: var(--espresso); color: #fff; display: flex; flex-direction: column; padding: 30px var(--gut); transform: translateX(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.rp-menu.open { transform: none; }
+.rp-menu__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.rp-menu__close { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
+.rp-menu nav { display: flex; flex-direction: column; gap: 6px; height: auto; align-items: stretch; }
+.rp-menu nav a { font-family: var(--ff-head); font-weight: 700; font-size: 1.8rem; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.rp-menu .btn { margin-top: 30px; }
 
 /* ============================ Logos (imagem) ============================ */
 /* flex-shrink:0 nos dois: dentro do header, que e um flex row, a imagem
@@ -1027,7 +1034,7 @@
 .header.scrolled .logo-img .l-white { display: none; }
 .header.scrolled .logo-img .l-dark { display: inline; }
 .header.scrolled .logo-img img { height: 34px; }
-.mobile-menu .logo-img img, .footer .logo-img img { height: 40px; }
+.rp-menu .logo-img img, .footer .logo-img img { height: 40px; }
 .header .btn-wa { padding: 11px 20px; }
 .header .btn-wa svg { width: 18px; height: 18px; }
 
@@ -1069,8 +1076,49 @@
   .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; }
   .gcell__cap { font-size: 0.82rem; }
   .plan-grid { grid-template-columns: 1fr; }
-  .hero { padding-top: 110px; }
+  .rp-root .hero { padding-top: 134px; } /* a barra do topo, com Início e Voltar, tem 128px */
   .lead-card { padding: 26px 22px; }
   .stat { padding: 28px 14px; }
   .wa-float { width: 54px; height: 54px; }
+}
+/* "Enviar e falar com a Lotus" não quebrava linha e empurrava o cartão do
+   formulário para fora da tela. O título menor continua em duas linhas a 360px. */
+@media (max-width: 389px) {
+  .rp-root .lead-card .btn-block { padding-inline: 12px; font-size: 0.9rem; white-space: normal; }
+  .rp-root .hero h1 { font-size: 2.25rem; }
+}
+
+/* ============================ Cabeçalho em cada largura ============================ */
+/* Logo, menu, os dois botões e os atalhos da Lotus pedem 1.522px numa linha só.
+   Passavam da tela do celular ao notebook, e o botão de menu nem aparecia. Agora:
+   - até 880px, logo e botão de menu. "Agende sua visita" está dentro do menu, e o
+     WhatsApp, no botão flutuante;
+   - de 881 a 1279px, entram os dois botões;
+   - a partir de 1280px, o menu aparece por extenso e cresce até 1640px, onde
+     chega ao tamanho original (--folga vai de 0 a 360px).
+   Item novo no menu ou texto maior nos botões pede refazer a conta a 1280px.
+   .rp-header existe porque .header e .nav também são de outras landings, e a folha
+   de uma continua valendo quando se navega para a outra. */
+.rp-header { background: none; backdrop-filter: none; border: 0; }
+.rp-header .nav { position: static; padding: 0; height: auto; }
+.rp-header .header__cta { margin-left: auto; }
+@media (max-width: 1279px) {
+  .rp-header .header__row { gap: 16px; }
+  .rp-header .nav { display: none; }
+  .rp-header .burger { display: flex; }
+  .rp-header [data-atalhos-linha] { margin-top: 4px; }
+}
+@media (max-width: 880px) {
+  .rp-header .header__cta .btn { display: none; }
+  .rp-header .logo-img img, .rp-header.scrolled .logo-img img { height: clamp(28px, 8.6vw, 38px); }
+}
+@media (min-width: 1280px) {
+  .rp-header { --folga: clamp(0px, 100vw - 1280px, 360px); }
+  .rp-header .header__row { max-width: 1620px; padding-inline: calc(24px + var(--folga) * .05); gap: calc(14px + var(--folga) * .028); }
+  .rp-header .logo-img img { height: calc(30px + var(--folga) * .022); }
+  .rp-header.scrolled .logo-img img { height: calc(30px + var(--folga) * .011); }
+  .rp-header .nav { display: flex; gap: calc(13px + var(--folga) * .058); }
+  .rp-header .nav a { font-size: calc(12.8px + var(--folga) * .0045); white-space: nowrap; }
+  .rp-header .header__cta { gap: calc(8px + var(--folga) * .017); }
+  .rp-header .header__cta .btn { padding-inline: calc(13px + var(--folga) * .022); font-size: calc(12.8px + var(--folga) * .0035); }
 }
