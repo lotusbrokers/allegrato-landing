@@ -13,7 +13,7 @@ export const revalidate = 3600;
 // Metadata portada do <head> de auten-jundiai/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
   title:
-    'Auten Jundiaí: apartamentos no Anhangabaú | Lotus Brokers',
+    'Auten Jundiaí: alto padrão no Anhangabaú | Lotus Brokers',
   description:
     'Auten Jundiaí, alto padrão no Anhangabaú, a 3 min da Rua do Retiro: apartamentos de 128 a 264 m², até 4 suítes e 4 vagas, +20 itens de lazer e 74 unidades.',
   keywords: [

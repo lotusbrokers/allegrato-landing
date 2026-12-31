@@ -16,7 +16,7 @@ export const revalidate = 3600;
 
 // Metadata portada do <head> do fonte estático.
 export const metadata: Metadata = {
-  title: 'SKY Videiras: apartamentos com suíte em Jundiaí | Lotus Brokers',
+  title: 'SKY Videiras: 2 e 3 dorms em Jundiaí | Lotus Brokers',
   description:
     'SKY Videiras, no Jd. Quintas das Videiras, Jundiaí: apartamentos de 2 e 3 dorms com suíte, de 56,96 a 83,31 m², e rooftop com vista para a Serra do Japi.',
   keywords:

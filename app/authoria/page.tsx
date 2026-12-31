@@ -13,7 +13,7 @@ export const revalidate = 3600;
 
 // Metadata portada do <head> de authoria/index.html (paridade de SEO com o estático).
 export const metadata: Metadata = {
-  title: 'Authoria by Tebas: apartamentos em Jundiaí | Lotus Brokers',
+  title: 'Authoria by Tebas: 3 e 4 suítes em Jundiaí | Lotus Brokers',
   description:
     'Authoria by Tebas, em Jundiaí: 3 e 4 suítes de 137 a 211 m², arquitetura HOCH, paisagismo Benedito Abbud e piscina coberta. Agende a visita ao decorado.',
   keywords:

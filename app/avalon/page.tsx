@@ -16,7 +16,7 @@ export const revalidate = 3600;
 
 // Metadata portada do <head> do fonte estático.
 export const metadata: Metadata = {
-  title: 'Avalon Residencial: apartamentos em Jundiaí | Lotus Brokers',
+  title: 'Avalon Residencial: 78 e 108 m² em Jundiaí | Lotus Brokers',
   description:
     'Avalon Residencial, da F A Oliva, na Vila Hortolândia, Jundiaí: apartamentos de 78,5 e 108 m², 2 e 3 dorms com suíte, 19 áreas de lazer e piscina aquecida.',
   keywords:

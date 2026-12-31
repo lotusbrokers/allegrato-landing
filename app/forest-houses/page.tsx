@@ -14,7 +14,7 @@ export const revalidate = 3600;
 export const viewport: Viewport = { themeColor: '#022B1D' };
 
 export const metadata: Metadata = {
-  title: 'Forest Houses: casas em condomínio em Louveira | Lotus Brokers',
+  title: 'Forest Houses: casas em Louveira | Lotus Brokers',
   description:
     'Forest Houses, em Louveira: casas em condomínio de 147 e 200 m² com 3 suítes, lazer completo, fiação subterrânea e gás encanado, a 2 km do centro.',
   keywords:
