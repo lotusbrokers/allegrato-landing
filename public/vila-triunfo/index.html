@@ -26,6 +26,29 @@
   {"@context":"https://schema.org","@type":"ApartmentComplex","name":"Residencial Vila Triunfo","address":{"@type":"PostalAddress","streetAddress":"R. Nicola Izzo, 232","addressLocality":"Itupeva","addressRegion":"SP","addressCountry":"BR"},"numberOfAccommodationUnits":244,"petsAllowed":true,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscinas adulto e infantil"},{"@type":"LocationFeatureSpecification","name":"Academia"},{"@type":"LocationFeatureSpecification","name":"Salão de festas"},{"@type":"LocationFeatureSpecification","name":"Coworking"},{"@type":"LocationFeatureSpecification","name":"Playground"},{"@type":"LocationFeatureSpecification","name":"Espaço Pet"}]}
   </script>
 
+<style id="lt-celular">
+/* Botões "Início" e "Voltar", que o script do fim da página põe na barra do topo.
+   Fica no <head>, e não no CSS desse script, para a barra nascer do jeito certo. */
+/* Celular e tablet: barra em duas linhas, com os dois botões juntos na segunda.
+   Numa linha só, eles saíam da tela. */
+@media (max-width:1099px){
+  header[style*="fixed"]{flex-wrap:wrap;gap:6px 12px !important}
+  header[style*="fixed"]::after{content:"";order:1;flex:1 0 100%} /* quebra de linha */
+  header[style*="fixed"]>.lt-atalhos{order:2;margin:0 !important}
+  #lt-atalho-voltar-el{margin:0 auto 0 -4px !important}
+}
+/* O script da página esconde estes links na mesma largura, mas só depois de carregar. */
+@media (max-width:860px){
+  .vt-navlink{display:none}
+}
+/* Celular: nome e botão cabem na primeira linha, com a cidade embaixo do nome. */
+@media (max-width:767px){
+  header[style*="fixed"]>a:first-child{flex-direction:column;gap:3px !important}
+  header[style*="fixed"]>a:first-child>span:first-child{font-size:clamp(16px,5.3vw,21px) !important;line-height:1.05;white-space:nowrap}
+  header[style*="fixed"]>nav>a:last-of-type{padding:10px clamp(10px,3.9vw,16px) !important;font-size:clamp(10px,2.95vw,11.5px) !important;white-space:nowrap}
+}
+</style>
+
 <!-- pre-render:inicio -->
 <style>x-dc{display:none!important}</style>
 <style>/* latin */

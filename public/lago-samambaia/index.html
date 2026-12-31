@@ -773,6 +773,23 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 {"@type":"Question","name":"Como funciona a segurança do loteamento?","acceptedAnswer":{"@type":"Answer","text":"Portaria blindada 24h com controle de acesso digital por reconhecimento facial, projeto de segurança Haganá com monitoramento por câmera 24 horas, perímetro de fechamento monitorado, totens de identificação, concierge e box delivery."}},
 {"@type":"Question","name":"Quanto da área é destinada a espaços verdes?","acceptedAnswer":{"@type":"Answer","text":"47,40% da área total é destinada a espaços verdes, com lago externo preservado e ciclovia integrada ao redor do lago."}}]}
 </script>
+<style id="lt-celular">
+/* Botões "Início" e "Voltar", que o script do fim da página põe na barra do topo.
+   Fica no <head>, e não no CSS desse script, para a barra nascer do jeito certo. */
+/* Celular e tablet: ficam juntos na segunda linha, alinhados com o logo, e o texto
+   do topo começa abaixo dela. */
+@media (max-width:1099px){
+  .header{display:flex;flex-wrap:wrap;row-gap:8px}
+  .header>.nav{flex:1 0 100%}
+  .header>.lt-atalhos{margin:0 !important}
+  #lt-atalho-inicio-el{margin-left:clamp(20px,5vw,48px) !important}
+  #lt-atalho-voltar-el{margin-left:8px !important}
+  .hero-copy{padding-top:138px}
+}
+/* A cor é a do menu, como nas outras landings. */
+.header .lt-atalhos a{color:var(--text-iv-mut);background:rgba(169,178,163,.09);border-color:rgba(169,178,163,.26)}
+.header .lt-atalhos a:hover{background:rgba(169,178,163,.18)}
+</style>
 </head>
 <body>
 

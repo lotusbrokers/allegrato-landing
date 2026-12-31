@@ -703,7 +703,28 @@ h2.display{font-size:clamp(34px,5vw,60px)}
 }
 </script>
 
-<meta property="og:url" content="https://www.lotusbrokers.com.br/epic-jundiai"></head>
+<meta property="og:url" content="https://www.lotusbrokers.com.br/epic-jundiai">
+<style id="lt-celular">
+/* Botões "Início" e "Voltar", que o script do fim da página põe na barra do topo.
+   Fica no <head>, e não no CSS desse script, para a barra nascer do jeito certo. */
+/* Celular: barra em duas linhas, com os dois botões juntos na segunda, e o texto do
+   topo começando abaixo dela. */
+@media (max-width:767px){
+  .site-header{flex-wrap:wrap;gap:6px 12px}
+  .site-header::after{content:"";order:1;flex:1 0 100%} /* quebra de linha */
+  .site-header .lt-atalhos{order:2;margin:0 !important}
+  #lt-atalho-voltar-el{margin:0 auto 0 -4px !important}
+  .hero{padding-top:max(144px,16vh)}
+}
+@media (max-width:359px){
+  .site-header .logo-word{font-size:22px}
+  .site-header .btn-wpp{padding:10px 14px;font-size:13px}
+}
+/* Quando a barra fica clara, ao rolar, os botões brancos sumiam: usam a cor do menu. */
+.site-header.scrolled .lt-atalhos a{color:var(--ink-soft);background:rgba(61,70,64,.09);border-color:rgba(61,70,64,.26)}
+.site-header.scrolled .lt-atalhos a:hover{background:rgba(61,70,64,.18)}
+</style>
+</head>
 <body>
 
 

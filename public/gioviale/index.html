@@ -752,6 +752,24 @@ section{position:relative}
 }
 </style>
 
+<style id="lt-celular">
+/* Botões "Início" e "Voltar", que o script do fim da página põe na barra do topo.
+   Fica no <head>, e não no CSS desse script, para a barra nascer do jeito certo. */
+/* Celular: barra em duas linhas, com os dois botões juntos na segunda. */
+@media (max-width:767px){
+  .site-header{flex-wrap:wrap;gap:5px 8px}
+  .site-header::after{content:"";order:1;flex:1 0 100%} /* quebra de linha */
+  .site-header .lt-atalhos{order:2;margin:0 !important}
+  #lt-atalho-voltar-el{margin-right:auto !important}
+  .site-header .header-cta .btn{padding:.8em clamp(.7em,3vw,1.15em);font-size:clamp(.74rem,3.6vw,.88rem)}
+}
+@media (max-width:359px){
+  .site-header .logo{height:28px}
+}
+/* Quando a barra fica clara, ao rolar, os botões brancos sumiam: usam a cor do menu. */
+.site-header.solid .lt-atalhos a{color:var(--ink);background:rgba(30,39,64,.09);border-color:rgba(30,39,64,.26)}
+.site-header.solid .lt-atalhos a:hover{background:rgba(30,39,64,.18)}
+</style>
 </head>
 <body>
 

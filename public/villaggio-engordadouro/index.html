@@ -783,6 +783,23 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 {"@type":"Question","name":"Qual é a estrutura de lazer?","acceptedAnswer":{"@type":"Answer","text":"Piscinas adulto e infantil com borda infinita, academia equipada e fitness externo, brinquedoteca, espaço gourmet, salão de festas, área para churrasco, quadras gramada, de areia e coberta, beach tennis, pista de skate, bike cross, tirolesa, parede de escalada, playground, pet place e pista de caminhada ao redor do lago."}},
 {"@type":"Question","name":"O loteamento tem ciclovia?","acceptedAnswer":{"@type":"Answer","text":"Sim. O projeto prevê ciclovia e uma nova ciclovia com mais de 2.700,00 m, além do acesso pela nova avenida parque, entre as melhorias para o bairro do Engordadouro."}}]}
 </script>
+<style id="lt-celular">
+/* Botões "Início" e "Voltar", que o script do fim da página põe na barra do topo.
+   Fica no <head>, e não no CSS desse script, para a barra nascer do jeito certo. */
+/* Celular e tablet: ficam juntos na segunda linha, alinhados com o logo, e o texto
+   do topo começa abaixo dela. */
+@media (max-width:1099px){
+  .header{display:flex;flex-wrap:wrap;row-gap:8px}
+  .header>.nav{flex:1 0 100%}
+  .header>.lt-atalhos{margin:0 !important}
+  #lt-atalho-inicio-el{margin-left:clamp(20px,5vw,48px) !important}
+  #lt-atalho-voltar-el{margin-left:8px !important}
+  .hero-copy{padding-top:138px}
+}
+/* A cor é a do menu, como nas outras landings. */
+.header .lt-atalhos a{color:var(--text-iv-mut);background:rgba(169,178,163,.09);border-color:rgba(169,178,163,.26)}
+.header .lt-atalhos a:hover{background:rgba(169,178,163,.18)}
+</style>
 </head>
 <body>
 
